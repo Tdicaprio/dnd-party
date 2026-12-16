@@ -4,7 +4,8 @@ const PCH=[
  {k:"p3",n:"Adventurer",cls:"lv2"},
  {k:"dimtor",n:"Dimtor Ironov",c:"Tempest Cleric · level 10",cls:"dkW",real:1,res:1},
  {k:"p4",n:"Adventurer",cls:"lv3"},
- {k:"p5",n:"Adventurer",cls:"lv6"}];
+ {k:"p5",n:"Adventurer",cls:"lv6"},
+ {k:"dm",n:"Dungeon Master",cls:"dmc",dmo:1}];
 const PTY={k:null,owner:null,ro:false};
 let pHadLocal=false;try{pHadLocal=!!localStorage.getItem("dimtor")}catch(e){}
 let pBlank=false,pdb=null,pusr=null,puid=null,pDM=false,pOwn=false,pClaims={},pSel="dimtor",pState="wait",pLook="",pT=null,pBusy=false,pAgain=false;
@@ -15,7 +16,7 @@ const myK=()=>{const c=puid&&pClaims[puid];if(!c)return null;const o=pOf(c.k);re
 const pCh=k=>PCH.find(c=>c.k==k);
 const pAv=k=>{const A=window.AVATARS||{},a=A[k],o=pOf(k);return a&&o&&+a.t==+o[1].t&&/^[a-z0-9-]{1,40}$/.test(a.s)?a.s:null};
 const pName=k=>{const c=pCh(k);if(!c)return "Adventurer";if(c.real)return c.n;const o=pOf(k);return (o&&typeof o[1].n=="string"&&o[1].n.trim())||c.n};
-const pLine=k=>{const c=pCh(k);if(c.real)return c.c;const o=pOf(k);return (o&&typeof o[1].c=="string"&&o[1].c.trim())||(o?"Being set up":"Free to pick")};
+const pLine=k=>{const c=pCh(k);if(c.real)return c.c;const o=pOf(k);return (o&&typeof o[1].c=="string"&&o[1].c.trim())||(o?"Being set up":c.dmo?"The DM's own hero":"Free to pick")};
 function pLookNow(){const t=document.createElement("template");t.innerHTML=dollStk();
  return [...t.content.querySelectorAll("img")].filter(i=>i.classList.contains("doll")||i.classList.contains("on")).map(i=>{const m=(i.getAttribute("src")||"").match(/^img\/([a-z0-9-]+)\.(jpg|webp)/);if(!m)return null;const S=i.style;
   return {s:m[1],e:m[2],x:parseFloat(S.left)||0,y:parseFloat(S.top)||0,w:parseFloat(S.width)||100,h:parseFloat(S.height)||100,f:S.filter||""}}).filter(Boolean)}
@@ -38,6 +39,7 @@ function renderParty(){
   const f=document.createElement("div");f.className="fi2";const a=document.createElement("div");a.className="art";f.appendChild(a);b.appendChild(f);
   if(c.real){const o=pOf(c.k);pArt(a,(mk==c.k||(!on&&c.k=="dimtor"))?pLookNow():o&&o[1].look)}else if(pAv(c.k))pArt(a,[{s:pAv(c.k),e:"jpg",x:0,y:0,w:100,h:100}]);else a.innerHTML=SIL;
   const nm=document.createElement("div");nm.className="nm";nm.textContent=pName(c.k);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
+  if(c.dmo){const t=document.createElement("span");t.className="dmtag";t.textContent="DM";a.appendChild(t)}
   const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}
   fan.appendChild(b)});
  pPose(0);pPlate()}
@@ -56,8 +58,10 @@ function pPlate(){const mk=myK(),on=pState=="on";
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
  }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Select","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
  else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],[LETTER,"Whisper","wh"],["💀","Delete","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
- else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to free you if you need to switch.`}
+ else if(c.dmo&&!pDM){p.textContent="The Dungeon Master's own character, just for fun. Only the DM can make it."}
+ else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to remove your card if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
+ else if(c.dmo&&!o){p.textContent="Your own character, just for fun. Build one like the players do.";btn("This is me","claim",1)}
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
  if(document.querySelector(".pxb.r"))pCfgL.push(["Manage players & DMs","pxb-r"]);if(document.querySelector(".pxb.l"))pCfgL.push(["Sign out","pxb-l"]);

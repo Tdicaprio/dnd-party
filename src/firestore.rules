@@ -19,7 +19,7 @@ service cloud.firestore {
     }
     match /party/{uid} {
       allow read: if member();
-      allow create, update: if member() && request.auth.uid == uid;
+      allow create, update: if member() && request.auth.uid == uid && (request.resource.data.k != "dm" || isDM());
       allow delete: if isDM() || (member() && request.auth.uid == uid);
     }
     match /looks/{uid} {
