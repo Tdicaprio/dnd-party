@@ -989,6 +989,24 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .pga{position:relative;width:70%;margin:0 auto 6px;aspect-ratio:2/3;border-radius:40% 40% 8px 8px/24% 24% 8px 8px;overflow:hidden;background:#1c1b22;filter:grayscale(1) brightness(.75) contrast(1.1)}.pga img{position:absolute;max-width:none}.pga svg{position:absolute;inset:8% 10% 0;width:80%;height:92%}
 .pgt b{display:block;color:#f2efe6;font:800 15px var(--title)}.pgt small{display:block;color:#d0ccc0;font-size:11px}.pgt i{display:block;color:#ebe6d6;font-size:12px;margin-top:4px}.pgt em{display:block;font-style:normal;color:#bdb8aa;font-size:11px;margin-top:3px}
 .pgr{margin-top:6px;border:0;background:#0006;color:#ffb3b3;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700}
+/*NPC*/
+.npcs{margin-top:18px}.npch{display:flex;align-items:center;justify-content:space-between;gap:10px}.npch h2{margin:0}
+.npcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.npcc{position:relative;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:linear-gradient(160deg,#f4e7c8,#e6d3a6);color:#3a2a14;box-shadow:0 2px 0 #b8975a,0 6px 14px #0004;border:1px solid #c9a865}
+.npci{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid #a77b2f;box-shadow:0 0 0 2px #f6e3b0,0 3px 8px #0006}.npci img{width:100%;height:100%;object-fit:cover}
+.npcc b{display:block;font-family:Georgia,serif;font-size:16px}.npcc small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8a5a1c}.npcc p{margin:4px 0 0;font-size:13px;line-height:1.35}
+.npcx{position:absolute;top:6px;right:6px;background:none;border:0;color:#8a5a1c;font-size:14px;cursor:pointer;padding:4px}
+.npcc>div{min-width:0;padding-right:16px}
+#npcS{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #6b5530;background:#1c1610;color:#f3e6c8;font-size:16px;margin:4px 0 8px}
+.npcnew,.npcb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;margin:0 0 6px;border-radius:12px;border:1px solid #5a4626;background:#241c12;color:#f3e6c8;cursor:pointer}
+.npcnew{border-color:#c9a24a;background:#3a2b12}.npcnew span{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#c9a24a;color:#2a1d08;font-size:20px;flex:none}
+.npcb img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #a77b2f}.npcb small,.npcnew small{display:block;font-size:12px;opacity:.75;line-height:1.3}
+.npcbl{max-height:46vh;overflow:auto}
+.npcf{display:block;font-size:13px;margin:8px 0 4px;color:#e9d7ae}.npcf input,.npcf textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid #6b5530;background:#1c1610;color:#f3e6c8;font:inherit;font-size:16px}
+.npcic{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:30vh;overflow:auto}
+.npcic button{background:#241c12;border:2px solid transparent;border-radius:12px;padding:5px 2px;color:#f3e6c8;cursor:pointer}.npcic button.on{border-color:#e7b94a;background:#3a2b12}
+.npcic img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 2px}.npcic small{font-size:10px}
+.pjnpc{margin:0 0 14px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1248,7 +1266,7 @@ async function pSaveNow(){
   const c=pClaims[puid]||{},g=st.gen||{};
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
-  try{const pj={k,n:pName(k),e:pjEntries()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -1340,12 +1358,16 @@ function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll()
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}${pjNpc()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  all.forEach((e,i)=>{const n=document.createElement("article");n.className="pjn "+e.cls;n.style.setProperty("--tilt",((i*37)%7-3)*.6+"deg");
   n.innerHTML=`<div class="pjh"><b></b><span></span></div><h3></h3><p></p>`;n.querySelector("b").textContent=e.who;n.querySelector("span").textContent=pDate(e.d);n.querySelector("h3").textContent=e.ti||"";if(!e.ti)n.querySelector("h3").remove();n.querySelector("p").textContent=e.x;box.appendChild(n)});
 }
+function pjNpc(){const m=new Map();for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.npc))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;
+ for(const n of v.npc){if(!n||!n.n)continue;const key=String(n.n).toLowerCase();const w=m.get(key);if(w){if(!w.who.includes(pName(v.k)))w.who.push(pName(v.k));if(!w.d&&n.d)w.d=n.d}else m.set(key,{n:n.n,d:n.d,ic:n.ic,who:[pName(v.k)]})}}
+ const L=[...m.values()];if(!L.length)return "";
+ return `<h2 class="pjh2">Notable NPCs</h2><div class="npcg pjnpc">${L.map(n=>`<article class="npcc"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>Met by ${pEsc(n.who.join(", "))}</small><p>${pEsc(n.d||"")}</p></div></article>`).join("")}</div>`}
 // ---- whispers: DM -> one player, only that player (and DMs) can read ----
 async function whCompose(uid,name){let prev=[];try{const s=await pdb.doc("wh/"+uid).get();if(s.exists)prev=(s.data().m||[])}catch(e){}
  const d=pDlg(`<h3>Whisper to ${pEsc(name)}</h3><p class="sub">Only this player sees it.</p><textarea id="whT" maxlength="1000" rows="4" placeholder="e.g. You notice the innkeeper slip a note under the bar…"></textarea><div class="rest"><button class="btn" data-wh="x">Cancel</button><button class="btn pri" data-wh="send">Send whisper</button></div>${prev.length?`<h4>Sent before</h4><div class="whl">${prev.slice(-10).reverse().map(m=>`<div class="whm"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div>`:""}`);
@@ -1385,6 +1407,94 @@ function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>re
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
+// ---- Notable NPCs: people the party has met (no stats, just who they are) ----
+const NPCT={wizard:["a-arcane","Wizard"],noble:["i-goblet","Noble"],warrior:["i-axe","Warrior"],rogue:["i-dag","Rogue"],inn:["i-food","Innkeeper"],priest:["a-sun","Priest"],merchant:["i-pouch","Merchant"],villain:["a-skull","Villain"],sage:["i-book","Scholar"],spy:["a-eye","Spy"],beast:["a-paw","Creature"],healer:["a-heart","Healer"],dragon:["a-fire","Dragon"],sailor:["a-water","Sailor"],ghost:["a-cloud","Spirit"],smith:["a-anvil","Smith"],bard:["a-voice","Bard"],guide:["a-compass","Traveller"],angel:["a-angel","Celestial"],mystery:["a-dice","Mystery"],guard:["a-ward","Guard"],storm:["a-thunder","Wild one"]};
+const NPCB=[
+["Elminster Aumar","wizard","Ancient, pipe-smoking sage of Shadowdale. Chosen of Mystra, fond of riddles and tea."],
+["Laeral Silverhand","wizard","Open Lord of Waterdeep. A powerful, silver-haired archmage who rules with calm authority."],
+["Khelben \"Blackstaff\" Arunsun","wizard","Famed past Blackstaff of Waterdeep, stern guardian of the city's magic."],
+["Vajra Safahr","wizard","The current Blackstaff of Waterdeep: young, determined and carrying a heavy legacy."],
+["Durnan","inn","Gruff owner of the Yawning Portal tavern, a retired adventurer who once came back from Undermountain rich."],
+["Volothamp \"Volo\" Geddarm","bard","Chatty travel writer and storyteller. Charming, boastful and often in a spot of trouble."],
+["Mirt the Moneylender","noble","Old, loud, generous Masked Lord of Waterdeep. Ex-mercenary with a big laugh."],
+["Renaer Neverember","noble","Kind-hearted son of the old Open Lord, who wants nothing to do with his father's schemes."],
+["Dagult Neverember","noble","Lord Protector of Neverwinter and former Open Lord of Waterdeep. Proud and ambitious."],
+["Floon Blagmaar","mystery","A handsome, not very bright young man who keeps getting into trouble."],
+["Yagra Stonefist","warrior","Half-orc bruiser for hire, often found arm-wrestling at the Yawning Portal."],
+["Davil Starsong","bard","Smooth elven entertainer with friends in every shady corner of Waterdeep."],
+["Mattrim \"Threestrings\" Mereg","bard","Lute-playing half-elf with a sad smile. More than he seems."],
+["Vincent Trench","spy","Calm private investigator in Waterdeep's Dock Ward. Seems to know everyone's secrets."],
+["Meloon Wardragon","warrior","Brave warrior who carries a famous axe and a strange shadow over his past."],
+["Barnibus Blastwind","sage","Fussy wizard of the City Watch who studies crime scenes with spells."],
+["Jalester Silvermane","guard","Earnest agent of the Lords' Alliance, loyal and a little too serious."],
+["Victoro & Ammalia Cassalanter","noble","Rich, polite, very charitable nobles. Something about them feels off."],
+["Jarlaxle Baenre","rogue","Flamboyant drow mercenary with a feathered hat and a plan for everything."],
+["Drizzt Do'Urden","warrior","Famous drow ranger with twin scimitars and a loyal panther companion."],
+["Bruenor Battlehammer","warrior","Red-bearded dwarf king of Mithral Hall, grumpy but fiercely loyal."],
+["Catti-brie","warrior","Skilled archer and spellcaster, adopted daughter of Bruenor."],
+["Wulfgar","warrior","Huge barbarian from Icewind Dale who swings a mighty warhammer."],
+["Regis","rogue","Cheerful halfling who loves comfort and has a knack for slipping away."],
+["Artemis Entreri","villain","Cold, deadly assassin. Unmatched with a blade and never smiles."],
+["Manshoon","villain","Wicked wizard who once ruled the Zhentarim and has many copies of himself."],
+["The Xanathar","villain","A paranoid beholder crime lord hiding beneath Waterdeep. Loves its goldfish, Sylgar."],
+["Halaster Blackcloak","villain","The mad mage who built the dungeon of Undermountain. Unpredictable and dangerous."],
+["Szass Tam","villain","Lich ruler of Thay, an undead wizard with vast armies of the dead."],
+["Storm Silverhand","warrior","Silver-haired bard and warrior, one of the Seven Sisters, protector of Shadowdale."],
+["Harshnag","warrior","Frost giant who fights alongside heroes, wears a horned helm."],
+["Sildar Hallwinter","guard","Kindly old warrior of the Lords' Alliance, keen to bring order to Phandalin."],
+["Gundren Rockseeker","merchant","Excitable dwarf prospector looking for a lost mine."],
+["Toblen Stonehill","inn","Friendly owner of the Stonehill Inn in Phandalin."],
+["Sister Garaele","priest","Young elf cleric of Tymora, the goddess of luck, in Phandalin."],
+["Glasstaff (Iarno Albrek)","villain","A wizard in a glass staff who leads the Redbrand ruffians."],
+["Halia Thornton","merchant","Clever, ambitious head of the Phandalin miners' exchange."],
+["Ulder Ravengard","guard","Grand Duke and Marshal of Baldur's Gate's Flaming Fist."],
+["Duke Thalamra Vanthampur","villain","Cruel noblewoman of Baldur's Gate with dark secrets."],
+["Mordenkainen","wizard","Mighty, secretive wizard who believes in balance above all."],
+["Tasha","wizard","A witch-queen of legend, playful and terrifying, author of a famous spellbook."],
+["Fai Chen","merchant","Charming traveller and trader with an endless supply of stories."],
+["Esvele Rosznar","rogue","A noble daughter by day and a masked vigilante by night."],
+["Kaylessa","ghost","A long-dead elf warrior whose spirit watches over a tomb."],
+["Zhentarim agent","spy","One of the Black Network: smugglers, mercenaries and spies for hire."],
+["Harper agent","spy","A member of the secret Harpers, who fight tyranny in the shadows."],
+["Emerald Enclave druid","healer","A guardian of nature from the Emerald Enclave."],
+["Order of the Gauntlet knight","angel","A holy warrior sworn to fight evil wherever it hides."],
+["Klauth","dragon","An ancient red dragon of the North, proud, clever and greedy."],
+["Smith of the town","smith","The local blacksmith, always busy at the forge."]];
+function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
+function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
+function npcCard(n,ro){return `<article class="npcc" data-npcv="${pEsc(n.id)}"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>${pEsc((NPCT[n.ic]||NPCT.mystery)[1])}</small><p>${pEsc(n.d||"")}</p></div>${ro?"":`<button class="npcx" data-npcdel="${pEsc(n.id)}" aria-label="Remove ${pEsc(n.n)}">✕</button>`}</article>`}
+function npcHTML(){const L=npcL(),ro=!!PTY.ro;
+ return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2>${ro?"":`<button class="btn pri" data-npcadd="1">+ Add NPC</button>`}</div>
+ <p class="sub">People you've met. Just a name, a reminder and a picture: no stats. The party sees these in the Scrapbook.</p>
+ ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap + Add NPC when you meet someone worth remembering.</p>`}</section>`}
+let npcQ="",npcPick=null;
+function npcAdd(){npcQ="";npcPick=null;npcDraw()}
+function npcDraw(){const q=npcQ.trim().toLowerCase(),have=new Set(npcL().map(n=>n.n));
+ const L=NPCB.filter(b=>!have.has(b[0])&&(!q||(b[0]+" "+b[2]).toLowerCase().includes(q)));
+ const d=pDlg(`<h3>Add an NPC</h3><p class="sub">Pick someone from the books, or add someone new.</p>
+ <input id="npcS" type="search" placeholder="Search names…" value="${pEsc(npcQ)}" autocomplete="off">
+ <button class="npcnew" data-npcnew="1"><span>✚</span><div><b>Someone new</b><small>Your own name, note and icon</small></div></button>
+ <div class="npcbl">${L.slice(0,60).map(b=>`<button class="npcb" data-npcb="${pEsc(b[0])}"><img src="${npcIc(b[1])}" alt=""><div><b>${pEsc(b[0])}</b><small>${pEsc(b[2])}</small></div></button>`).join("")||`<p class="pnote">No match. Use "Someone new".</p>`}</div>
+ <div class="rest"><button class="btn" data-npcx="1">Close</button></div>`);
+ const i=d.querySelector("#npcS");i.oninput=()=>{npcQ=i.value;const p=i.selectionStart;npcDraw();const j=$("#npcS");j.focus();j.setSelectionRange(p,p)};
+ d.onclick=e=>{const t=e.target.closest("[data-npcb],[data-npcnew],[data-npcx]");if(!t)return;if(t.dataset.npcx){d.close();return}
+  if(t.dataset.npcnew){npcEdit({n:npcQ.trim(),d:"",ic:"mystery"});return}
+  const b=NPCB.find(x=>x[0]==t.dataset.npcb);if(b)npcEdit({n:b[0],d:b[2],ic:b[1]})}}
+function npcEdit(o){npcPick=o.ic;const d=pDlg(`<h3>${o.n?pEsc(o.n):"Someone new"}</h3><p class="sub">Change anything you like.</p>
+ <label class="npcf">Name<input id="npcN" maxlength="60" value="${pEsc(o.n)}" placeholder="e.g. Old Mags the fishwife"></label>
+ <label class="npcf">What to remember<textarea id="npcD" maxlength="300" rows="3" placeholder="Who they are, where you met, what they want">${pEsc(o.d)}</textarea></label>
+ <p class="npcf">Icon</p><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div>
+ <div class="rest"><button class="btn" data-npcback="1">‹ Back</button><button class="btn pri" data-npcsave="1">Add to journal</button></div>`);
+ d.onclick=e=>{const t=e.target.closest("[data-npcic],[data-npcback],[data-npcsave]");if(!t)return;
+  if(t.dataset.npcic){npcPick=t.dataset.npcic;d.querySelectorAll("[data-npcic]").forEach(b=>b.classList.toggle("on",b==t));return}
+  if(t.dataset.npcback){npcDraw();return}
+  const n=$("#npcN").value.trim();if(!n){toast("Give them a name");return}
+  npcL().push({id:"n"+Date.now().toString(36),n:n.slice(0,60),d:$("#npcD").value.trim().slice(0,300),ic:NPCT[npcPick]?npcPick:"mystery"});save();d.close();render();toast(n+" added")}}
+function npcPub(){return(Array.isArray(st.npc)?st.npc:[]).slice(-80).map(n=>({id:String(n.id).slice(0,20),n:String(n.n||"").slice(0,60),d:String(n.d||"").slice(0,300),ic:NPCT[n.ic]?n.ic:"mystery"}))}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#app [data-npcadd],#app [data-npcdel]");if(!t||PTY.ro)return;e.preventDefault();
+ if(t.dataset.npcadd){npcAdd();return}
+ const n=npcL().find(x=>x.id==t.dataset.npcdel);if(n)ask("Remove "+n.n+"?","They'll be taken off your NPC list.",()=>{st.npc=npcL().filter(x=>x!==n);save();render()})});
+const journal0=journal;journal=function(){return journal0()+npcHTML()};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
