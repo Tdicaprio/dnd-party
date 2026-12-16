@@ -1,0 +1,1 @@
+window.FBCONF={apiKey:"AIzaSyAehu078J8N5aHyD0spKxodifqZ0bRfJjE",authDomain:"dnd-party-96471.firebaseapp.com",projectId:"dnd-party-96471",storageBucket:"dnd-party-96471.firebasestorage.app",messagingSenderId:"3839461003",appId:"1:3839461003:web:129b402f5b8b1c79cd368e"};

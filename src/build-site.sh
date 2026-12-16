@@ -1,0 +1,18 @@
+#!/bin/sh
+# Build the website copy of the party app.
+# usage: build-site.sh <web dir> <fb.js bundle> <config.js> <out dir>
+set -e
+WEB="$1"; FB="$2"; CONF="$3"; OUT="$4"
+mkdir -p "$OUT"
+cp -r "$WEB/img" "$OUT/"
+cp "$FB" "$OUT/fb.js"; cp "$CONF" "$OUT/config.js"
+python3 - "$WEB/index.html" "$OUT/index.html" <<'PY'
+import sys
+s=open(sys.argv[1]).read()
+a="role=\"status\"></div>\n\n<script>\n{"
+assert s.count(a)==1, "main script marker not found"
+s=s.replace(a,'role="status"></div>\n\n<script src="config.js"></script>\n<script src="fb.js"></script>\n<script>\n{')
+open(sys.argv[2],"w").write(s)
+PY
+touch "$OUT/.nojekyll"
+echo built "$OUT"

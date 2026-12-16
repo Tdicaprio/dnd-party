@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function hasRoles() { return exists(/databases/$(database)/documents/config/roles); }
+    function roles() { return get(/databases/$(database)/documents/config/roles).data; }
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function isOwner() { return signedIn() && hasRoles() && request.auth.uid in roles().owners; }
+    function isDM() { return isOwner() || (verified() && hasRoles() && email() in roles().dms); }
+    function member() { return isDM() || (verified() && hasRoles() && email() in roles().invites); }
+
+    match /config/roles {
+      allow read: if signedIn();
+      allow create: if verified() && !hasRoles()
+        && request.resource.data.owners == [request.auth.uid]
+        && request.resource.data.dms == [] && request.resource.data.invites == [];
+      allow update: if isOwner() && request.resource.data.owners == resource.data.owners;
+    }
+    match /party/{uid} {
+      allow read: if member();
+      allow create, update: if member() && request.auth.uid == uid;
+      allow delete: if isDM() || (member() && request.auth.uid == uid);
+    }
+    match /chars/{uid} {
+      allow read: if (member() && request.auth.uid == uid) || isDM();
+      allow write: if member() && request.auth.uid == uid;
+    }
+  }
+}
