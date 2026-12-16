@@ -1028,6 +1028,34 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .npcc b{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:23px;font-weight:700;line-height:1}
 body.inparty .fan{margin-top:4px}
 .npage textarea,.npage input:not([type=date]){font-family:Caveat,"Segoe Print","Bradley Hand",cursive!important;font-size:21px!important}
+/*R2*/
+.fc .nm .nmt{display:block;white-space:nowrap;overflow:hidden}.fc .nm small{white-space:nowrap;overflow:hidden}
+.dmhd{display:flex;gap:6px;align-items:flex-start;margin-left:auto;flex:none}
+.dmhd .pico{width:50px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;color:#ffe9b0;cursor:pointer}
+.dmhd .pir{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b2f63,#17122b);border:2px solid #e8c66a;box-shadow:0 0 10px #e8c66a55,0 3px 8px #000a;font-size:18px;color:#ffe9b0}
+.dmhd .pir svg{width:22px;height:22px}
+.dmhd small{font:800 8.5px var(--title);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.prfh{flex:none;width:38px;min-width:38px;height:38px;padding:0;border-radius:50%;font-size:19px;line-height:1;margin-left:auto;margin-right:6px}
+.dmhd~.prfh,body.dmro .prfh{display:none}
+.prf{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:31;width:40px;height:40px;border-radius:50%;border:1.5px solid #e8c66a;background:#272340dd;color:#ffe9b0;font-size:20px;display:none;box-shadow:0 3px 10px #000a}
+body.inparty .prf{display:block}
+.jmeds{display:flex;justify-content:center;gap:34px;margin:12px 0 18px}
+.jmeds .jmed .pjr{width:66px;height:66px}.jmeds .jmed small{font-size:10px}
+.jtop{margin-top:10px!important}
+.jmapsec{margin-top:26px}
+/* secret note */
+.whsn{text-align:center;padding:6px 2px}
+.whenv{position:relative;margin:8px auto 14px;width:230px;height:172px;border-radius:8px;background:linear-gradient(160deg,#e9dcb8,#cdb88a);box-shadow:0 10px 26px #000c;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;color:#5a3d16;transition:transform .5s,opacity .5s}
+.whflap{position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(160deg,#dccb9f,#bfa775);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.whseal{position:absolute;top:48px;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d2484d,#7a1016);box-shadow:0 3px 8px #0009,inset 0 0 0 4px #9e1d24;display:grid;place-items:center;font-size:22px}
+.whto{font:700 22px Caveat,cursive;margin:0}.whenv small{font-size:11px;opacity:.8}
+.whsn.open .whenv{transform:scale(.6) translateY(-30px);opacity:0;height:0;margin:0}
+.whpap{margin:0 auto 14px;max-width:300px;padding:18px 18px 12px;background:repeating-linear-gradient(#f4e9cf 0 27px,#d9c79f 27px 28px);color:#2b1d10;border-radius:4px;box-shadow:0 8px 20px #000a;transform:rotate(-1.2deg);text-align:left}
+.whpap .whx{font:500 23px/28px Caveat,cursive;white-space:pre-wrap;margin:0}
+.whpap small{display:block;margin-top:8px;font-size:11px;color:#8a5a1c}
+.whsn.burn .whpap{animation:whburn .9s forwards}
+@keyframes whburn{0%{filter:none}40%{filter:sepia(1) brightness(.8) contrast(1.4);box-shadow:0 0 30px #ff7a1a}100%{opacity:0;transform:rotate(-6deg) scale(.7) translateY(-40px);filter:sepia(1) brightness(.2);box-shadow:0 0 60px #ff3d00}}
+.jnh+.sub{margin:2px 0 0}.npch+.sub{margin-top:2px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1179,11 +1207,11 @@ function renderParty(){
   const f=document.createElement("div");f.className="fi2";const a=document.createElement("div");a.className="art";f.appendChild(a);b.appendChild(f);
   if(c.real){const o=pOf(c.k);pArt(a,(mk==c.k||(!on&&c.k=="dimtor"))?pLookNow():o&&o[1].look)}else if(pAv(c.k))pArt(a,[{s:pAv(c.k),e:"jpg",x:0,y:0,w:100,h:100}]);else a.innerHTML=SIL;
   {const o2=pOf(c.k),s3=o2&&pStOk(o2[1].s);if(s3){a.classList.add(...pStCls(s3));a.insertAdjacentHTML("beforeend",pStFX);const md=pStMood(s3);if(md){const t=document.createElement("span");t.className="pst";t.textContent=(s3.z?"💤 ":s3.h=="down"?"☠ ":"")+md;a.appendChild(t)}}}
-  const nm=document.createElement("div");nm.className="nm";nm.textContent=pName(c.k);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
+  const nm=document.createElement("div");nm.className="nm";const nt=document.createElement("span");nt.className="nmt";nt.textContent=pName(c.k);nm.appendChild(nt);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
   if(c.dmo){const t=document.createElement("span");t.className="dmtag";t.textContent="DM";a.appendChild(t)}
   const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}
   fan.appendChild(b)});
- pPose(0);pPlate()}
+ pPose(0);pPlate();pCardFit();pRfBtn()}
 function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
  [...fan.children].forEach((b,i)=>{const sel=b.dataset.pk==pSel;b.classList.toggle("sel",sel);const off=i-si+dr,ao=Math.abs(off),lift=Math.max(0,1-ao);
   b.style.transform=`translateX(calc(-50% + ${off*50}%)) translateY(${off*off*7-lift*18}px) rotate(${off*7}deg) scale(${.9+.16*lift})`;
@@ -1248,17 +1276,23 @@ async function pEnter(k,owner,ro){
 function pShowApp(){
  document.body.classList.remove("inparty");$("#party").hidden=true;
  const bar=$("#dmbar");bar.textContent="";bar.hidden=!PTY.ro;
- if(PTY.ro){const s=document.createElement("span");s.textContent=`DM view of ${pName(PTY.k)}. Changes here aren't saved.`;const b=document.createElement("button");b.textContent="Back to party";b.dataset.pback=1;bar.append(s,b)}
+ bar.hidden=true;pDmHead();
  const real=!PTY.k||PTY.k=="dimtor";
  $("#tabs").style.display=real?"":"none";
  $(".brand b").textContent=real?"Dimtor Ironov":((st.gen&&st.gen.n)||pName(PTY.k));$(".brand small").textContent=real?"Tempest Cleric · level 10":((st.gen&&st.gen.c)||"Party member");
  $("#foot").textContent=!PTY.owner?"Not signed in: saving on this device only.":PTY.ro?"DM view: read only.":"Saved to your account. Only you and the DM can see this character.";
- pNoCC();pDmTab();V.dm=()=>dosHTML(dimDos());render();pFit();scrollTo(0,0);
+ pNoCC();pDmTab();V.dm=()=>dosHTML(dimDos());render();pFit();setTimeout(pFit,400);whBadge();scrollTo(0,0);
 }
+function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hidden=false;return}$("#toParty").hidden=true;
+ if(!h){h=document.createElement("div");h.id="dmhd";h.className="dmhd";$("#toParty").after(h)}
+ h.innerHTML=`<button class="pico" data-dmh="wh" aria-label="Whisper to this player"><span class="pir">${LETTER}</span><small>Whisper</small></button><button class="pico" data-dmh="back" aria-label="Back to the party"><span class="pir">↩</span><small>Back</small></button>`;
+ h.onclick=e=>{const b=e.target.closest("[data-dmh]");if(!b)return;if(b.dataset.dmh=="back")pBack();else{const o=pOf(PTY.k);if(o)whCompose(o[0],pName(PTY.k))}}}
+function pRefresh(){toast("Refreshing…");try{if(pT){clearTimeout(pT);pT=null;pSaveNow()}}catch(e){}setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString())},500)}
+function pRfBtn(){if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prf";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
 function pBack(){
  {const f=document.querySelector(".cc-foot");if(f)f.remove()}
  if(pT){clearTimeout(pT);pT=null;pSaveNow()}
- PTY.k=null;PTY.owner=null;PTY.ro=false;pDmTab();
+ PTY.k=null;PTY.owner=null;PTY.ro=false;pDmTab();pDmHead();
  try{st=Object.assign(def(),JSON.parse(localStorage.getItem("dimtor")||"{}"))}catch(e){st=def()}
  renderParty();scrollTo(0,0);
 }
@@ -1274,7 +1308,7 @@ let pSwiped=false,pX=null,pY=null,pDrag=false;
  P.addEventListener("pointerup",end);P.addEventListener("pointercancel",e=>{pX=null;pDrag=false;const f=$("#fan");if(f)f.classList.remove("drag");pPose(0)});
  addEventListener("keydown",e=>{if(!document.body.classList.contains("inparty")||!/^Arrow(Left|Right)$/.test(e.key))return;const si=PCH.findIndex(c=>c.k==pSel),n=Math.max(0,Math.min(PCH.length-1,si+(e.key=="ArrowRight"?1:-1)));pSel=PCH[n].k;pPose(0);pPlate()});}
 // DM view is look-only: block edits inside the app
-{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#tabs,#toParty,#party,summary,[data-open],[data-gab],[data-acinfo],[data-ab]"))return;
+{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#dmhd,#tabs,#toParty,#party,summary,[data-open],[data-gab],[data-acinfo],[data-ab]"))return;
   if(t.closest("#app button,#app input,#app select,#app textarea,#app label,#app [contenteditable]")){e.preventDefault();e.stopPropagation();if(e.type=="click")toast("DM view: look only, no changes")}};
  for(const ev of["click","beforeinput","change","keydown"])document.addEventListener(ev,e=>{if(ev=="keydown"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||""))return;blk(e)},true);
  const sync=()=>document.body.classList.toggle("dmro",!!PTY.ro);setInterval(sync,500);}
@@ -1285,7 +1319,7 @@ async function pSaveNow(){
  const k=PTY.k;
  try{const d={k,t:Date.now(),j:JSON.stringify(st)};if(pBlank&&k=="dimtor")d.b=1;await pdb.doc("chars/"+puid).set(d);pBlank=false;
   const c=pClaims[puid]||{},g=st.gen||{};
-  const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}
+  const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
@@ -1316,7 +1350,10 @@ function sbHtml(){const q=sbQ.trim().toLowerCase(),L=sbAll.filter(e=>!q||e.n.toL
 function sbDraw(){const q=sbQ.trim().toLowerCase();const d=pDlg(sbHtml()),i=d.querySelector("#sbS");if(q&&i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
  i.oninput=()=>{sbQ=i.value;clearTimeout(sbDraw.t);sbDraw.t=setTimeout(()=>{const t=document.createElement("div");const x=sbQ;sbDraw.list=1;const y=d.querySelector(".sbl").scrollTop;const h2=sbHtml();t.innerHTML=h2;d.querySelector(".sbl").innerHTML=t.querySelector(".sbl").innerHTML;d.querySelector(".sbw").innerHTML=t.querySelector(".sbw").innerHTML},250)};
  d.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.sbx){d.close();return}if(b.dataset.sbw!=null){sbQ=sbQ.toLowerCase()==b.dataset.sbw.toLowerCase()?"":b.dataset.sbw;sbDraw()}}}
-function pFit(){requestAnimationFrame(()=>{const b=$(".brand b");if(!b)return;b.style.fontSize="";let f=20;while(b.scrollWidth>b.clientWidth+1&&f>12){f--;b.style.fontSize=f+"px"}})}
+function pCardFit(){requestAnimationFrame(()=>{for(const e of document.querySelectorAll(".fc .nm .nmt,.fc .nm small")){e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);let n=0;while(e.scrollWidth>e.clientWidth+1&&f>7&&n++<20){f-=.5;e.style.fontSize=f+"px"}}})}
+function pFit(){requestAnimationFrame(()=>{const b=$(".brand b");if(b){b.style.fontSize="";let f=20;while(b.scrollWidth>b.clientWidth+1&&f>12){f--;b.style.fontSize=f+"px"}}
+ for(const h of document.querySelectorAll("#app .dosw h1,#app .who h1,#app .bst h1")){h.style.fontSize="";h.style.overflowWrap="normal";h.style.wordBreak="normal";let f=parseFloat(getComputedStyle(h).fontSize),n=0;const fi=h.closest(".fi")||h.parentElement,lim=()=>Math.min(h.clientWidth+1,fi.getBoundingClientRect().right-8-h.getBoundingClientRect().left);while(h.scrollWidth>lim()&&n++<30&&f>12){f-=1;h.style.fontSize=f+"px"}}})}
+addEventListener("hashchange",()=>setTimeout(pFit,60));addEventListener("resize",()=>{pFit();if(document.body.classList.contains("inparty"))pCardFit()});
 const DEYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function pDmTab(){const T=$("#tabs");let a=T.querySelector('[data-v="dm"]');
  if(PTY.ro){if(!a){a=document.createElement("a");a.href="#dm";a.dataset.v="dm";a.innerHTML=DEYE+"DM";T.prepend(a)}if(location.hash!="#dm")history.replaceState(null,"","#dm")}
@@ -1394,23 +1431,32 @@ function pjNpc(){const m=new Map();for(const [u,v] of Object.entries(pJ)){if(!v|
  return `<h2 class="pjh2">Notable NPCs</h2><div class="npcg pjnpc">${L.map(n=>`<article class="npcc"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>Met by ${pEsc(n.who.join(", "))}</small><p>${pEsc(n.d||"")}</p></div></article>`).join("")}</div>`}
 // ---- whispers: DM -> one player, only that player (and DMs) can read ----
 async function whCompose(uid,name){let prev=[];try{const s=await pdb.doc("wh/"+uid).get();if(s.exists)prev=(s.data().m||[])}catch(e){}
- const d=pDlg(`<h3>Whisper to ${pEsc(name)}</h3><p class="sub">Only this player sees it.</p><textarea id="whT" maxlength="1000" rows="4" placeholder="e.g. You notice the innkeeper slip a note under the bar…"></textarea><div class="rest"><button class="btn" data-wh="x">Cancel</button><button class="btn pri" data-wh="send">Send whisper</button></div>${prev.length?`<h4>Sent before</h4><div class="whl">${prev.slice(-10).reverse().map(m=>`<div class="whm"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div>`:""}`);
+ const d=pDlg(`<h3>Whisper to ${pEsc(name)}</h3><p class="sub">Only this player sees it.</p><textarea id="whT" maxlength="1000" rows="4" placeholder="e.g. You notice the innkeeper slip a note under the bar…"></textarea><div class="rest"><button class="btn" data-wh="x">Cancel</button><button class="btn pri" data-wh="send">Send whisper</button></div>${prev.length?`<h4>Sent before</h4><div class="whl">${prev.slice(-10).reverse().map(m=>`<div class="whm"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${+((pClaims[uid]||{}).wr||0)>=m.t?" · read and destroyed 🔥":" · not read yet"}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div>`:""}`);
  d.onclick=async e=>{const b=e.target.closest("[data-wh]");if(!b)return;if(b.dataset.wh=="x"){d.close();return}
   const x=$("#whT").value.trim();if(!x){toast("Write something first");return}b.disabled=true;
   try{let m=[];const s=await pdb.doc("wh/"+uid).get();if(s.exists)m=s.data().m||[];m=m.concat([{t:Date.now(),x}]).slice(-60);await pdb.doc("wh/"+uid).set({m});d.close();toast("Whisper sent")}catch(er){b.disabled=false;toast("Couldn't send it")}}}
-const whSeen=()=>{try{return +localStorage.getItem("whSeen-"+puid)||0}catch(e){return 0}};
-function whBadge(){let b=$("#whb");const n=whMsgs.filter(m=>m.t>whSeen()).length;
- if(!whMsgs.length){if(b)b.hidden=true;return}
- if(!b){b=document.createElement("button");b.id="whb";b.className="whb";b.setAttribute("aria-label","Whispers from the DM");b.onclick=whShow;document.body.appendChild(b)}
- b.hidden=false;b.innerHTML=`${LETTER}${n?`<i>${n}</i>`:""}`;b.classList.toggle("new",n>0)}
-function whShow(){const d=pDlg(`<h3>Whispers from the DM</h3><p class="sub">Only you can see these.</p><div class="whl">${whMsgs.slice().reverse().map(m=>`<div class="whm${m.t>whSeen()?" new":""}"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div><div class="rest"><button class="btn pri" data-wh="x">Got it</button></div>`);
- d.onclick=e=>{if(e.target.closest("[data-wh]"))d.close()};try{localStorage.setItem("whSeen-"+puid,String(Date.now()))}catch(e){}whBadge()}
-async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc("wh/"+puid).get();const m=s.exists&&Array.isArray(s.data().m)?s.data().m.filter(x=>x&&typeof x.x=="string"):[];
- const had=whMsgs.length?whMsgs[whMsgs.length-1].t:0;whMsgs=m;whBadge();const last=m.length?m[m.length-1].t:0;if(last>had&&last>whSeen())toast("✉ The DM whispered to you")}catch(e){}}
+const whSeen=()=>{let a=0;try{a=+localStorage.getItem("whR-"+puid)||0}catch(e){}const m=myK();const b=PTY.k&&m==PTY.k&&st&&+st.whR||0;return Math.max(a,b)};
+const whUnread=()=>whMsgs.filter(m=>m.t>whSeen());
+function whMark(t){try{localStorage.setItem("whR-"+puid,String(t))}catch(e){}if(PTY.k&&myK()==PTY.k&&!PTY.ro&&st){st.whR=Math.max(+st.whR||0,t);save()}whBadge()}
+function whBadge(){let b=$("#whb");const n=whUnread().length;
+ if(!n||PTY.ro){if(b)b.hidden=true;return}
+ if(!b){b=document.createElement("button");b.id="whb";b.className="whb";b.setAttribute("aria-label","A secret note from the DM");b.onclick=whShow;document.body.appendChild(b)}
+ b.hidden=false;b.innerHTML=`${LETTER}<i>${n}</i>`;b.classList.add("new")}
+function whShow(){const U=whUnread();if(!U.length){whBadge();return}const m=U[0];
+ const d=pDlg(`<div class="whsn" id="whsn"><div class="whenv"><div class="whflap"></div><div class="whseal">🤫</div><p class="whto">For your eyes only</p><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small></div>
+ <div class="whpap" hidden><p class="whx"></p><small>Burns once you've read it.</small></div>
+ <div class="rest"><button class="btn pri" data-wh="open">Break the seal</button></div></div>`);
+ d.querySelector(".whx").textContent=m.x;
+ d.onclick=e=>{const b=e.target.closest("[data-wh]");if(!b)return;const w=$("#whsn");
+  if(b.dataset.wh=="open"){w.classList.add("open");w.querySelector(".whpap").hidden=false;w.querySelector(".rest").innerHTML=`<button class="btn pri" data-wh="burn">Read it. Destroy it 🔥</button>`;return}
+  if(b.dataset.wh=="burn"){w.classList.add("burn");whMark(m.t);setTimeout(()=>{d.close();if(whUnread().length)setTimeout(whShow,250);else toast("The note crumbles to ash")},900)}}}
+async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc("wh/"+puid).get();const m=s.exists&&Array.isArray(s.data().m)?s.data().m.filter(x=>x&&typeof x.x=="string"&&+x.t):[];
+ whMsgs=m;whBadge();const U=whUnread();const last=U.length?U[U.length-1].t:0;let told=0;try{told=+localStorage.getItem("whT-"+puid)||0}catch(e){}
+ if(last>told){try{localStorage.setItem("whT-"+puid,String(last))}catch(e){}toast("✉ A secret note from the DM")}}catch(e){}}
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=3")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=4")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1427,7 +1473,7 @@ function pWk(){let w=$("#pwk");const on=!document.body.classList.contains("inpar
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#app [data-rest="L"]');if(!b||PTY.ro||!(PTY.k=="dimtor"||!PTY.k))return;e.preventDefault();e.stopPropagation();
  ask("Go to sleep for a long rest?","The party will see Dimtor asleep. Tap Wake up when the rest is over: HP, spell slots, Wrath, Channel Divinity and item charges all come back.",()=>{st.rest={at:Date.now()};save();pWk();toast("Sleeping… 💤")})},true);
 setInterval(pWk,1000);
-function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0}}
+function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
@@ -1488,9 +1534,9 @@ function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
 function npcCard(n,ro){return `<article class="npcc" data-npcv="${pEsc(n.id)}"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>${pEsc((NPCT[n.ic]||NPCT.mystery)[1])}</small><p>${pEsc(n.d||"")}</p></div>${ro?"":`<button class="npcx" data-npcdel="${pEsc(n.id)}" aria-label="Remove ${pEsc(n.n)}">✕</button>`}</article>`}
 function npcHTML(){const L=npcL(),ro=!!PTY.ro;
- return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2>${ro?"":`<button class="jmed" data-npcadd="1" aria-label="Add an NPC"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>Add NPC</small></button>`}</div>
+ return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2></div>
  <p class="sub">People you've met. Just a name, a reminder and a picture: no stats. The party sees these in the Scrapbook.</p>
- ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap Add NPC when you meet someone worth remembering.</p>`}</section>`}
+ ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap Notable NPC when you meet someone worth remembering.</p>`}</section>`}
 let npcQ="",npcPick=null;const NPCF=1+Math.floor(Math.random()*4);
 function npcAdd(){npcQ="";npcPick=null;npcDraw()}
 function npcDraw(){const q=npcQ.trim().toLowerCase(),have=new Set(npcL().map(n=>n.n));
@@ -1518,7 +1564,12 @@ function npcPub(){return(Array.isArray(st.npc)?st.npc:[]).slice(-80).map(n=>({id
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#app [data-npcadd],#app [data-npcdel]");if(!t||PTY.ro)return;e.preventDefault();
  if(t.dataset.npcadd){npcAdd();return}
  const n=npcL().find(x=>x.id==t.dataset.npcdel);if(n)ask("Remove "+n.n+"?","They'll be taken off your NPC list.",()=>{st.npc=npcL().filter(x=>x!==n);save();render()})});
-const journal0=journal;journal=function(){return journal0()+npcHTML()};
+const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+npcHTML();
+ let map=h.slice(0,i),nb=h.slice(i);
+ nb=nb.replace(/<button class="(?:jmed|btn pri)" data-jnote="new"[\s\S]*?<\/button>/,"").replace('<h2 class="turnh">Session notebook</h2></div>',`<h2 class="turnh jtop">Session notebook</h2></div><p class="sub">What happened each game, and the people you met.</p>${PTY.ro?"":`<div class="jmeds"><button class="jmed" data-jnote="new" aria-label="New entry"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>New entry</small></button><button class="jmed" data-npcadd="1" aria-label="Add a notable NPC"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>Notable NPC</small></button></div>`}`);
+ nb=nb.replace(/No sessions yet\.[^<]*(<b>[^<]*<\/b>[^<]*)?/,"No entries yet. Tap New entry after each game and jot down what happened.");
+ map=map.replace(/<section style="margin-top:6px"><h2>Journal<\/h2><p class="sub">Your map of the Sword Coast and notes from each session\./,'<section class="jmapsec"><h2 class="turnh">Map</h2><p class="sub">Your map of the Sword Coast.');
+ return nb+npcHTML()+map};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
