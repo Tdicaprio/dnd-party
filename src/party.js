@@ -29,7 +29,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjb" data-pact="pj"><span class="pjt"></span><span class="pji">📜</span><span class="pjl"><b>Party Scrapbook</b><small>Journal &amp; map</small></span><span class="pjs2">🗺️</span></button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjb" data-pact="pj"><span class="pji">📜</span><span class="pjl"><b>Party Scrapbook</b><small>Journal &amp; map</small></span><span class="pjgo">›</span></button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -48,8 +48,8 @@ function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.fi
 function pPlate(){const mk=myK(),on=pState=="on";
  const pl=$("#pPlate");pl.textContent="";const k=pSel,c=pCh(k),o=pOf(k);
  const h=document.createElement("h2");h.textContent=pName(k);const p=document.createElement("p");pl.append(h,p);
- const acts=document.createElement("div");acts.className="rest";pl.appendChild(acts);
- const btn=(t,a,pri)=>{const x=document.createElement("button");x.className=pri?"dndb":"btn";x.textContent=t;x.dataset.pact=a;acts.appendChild(x)};
+ const acts=document.createElement("div");acts.className="pacts";const sec=document.createElement("div");sec.className="psec";acts.appendChild(sec);pl.appendChild(acts);
+ const btn=(t,a,pri)=>{const x=document.createElement("button");x.className=pri?"dndb":"dndb2";x.textContent=t;x.dataset.pact=a;if(pri)acts.insertBefore(x,sec);else sec.appendChild(x)};
  if(!on){
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
