@@ -960,6 +960,20 @@ body.inparty button.pxb{display:none!important}
 .sbw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sbc{border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:6px 12px;font-weight:700;font-size:13px;min-height:36px}.sbc.on{background:var(--bolt);color:#151226;border-color:var(--bolt)}
 .sbl{max-height:55vh;overflow:auto;margin:4px -4px 0;padding:0 4px}.sbh{font:800 14px var(--title);color:var(--bolt);margin:12px 0 4px}
 .sbe{background:#0d0b19cc;border:1px solid var(--line);border-radius:10px;margin:5px 0;padding:0 12px}.sbe summary{list-style:none;cursor:pointer;padding:9px 0}.sbe summary b{display:block;color:#fff}.sbe summary small{color:var(--bolt);font-size:12px;font-weight:700}.sbe p{color:var(--mute);font-size:13.5px;margin:0 0 10px}.sbe .sbm{color:#fff;font-weight:700;font-size:12.5px}
+.brand{min-width:0}.brand>span{min-width:0;display:block;flex:1}.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dosk{text-align:center;font:800 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#e8c66a;margin:6px 0 8px}
+.dosh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.dosh .port{width:120px}.dosw h1{font-size:clamp(22px,6.4vw,34px);line-height:1.05;overflow-wrap:anywhere}.dosw p{color:var(--mute);margin:4px 0 8px;font-size:13.5px}
+.dch{display:flex;flex-wrap:wrap;gap:5px}.dc{padding:3px 9px;border-radius:99px;font-weight:800;font-size:12px;background:#ffffff14;color:#fff}.dc.r{background:#5e1414;border:1px solid #ff8a8a77}.dc.z{background:#1c2350;border:1px solid #6f8fff88}.dc.c{background:#13385a;border:1px solid var(--bolt)}.dc.g{background:#173a24;border:1px solid #5fcf7a88}
+.dhp{display:grid;gap:6px}.dhp small{color:var(--mute);font-weight:800;margin-right:8px}.dhp b{font:800 34px var(--title);color:#fff}.dhp span{color:var(--mute);font-weight:700;margin-left:4px}.dhp i{color:var(--bolt);font-style:normal;margin-left:8px;font-weight:700}
+.dst{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px;margin-top:10px}.dst div{background:#0d0b19cc;border:1px solid var(--rim2);border-radius:10px;text-align:center;padding:6px 2px}.dst b{display:block;font:800 17px var(--title);color:#fff}.dst small{font-size:10.5px;color:var(--mute)}
+.dres{display:grid;gap:6px}.dres div{display:flex;align-items:center;gap:8px;background:#0d0b19aa;border-radius:10px;padding:7px 10px}.dres span{flex:1;color:#fff;font-weight:700;font-size:14px}.dres b{color:var(--bolt);font-size:14px}
+.dpp{display:flex;gap:3px;font-style:normal}.dpp u{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#a8ecff,#2f8fb5)}.dpp u.x{background:#2a2645}
+.dsv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.dsv div{background:#0d0b19cc;border-radius:10px;text-align:center;padding:6px 2px;border:1px solid transparent}.dsv div.on{border-color:var(--bolt)}.dsv small{display:block;font-size:10.5px;color:var(--mute);font-weight:800}.dsv b{color:#fff;font:800 16px var(--title)}
+.dgl{list-style:none;margin:0;padding:0;display:grid;gap:5px}.dgl li{display:flex;gap:10px;align-items:baseline;background:#0d0b19aa;border-radius:10px;padding:7px 10px}.dgl small{width:74px;flex:none;color:var(--mute);font-weight:700;font-size:12px}.dgl b{color:#fff;font-size:14px}.dgl em{color:#c9a0ff;font-style:normal}
+.dlv{font:800 13.5px var(--title);color:var(--bolt);margin:10px 0 4px}.dspc{display:flex;flex-wrap:wrap;gap:5px}.dspc span{padding:4px 10px;border-radius:99px;background:#ffffff12;border:1px solid var(--line);color:#fff;font-size:13px}
+#tabs a[data-v="dm"]{color:#e8c66a}
+nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.dosh .port{grid-area:auto;order:-1}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1184,12 +1198,12 @@ function pShowApp(){
  $("#tabs").style.display=real?"":"none";
  $(".brand b").textContent=real?"Dimtor Ironov":((st.gen&&st.gen.n)||pName(PTY.k));$(".brand small").textContent=real?"Tempest Cleric · level 10":((st.gen&&st.gen.c)||"Party member");
  $("#foot").textContent=!PTY.owner?"Not signed in: saving on this device only.":PTY.ro?"DM view: read only.":"Saved to your account. Only you and the DM can see this character.";
- pNoCC();render();scrollTo(0,0);
+ pNoCC();pDmTab();V.dm=()=>dosHTML(dimDos());render();pFit();scrollTo(0,0);
 }
 function pBack(){
  {const f=document.querySelector(".cc-foot");if(f)f.remove()}
  if(pT){clearTimeout(pT);pT=null;pSaveNow()}
- PTY.k=null;PTY.owner=null;PTY.ro=false;
+ PTY.k=null;PTY.owner=null;PTY.ro=false;pDmTab();
  try{st=Object.assign(def(),JSON.parse(localStorage.getItem("dimtor")||"{}"))}catch(e){st=def()}
  renderParty();scrollTo(0,0);
 }
@@ -1244,6 +1258,34 @@ function sbHtml(){const q=sbQ.trim().toLowerCase(),L=sbAll.filter(e=>!q||e.n.toL
 function sbDraw(){const q=sbQ.trim().toLowerCase();const d=pDlg(sbHtml()),i=d.querySelector("#sbS");if(q&&i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
  i.oninput=()=>{sbQ=i.value;clearTimeout(sbDraw.t);sbDraw.t=setTimeout(()=>{const t=document.createElement("div");const x=sbQ;sbDraw.list=1;const y=d.querySelector(".sbl").scrollTop;const h2=sbHtml();t.innerHTML=h2;d.querySelector(".sbl").innerHTML=t.querySelector(".sbl").innerHTML;d.querySelector(".sbw").innerHTML=t.querySelector(".sbw").innerHTML},250)};
  d.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.sbx){d.close();return}if(b.dataset.sbw!=null){sbQ=sbQ.toLowerCase()==b.dataset.sbw.toLowerCase()?"":b.dataset.sbw;sbDraw()}}}
+function pFit(){requestAnimationFrame(()=>{const b=$(".brand b");if(!b)return;b.style.fontSize="";let f=20;while(b.scrollWidth>b.clientWidth+1&&f>12){f--;b.style.fontSize=f+"px"}})}
+const DEYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function pDmTab(){const T=$("#tabs");let a=T.querySelector('[data-v="dm"]');
+ if(PTY.ro){if(!a){a=document.createElement("a");a.href="#dm";a.dataset.v="dm";a.innerHTML=DEYE+"DM";T.prepend(a)}if(location.hash!="#dm")history.replaceState(null,"","#dm")}
+ else if(a){a.remove();if(location.hash=="#dm")history.replaceState(null,"","#sheet")}}
+const dPips=(l,m)=>`<i class="dpp">${Array.from({length:Math.min(m,12)},(_,j)=>`<u class="${j<l?"":"x"}"></u>`).join("")}</i>`;
+function dosHTML(o){const pct=Math.max(0,Math.min(100,o.hp/o.max*100)),E=pEsc;
+ const chips=[];if(o.rest)chips.push(["💤 Asleep","z"]);if(o.hp<=0)chips.push(["☠ Out cold","r"]);else if(pct<25)chips.push(["Badly hurt","r"]);else if(pct<50)chips.push(["Hurt","r"]);
+ if(o.conc)chips.push(["Concentrating: "+o.conc,"c"]);for(const c of o.cond)chips.push([c,"r"]);if(!chips.length)chips.push(["Ready","g"]);
+ return `<section class="dos"><p class="dosk">DM overview · look only</p>
+ <div class="frame dkW"><div class="fi dosh"><div class="port">${o.port}</div><div class="dosw"><h1>${E(o.name)}</h1><p>${E(o.line)}</p><div class="dch">${chips.map(([t,c])=>`<span class="dc ${c}">${E(t)}</span>`).join("")}</div></div></div></div>
+ <div class="frame dkS"><div class="fi"><div class="dhp"><div><small>HP</small><b>${o.hp}</b><span>/ ${o.max}</span>${o.tmp?`<i>+${o.tmp} temp</i>`:""}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
+  <div class="dst">${o.stats.map(([v,k])=>`<div><b>${E(v)}</b><small>${E(k)}</small></div>`).join("")}</div>
+  ${o.dsv&&o.hp<=0?`<p class="note">Death saves: ${o.dsv.s||0} successes, ${o.dsv.f||0} fails.</p>`:""}</div></div>
+ ${o.res.length||o.slots.length?`<h2 class="turnh">Left to use</h2><div class="frame dkG"><div class="fi"><div class="dres">${o.res.map(([n,l,m])=>`<div><span>${E(n)}</span><b>${l}/${m}</b>${m<=12?dPips(l,m):""}</div>`).join("")}${o.slots.map(([lv,l,m])=>`<div><span>${E(lv)} slots</span><b>${l}/${m}</b>${dPips(l,m)}</div>`).join("")}</div></div></div>`:""}
+ <h2 class="turnh">Saves & senses</h2><div class="frame dkP"><div class="fi"><div class="dsv">${o.saves.map(([k,v,p])=>`<div class="${p?"on":""}"><small>${k}</small><b>${E(v)}</b></div>`).join("")}</div><div class="dst dps">${o.pass.map(([k,v])=>`<div><b>${v}</b><small>${E(k)}</small></div>`).join("")}</div></div></div>
+ <h2 class="turnh">Gear</h2><div class="frame dkR"><div class="fi"><ul class="dgl">${o.gear.length?o.gear.map(([s,n,m])=>`<li><small>${E(s)}</small><b>${E(n)}${m?' <em>✦</em>':""}</b></li>`).join(""):"<li><b>Nothing worn</b></li>"}</ul><p class="note">${o.pack} other items in the pack · Coins: ${E(o.coins||"none")}</p><a href="#equip" class="btn wide">Open their gear</a></div></div>
+ ${o.spells.length?`<h2 class="turnh">Spells</h2><div class="frame dkW"><div class="fi">${o.spells.map(([lv,L])=>`<p class="dlv">${E(lv)}</p><div class="dspc">${L.map(n=>`<span>${E(n)}</span>`).join("")}</div>`).join("")}<a href="#spells" class="btn wide">Open their spells</a></div></div>`:""}
+ ${o.langs?`<p class="note">Speaks: ${E(o.langs)}</p>`:""}</section>`}
+const pCoins=c=>{c=c||{};return ["pp","gp","ep","sp","cp"].filter(k=>c[k]).map(k=>c[k]+" "+k).join(", ")};
+function dimDos(){const ORD=["","1st","2nd","3rd","4th","5th","6th","7th","8th","9th"],worn=Object.values(st.eq||{});
+ const sk=n=>(SK.find(x=>x[0]==n)||[0,0])[1];const grp={};for(const s of SP)(grp[s[1]]=grp[s[1]]||[]).push(s[0]);
+ return{name:"Dimtor Ironov",line:"Hill Dwarf · Tempest Cleric · level "+CLV,port:avatar(),hp:st.hp,max:MAXHP,tmp:st.tmp,cond:st.cond||[],conc:st.conc,rest:!!st.rest,dsv:null,
+  stats:[[acNow().ac,"AC"],["25 ft","Speed"],["+2","Init"],["DC "+DC,"Spell DC"],["+"+SATK,"Spell atk"]],
+  res:POW.map(([id,n])=>[n,PMAX[id]-st.pw[id],PMAX[id]]),slots:SLOTS.map((n,l)=>l&&n?[ORD[l],n-st.slots[l],n]:null).filter(Boolean),
+  saves:AB.map(([k,sc,m,sv,p])=>[k,sv,p]),pass:[["Perception",10+sk("Perception")],["Insight",10+sk("Insight")],["Investigation",10+sk("Investigation")]],
+  gear:ESL.map(([k,n])=>{const it=itm(st.eq[k]);return it?[n,it.name,!!mgRow(it.name)]:null}).filter(Boolean),pack:(st.items||[]).filter(x=>!worn.includes(x.id)).length,coins:pCoins(st.coins),
+  spells:Object.keys(grp).sort((a,b)=>a-b).map(l=>[+l?ORD[l]+" level":"Cantrips",grp[l]]),langs:"Common, Dwarvish, Undercommon, Primordial"}}
 function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d.id="pdlg";d.className="pdlg";document.body.appendChild(d)}d.innerHTML=html;try{d.showModal()}catch(e){d.setAttribute("open","")}return d}
 const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
@@ -1293,11 +1335,11 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=6")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=1")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=7")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=2")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
- if(gen){pNoCC();$(".brand b").textContent=st.gen.n||"Adventurer";$(".brand small").textContent=st.gen.c||"Party member";const sp=document.querySelector('#tabs a[data-v="spells"]');if(sp){const p=GA.prof();sp.style.display=p.cast||p.rs.length?"":"none"}GA.render()}else genView()}
+ if(gen){pNoCC();$(".brand b").textContent=st.gen.n||"Adventurer";$(".brand small").textContent=st.gen.c||"Party member";const sp=document.querySelector('#tabs a[data-v="spells"]');if(sp){const p=GA.prof();sp.style.display=p.cast||p.rs.length?"":"none"}GA.render();pFit()}else genView()}
 const PSC={Frightened:"fear",Poisoned:"pois",Charmed:"charm",Stunned:"dizzy",Paralyzed:"para",Incapacitated:"dizzy",Blinded:"blind",Prone:"prone",Grappled:"bound",Restrained:"bound",Invisible:"invis",Petrified:"stone",Deafened:"deaf",Exhausted:"tired"};
 function pStOk(s){if(!s||typeof s!="object"||!/^(ok|hurt|low|down)$/.test(s.h))return null;const C=new Set(CONDS.map(x=>x[0]));return{h:s.h,z:s.z?1:0,k:s.k?1:0,c:Array.isArray(s.c)?s.c.filter(x=>C.has(x)).slice(-4):[]}}
 function pStCls(s){if(!s)return [];const k=[];if(s.h=="down")k.push("a-down");else if(s.h=="low")k.push("a-low");else if(s.h=="hurt")k.push("a-hurt");if(s.z)k.push("a-sleep");if(s.k&&s.h!="down"&&!s.z)k.push("a-conc");for(const c of s.c||[])if(PSC[c])k.push("a-"+PSC[c]);return k}
@@ -1310,7 +1352,7 @@ function pWk(){let w=$("#pwk");const on=!document.body.classList.contains("inpar
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#app [data-rest="L"]');if(!b||PTY.ro||!(PTY.k=="dimtor"||!PTY.k))return;e.preventDefault();e.stopPropagation();
  ask("Go to sleep for a long rest?","The party will see Dimtor asleep. Tap Wake up when the rest is over: HP, spell slots, Wrath, Channel Divinity and item charges all come back.",()=>{st.rest={at:Date.now()};save();pWk();toast("Sleeping… 💤")})},true);
 setInterval(pWk,1000);
-function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0}}
+function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};

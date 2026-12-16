@@ -150,9 +150,19 @@ function gDoll(){const src=avSrc();
  return dollWrap(src?`<img src="${src}" alt="" class="doll">`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
 function gEquip(){return X.equip0().replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
 
+// ---------- DM overview ----------
+function dos(){const p=pf(),c=p.cast,used=g().sl||[],worn=Object.values(st.eq||{});const ORD=["","1st","2nd","3rd","4th","5th","6th","7th","8th","9th"];
+ const pass=n=>10+((p.skills.find(x=>x.n==n)||{}).bon||0);const grp={};if(c)for(const s of c.list)(grp[s.l]=grp[s.l]||[]).push(s.n);for(const s of p.rs)(grp[s.l||0]=grp[s.l||0]||[]).push(s.n+" (race)");
+ return{name:p.name,line:p.line+(p.scl?" · "+p.scl:""),port:port(),hp:curHP(),max:maxHP(),tmp:g().thp||0,cond:st.cond||[],conc:st.conc,rest:!!st.rest,dsv:st.dsv,
+  stats:[[acNow().ac,"AC"],[p.speed+" ft","Speed"],[sg(p.init),"Init"],...(c?[["DC "+c.dc,"Spell DC"],[sg(c.atk),"Spell atk"]]:[[sg(p.P),"Prof"]])],
+  res:p.res.map(r=>[r.n,Math.max(0,r.max-(st.gres[r.k]||0)),r.max]),slots:c?c.slots.map((n,i)=>n?[ORD[i+1],Math.max(0,n-(used[i]||0)),n]:null).filter(Boolean):[],
+  saves:ABL.map(k=>[k,sg(p.saves[k]),p.sv.includes(k)]),pass:[["Perception",pass("Perception")],["Insight",pass("Insight")],["Investigation",pass("Investigation")]],
+  gear:X.ESL.map(([k,n])=>{const it=itm(st.eq[k]);return it?[n,it.name,!!X.mgRow(it.name)]:null}).filter(Boolean),pack:(st.items||[]).filter(x=>!worn.includes(x.id)).length,coins:["pp","gp","ep","sp","cp"].filter(k=>(st.coins||{})[k]).map(k=>st.coins[k]+" "+k).join(", "),
+  spells:Object.keys(grp).sort((a,z)=>a-z).map(l=>[+l?ORD[l]+" level":"Cantrips",grp[l]]),langs:p.langs.join(", ")}}
+
 // ---------- routing ----------
-const VIEWS={sheet,battle,spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
-function renderG(){sync();init();const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"sheet";
+const VIEWS={dm:()=>X.dos(dos()),sheet,battle,spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
+function renderG(){sync();init();const h=location.hash.slice(1),v=VIEWS[h]&&(h!="dm"||PTY.ro)?h:"sheet";
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
