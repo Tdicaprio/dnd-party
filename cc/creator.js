@@ -364,5 +364,69 @@ function mount(app,gen,o){
 }
 function pub(b){if(!b)return null;const g=gearItems(b).map(([i])=>D.eq[i]).filter(Boolean);const arm=g.find(e=>e.ac&&e.acat!="Shield"),sh=g.some(e=>e.acat=="Shield"),wp=g.filter(e=>e.dmg).map(e=>e.n).slice(0,2);
  return{name:b.name||"",race:(subOf(b.sub)&&!/human-standard/.test(b.sub)?subOf(b.sub).n:(D.races[b.race]||{}).n)||"",cls:(cls(b)||{}).n||"",scl:(sclOf(b.scl)||{}).n||"",anc:b.anc||"",look:b.look||{},armor:arm?arm.n:"",shield:sh,weapons:wp,done:!!b.done}}
-window.CC={mount,line,pub,ready:true,_t:{ac,racialSpells,scores,hp,speed,problems,fixedSkills,subsFor,raceSkc}};
+
+// ---------- full profile for the character app ----------
+const nrm=t=>String(t||"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean).sort().join(" ");
+let WIX=null;function wIdx(){if(WIX)return WIX;WIX={};for(const[i,e]of Object.entries(D.eq))if(e.cat=="weapon"&&e.dmg)WIX[nrm(e.n)]=e;return WIX}
+function wFind(name){const I=wIdx(),n=String(name||"").replace(/\+\d/g,"");let e=I[nrm(n)];if(e)return e;const pm=/\(([^)]+)\)/.exec(n);if(pm&&(e=I[nrm(pm[1])]))return e;
+ const L=" "+n.toLowerCase().replace(/[^a-z ]/g," ")+" ";let best=null;for(const w of Object.values(I)){const wn=w.n.toLowerCase().replace(/[^a-z ]/g," ");const ws=wn.split(/\s+/).filter(Boolean);if(ws.every(x=>L.includes(" "+x+" ")||L.includes(" "+x+"s ")))if(!best||wn.length>best.n.length)best=w}return best}
+const DUP={"1d4":"1d6","1d6":"1d8","1d8":"1d10","1d10":"1d12"};
+function wProf(b,e){const pr=((cls(b)||{}).pr||[]).map(x=>x.toLowerCase());if(pr.includes((e.wc||"").toLowerCase()+" weapons"))return true;const n=e.n.toLowerCase(),rn=n.split(", ").reverse().join(" ");
+ if(pr.some(p=>{const q=p.replace(/s$/,"").replace(/s,/,",");return q==n||q==rn||p==n+"s"||p==rn+"s"||q.split(", ").reverse().join(" ")==rn}))return true;
+ const r=b.race||"",s=b.sub||"";if((r=="elf"||/elf/.test(s))&&/longsword|shortsword|shortbow|longbow/.test(n)&&s!="drow"&&!/sea|pallid|eladrin|shadar/.test(s))return true;if(s=="drow"&&/rapier|shortsword|hand/.test(n))return true;
+ if(r=="dwarf"&&/battleaxe|handaxe|light hammer|warhammer/.test(n))return true;if(featList(b).some(f=>f.f=="weapon-master"))return true;return false}
+function weapon(b,name){const e=wFind(name);if(!e)return null;const S=scores(b),P=pb(b.level),st=mod(S.STR),dx=mod(S.DEX),pp=(e.pp||[]).map(x=>x.toLowerCase());
+ const rng=e.wr=="Ranged",fin=pp.includes("finesse"),monkW=b.cls=="monk"&&!rng&&((e.wc=="Simple"&&!pp.includes("two-handed")&&!pp.includes("heavy"))||/shortsword/i.test(e.n));
+ let m=rng?dx:(fin||monkW)?Math.max(st,dx):st;const prof=wProf(b,e);const plus=+((/\+([123])\b/.exec(name)||[])[1]||0);const fs=Object.values(b.ch||{}).flat().join(" ");
+ let hit=m+(prof?P:0)+plus+(rng&&/archery/.test(fs)?2:0),dmgB=m+plus+(!rng&&!pp.includes("two-handed")&&/dueling/.test(fs)?2:0)+(pp.includes("thrown")&&/thrown-weapon/.test(fs)?2:0);
+ let die=e.dmg;if(monkW){const ma=(lvl(b).cs||{}).martial_arts;if(ma){const md="1d"+ma.dice_value;if(+ma.dice_value>+(die.split("d")[1]||0))die=md}}
+ const ver=pp.includes("versatile")?DUP[die]:null;
+ return{n:name,base:e.n,hit,die,dmg:die+(dmgB?(dmgB>0?"+":"")+dmgB:""),ver:ver?ver+(dmgB?(dmgB>0?"+":"")+dmgB:""):null,dt:(e.dt||"").toLowerCase(),props:e.pp||[],rng,prof,wc:e.wc,wr:e.wr}}
+function armourAC(b,body,shield,extra){const S=scores(b),d=mod(S.DEX),R=D.races[b.race]||{};let base=R.nat=="tortle"?17:R.nat=="lizard"?13+d:10+d,txt=R.nat?"Natural armour "+base:"No armour 10 + DEX "+d,armored=false;
+ const fs=Object.values(b.ch||{}).flat().join(" ");
+ if(body){const n=String(body).toLowerCase().replace(/armou?r/,"").replace(/\+\d/,"").trim();const e=Object.values(D.eq).find(x=>x.ac&&x.acat!="Shield"&&(x.n.toLowerCase().replace(/armou?r/,"").trim()==n||n.includes(x.n.toLowerCase().replace(/ armou?r/,""))));
+  if(e){const v=e.ac[0]+(e.ac[1]?Math.min(d,e.ac[2]==null?99:e.ac[2]):0)+(+((/\+([123])/.exec(body)||[])[1]||0));if(v>=base){base=v;armored=true;txt=e.n+" "+v}}}
+ if(!armored&&!R.nat){const S2=scores(b);if(b.cls=="barbarian"){const v=10+d+mod(S2.CON);if(v>base){base=v;txt="Unarmoured 10 + DEX + CON"}}if(b.cls=="monk"&&!shield){const v=10+d+mod(S2.WIS);if(v>base){base=v;txt="Unarmoured 10 + DEX + WIS"}}if(b.scl=="draconic"){const v=13+d;if(v>base){base=v;txt="Dragon scales 13 + DEX"}}}
+ let ac=base;if(shield){ac+=shield;txt+=" + Shield "+shield}if(R.acp){ac+=1;txt+=" + 1"}if(armored&&/defense$|defense\b/.test(fs)){ac+=1;txt+=" + Defense style 1"}if(extra){ac+=extra;txt+=" + magic "+extra}return{ac,txt}}
+function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=>mod(S[k]),o=[];if(!c)return o;const R=(k,n,max,rest,x,pool)=>{if(max>0)o.push({k,n,max,rest,x,pool:!!pool})};
+ if(b.cls=="barbarian")R("rage","Rage",L>=20?99:cs.rage_count,"L","Bonus action. +"+cs.rage_damage_bonus+" damage on STR hits, resist bludgeoning, piercing and slashing, advantage on STR checks and saves. Lasts 1 minute.");
+ if(b.cls=="bard")R("bi","Bardic Inspiration",Math.max(1,M("CHA")),L>=5?"S":"L","Bonus action: give a friend a d"+(cs.bardic_inspiration_die||6)+" to add to one roll.");
+ if(b.cls=="cleric"&&L>=2)R("cd","Channel Divinity",cs.channel_divinity_charges||1,"S","Turn Undead or your domain's power.");
+ if(b.cls=="druid"&&L>=2)R("ws","Wild Shape",2,"S","Action: turn into a beast (CR "+(cs.wild_shape_max_cr||"1/4")+") for up to "+Math.floor(L/2)+" hours.");
+ if(b.cls=="fighter"){R("sw","Second Wind",1,"S","Bonus action: heal 1d10+"+L+".");if(L>=2)R("as","Action Surge",cs.action_surges||1,"S","Take one extra action on your turn.");if(L>=9)R("ind","Indomitable",cs.indomitable_uses||1,"L","Reroll a failed saving throw.");if(b.scl=="battle-master"&&L>=3)R("sup","Superiority dice",L>=15?6:L>=7?5:4,"S","d"+(L>=18?12:L>=10?10:8)+" for manoeuvres.")}
+ if(b.cls=="monk"&&L>=2)R("ki","Ki points",cs.ki_points||L,"S","Flurry of Blows, Patient Defence, Step of the Wind (1 each), Stunning Strike (1). Save DC "+(8+pb(L)+M("WIS"))+".");
+ if(b.cls=="paladin"){R("loh","Lay on Hands",5*L,"L","Action: touch to heal from this pool, or spend 5 to cure a disease or poison.",1);R("ds","Divine Sense",1+M("CHA"),"L","Action: sense celestials, fiends and undead within 60 ft.");if(L>=3)R("cd","Channel Divinity",1,"S","Your oath's power.")}
+ if(b.cls=="sorcerer"&&L>=2)R("sp","Sorcery points",cs.sorcery_points||L,"L","Fuel Metamagic or turn into spell slots.");
+ if(b.cls=="wizard")R("ar","Arcane Recovery",1,"L","Once a day after a short rest, get back slots adding up to "+Math.ceil(L/2)+" levels.");
+ if(b.cls=="artificer"&&L>=7)R("fg","Flash of Genius",Math.max(1,M("INT")),"L","Reaction: add +"+M("INT")+" to a check or save you or a friend makes.");
+ if(b.race=="dragonborn")R("br","Breath weapon",1,"S","Action: "+(L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6")+", DC "+(8+M("CON")+pb(L))+".");
+ if(b.cls=="warlock"&&L>=11)R("ma","Mystic Arcanum",L>=17?4:L>=15?3:L>=13?2:1,"L","Cast your 6th+ level arcanum spell once each, no slot needed.");
+ return o}
+function prof(b){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),sk=allSkills(b),ex=expertise(b),k=casting(b),c=cls(b),M={};for(const a of AB)M[a]=mod(S[a]);
+ const jack=b.cls=="bard"&&L>=2;
+ const skills=SKL.map(s=>{const a=D.skills[s][1],p=sk.has(s),e=ex.has(s);return{k:s,n:D.skills[s][0],ab:a,p,e,bon:M[a]+(p?P*(e?2:1):(jack?Math.floor(P/2):0))}});
+ const svs={};for(const a of AB)svs[a]=M[a]+(sv.has(a)?P:0);
+ let cast=null;if(k){const m=M[k.ab],ids=new Set([...(b.can||[]),...(k.book?(b.spl||[]).filter(i=>(b.bk||[]).includes(i)):(b.spl||[])),...(b.any||[]),...expanded(b)]);
+  const list=[...ids].map(i=>SP[i]).filter(Boolean).map(s=>({...s}));
+  for(const n of alwaysSpells(b)){const s=SPN[String(n).toLowerCase()];if(s&&!list.some(x=>x.i==s.i))list.push({...s,al:1});else if(!s&&!list.some(x=>x.n==n))list.push({i:"x-"+n,n,l:1,t:"",r:"",d:"",c:0,x:"Always prepared. See the Player's Handbook for the full text.",al:1,nx:1})}
+  cast={ab:k.ab,abn:ABN[k.ab],dc:8+P+m,atk:P+m,slots:k.slots,pact:!!k.pact,prep:k.prep,book:k.book?(b.bk||[]).map(i=>SP[i]).filter(Boolean):null,list:list.sort((a,z)=>a.l-z.l||a.n.localeCompare(z.n))}}
+ const rs=racialSpells(b).map(n=>SPN[String(n).toLowerCase()]||{n,l:0,x:""});
+ const fe=feats(b).filter(f=>f.n!="Ability Score Improvement"),chs=b.ch||{};
+ const feat=fe.map(f=>({n:f.n,src:f.src,lv:f.lv,x:f.x,ch:(chs[f.i]||[]).map(v=>{const o=f.ch&&f.ch.o.find(x=>x[0]==v);return o?o[1].replace(/^[^:]+: /,""):(D.skills[v]?D.skills[v][0]:v)})}));
+ const xs=X.subclasses[b.scl];if(needSub(b)&&xs&&!xs.fx)feat.push({n:xs.n,src:"Subclass",lv:0,x:xs.x+" Check the Player's Handbook for exact features at each level.",ch:[]});
+ const r=D.races[b.race],s=subOf(b.sub),traits=[];if(r)r.tr.forEach(t=>{if(D.traits[t])traits.push({n:D.traits[t].n,x:D.traits[t].x,src:r.n})});if(s&&s.x)traits.push({n:s.n,x:s.x,src:"Subrace"});
+ const fl=featList(b).map(f=>FEAT[f.f]).filter(Boolean).map(f=>({n:f[1],x:f[2]}));
+ const g=BG[b.bg];const langs=[...new Set([...(r&&r.lang||[]),...((s&&s.lang)||[])])];
+ const cs=lvl(b).cs||{},notes=[];
+ if(cs.extra_attacks||(["barbarian","paladin","ranger","monk"].includes(b.cls)&&L>=5)||(b.cls=="fighter"&&L>=5)){const n=1+(cs.extra_attacks||(L>=5?1:0));notes.push(["Extra Attack","Attack "+n+" times when you take the Attack action."])}
+ if(cs.sneak_attack)notes.push(["Sneak Attack","+"+cs.sneak_attack.dice_count+"d6 once per turn when you have advantage or a friend is next to the target (finesse or ranged weapon)."]);
+ if(cs.rage_damage_bonus)notes.push(["Rage damage","+"+cs.rage_damage_bonus+" on STR weapon hits while raging."]);
+ if(cs.martial_arts)notes.push(["Martial Arts","Unarmed and monk weapons use d"+cs.martial_arts.dice_value+". Bonus action: one unarmed strike after attacking."]);
+ if(b.cls=="paladin"&&L>=2)notes.push(["Divine Smite","On a hit, spend a slot: +2d8 radiant (+1d8 per slot level above 1st, +1d8 vs undead or fiends)."+(L>=11?" Improved Divine Smite: every melee hit does +1d8 radiant.":"")]);
+ if(b.cls=="cleric"&&L>=8&&!["knowledge","light","arcana","forge","grave","order","twilight"].includes(b.scl))notes.push(["Divine Strike","Once per turn, weapon hits do +"+(L>=14?"2d8":"1d8")+" extra damage."]);
+ const ua=b.cls=="monk"?{n:"Unarmed strike",hit:Math.max(M.STR,M.DEX)+P,dmg:"1d"+cs.martial_arts.dice_value+sg(Math.max(M.STR,M.DEX)),dt:"bludgeoning",prof:true}:{n:"Unarmed strike",hit:M.STR+P,dmg:String(Math.max(1,1+M.STR)),dt:"bludgeoning",prof:true};
+ return{name:b.name||"Adventurer",line:line(b),scl:(sclOf(b.scl)||{}).n||"",race:(s&&!/human-standard/.test(b.sub)?s.n:(r||{}).n)||"",cls:(c||{}).n||"",L,P,S,M,saves:svs,sv:[...sv],skills,hp:hp(b),speed:speed(b),init:M.DEX+(featList(b).some(f=>f.f=="alert")?5:0),
+  passive:10+skills.find(x=>x.k=="perception").bon,cast,rs,feat,traits,fl,bg:g?{n:g[1],x:g[3]}:null,langs,pr:(c||{}).pr||[],res:resources(b),notes,ua,gear:gearItems(b).map(([i,q])=>({n:(D.eq[i]||{n:i}).n,q,e:D.eq[i]||null})),look:b.look||{},
+  fx:xs&&xs.fx?xs.fx.filter(f=>f[0]<=L).map(f=>({lv:f[0],n:f[1],x:f[2]})):[]}}
+window.CC={mount,line,pub,prof,weapon,armourAC,hp,ready:true,_t:{ac,racialSpells,scores,hp,speed,problems,fixedSkills,subsFor,raceSkc}};
 })();
