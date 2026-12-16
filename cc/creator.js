@@ -82,6 +82,7 @@ const STEPS=[
  {id:"race",t:"Pick your race"},
  {id:"class",t:"Pick your class"},
  {id:"bg",t:"Pick your background"},
+ {id:"look",t:"How do you look?"},
  {id:"abil",t:"Set your ability scores"},
  {id:"asi",t:"Level-up boosts",show:b=>asiCount(b)>0||isVariant(b)},
  {id:"skills",t:"Choose your skills"},
@@ -118,6 +119,28 @@ R.bg=b=>{let h=`<p class="cc-p">Your life before adventuring. Each gives two ski
  const g=BG[b.bg];if(!g)return h;const fixed=new Set([...(X.raceSkills[b.race]||[]),...(b.rsk||[])]);
  g[2].forEach((s,i)=>{if(fixed.has(s))h+=H(`You already have ${skn(s)}`,"Pick a different skill instead.")+sel(`data-sel="bgr.${i}"`,SKL.filter(x=>!fixed.has(x)&&!g[2].includes(x)).map(x=>[x,skn(x)]),(b.bgr||{})[i])});
  return h};
+const LOOK={
+ body:["Feminine","Masculine","Androgynous"],age:["Young","Adult","Middle-aged","Old"],build:["Slim","Average","Athletic","Muscular","Stocky","Heavy"],
+ hair:["Bald","Shaved sides","Short","Messy","Long","Braided","Ponytail","Topknot","Curly","Mohawk"],
+ hairc:[["black","#1b1b1f"],["dark brown","#3b2618"],["brown","#6b4423"],["auburn","#8a3b1e"],["red","#b5371f"],["blond","#d8b45a"],["platinum","#e8e2cf"],["grey","#8d8d92"],["white","#f2f2f2"],["blue","#3a6fd8"],["green","#3f9a5a"],["purple","#7a45c2"]],
+ beard:["None","Stubble","Short beard","Long beard","Braided beard","Moustache"],
+ eyes:[["brown","#6b4423"],["hazel","#8e7a3c"],["green","#3f9a5a"],["blue","#3a6fd8"],["grey","#8d8d92"],["amber","#d08a1e"],["violet","#7a45c2"],["red","#c0392b"],["gold","#e0b43a"],["black","#111"]],
+ col:[["crimson","#a3202c"],["royal blue","#2b4fb5"],["forest green","#2f6b3a"],["black","#1b1b1f"],["white","#ecebe6"],["gold","#c9a227"],["purple","#5e2f8f"],["teal","#1f8a8a"],["brown","#6b4423"],["silver grey","#9aa0a8"]]};
+function skins(b){if(b.race=="tiefling")return[["crimson","#9b2a2a"],["deep red","#6d1a1a"],["purple","#5b3277"],["blue","#2f4f8f"],["ashen","#8a8077"],["human-toned","#c58c6b"]];
+ if(b.race=="dragonborn"){const d={black:"#1d1d22",blue:"#2b5fc2",brass:"#b8913a",bronze:"#8c5a2b",copper:"#b0603a",gold:"#d6a93a",green:"#2f7a3e",red:"#a3202c",silver:"#b8bfc6",white:"#e8ecef"};return Object.entries(d).map(([k,v])=>[k+" scales",v])}
+ if(b.sub=="drow")return[["obsidian","#22222a"],["dark grey","#3a3a44"],["blue-black","#1c2333"],["violet-grey","#3e3448"]];
+ if(b.race=="half-orc")return[["grey-green","#7d8f6a"],["green","#5f7f4a"],["grey","#8a8a86"],["olive","#8f8a55"],["tan","#b58a62"]];
+ return[["pale","#f1d6c4"],["fair","#e4b99a"],["light brown","#c58c6b"],["olive","#a97b52"],["brown","#7a4e2d"],["dark brown","#4a2c1a"]]}
+const sw=(path,list,cur)=>`<div class="cc-row">${list.map(([n,h])=>`<button type="button" class="cc-sw${cur==n?" on":""}" data-set="${path}" data-v="${esc(n)}" style="--c:${h}" aria-label="${esc(n)}" title="${esc(n)}"></button>`).join("")}</div><p class="cc-p cc-sm">${cur?esc(cur):"Tap a colour"}</p>`;
+R.look=b=>{const L=b.look||{};const ch=(k,list)=>`<div class="cc-row">${list.map(v=>chip(L[k]==v,`data-set="look.${k}" data-v="${esc(v)}"`,v)).join("")}</div>`;
+ return `<p class="cc-p">This is used to paint your character's portrait card. Skip anything you don't mind about.</p>
+ ${H("Look")}${ch("body",LOOK.body)}${H("Age")}${ch("age",LOOK.age)}${H("Build")}${ch("build",LOOK.build)}
+ ${H(b.race=="dragonborn"?"Scales":"Skin")}${sw("look.skin",skins(b),L.skin)}
+ ${b.race=="dragonborn"?"":H("Hair")+ch("hair",LOOK.hair)+sw("look.hairc",LOOK.hairc,L.hairc)}
+ ${b.race=="dragonborn"||b.race=="elf"||b.race=="half-elf"?"":H("Facial hair")+ch("beard",LOOK.beard)}
+ ${H("Eyes")}${sw("look.eyes",LOOK.eyes,L.eyes)}
+ ${H("Main outfit colour")}${sw("look.c1",LOOK.col,L.c1)}${H("Second colour")}${sw("look.c2",LOOK.col,L.c2)}
+ ${H("Anything else?","Scars, tattoos, horns, jewellery, a pet, a pose… one short line.")}<input class="cc-i" data-in="look.x" maxlength="140" value="${esc(L.x||"")}" placeholder="e.g. scar over left eye, curled horns, silver earrings" autocomplete="off">`};
 const COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
 R.abil=b=>{const m=b.method||"array",base=b.base||{},r=racial(b),a=asiBonus(b);
  let h=`<div class="cc-row">${chip(m=="array",`data-set="method" data-v="array" data-reset="base"`,"Standard array")}${chip(m=="buy",`data-set="method" data-v="buy" data-reset="base"`,"Point buy")}<button type="button" class="cc-c" data-sug="1">✨ Suggest for my class</button></div>`;
@@ -196,7 +219,7 @@ function sheetHTML(b,g,preview){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),
  const cur=g.hp==null?mh:g.hp,sl=g.sl||[];
  const rel=b.cls=="rogue"&&L>=11;
  let h=`<div class="frame dkP"><div class="fi cc-sh">
- <div class="cc-top"><div><h2>${esc(b.name||"Unnamed")}</h2><p>${esc(line(b))}${b.scl&&sclOf(b.scl)?" · "+esc(sclOf(b.scl).n):""}</p></div></div>
+ <div class="cc-top">${g.av?`<img class="cc-av" src="${esc(g.av)}" alt="">`:""}<div><h2>${esc(b.name||"Unnamed")}</h2><p>${esc(line(b))}${b.scl&&sclOf(b.scl)?" · "+esc(sclOf(b.scl).n):""}</p></div></div>
  <div class="cc-st"><div><b>${ac(b)}</b><small>AC</small></div><div><b>${sg(mod(S.DEX)+(featList(b).some(f=>f.f=="alert")?5:0))}</b><small>Init</small></div><div><b>${speed(b)}</b><small>ft speed</small></div><div><b>${sg(P)}</b><small>Prof</small></div><div><b>${10+mod(S.WIS)+(sk.has("perception")?P*(ex.has("perception")?2:1):0)}</b><small>Passive</small></div></div>
  ${preview?`<div class="cc-hp"><b>${mh}</b><small>max HP</small></div>`:`<div class="cc-hp"><div><b>${cur}</b><span>/ ${mh}${g.thp?` <i>+${g.thp} temp</i>`:""}</span><small>Hit points</small></div><div class="cc-hpc"><input type="number" inputmode="numeric" id="ccAmt" placeholder="0"><button type="button" class="btn" data-hp="hit">Hit</button><button type="button" class="btn" data-hp="heal">Heal</button><button type="button" class="btn" data-hp="tmp">Temp</button></div></div>`}
  <div class="cc-abs">${AB.map(a=>`<div class="${sv.has(a)?"pv":""}"><small>${a}</small><b>${sg(mod(S[a]))}</b><i>${S[a]}</i><em>save ${sg(mod(S[a])+(sv.has(a)?P:0))}</em></div>`).join("")}</div>
@@ -250,6 +273,8 @@ const css=`.cc{max-width:640px;margin:0 auto;padding-bottom:110px}.cc-nav{displa
 .cc-sl{display:grid;gap:6px;margin:6px 0}.cc-sl div{display:flex;align-items:center;gap:6px}.cc-sl small{width:62px;color:var(--mute);font-weight:700}.cc-pip{width:30px;height:30px;border-radius:50%;border:2px solid var(--bolt);background:radial-gradient(circle,#a8ecff,#2f8fb5);padding:0}.cc-pip.used{background:#141126;opacity:.5}
 .cc-lv{font:800 14px var(--title);color:var(--bolt);margin:12px 0 4px}.cc-d{background:#0d0b19aa;border-radius:10px;margin:5px 0;padding:0 12px}.cc-d summary{padding:9px 0;cursor:pointer;list-style:none}.cc-d summary b{color:#fff}.cc-d summary small{display:block;color:var(--mute);font-size:12px}.cc-d p{color:var(--mute);font-size:13.5px;margin:0 0 10px}
 .cc-sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cc-sk div{display:flex;align-items:center;gap:6px;background:#0d0b19aa;border-radius:10px;padding:6px 10px;border:1px solid transparent}.cc-sk div.pv{border-color:var(--rim2)}.cc-sk span{flex:1;font-size:13.5px;color:var(--mute)}.cc-sk .pv span{color:#fff;font-weight:700}.cc-sk small{font-size:10px;color:var(--mute)}.cc-sk b{color:#fff;font:800 16px var(--title)}
+.cc-sw{width:40px;height:40px;border-radius:50%;border:3px solid #ffffff33;background:var(--c);padding:0}.cc-sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--bolt),0 0 12px var(--bolt)}
+.cc-av{float:right;width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin:0 0 6px 10px;box-shadow:0 0 0 2px var(--rim2),0 0 16px #4fc6ec55}
 .cc-gl{margin:0;padding-left:18px;color:var(--mute)}.cc-gl b{color:#fff}.cc-acts{display:flex;gap:8px;margin-top:16px}.cc-acts .btn{flex:1}
 @media(max-width:420px){.cc-abr{grid-template-columns:minmax(0,1fr) 96px 56px}.cc-st b{font-size:17px}}`;
 function mount(app,gen,o){
@@ -281,9 +306,11 @@ function mount(app,gen,o){
   if(d.hp){const a=Math.abs(parseInt((document.getElementById("ccAmt")||{}).value,10)||0);if(!a){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Type an amount first"}));return}const mh=hp(b);let cur=gen.hp==null?mh:gen.hp,thp=gen.thp||0;
    if(d.hp=="hit"){const tt=Math.min(thp,a);thp-=tt;cur=Math.max(0,cur-(a-tt))}if(d.hp=="heal")cur=Math.min(mh,cur+a);if(d.hp=="tmp")thp=Math.max(thp,a);gen.hp=cur;gen.thp=thp;save();draw();return}}
  app.onclick=onClick;
- app.oninput=e=>{const t=e.target;if(t.dataset.in){b[t.dataset.in]=t.value;if(t.dataset.in=="q"){clearTimeout(mount.qt);mount.qt=setTimeout(()=>{const pos=t.selectionStart;draw();const n=app.querySelector('[data-in="q"]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},350)}save()}};
+ app.oninput=e=>{const t=e.target;if(t.dataset.in){setP(t.dataset.in,t.value);if(t.dataset.in=="q"){clearTimeout(mount.qt);mount.qt=setTimeout(()=>{const pos=t.selectionStart;draw();const n=app.querySelector('[data-in="q"]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},350)}save()}};
  app.onchange=e=>{const t=e.target;if(t.dataset.sel){const v=t.value;if(!v)delP(t.dataset.sel);else setP(t.dataset.sel,t.dataset.num?+v:v);save();draw()}};
  render();
 }
-window.CC={mount,line,ready:true};
+function pub(b){if(!b)return null;const g=gearItems(b).map(([i])=>D.eq[i]).filter(Boolean);const arm=g.find(e=>e.ac&&e.acat!="Shield"),sh=g.some(e=>e.acat=="Shield"),wp=g.filter(e=>e.dmg).map(e=>e.n).slice(0,2);
+ return{name:b.name||"",race:(subOf(b.sub)&&!/human-standard/.test(b.sub)?subOf(b.sub).n:(D.races[b.race]||{}).n)||"",cls:(cls(b)||{}).n||"",scl:(sclOf(b.scl)||{}).n||"",anc:b.anc||"",look:b.look||{},armor:arm?arm.n:"",shield:sh,weapons:wp,done:!!b.done}}
+window.CC={mount,line,pub,ready:true};
 })();

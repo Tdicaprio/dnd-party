@@ -22,6 +22,10 @@ service cloud.firestore {
       allow create, update: if member() && request.auth.uid == uid;
       allow delete: if isDM() || (member() && request.auth.uid == uid);
     }
+    match /looks/{uid} {
+      allow read: if true;
+      allow write: if member() && request.auth.uid == uid;
+    }
     match /chars/{uid} {
       allow read: if (member() && request.auth.uid == uid) || isDM();
       allow write: if member() && request.auth.uid == uid;
