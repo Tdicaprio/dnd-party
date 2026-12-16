@@ -4,7 +4,7 @@
 set -e
 WEB="$1"; FB="$2"; CONF="$3"; OUT="$4"
 mkdir -p "$OUT"
-cp -r "$WEB/img" "$OUT/"
+cp -r "$WEB/img" "$OUT/"; [ -d "$WEB/cc" ] && cp -r "$WEB/cc" "$OUT/"
 cp "$FB" "$OUT/fb.js"; cp "$CONF" "$OUT/config.js"
 python3 - "$WEB/index.html" "$OUT/index.html" <<'PY'
 import sys

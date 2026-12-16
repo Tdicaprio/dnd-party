@@ -1039,11 +1039,12 @@ function pShowApp(){
  if(PTY.ro){const s=document.createElement("span");s.textContent=`DM view of ${pName(PTY.k)}. Changes here aren't saved.`;const b=document.createElement("button");b.textContent="Back to party";b.dataset.pback=1;bar.append(s,b)}
  const real=!PTY.k||PTY.k=="dimtor";
  $("#tabs").style.display=real?"":"none";
- $(".brand b").textContent=real?"Dimtor Ironov":pName(PTY.k);$(".brand small").textContent=real?"Tempest Cleric · level 10":"Party member";
+ $(".brand b").textContent=real?"Dimtor Ironov":((st.gen&&st.gen.n)||pName(PTY.k));$(".brand small").textContent=real?"Tempest Cleric · level 10":((st.gen&&st.gen.c)||"Party member");
  $("#foot").textContent=!PTY.owner?"Not signed in: saving on this device only.":PTY.ro?"DM view: read only.":"Saved to your account. Only you and the DM can see this character.";
  render();scrollTo(0,0);
 }
 function pBack(){
+ {const f=document.querySelector(".cc-foot");if(f)f.remove()}
  if(pT){clearTimeout(pT);pT=null;pSaveNow()}
  PTY.k=null;PTY.owner=null;PTY.ro=false;
  try{st=Object.assign(def(),JSON.parse(localStorage.getItem("dimtor")||"{}"))}catch(e){st=def()}
@@ -1062,15 +1063,16 @@ async function pSaveNow(){
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
  pBusy=false;if(pAgain){pAgain=false;pSaveNow()}
 }
+let ccLoad=null;
+function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
+ const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=1")).then(()=>one("cc/creator.js?v=1")).catch(e=>{ccLoad=null;throw e});return ccLoad}
+addEventListener("cctoast",e=>toast(e.detail));
 function genView(){
- const g=st.gen||(st.gen={}),ro=PTY.ro;
- app.innerHTML=`<section class="gen"><h2>${ro?"Their character":"Your character"}</h2><p class="sub">${ro?"What this player has written so far.":"Your full sheet is on its way. For now, note who you're playing. Only you and the DM can see this."}</p>
- <div class="frame dkP"><div class="fi" style="padding:6px 16px 18px">
- <label>Character name<input id="gN" maxlength="40" autocomplete="off"></label>
- <label>Race, class and level<input id="gC" maxlength="60" placeholder="e.g. Half-elf Rogue, level 10" autocomplete="off"></label>
- <label>Notes<textarea id="gT" maxlength="4000" placeholder="Anything you want to keep: backstory, items, goals"></textarea></label>
- </div></div></section>`;
- [["gN","n"],["gC","c"],["gT","t"]].forEach(([id,f])=>{const el=$("#"+id);el.value=typeof g[f]=="string"?g[f]:"";el.disabled=ro;el.addEventListener("input",()=>{g[f]=el.value;save();if(f!="t")$(".brand b").textContent=g.n||"Adventurer"})});
+ if(!st.gen||typeof st.gen!="object")st.gen={};
+ if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")genView()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
+ const k=PTY.k;
+ window.CC.mount(app,st.gen,{ro:PTY.ro,save:()=>{if(PTY.k!==k)return;save();$(".brand b").textContent=st.gen.n||"Adventurer";$(".brand small").textContent=st.gen.c||"Party member"}});
 }
 async function partyBoot(){
  renderParty();
