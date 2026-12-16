@@ -2094,7 +2094,7 @@ function openPick(k){
  $("#pkT").textContent=n;
  $("#pkB").innerHTML=(cur?`<div class="lab">Wearing</div>${itemCard(cur,k)}<button class="btn wide" data-un="1">Take off</button>`:"")
   +(fits.length?`<div class="lab">From your pack</div>${fits.map(x=>`<button class="pi pii" data-put="${x.id}"><span class="ei">${iic(x,slotIc(x.slot))}</span><span><b>${esc(x.name)}</b><small>${esc(x.note||"")}</small></span></button>`).join("")}`:"")
-  +`<div class="lab">Find one in the books</div><input id="apS" data-slot="${k}" type="search" placeholder="Search, e.g. ${k=="main"?"longsword":k=="body"?"chain mail":k=="neck"?"amulet":"name"}" autocomplete="off" aria-label="Search the Player's Handbook"><div id="apR" class="phres">${phbRows("",k)}</div>`;
+  +(fits.length?"":`<p class="colh pkno">Nothing in your pack fits here yet. Find or buy it first: tap <b>+ Add to pack</b> below, then come back to wear it.</p>`);
  try{$("#pick").showModal()}catch(e){}
 }
 
