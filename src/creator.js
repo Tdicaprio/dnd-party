@@ -6,7 +6,7 @@ if(X.races&&!D.races.aasimar)for(const[k,r]of Object.entries(X.races)){const tr=
 const AB=["STR","DEX","CON","INT","WIS","CHA"];
 const ABN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence",WIS:"Wisdom",CHA:"Charisma"};
 const ABX={STR:"Hit hard, lift, climb",DEX:"Dodge, aim, sneak",CON:"Hit points, stay standing",INT:"Know things, wizard magic",WIS:"Notice things, cleric and druid magic",CHA:"Talk, bard/sorcerer/warlock/paladin magic"};
-const PRIME={barbarian:["STR","CON","DEX"],bard:["CHA","DEX","CON"],cleric:["WIS","CON","STR"],druid:["WIS","CON","DEX"],fighter:["STR","CON","DEX"],monk:["DEX","WIS","CON"],paladin:["STR","CHA","CON"],ranger:["DEX","WIS","CON"],rogue:["DEX","CON","WIS"],sorcerer:["CHA","CON","DEX"],warlock:["CHA","CON","DEX"],wizard:["INT","CON","DEX"]};
+const PRIME={artificer:["INT","CON","DEX"],barbarian:["STR","CON","DEX"],bard:["CHA","DEX","CON"],cleric:["WIS","CON","STR"],druid:["WIS","CON","DEX"],fighter:["STR","CON","DEX"],monk:["DEX","WIS","CON"],paladin:["STR","CHA","CON"],ranger:["DEX","WIS","CON"],rogue:["DEX","CON","WIS"],sorcerer:["CHA","CON","DEX"],warlock:["CHA","CON","DEX"],wizard:["INT","CON","DEX"]};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mod=v=>Math.floor((v-10)/2),sg=n=>(n>=0?"+":"")+n,pb=L=>2+Math.floor((L-1)/4);
 const SP={};for(const s of D.spells)SP[s.i]=s;
@@ -24,15 +24,17 @@ function sclsFor(c){const o=[];for(const k in D.subclasses)if(D.subclasses[k].c=
 const needSub=b=>b.cls&&b.level>=X.subLevel[b.cls];
 
 // ---------- rules maths ----------
-function racial(b){const r=D.races[b.race],s=subOf(b.sub),o={};if(!r)return o;
- const add=(k,v)=>o[k]=(o[k]||0)+v;
- if(!(s&&s.replace))for(const k in r.ab)add(k,r.ab[k]);if(s)for(const k in s.ab)add(k,s.ab[k]);
- for(const k of b.abo||[])add(k,1);return o}
+function raceBonuses(b){const r=D.races[b.race],s=subOf(b.sub),o=[];if(!r)return o;
+ if(!(s&&s.replace))for(const k in r.ab)o.push([k,r.ab[k]]);if(s)for(const k in s.ab)o.push([k,s.ab[k]]);return o}
+function racial(b){const r=D.races[b.race],o={};if(!r)return o;
+ const add=(k,v)=>o[k]=(o[k]||0)+v;const co=b.co&&Array.isArray(b.coa)?b.coa:null;
+ raceBonuses(b).forEach(([k,v],i)=>add(co&&v>0&&co[i]?co[i]:k,v));
+ const ar=aboRule(b);for(const k of b.abo||[])add(k,(ar&&ar.v)||1);return o}
 function aboRule(b){const s=subOf(b.sub);return (s&&s.abo)||(D.races[b.race]||{}).abo||null}
 function asiCount(b){return lvl(b).asi||0}
 function asiBonus(b){const o={};(b.asi||[]).slice(0,asiCount(b)).forEach(a=>{if(!a)return;if(a.t=="asi")for(const k of a.a||[])o[k]=(o[k]||0)+(a.a.length==1?2:1);if(a.t=="feat"&&a.fa)o[a.fa]=(o[a.fa]||0)+1});
  if(b.vf&&b.vf.fa&&isVariant(b))o[b.vf.fa]=(o[b.vf.fa]||0)+1;return o}
-const isVariant=b=>b.sub=="variant-human";
+const isVariant=b=>b.sub=="variant-human"||b.race=="custom-lineage";
 const raceSkc=b=>(subOf(b.sub)||{}).skc||(D.races[b.race]||{}).skc||X.raceSkillChoice[b.race]||(isVariant(b)?{n:1}:null);
 const raceSk=b=>[...(X.raceSkills[b.race]||[]),...((D.races[b.race]||{}).sk||[]),...((subOf(b.sub)||{}).sk||[])];
 function scores(b){const r=racial(b),a=asiBonus(b),o={};for(const k of AB)o[k]=Math.min(20,(b.base&&b.base[k]||8)+(r[k]||0)+(a[k]||0));return o}
@@ -42,10 +44,12 @@ function fixedSkills(b){const s=new Set();raceSk(b).forEach(x=>s.add(x));(b.rsk|
 function allSkills(b){const s=fixedSkills(b);(b.csk||[]).forEach(x=>s.add(x));featList(b).forEach(f=>(f.sk||[]).forEach(x=>s.add(x)));return s}
 function feats(b){const c=cls(b);if(!c)return[];const L=b.level,out=c.f.filter(f=>f.lv<=L).map(f=>({...f,src:c.n}));
  const sc=D.subclasses[b.scl];if(sc&&needSub(b))sc.f.filter(f=>f.lv<=L).forEach(f=>out.push({...f,src:sc.n}));
+ const xs=X.subclasses[b.scl];if(xs&&xs.fx&&needSub(b))xs.fx.filter(f=>f[0]<=L).forEach(([lv,n,x],j)=>out.push({n,lv,x,i:"x-"+b.scl+"-"+j,src:xs.n}));
+ if(X.opt&&X.opt[b.cls])X.opt[b.cls].filter(f=>f[0]<=L).forEach(([lv,n,x],j)=>out.push({n,lv,x,i:"opt-"+b.cls+"-"+j,src:"Optional (Tasha's)"}));
  return out}
 function choiceFeats(b){return feats(b).filter(f=>f.ch&&f.ch.k!="exp")}
 function expFeats(b){return feats(b).filter(f=>f.ch&&f.ch.k=="exp")}
-function choiceN(b,f){if(f.ch.k=="inv")return (lvl(b).cs||{}).invocations_known||0;return f.ch.n||1}
+function choiceN(b,f){if(f.ch.k=="inv")return (lvl(b).cs||{}).invocations_known||0;if(f.ch.k=="inf")return (lvl(b).cs||{}).infusions_known||0;return f.ch.n||1}
 function expertise(b){const s=new Set();expFeats(b).forEach(f=>((b.ch||{})[f.i]||[]).forEach(x=>s.add(x)));return s}
 function casting(b){const c=cls(b);if(!c)return null;const L=b.level,sc=lvl(b).sc,xs=X.subclasses[b.scl];
  const pick=t=>{let v=0;for(const k in t)if(+k<=L)v=t[k];return v};
@@ -55,12 +59,12 @@ function casting(b){const c=cls(b);if(!c)return null;const L=b.level,sc=lvl(b).s
  const max=slots.length;if(!max&&!sc.cantrips_known)return null;
  const S=scores(b),m=mod(S[c.spa]),p=X.prepared[b.cls];
  const o={ab:c.spa,list:b.cls,cantrips:sc.cantrips_known||0,slots,max,pact:b.cls=="warlock"};
- if(p=="full")o.prep=Math.max(1,m+L);else if(p=="half")o.prep=Math.max(1,m+Math.floor(L/2));else if(p=="book"){o.book=6+2*(L-1);o.prep=Math.max(1,m+L)}else o.known=sc.spells_known||0;
+ if(p=="full")o.prep=Math.max(1,m+L);else if(p=="half")o.prep=Math.max(1,m+Math.floor(L/2));else if(p=="halfup")o.prep=Math.max(1,m+Math.ceil(L/2));else if(p=="book"){o.book=6+2*(L-1);o.prep=Math.max(1,m+L)}else o.known=sc.spells_known||0;
  if(b.cls=="bard"){o.any=(L>=10?2:0)+(L>=14?2:0)+(L>=18?2:0);if(b.scl=="lore"&&L>=6)o.extraAny=2}
  return o}
 function alwaysSpells(b){const out=[];if(!needSub(b)||b.cls=="warlock")return out;const s=D.subclasses[b.scl];
  if(s&&b.scl!="land")s.sp.filter(x=>x.lv<=b.level).forEach(x=>SP[x.i]&&out.push(SP[x.i].n));
- const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>out.push(x[1],x[2]));return out}
+ const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>out.push(...x.slice(1)));return out}
 function expanded(b){if(b.cls!="warlock"||!needSub(b))return[];const s=D.subclasses[b.scl],o=[];if(s)s.sp.filter(x=>x.lv<=b.level).forEach(x=>o.push(x.i));
  const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>[x[1],x[2]].forEach(n=>{const z=SPN[n.toLowerCase()];if(z)o.push(z.i)}));return o}
 function racialSpells(b){const o=[];const s=subOf(b.sub),r=D.races[b.race]||{};if(s&&s.rsp)s.rsp.forEach(i=>SP[i]&&o.push(SP[i].n));
@@ -107,12 +111,15 @@ const skn=k=>D.skills[k]?D.skills[k][0]:k;
 const R={};
 R.name=b=>`${H("Character name","What does everyone call you?")}<input class="cc-i" data-in="name" maxlength="40" value="${esc(b.name||"")}" placeholder="e.g. Lyra Swiftwind" autocomplete="off">
  ${H("Level","Everyone in this campaign starts at level 10.")}<div class="cc-row">${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(n=>chip(b.level==n,`data-set="level" data-v="${n}" data-num="1"`,n)).join("")}</div>`;
-R.race=b=>{const rc=([k,r])=>card(b.race==k,`data-set="race" data-v="${k}" data-reset="sub,abo,rsk,anc,vf,hec"`,r.n,[Object.entries(r.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+(r.abo?`, +1 to ${r.abo.n} more`:""),`${r.sp} ft`].filter(Boolean).join(" · ")),ents=Object.entries(D.races);
+R.race=b=>{const rc=([k,r])=>card(b.race==k,`data-set="race" data-v="${k}" data-reset="sub,abo,rsk,anc,vf,hec,co,coa"`,r.n,[Object.entries(r.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+(r.abo?`, +1 to ${r.abo.n} more`:""),`${r.sp} ft`].filter(Boolean).join(" · ")),ents=Object.entries(D.races);
  let h=H("Player's Handbook")+`<div class="cc-g">${ents.filter(([k])=>PHBR.has(k)).map(rc).join("")}</div>`+H("From other books","Volo's, Mordenkainen's, Elemental Evil, Eberron, Theros and more.")+`<div class="cc-g">${ents.filter(([k])=>!PHBR.has(k)).map(rc).join("")}</div>`;
  const r=D.races[b.race];if(!r)return h;
  h+=`<div class="cc-tr">${r.tr.map(t=>D.traits[t]?`<p><b>${esc(D.traits[t].n)}.</b> ${esc(D.traits[t].x)}</p>`:"").join("")}</div>`;
- const subs=subsFor(b.race);if(subs.length)h+=H("Subrace")+`<div class="cc-g">${subs.map(k=>{const s=subOf(k);return card(b.sub==k,`data-set="sub" data-v="${k}" data-reset="abo,vf,hec,rsk"`,s.n,(Object.entries(s.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+" ").trim()+(s.x?" · "+s.x:""))}).join("")}</div>`;
- const ar=aboRule(b);if(ar)h+=H(`Pick ${ar.n} abilities to get +1`)+`<div class="cc-row">${ar.of.map(a=>chip((b.abo||[]).includes(a),`data-tog="abo" data-v="${a}" data-max="${ar.n}"`,a)).join("")}</div>`;
+ const subs=subsFor(b.race);if(subs.length)h+=H("Subrace")+`<div class="cc-g">${subs.map(k=>{const s=subOf(k);return card(b.sub==k,`data-set="sub" data-v="${k}" data-reset="abo,vf,hec,rsk,coa"`,s.n,(Object.entries(s.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+" ").trim()+(s.x?" · "+s.x:""))}).join("")}</div>`;
+ const rb=raceBonuses(b).filter(x=>x[1]>0);
+ if(rb.length&&b.race!="custom-lineage"){h+=H("Customise your origin","Optional rule from Tasha's: move your race's ability bonuses to any abilities, each to a different one.")+`<div class="cc-row">${chip(!b.co,`data-set="co" data-v="" data-reset="coa"`,"Standard bonuses")}${chip(!!b.co,`data-set="co" data-v="1"`,"Move my bonuses")}</div>`;
+  if(b.co){const co=b.coa||[];h+=`<div class="cc-ab">${raceBonuses(b).map(([k,v],i)=>v>0?`<div class="cc-abr"><div><b>+${v}</b><small>normally ${ABN[k]}</small></div>${sel(`data-sel="coa.${i}"`,AB.map(a=>[a,ABN[a]]),co[i]||k,"")}<div></div></div>`:"").join("")}</div>`}}
+ const ar=aboRule(b);if(ar)h+=H(`Pick ${ar.n} abilities to get +${ar.v||1}`)+`<div class="cc-row">${ar.of.map(a=>chip((b.abo||[]).includes(a),`data-tog="abo" data-v="${a}" data-max="${ar.n}"`,a)).join("")}</div>`;
  const rs=raceSkc(b);if(rs)h+=H(`Pick ${rs.n} skill${rs.n>1?"s":""}`)+`<div class="cc-row">${SKL.filter(s=>!rs.of||rs.of.includes(s)).filter(s=>!raceSk(b).includes(s)).map(s=>chip((b.rsk||[]).includes(s),`data-tog="rsk" data-v="${s}" data-max="${rs.n}"`,skn(s))).join("")}</div>`;
  if(b.race=="dragonborn")h+=H("Dragon ancestor","Sets your breath weapon and what damage you resist.")+`<div class="cc-g">${X.dragon.map(([k,n,dt,sh])=>card(b.anc==k,`data-set="anc" data-v="${k}"`,n+" dragon",dt+" · "+sh)).join("")}</div>`;
  if(isVariant(b))h+=H("Your level 1 feat")+featPicker(b,"vf");
@@ -120,7 +127,7 @@ R.race=b=>{const rc=([k,r])=>card(b.race==k,`data-set="race" data-v="${k}" data-
 R.class=b=>{let h=`<div class="cc-g">${Object.entries(D.classes).map(([k,c])=>card(b.cls==k,`data-set="cls" data-v="${k}" data-reset="scl,csk,ch,spl,can,bk,any,eq,eqc,asi"`,c.n,`d${c.hd} hit die · ${PRIME[k][0]}${c.spa?" · casts spells":""}`)).join("")}</div>`;
  const c=cls(b);if(!c)return h;
  h+=`<div class="cc-tr">${feats(b).filter(f=>f.src==c.n).map(f=>`<p><b>${esc(f.n)}</b> <i>(level ${f.lv})</i>. ${esc(f.x)}</p>`).join("")}</div>`;
- if(needSub(b))h+=H(`Pick your ${({barbarian:"Primal Path",bard:"Bard College",cleric:"Divine Domain",druid:"Druid Circle",fighter:"Martial Archetype",monk:"Monastic Tradition",paladin:"Sacred Oath",ranger:"Ranger Archetype",rogue:"Roguish Archetype",sorcerer:"Sorcerous Origin",warlock:"Otherworldly Patron",wizard:"Arcane Tradition"})[b.cls]}`)+`<div class="cc-g">${sclsFor(b.cls).map(k=>{const s=sclOf(k);return card(b.scl==k,`data-set="scl" data-v="${k}" data-reset="ch"`,s.n,s.x)}).join("")}</div>`;
+ if(needSub(b))h+=H(`Pick your ${({artificer:"Artificer Specialist",barbarian:"Primal Path",bard:"Bard College",cleric:"Divine Domain",druid:"Druid Circle",fighter:"Martial Archetype",monk:"Monastic Tradition",paladin:"Sacred Oath",ranger:"Ranger Archetype",rogue:"Roguish Archetype",sorcerer:"Sorcerous Origin",warlock:"Otherworldly Patron",wizard:"Arcane Tradition"})[b.cls]}`)+`<div class="cc-g">${sclsFor(b.cls).map(k=>{const s=sclOf(k);return card(b.scl==k,`data-set="scl" data-v="${k}" data-reset="ch"`,s.n,s.x)}).join("")}</div>`;
  return h};
 R.bg=b=>{let h=`<p class="cc-p">Your life before adventuring. Each gives two skills.</p><div class="cc-g">${X.backgrounds.map(([k,n,sk,f])=>card(b.bg==k,`data-set="bg" data-v="${k}" data-reset="bgr"`,n,sk.map(skn).join(", ")+" · "+f)).join("")}</div>`;
  const g=BG[b.bg];if(!g)return h;const fixed=new Set([...raceSk(b),...(b.rsk||[])]);
@@ -206,7 +213,7 @@ R.choices=b=>{let h="";const have=allSkills(b);
  for(const f of expFeats(b)){const cur=(b.ch||{})[f.i]||[],other=new Set(expFeats(b).filter(x=>x.i!=f.i).flatMap(x=>(b.ch||{})[x.i]||[]));
   h+=`<div class="cc-box">${H(`${f.n} (level ${f.lv})`,"Double your proficiency bonus for these. Pick "+f.ch.n+".")}<div class="cc-row">${f.ch.o.filter(o=>(have.has(o[0])||/thieves/.test(o[0]))&&!other.has(o[0])).map(o=>chip(cur.includes(o[0]),`data-tog="ch.${f.i}" data-v="${o[0]}" data-max="${f.ch.n}"`,o[1])).join("")}</div></div>`}
  for(const f of choiceFeats(b)){const n=choiceN(b,f),cur=(b.ch||{})[f.i]||[],pre=f.n.replace(/ \(.*\)$/,"");
-  h+=`<div class="cc-box">${H(`${f.n} (level ${f.lv})`,esc(f.x)+(n>1?` Pick ${n}.`:""))}<div class="cc-g">${f.ch.o.map(o=>card(cur.includes(o[0]),`data-tog="ch.${f.i}" data-v="${o[0]}" data-max="${n}"`,o[1].replace(new RegExp("^"+pre.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+": "),"").replace(/^[^:]+: /,""),o[2])).join("")}</div></div>`}
+  h+=`<div class="cc-box">${H(`${f.n} (level ${f.lv})`,esc(f.x)+(n>1?` Pick ${n}.`:""))}<div class="cc-g">${f.ch.o.filter(o=>!o[3]||o[3]<=b.level).map(o=>card(cur.includes(o[0]),`data-tog="ch.${f.i}" data-v="${o[0]}" data-max="${n}"`,o[1].replace(new RegExp("^"+pre.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+": "),"").replace(/^[^:]+: /,""),o[2])).join("")}</div></div>`}
  return h};
 function spellChips(b,path,pool,max,cur){return `<div class="cc-sp">${pool.map(s=>`<button type="button" class="cc-spi${cur.includes(s.i)?" on":""}" data-tog="${path}" data-v="${s.i}" data-max="${max}"><b>${esc(s.n)}</b><small>${s.l?ord(s.l)+" level":"Cantrip"} · ${esc(s.t)} · ${esc(s.r)}${s.c?" · concentration":""}</small><span>${esc(s.x)}</span></button>`).join("")}</div>`}
 R.spells=b=>{const k=casting(b);let h="";
@@ -237,7 +244,7 @@ R.gear=b=>{const c=cls(b);let h=`<p class="cc-p">Your starting kit. Armour sets 
  return h};
 R.review=b=>{const e=problems(b);return (e.length?`<div class="cc-warn"><b>Still to do:</b><ul>${e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:`<p class="cc-p">All set. Tap <b>Finish</b> to save your character.</p>`)+sheetHTML(b,{},true)};
 
-function problems(b){const e=[];if(!b.name)e.push("Give your character a name");if(!b.race)e.push("Pick a race");if(b.race&&subsFor(b.race).length&&!b.sub)e.push("Pick a subrace");
+function problems(b){const e=[];if(!b.name)e.push("Give your character a name");if(!b.race)e.push("Pick a race");if(b.co){const ks=raceBonuses(b).map(([k,v],i)=>v>0?((b.coa||[])[i]||k):null).filter(Boolean);if(new Set(ks).size<ks.length)e.push("Put each moved race bonus on a different ability")}if(b.race&&subsFor(b.race).length&&!b.sub)e.push("Pick a subrace");
  const ar=aboRule(b);if(ar&&(b.abo||[]).length<ar.n)e.push(`Pick ${ar.n} abilities for +1`);
  const rs=raceSkc(b);if(rs&&(b.rsk||[]).length<rs.n)e.push("Pick your race skills");
  if(b.race=="dragonborn"&&!b.anc)e.push("Pick a dragon ancestor");if(isVariant(b)&&!(b.vf&&b.vf.f))e.push("Pick your Variant Human feat");
@@ -331,7 +338,7 @@ function mount(app,gen,o){
   app.innerHTML=`<section class="cc"><div class="cc-nav">${vs.map((s,j)=>`<button type="button" class="${j==i?"on":j<i?"done":""}" data-go="${j}" aria-label="${esc(s.t)}"></button>`).join("")}</div><div class="cc-n">STEP ${i+1} OF ${vs.length}</div><h2 class="cc-t">${esc(st.t)}</h2>${R[st.id](b)}</section>`;
   const f=document.createElement("div");f.className="cc-foot";f.innerHTML=`<button type="button" class="btn" data-nav="-1"${i?"":" disabled"}>‹ Back</button>${i==vs.length-1?`<button type="button" class="btn pri" data-fin="1">Finish</button>`:`<button type="button" class="btn pri" data-nav="1">Next ›</button>`}`;document.body.appendChild(f);
   f.onclick=onClick}
- const setP=(path,v)=>{const ks=path.split(".");let t=b;for(let j=0;j<ks.length-1;j++){const k=ks[j],nk=ks[j+1];if(t[k]==null||typeof t[k]!="object")t[k]=/^\d+$/.test(nk)&&k=="asi"?[]:{};t=t[k]}t[ks[ks.length-1]]=v};
+ const setP=(path,v)=>{const ks=path.split(".");let t=b;for(let j=0;j<ks.length-1;j++){const k=ks[j],nk=ks[j+1];if(t[k]==null||typeof t[k]!="object")t[k]=/^\d+$/.test(nk)&&(k=="asi"||k=="coa")?[]:{};t=t[k]}t[ks[ks.length-1]]=v};
  const getP=path=>path.split(".").reduce((t,k)=>t==null?t:t[k],b);
  const delP=path=>{const ks=path.split(".");let t=b;for(let j=0;j<ks.length-1;j++){t=t[ks[j]];if(t==null)return}delete t[ks[ks.length-1]]};
  function onClick(e){const t=e.target.closest("button");if(!t||t.disabled)return;const d=t.dataset;

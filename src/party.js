@@ -29,7 +29,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjb" data-pact="pj"><span class="pji">📜</span><span class="pjl"><b>Party Scrapbook</b><small>Journal &amp; map</small></span><span class="pjgo">›</span></button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party scrapbook: journal and map"><span>📜</span><small>Journal</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -48,24 +48,30 @@ function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.fi
 function pPlate(){const mk=myK(),on=pState=="on";
  const pl=$("#pPlate");pl.textContent="";const k=pSel,c=pCh(k),o=pOf(k);
  const h=document.createElement("h2");h.textContent=pName(k);const p=document.createElement("p");pl.append(h,p);
- const acts=document.createElement("div");acts.className="pacts";const sec=document.createElement("div");sec.className="psec";acts.appendChild(sec);pl.appendChild(acts);
- const btn=(t,a,pri)=>{const x=document.createElement("button");x.className=pri?"dndb":"dndb2";x.textContent=t;x.dataset.pact=a;if(pri)acts.insertBefore(x,sec);else sec.appendChild(x)};
+ const acts=document.createElement("div");acts.className="pacts";pl.appendChild(acts);pCfgL=[];
+ const btn=(t,a,pri)=>{if(!pri){pCfgL.push([t,a]);return}const x=document.createElement("button");x.className="dndb";x.textContent=t;x.dataset.pact=a;acts.appendChild(x)};
+ const ico=L=>{const r=document.createElement("div");r.className="picos";for(const [i,t,a] of L){const x=document.createElement("button");x.className="pico";x.dataset.pact=a;x.setAttribute("aria-label",t);x.innerHTML=`<span>${i}</span><small>${t}</small>`;r.appendChild(x)}acts.appendChild(r)};
  if(!on){
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
  }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Select","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
- else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";btn("Review as DM","review",1);btn("Whisper","wh");btn("Free it","free")}else p.textContent="Another player's character. Only they and the DM can open it."}
+ else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],["🤫","Whisper","wh"],["🗑","Free","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to free you if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
+ if(document.querySelector(".pxb.r"))pCfgL.push(["Manage players & DMs","pxb-r"]);if(document.querySelector(".pxb.l"))pCfgL.push(["Sign out","pxb-l"]);
+ const g=$("#pcfg");if(g)g.hidden=!pCfgL.length;
  $("#pNote").textContent=on?(pDM?"DM: you can open every character. Players only ever see their own.":"Your character is locked to your account. Nobody else can open it except the DM."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(pmMove&&e.target.closest("#pmi"))pmClick(e);return}
  if(b.dataset.pjback){pmMove=false;renderParty();return}
  if(b.closest("#pmw")||b.dataset.pm){pmClick(e);return}
  if(b.dataset.pk){if(pSwiped)return;pSel=b.dataset.pk;pPose(0);pPlate();return}
- const a=b.dataset.pact,k=pSel,o=pOf(k);
+ if(b.dataset.pact)pAct(b.dataset.pact)});
+function pAct(a){const k=pSel,o=pOf(k);
+ if(a=="cfg"){pCfg();return}
+ if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
  if(a=="wh"&&o){whCompose(o[0],pName(k));return}
@@ -76,7 +82,10 @@ $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!
  if(a=="claim")ask(`Play as ${pName(k)}?`,"This character gets locked to your account. Other players won't be able to open it.",async()=>{
   try{await pdb.doc("party/"+puid).set({k,t:Date.now(),look:k=="dimtor"?pLookNow():null,n:"",c:""})}catch(e){toast("Couldn't pick it. Try again");return}
   setTimeout(()=>{const w=pOf(k);if(w&&w[0]==puid)pEnter(k,puid,false);else toast("Someone else just picked that one")},400)});
-});
+}
+let pCfgL=[];
+function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div><div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
+ d.onclick=e=>{const b=e.target.closest("[data-pa]");if(!b)return;d.close();if(b.dataset.pa!="x")pAct(b.dataset.pa)}}
 async function pEnter(k,owner,ro){
  let data=null;
  try{const s=await pTO(pdb.doc("chars/"+owner).get(),10000);
@@ -186,7 +195,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/creator.js?v=4")).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=5")).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
