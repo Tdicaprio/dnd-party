@@ -1037,8 +1037,8 @@ body.inparty .fan{margin-top:4px}
 .dmhd small{font:800 8.5px var(--title);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 .prfh{flex:none;width:38px;min-width:38px;height:38px;padding:0;border-radius:50%;font-size:19px;line-height:1;margin-left:auto;margin-right:6px}
 .dmhd~.prfh,body.dmro .prfh{display:none}
-.prf{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:31;width:40px;height:40px;border-radius:50%;border:1.5px solid #e8c66a;background:#272340dd;color:#ffe9b0;font-size:20px;display:none;box-shadow:0 3px 10px #000a}
-body.inparty .prf{display:block}
+.prfb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:31;width:40px;height:40px;border-radius:50%;border:1.5px solid #e8c66a;background:#272340dd;color:#ffe9b0;font-size:20px;display:none;box-shadow:0 3px 10px #000a}
+body.inparty .prfb{display:block}
 .jmeds{display:flex;justify-content:center;gap:34px;margin:12px 0 18px}
 .jmeds .jmed .pjr{width:66px;height:66px}.jmeds .jmed small{font-size:10px}
 .jtop{margin-top:10px!important}
@@ -1288,7 +1288,7 @@ function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hi
  h.innerHTML=`<button class="pico" data-dmh="wh" aria-label="Whisper to this player"><span class="pir">${LETTER}</span><small>Whisper</small></button><button class="pico" data-dmh="back" aria-label="Back to the party"><span class="pir">↩</span><small>Back</small></button>`;
  h.onclick=e=>{const b=e.target.closest("[data-dmh]");if(!b)return;if(b.dataset.dmh=="back")pBack();else{const o=pOf(PTY.k);if(o)whCompose(o[0],pName(PTY.k))}}}
 function pRefresh(){toast("Refreshing…");try{if(pT){clearTimeout(pT);pT=null;pSaveNow()}}catch(e){}setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString())},500)}
-function pRfBtn(){if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prf";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
+function pRfBtn(){if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prfb";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
 function pBack(){
  {const f=document.querySelector(".cc-foot");if(f)f.remove()}
  if(pT){clearTimeout(pT);pT=null;pSaveNow()}
