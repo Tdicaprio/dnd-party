@@ -974,6 +974,15 @@ body.inparty button.pxb{display:none!important}
 #tabs a[data-v="dm"]{color:#e8c66a}
 nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .dosh .port{grid-area:auto;order:-1}
+.gspc{background:#0d0b19aa;border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:0 12px}.gspc>summary{list-style:none;cursor:pointer;padding:10px 0}.gspc>summary b{display:block;color:#fff;font:800 15.5px var(--title)}.gspc>summary small{color:var(--bolt);font-size:12px;font-weight:700}.gspc>p{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.gspc[open]{border-color:var(--rim2)}.gspc .gatk{margin:6px 0}
+.gbg{margin:6px 0}.gbg>summary{list-style:none;cursor:pointer;padding:8px 10px;border-radius:10px;background:#ffffff0d;font:800 14px var(--title);color:#fff}.gbg>summary small{color:var(--mute);font:700 12px var(--body);margin-left:6px}
+.gbst{background:#141126;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:6px 0}.gbst b{color:#fff;display:block}.gbst small{color:var(--bolt);font-size:12px;font-weight:700}.gbst p{color:var(--mute);font-size:13.5px;margin:5px 0 8px}.gbst .btn{min-height:40px}
+.gsph{display:grid;grid-template-columns:minmax(0,1fr) 62px auto auto;gap:6px;align-items:center;margin:6px 0}.gsph small{color:var(--mute);font-size:11px;display:block}.gsph b{font:800 22px var(--title);color:#fff}.gsph span{color:var(--mute)}.gsph input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:#0d0b19;color:var(--ink);font-size:17px;padding:0 6px;width:100%}.gsph .btn{min-height:42px;padding:0 10px;font-size:13px}
+.gtog.on{background:linear-gradient(135deg,#5e1414,#2a0f16);border:1px solid #ff8a8a;border-radius:12px;padding:8px 12px;margin-bottom:8px}.gtog.on b{color:#ffd0d0;font:800 18px var(--title);letter-spacing:.1em}.gtog.on p{color:#ffd0d0;font-size:13px}
+.gdie.wide{width:100%;margin-bottom:10px}.gsurge{color:#d7b8ff}
+.perk li .btn{margin-top:4px;min-height:36px;padding:0 12px}
+.gsph{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}.gsph>div{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1335,7 +1344,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=7")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=2")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=3")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";

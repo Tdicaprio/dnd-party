@@ -399,6 +399,11 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(b.cls=="sorcerer"&&L>=2)R("sp","Sorcery points",cs.sorcery_points||L,"L","Fuel Metamagic or turn into spell slots.");
  if(b.cls=="wizard")R("ar","Arcane Recovery",1,"L","Once a day after a short rest, get back slots adding up to "+Math.ceil(L/2)+" levels.");
  if(b.cls=="artificer"&&L>=7)R("fg","Flash of Genius",Math.max(1,M("INT")),"L","Reaction: add +"+M("INT")+" to a check or save you or a friend makes.");
+ if((b.scl=="soulknife"||b.scl=="psi-warrior")&&L>=3)R("psi","Psionic Energy dice",2*pb(L),"L","Each die is a d"+(L>=17?12:L>=11?10:L>=5?8:6)+". One comes back on a short rest (bonus action, once per short rest).");
+ if(b.scl=="battle-smith"&&L>=3)R("rep","Defender: Repair",3,"L","Defender heals itself or an object 2d8 + "+pb(L)+".");
+ if(b.scl=="artillerist"&&L>=3)R("cnn","Free cannon",1,"L","Make an Eldritch Cannon without a slot.");
+ if(b.scl=="wild-magic")R("toc","Tides of Chaos",1,"L","Advantage on one attack, check or save. Also comes back if the DM makes you surge.");
+ if(b.scl=="divination"&&L>=2)R("pt","Portent",L>=14?3:2,"L","Swap a foretold d20 into a roll.");
  if(b.race=="dragonborn")R("br","Breath weapon",1,"S","Action: "+(L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6")+", DC "+(8+M("CON")+pb(L))+".");
  if(b.cls=="warlock"&&L>=11)R("ma","Mystic Arcanum",L>=17?4:L>=15?3:L>=13?2:1,"L","Cast your 6th+ level arcanum spell once each, no slot needed.");
  return o}
