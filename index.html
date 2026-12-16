@@ -983,7 +983,6 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .gdie.wide{width:100%;margin-bottom:10px}.gsurge{color:#d7b8ff}
 .perk li .btn{margin-top:4px;min-height:36px;padding:0 12px}
 .gsph{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}.gsph>div{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}
-.pgv{position:absolute;top:calc(104px + env(safe-area-inset-top));left:14px;z-index:30;width:66px;border:0;background:none;padding:0;font-size:26px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 6px #000a)}.pgv small{font:800 9.5px var(--title);letter-spacing:.1em;text-transform:uppercase;color:#cfc6b0;margin-top:-2px}
 .pgb{flex-wrap:wrap}.pgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:60vh;overflow:auto}
 .pgt{position:relative;background:linear-gradient(#5b5a63,#36353d);border-radius:46% 46% 10px 10px/30% 30% 10px 10px;padding:12px 10px 10px;text-align:center;border:2px solid #77767f;box-shadow:inset 0 2px 8px #0008}
 .pga{position:relative;width:70%;margin:0 auto 6px;aspect-ratio:2/3;border-radius:40% 40% 8px 8px/24% 24% 8px 8px;overflow:hidden;background:#1c1b22;filter:grayscale(1) brightness(.75) contrast(1.1)}.pga img{position:absolute;max-width:none}.pga svg{position:absolute;inset:8% 10% 0;width:80%;height:92%}
@@ -1007,6 +1006,20 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .npcic button{background:#241c12;border:2px solid transparent;border-radius:12px;padding:5px 2px;color:#f3e6c8;cursor:pointer}.npcic button.on{border-color:#e7b94a;background:#3a2b12}
 .npcic img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 2px}.npcic small{font-size:10px}
 .pjnpc{margin:0 0 14px}
+/*MEDS*/
+.pmeds{display:flex;justify-content:center;gap:22px;margin:18px auto 4px;flex-wrap:wrap}
+.pmeds .pjic,.pmeds .pjic.psbk{position:relative;top:auto;left:auto;right:auto;z-index:1}
+.pmeds .pjic small{white-space:nowrap}
+.pjic.pgv .pjr{animation:none;box-shadow:0 0 0 2px #2a1a06,0 0 16px #8fe07a66,0 6px 14px #000c}
+.pjic.psbk .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 18px #a46bff88,0 6px 14px #000c}
+.jmed{flex:none;position:relative;width:78px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.jmed .pjr{position:relative;display:block;width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 0 14px #4fc6ec77,0 5px 12px #000c}
+.jmed .pjr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06}
+.jmed .pjr:after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffff55,transparent 45%);pointer-events:none}
+.jmed small{margin-top:-8px;position:relative;z-index:1;padding:2px 7px 3px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 9px var(--title);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 3px 6px #000a;white-space:nowrap}
+.jmed:active .pjr{transform:scale(.94)}
+.jnh,.npch{align-items:center}
+.jnh .jmed,.npch .jmed{margin-top:24px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1149,7 +1162,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}${on&&(pDM||(pGrave&&pGrave.L&&pGrave.L.length))?'<button class="pgv" data-pact="grave" aria-label="The Graveyard">🪦<small>Graveyard</small></button>':""}${pDM&&on?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1464,10 +1477,10 @@ function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
 function npcCard(n,ro){return `<article class="npcc" data-npcv="${pEsc(n.id)}"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>${pEsc((NPCT[n.ic]||NPCT.mystery)[1])}</small><p>${pEsc(n.d||"")}</p></div>${ro?"":`<button class="npcx" data-npcdel="${pEsc(n.id)}" aria-label="Remove ${pEsc(n.n)}">✕</button>`}</article>`}
 function npcHTML(){const L=npcL(),ro=!!PTY.ro;
- return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2>${ro?"":`<button class="btn pri" data-npcadd="1">+ Add NPC</button>`}</div>
+ return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2>${ro?"":`<button class="jmed" data-npcadd="1" aria-label="Add an NPC"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>Add NPC</small></button>`}</div>
  <p class="sub">People you've met. Just a name, a reminder and a picture: no stats. The party sees these in the Scrapbook.</p>
- ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap + Add NPC when you meet someone worth remembering.</p>`}</section>`}
-let npcQ="",npcPick=null;
+ ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap Add NPC when you meet someone worth remembering.</p>`}</section>`}
+let npcQ="",npcPick=null;const NPCF=1+Math.floor(Math.random()*4);
 function npcAdd(){npcQ="";npcPick=null;npcDraw()}
 function npcDraw(){const q=npcQ.trim().toLowerCase(),have=new Set(npcL().map(n=>n.n));
  const L=NPCB.filter(b=>!have.has(b[0])&&(!q||(b[0]+" "+b[2]).toLowerCase().includes(q)));
@@ -2128,7 +2141,7 @@ function journal(){const J=jr();const all=[...PLACES.map(([id,n,x,y,d])=>({id,n,
   ${jnew?`<form class="pkf jpf" id="jpF"><input id="jpN" placeholder="Place name, e.g. Goblin cave" maxlength="40" required aria-label="Place name"><input id="jpD" placeholder="Note (optional), e.g. we found the map here" maxlength="120" aria-label="Note"><div class="rest"><button class="btn pri">Save pin</button><button class="btn" type="button" data-jcancel="1">Cancel</button></div></form>`:""}
   ${sel?`<div class="mcard"><b>${esc(sel.n)}</b>${J.here==sel.id?`<small class="herel">⚑ You are here</small>`:""}<p>${esc(sel.d||"")}</p><div class="rest"><button class="btn${J.here==sel.id?"":" pri"}" data-jhere="${sel.id}">${J.here==sel.id?"Clear “here”":"We are here"}</button>${sel.base?"":`<button class="btn" data-jrm="${sel.id}">Remove pin</button>`}</div></div>`:`<p class="colh">Tap a pin to see its name. Zoom in with + to show all names, then drag to look around.</p>`}
  </div></div></section>
- <section><div class="packh jnh"><h2 class="turnh">Session notebook</h2><button class="btn pri" data-jnote="new">+ New session</button></div>
+ <section><div class="packh jnh"><h2 class="turnh">Session notebook</h2><button class="jmed" data-jnote="new" aria-label="New session"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>New session</small></button></div>
  ${jedit=="new"?jform({date:today,title:"",text:""},J.notes.length+1):""}
  ${J.notes.length?`<div class="nbook">${J.notes.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.n-a.n).map(e=>jedit==e.id?jform(e,e.n):`<article class="npage"><div class="nhd"><span class="nno">Session ${e.n}</span><time>${new Date(e.date+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</time></div>${e.title?`<h3>${esc(e.title)}</h3>`:""}<p>${esc(e.text).replace(/\n/g,"<br>")}</p><div class="nact"><button class="btn" data-jnote="${e.id}">Edit</button><button class="btn" data-jdel="${e.id}">${jdel==e.id?"Tap again to delete":"Delete"}</button></div></article>`).join("")}</div>`:(jedit=="new"?"":`<p class="note">No sessions yet. After each game, tap <b>+ New session</b> and jot down what happened.</p>`)}
  </section>`}
