@@ -1057,7 +1057,7 @@ body.inparty .prfb{display:block}
 @keyframes whburn{0%{filter:none}40%{filter:sepia(1) brightness(.8) contrast(1.4);box-shadow:0 0 30px #ff7a1a}100%{opacity:0;transform:rotate(-6deg) scale(.7) translateY(-40px);filter:sepia(1) brightness(.2);box-shadow:0 0 60px #ff3d00}}
 .jnh+.sub{margin:2px 0 0}.npch+.sub{margin-top:2px}
 /*TAP*/
-.fc.mine .ptap{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:4;padding:3px 10px;border-radius:99px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 9px var(--title);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 8px #000a;animation:ptap 2.4s ease-in-out infinite}
+.fc.mine .ptap{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:4;padding:3px 10px;border-radius:99px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 9px var(--title);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 8px #000a;animation:ptap 2.4s ease-in-out infinite}
 @keyframes ptap{50%{box-shadow:0 0 14px #e8c66a99,0 3px 8px #000a}}
 .fc.mine.sel .fi2{box-shadow:0 0 0 2px #e8c66a,0 0 26px #e8c66a88}
 /*TURN*/
@@ -1253,7 +1253,7 @@ function renderParty(){
   {const o2=pOf(c.k),s3=o2&&pStOk(o2[1].s);if(s3){a.classList.add(...pStCls(s3));a.insertAdjacentHTML("beforeend",pStFX);const md=pStMood(s3);if(md){const t=document.createElement("span");t.className="pst";t.textContent=(s3.z?"💤 ":s3.h=="down"?"☠ ":"")+md;a.appendChild(t)}}}
   const nm=document.createElement("div");nm.className="nm";const nt=document.createElement("span");nt.className="nmt";nt.textContent=pName(c.k);nm.appendChild(nt);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
   if(c.dmo){const t=document.createElement("span");t.className="dmtag";t.textContent="DM";a.appendChild(t)}
-  const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}if(on&&o&&o[0]==puid){b.classList.add("mine");const t=document.createElement("span");t.className="ptap";t.textContent="Tap to open";a.appendChild(t)}
+  const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}if(on&&o&&o[0]==puid){b.classList.add("mine");const t=document.createElement("span");t.className="ptap";t.textContent="Tap to open";b.appendChild(t)}
   fan.appendChild(b)});
  pPose(0);pPlate();pCardFit();pRfBtn()}
 function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
