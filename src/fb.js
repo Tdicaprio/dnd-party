@@ -1,11 +1,11 @@
 // Website login layer: stands in for Claude's db + user so the party app runs on its own site.
 import {initializeApp} from "firebase/app";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,setPersistence,browserLocalPersistence} from "firebase/auth";
-import {initializeFirestore,persistentLocalCache,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,updateDoc} from "firebase/firestore";
+import {initializeFirestore,memoryLocalCache,doc,getDoc,getDocFromServer,setDoc,deleteDoc,collection,onSnapshot,updateDoc} from "firebase/firestore";
 
 const app=initializeApp(window.FBCONF);
 const auth=getAuth(app);
-const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
+const fs=initializeFirestore(app,{localCache:memoryLocalCache()});
 setPersistence(auth,browserLocalPersistence).catch(()=>{});
 
 let me=null,roles=null,readyRes;const ready=new Promise(r=>readyRes=r);
@@ -68,14 +68,15 @@ function verifyView(){
 }
 function waitView(){
  show(`<p>You're signed in as <b id="vE"></b>, but this email isn't on the party list yet. Ask the person who runs the party app to add it, then tap the button.</p><form><div class="fbi"><div class="fbe"></div>
- <button class="pri" type="button" data-w="check">Check again</button>${roles?"":`<button type="button" data-w="own">Set me up as the app owner</button>`}<button class="fbk" type="button" data-w="out">Sign out</button></div></form>`);
- L.querySelector("#vE").textContent=me.email;
+ <button class="pri" type="button" data-w="check">Check again</button>${roles||rolesErr?"":`<button type="button" data-w="own">Set me up as the app owner</button>`}<button class="fbk" type="button" data-w="out">Sign out</button></div></form>`);
+ L.querySelector("#vE").textContent=me.email;if(rolesErr)err("Couldn't reach the party list ("+(rolesErr.code||"error")+"). Tap Check again.");
  L.onclick=async e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;
   if(w=="check"){await loadRoles();gate()}
   if(w=="out")signOut(auth);
-  if(w=="own"){try{await setDoc(doc(fs,"config/roles"),{owners:[me.uid],dms:[],invites:[]});await loadRoles();gate()}catch(x){err("Couldn't set that up. The app may already have an owner.")}}};
+  if(w=="own"){try{await setDoc(doc(fs,"config/roles"),{owners:[me.uid],dms:[],invites:[]});location.reload()}catch(x){await loadRoles();if(isOwner())location.reload();else err("Couldn't set that up ("+(x.code||"error")+"). The app may already have an owner.")}}};
 }
-async function loadRoles(){try{const s=await getDoc(doc(fs,"config/roles"));roles=s.exists()?s.data():null}catch(e){roles=null}}
+let rolesErr=null;
+async function loadRoles(){rolesErr=null;const r=doc(fs,"config/roles");try{const s=await getDocFromServer(r);roles=s.exists()?s.data():null}catch(e){try{const s=await getDoc(r);roles=s.exists()?s.data():null}catch(e2){roles=null;rolesErr=e2}}}
 let started=false;
 function gate(){
  if(!me){loginView("in");return}
