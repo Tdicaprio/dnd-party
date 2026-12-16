@@ -955,6 +955,11 @@ body.inparty button.pxb{display:none!important}
 @media(max-width:420px){.gsv{grid-template-columns:repeat(3,minmax(0,1fr))}.gatk{grid-template-columns:minmax(0,1fr) 64px 84px}}
 .gcan a,a.btn.wide{text-decoration:none}.gcan a.chip2{color:var(--ink)}a.btn.wide{display:flex;align-items:center;justify-content:center;margin-top:10px}
 .gacb span{display:block}
+.pjic.psbk{left:auto;right:10px}
+.sbs{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0d0b19;color:var(--ink);padding:10px 12px;font-size:16px}
+.sbw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sbc{border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:6px 12px;font-weight:700;font-size:13px;min-height:36px}.sbc.on{background:var(--bolt);color:#151226;border-color:var(--bolt)}
+.sbl{max-height:55vh;overflow:auto;margin:4px -4px 0;padding:0 4px}.sbh{font:800 14px var(--title);color:var(--bolt);margin:12px 0 4px}
+.sbe{background:#0d0b19cc;border:1px solid var(--line);border-radius:10px;margin:5px 0;padding:0 12px}.sbe summary{list-style:none;cursor:pointer;padding:9px 0}.sbe summary b{display:block;color:#fff}.sbe summary small{color:var(--bolt);font-size:12px;font-weight:700}.sbe p{color:var(--mute);font-size:13.5px;margin:0 0 10px}.sbe .sbm{color:#fff;font-weight:700;font-size:12.5px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1097,7 +1102,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}${pDM&&on?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1146,6 +1151,7 @@ function pAct(a){const k=pSel,o=pOf(k);
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
+ if(a=="sb"&&pDM){sbOpen();return}
  if(a=="wh"&&o){whCompose(o[0],pName(k));return}
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
  if(a=="play"&&o)pEnter(k,o[0],false);
@@ -1199,7 +1205,7 @@ let pSwiped=false,pX=null,pY=null,pDrag=false;
  P.addEventListener("pointerup",end);P.addEventListener("pointercancel",e=>{pX=null;pDrag=false;const f=$("#fan");if(f)f.classList.remove("drag");pPose(0)});
  addEventListener("keydown",e=>{if(!document.body.classList.contains("inparty")||!/^Arrow(Left|Right)$/.test(e.key))return;const si=PCH.findIndex(c=>c.k==pSel),n=Math.max(0,Math.min(PCH.length-1,si+(e.key=="ArrowRight"?1:-1)));pSel=PCH[n].k;pPose(0);pPlate()});}
 // DM view is look-only: block edits inside the app
-{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#tabs,#toParty,#party,summary"))return;
+{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#tabs,#toParty,#party,summary,[data-open],[data-gab],[data-acinfo],[data-ab]"))return;
   if(t.closest("#app button,#app input,#app select,#app textarea,#app label,#app [contenteditable]")){e.preventDefault();e.stopPropagation();if(e.type=="click")toast("DM view: look only, no changes")}};
  for(const ev of["click","beforeinput","change","keydown"])document.addEventListener(ev,e=>{if(ev=="keydown"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||""))return;blk(e)},true);
  const sync=()=>document.body.classList.toggle("dmro",!!PTY.ro);setInterval(sync,500);}
@@ -1219,8 +1225,25 @@ async function pSaveNow(){
  pBusy=false;if(pAgain){pAgain=false;pSaveNow()}
 }
 let pJS="",pJ={},whMsgs=[];
-function pjEntries(){const L=PTY.k=="dimtor"?((st.jr||{}).notes||[]):((st.gen||{}).jn||[]);
+function pjEntries(){const L=PTY.k=="dimtor"||(st.jr&&Array.isArray(st.jr.notes))?((st.jr||{}).notes||[]):((st.gen||{}).jn||[]);
  return L.filter(e=>e&&!e.priv&&(e.text||e.title)).slice(-150).map(e=>({id:String(e.id||e.date+"-"+(e.title||"")).slice(0,60),d:String(e.date||"").slice(0,10),ti:String(e.title||"").slice(0,80),x:String(e.text||"").slice(0,3000)}))}
+let sbAll=null,sbQ="";
+async function sbOpen(){pDlg(`<h3>DM spellbook</h3><p class="sub">Gathering the party's spells…</p>`);
+ try{await ccScripts()}catch(e){}
+ const M=new Map();const add=(n,l,who,meta,txt)=>{const k=n.toLowerCase();let e=M.get(k);if(!e){e={n,l,who:[],meta,txt};M.set(k,e)}if(!e.who.includes(who))e.who.push(who);if(!e.txt&&txt)e.txt=txt;if(!e.meta&&meta)e.meta=meta};
+ for(const [u,c] of Object.entries(pClaims)){const o=c&&pOf(c.k);if(!o||o[0]!=u||c.k=="dm")continue;let d=null;
+  try{const s2=await pTO(pdb.doc("chars/"+u).get(),8000);if(s2.exists)d=JSON.parse(s2.data().j||"null")}catch(e){continue}if(!d)continue;const who=pName(c.k);
+  if(c.k=="dimtor"){for(const x of SP)add(x[0],x[1],who,x[2],x[3].replace(/<[^>]+>/g,""));continue}
+  const b=d.gen&&d.gen.b;if(!b||!b.done||!window.CC||!CC.prof)continue;try{const p=CC.prof(b);for(const x of [...(p.cast?p.cast.list:[]),...p.rs])add(x.n,x.l||0,who,[x.t,x.r,x.d,x.c?"concentration":""].filter(Boolean).join(" · "),x.x||"")}catch(e){}}
+ sbAll=[...M.values()].sort((a,z)=>a.l-z.l||a.n.localeCompare(z.n));sbQ="";sbDraw()}
+function sbHtml(){const q=sbQ.trim().toLowerCase(),L=sbAll.filter(e=>!q||e.n.toLowerCase().includes(q)||e.who.some(w=>w.toLowerCase().includes(q)));
+ const who=[...new Set(sbAll.flatMap(e=>e.who))];const ORDS=["Cantrips","1st level","2nd level","3rd level","4th level","5th level","6th level","7th level","8th level","9th level"];
+ let h=`<h3>DM spellbook</h3><p class="sub">${sbAll.length} spells across the party. Tap one to read it.</p><input id="sbS" class="sbs" type="search" placeholder="Search a spell or a player" value="${pEsc(sbQ)}" autocomplete="off" aria-label="Search spells"><div class="sbw">${who.map(w=>`<button class="sbc${q==w.toLowerCase()?" on":""}" data-sbw="${pEsc(w)}">${pEsc(w)}</button>`).join("")}</div><div class="sbl">`;
+ let lv=-1;for(const e of L){if(e.l!=lv){lv=e.l;h+=`<p class="sbh">${ORDS[lv]||""}</p>`}h+=`<details class="sbe"><summary><b>${pEsc(e.n)}</b><small>${e.who.map(pEsc).join(", ")}</small></summary>${e.meta?`<p class="sbm">${pEsc(e.meta)}</p>`:""}<p>${pEsc(e.txt||"See the Player's Handbook.")}</p></details>`}
+ if(!L.length)h+=`<p class="sub">No spells match.</p>`;return h+`</div><div class="rest"><button class="btn pri" data-sbx="1">Close</button></div>`}
+function sbDraw(){const q=sbQ.trim().toLowerCase();const d=pDlg(sbHtml()),i=d.querySelector("#sbS");if(q&&i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+ i.oninput=()=>{sbQ=i.value;clearTimeout(sbDraw.t);sbDraw.t=setTimeout(()=>{const t=document.createElement("div");const x=sbQ;sbDraw.list=1;const y=d.querySelector(".sbl").scrollTop;const h2=sbHtml();t.innerHTML=h2;d.querySelector(".sbl").innerHTML=t.querySelector(".sbl").innerHTML;d.querySelector(".sbw").innerHTML=t.querySelector(".sbw").innerHTML},250)};
+ d.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.sbx){d.close();return}if(b.dataset.sbw!=null){sbQ=sbQ.toLowerCase()==b.dataset.sbw.toLowerCase()?"":b.dataset.sbw;sbDraw()}}}
 function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d.id="pdlg";d.className="pdlg";document.body.appendChild(d)}d.innerHTML=html;try{d.showModal()}catch(e){d.setAttribute("open","")}return d}
 const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
