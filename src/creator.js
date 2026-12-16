@@ -136,6 +136,31 @@ const LOOK={
 function skins(b){if(b.race=="tiefling")return[["crimson","#9b2a2a"],["deep red","#6d1a1a"],["purple","#5b3277"],["blue","#2f4f8f"],["ashen","#8a8077"],["human-toned","#c58c6b"]];
  if(b.race=="dragonborn"){const d={black:"#1d1d22",blue:"#2b5fc2",brass:"#b8913a",bronze:"#8c5a2b",copper:"#b0603a",gold:"#d6a93a",green:"#2f7a3e",red:"#a3202c",silver:"#b8bfc6",white:"#e8ecef"};return Object.entries(d).map(([k,v])=>[k+" scales",v])}
  if(b.sub=="drow")return[["obsidian","#22222a"],["dark grey","#3a3a44"],["blue-black","#1c2333"],["violet-grey","#3e3448"]];
+ const H0=[["pale","#f1d6c4"],["fair","#e4b99a"],["light brown","#c58c6b"],["olive","#a97b52"],["brown","#7a4e2d"],["dark brown","#4a2c1a"]];
+ const SUB={"shadar-kai":[["ashen grey","#8d8f93"],["pale grey","#b9bcc2"],["bone white","#e6e2da"],["slate","#5d636c"],["blue-grey","#7a8796"],["shadow black","#2a2b30"]],
+  eladrin:[["spring green","#a9c98d"],["summer gold","#d8b25a"],["autumn copper","#b86a3a"],["winter blue","#bcd3e6"],["moonlit silver","#d9dde3"]],
+  "sea-elf":[["sea green","#6fa58f"],["ocean blue","#4f7fa8"],["teal","#3f8a8a"],["pearl","#e9e4da"],["silver-blue","#a9bccb"]],
+  "pallid-elf":[["moon white","#efeef0"],["pale lavender","#d8cfe3"],["silver-grey","#b7b9c0"],["pale blue","#cfdbe6"]],
+  "air-genasi":[["sky blue","#9cc3e6"],["pale grey","#c9ced6"],["cloud white","#eef2f6"]],"earth-genasi":[["stone grey","#7d7a72"],["clay","#9a6a4a"],["dark earth","#4e3b2a"],["mossy","#6c7a4f"]],
+  "fire-genasi":[["ember red","#b0412a"],["charcoal","#2c2624"],["flame orange","#d6702e"],["ash grey","#8b8580"]],"water-genasi":[["sea green","#5f9c88"],["deep blue","#2f5f8f"],["teal","#3f8a8a"]],
+  githyanki:[["yellow","#c9b45a"],["mottled green","#7d8a4f"],["sallow","#b9a978"]],githzerai:[["yellow","#c9b45a"],["pale green","#a3b07a"],["sallow","#b9a978"]],
+  "duergar":[["ash grey","#8a8a86"],["slate","#5d636c"],["iron grey","#6f6f72"]],"deep-gnome":[["stone grey","#8a8580"],["grey-brown","#7a6e62"],["slate","#5d636c"]],
+  "protector-aasimar":null,"scourge-aasimar":null,"fallen-aasimar":null};
+ const RC={elf:[...H0,["golden","#d9b36c"],["copper","#b87333"],["bronze","#a0724a"],["ivory","#f3ead8"]],
+  aasimar:[...H0,["radiant gold","#e8c66a"],["silver-touched","#d9dde3"],["pearl","#f2ece2"]],
+  goliath:[["stone grey","#9a978f"],["grey-brown","#8a7a68"],["slate with dark marks","#6d6c6a"],["pale stone","#c9c4ba"]],
+  firbolg:[["blue-grey","#8396a8"],["grey-pink","#c4a6a6"],["sky grey","#a9b6c2"],["mossy grey","#8f9a85"]],
+  triton:[["sea blue","#4f7fa8"],["teal","#3f8a8a"],["silver-blue","#a9bccb"],["green-blue","#4d8c7a"]],
+  tabaxi:[["tawny fur","#c99a5a"],["spotted gold","#d8b25a"],["black fur","#232326"],["snow fur","#ecebe6"],["striped orange","#d6702e"],["grey fur","#8f8f92"]],
+  lizardfolk:[["green scales","#4f7a3e"],["brown scales","#7a5a3a"],["grey scales","#7d807a"],["red scales","#8f3a2a"]],
+  kenku:[["black feathers","#1f1f24"],["brown feathers","#5a4030"],["grey feathers","#6c6c70"]],aarakocra:[["red plumage","#a3202c"],["blue plumage","#2b5fc2"],["brown plumage","#7a4e2d"],["white plumage","#eef0f2"],["gold plumage","#d6a93a"]],
+  tortle:[["green shell","#5f7f4a"],["brown shell","#7a5a3a"],["olive shell","#8f8a55"]],warforged:[["steel","#8f969e"],["bronze","#a0724a"],["dark iron","#3e4146"],["stone","#9a978f"],["wood and steel","#7a5a3a"]],
+  bugbear:[["brown fur","#7a5a3a"],["red-brown","#8f4a2a"],["yellow-brown","#a88a4a"]],goblin:[["green","#6c8a3e"],["yellow-green","#a3a04a"],["orange","#c9783a"],["grey","#7d807a"]],
+  hobgoblin:[["red-orange","#b0502a"],["dark red","#7a2a22"],["grey-red","#8a5a52"]],kobold:[["red scales","#8f3a2a"],["brown scales","#7a5a3a"],["black scales","#26262a"],["blue scales","#2f4f8f"]],
+  orc:[["grey-green","#7d8f6a"],["green","#5f7f4a"],["grey","#8a8a86"]],"yuan-ti":[...H0,["with green scales","#4f7a3e"],["with red scales","#8f3a2a"]],
+  changeling:[["chalk white","#eceae6"],["pale grey","#c9ccd2"],["pale blue","#cfdbe6"]],shifter:[...H0,["with grey fur","#8f8f92"],["with brown fur","#7a5a3a"]],
+  centaur:[...H0],minotaur:[["brown fur","#6a4a30"],["black fur","#232326"],["white fur","#e6e2da"],["red-brown","#8f4a2a"]],satyr:[...H0],leonin:[["golden fur","#d8b25a"],["tawny","#c99a5a"],["dark brown","#5a4030"],["white","#ecebe6"]],kalashtar:[...H0],gnome:[...H0,["grey","#9a978f"]],dwarf:[...H0,["grey","#8a8a86"]]};
+ if(SUB[b.sub])return [...SUB[b.sub],...(RC[b.race]||[])];if(RC[b.race])return RC[b.race];
  if(b.race=="half-orc")return[["grey-green","#7d8f6a"],["green","#5f7f4a"],["grey","#8a8a86"],["olive","#8f8a55"],["tan","#b58a62"]];
  return[["pale","#f1d6c4"],["fair","#e4b99a"],["light brown","#c58c6b"],["olive","#a97b52"],["brown","#7a4e2d"],["dark brown","#4a2c1a"]]}
 const sw=(path,list,cur)=>`<div class="cc-row">${list.map(([n,h])=>`<button type="button" class="cc-sw${cur==n?" on":""}" data-set="${path}" data-v="${esc(n)}" style="--c:${h}" aria-label="${esc(n)}" title="${esc(n)}"></button>`).join("")}</div><p class="cc-p cc-sm">${cur?esc(cur):"Tap a colour"}</p>`;
@@ -150,14 +175,16 @@ R.look=b=>{const L=b.look||{};const ch=(k,list)=>`<div class="cc-row">${list.map
  ${H("Anything else?","Scars, tattoos, horns, jewellery, a pet, a pose… one short line.")}<input class="cc-i" data-in="look.x" maxlength="140" value="${esc(L.x||"")}" placeholder="e.g. scar over left eye, curled horns, silver earrings" autocomplete="off">`};
 const COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
 R.abil=b=>{const m=b.method||"array",base=b.base||{},r=racial(b),a=asiBonus(b);
- let h=`<div class="cc-row">${chip(m=="array",`data-set="method" data-v="array" data-reset="base"`,"Standard array")}${chip(m=="buy",`data-set="method" data-v="buy" data-reset="base"`,"Point buy")}<button type="button" class="cc-c" data-sug="1">✨ Suggest for my class</button></div>`;
+ let h=`<div class="cc-row">${chip(m=="array",`data-set="method" data-v="array" data-reset="base"`,"Standard array")}${chip(m=="buy",`data-set="method" data-v="buy" data-reset="base"`,"Point buy")}${chip(m=="roll",`data-set="method" data-v="roll" data-reset="base"`,"🎲 I rolled")}<button type="button" class="cc-c" data-sug="1">${m=="roll"?"✨ Arrange for my class":"✨ Suggest for my class"}</button></div>`;
  if(m=="buy"){const used=AB.reduce((s,k)=>s+COST[base[k]||8],0);h+=`<p class="cc-p">Spend <b>27 points</b>. Left: <b>${27-used}</b>. Scores go from 8 to 15 before bonuses.</p>`}
+ else if(m=="roll")h+=`<p class="cc-p">Enter the six scores you rolled at the table, before race bonuses. Tap <b>Arrange for my class</b> to move your best rolls to the abilities your class needs.</p>`;
  else h+=`<p class="cc-p">Give each of <b>15, 14, 13, 12, 10, 8</b> to one ability.</p>`;
  const usedV=AB.map(k=>base[k]).filter(Boolean);
  h+=`<div class="cc-ab">${AB.map(k=>{const v=base[k]||(m=="buy"?8:0),tot=Math.min(20,(v||8)+(r[k]||0)+(a[k]||0));
   const ctl=m=="buy"?`<div class="cc-pm"><button type="button" class="cc-c" data-pb="${k}" data-d="-1">−</button><b>${v}</b><button type="button" class="cc-c" data-pb="${k}" data-d="1">+</button></div>`
+   :m=="roll"?sel(`data-sel="base.${k}" data-num="1"`,Array.from({length:16},(_,i)=>18-i).map(x=>[x,String(x)]),v||"","–")
    :sel(`data-sel="base.${k}" data-num="1"`,[15,14,13,12,10,8].filter(x=>x==v||usedV.filter(y=>y==x).length<1).map(x=>[x,String(x)]),v||"","–");
-  return `<div class="cc-abr"><div><b>${ABN[k]}</b><small>${ABX[k]}</small></div>${ctl}<div class="cc-tot"><small>${r[k]?"race +"+r[k]:""}${a[k]?" boost +"+a[k]:""}</small><b>${v?tot:"–"}</b><i>${v?sg(mod(tot)):""}</i></div></div>`}).join("")}</div>`;
+  return `<div class="cc-abr"><div><b>${ABN[k]}</b><small>${ABX[k]}</small></div>${ctl}<div class="cc-tot"><small>${r[k]?"race "+sg(r[k]):""}${a[k]?" boost +"+a[k]:""}</small><b>${v?tot:"–"}</b><i>${v?sg(mod(tot)):""}</i></div></div>`}).join("")}</div>`;
  return h};
 function featPicker(b,path){const cur=path=="vf"?(b.vf||{}):((b.asi||[])[+path.split(".")[1]]||{});const S=scores(b),cast=!!casting(b);
  const ok=f=>{const p=f[4];if(!p)return true;if(/^(STR|DEX|INT|WIS|CHA) 13$/.test(p))return S[p.slice(0,3)]>=13;if(p=="INT or WIS 13")return S.INT>=13||S.WIS>=13;if(p=="Can cast spells")return cast;return true};
@@ -314,7 +341,7 @@ function mount(app,gen,o){
   if(d.set){const v=d.num?+d.v:d.v;if(getP(d.set)===v)return;if(d.reset)d.reset.split(",").forEach(delP);setP(d.set,v);save();draw();return}
   if(d.tog){if(d.tog=="hec1"){b.hec=b.hec==d.v?undefined:d.v;save();draw();return}const a=(getP(d.tog)||[]).slice(),i2=a.indexOf(d.v),max=+d.max||99;if(i2>=0)a.splice(i2,1);else{if(a.length>=max){if(max==1)a.length=0;else{window.dispatchEvent(new CustomEvent("cctoast",{detail:`You can pick ${max}. Untick one first.`}));return}}a.push(d.v)}setP(d.tog,a);save();draw();return}
   if(d.pb){const base=b.base||(b.base={}),v=(base[d.pb]||8)+(+d.d);if(v<8||v>15)return;const tmp={...base,[d.pb]:v};if(AB.reduce((s,k)=>s+COST[tmp[k]||8],0)>27){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Not enough points left"}));return}base[d.pb]=v;AB.forEach(k=>{if(!base[k])base[k]=8});save();draw();return}
-  if(d.sug){const p=PRIME[b.cls]||["STR","DEX","CON"],order=[...p,...AB.filter(k=>!p.includes(k))];const vals=(b.method=="buy")?[15,15,15,8,8,8]:[15,14,13,12,10,8];b.base={};order.forEach((k,j)=>b.base[k]=vals[j]);save();draw();return}
+  if(d.sug){const p=PRIME[b.cls]||["STR","DEX","CON"],order=[...p,...AB.filter(k=>!p.includes(k))];const vals=(b.method=="buy")?[15,15,15,8,8,8]:b.method=="roll"?(()=>{const v=AB.map(k=>(b.base||{})[k]).filter(Boolean).sort((x,y)=>y-x);if(v.length<6){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Enter all six rolls first"}));return null}return v})():[15,14,13,12,10,8];if(!vals)return;b.base={};order.forEach((k,j)=>b.base[k]=vals[j]);save();draw();return}
   if(d.jadd){const x=(document.getElementById("ccJx").value||"").trim(),ti=(document.getElementById("ccJt").value||"").trim();if(!x&&!ti){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Write something first"}));return}
    gen.jn=gen.jn||[];gen.jn.push({id:Date.now(),date:document.getElementById("ccJd").value||new Date().toISOString().slice(0,10),title:ti,text:x,priv:document.getElementById("ccJp").checked||undefined});save();draw();window.dispatchEvent(new CustomEvent("cctoast",{detail:"Added to your journal"}));return}
   if(d.jdel){if(t.dataset.sure!="1"){t.dataset.sure="1";t.textContent="Tap again to delete";return}gen.jn=(gen.jn||[]).filter(e=>String(e.id)!==d.jdel);save();draw();return}
