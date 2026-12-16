@@ -983,6 +983,12 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .gdie.wide{width:100%;margin-bottom:10px}.gsurge{color:#d7b8ff}
 .perk li .btn{margin-top:4px;min-height:36px;padding:0 12px}
 .gsph{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}.gsph>div{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}
+.pgv{position:absolute;top:calc(104px + env(safe-area-inset-top));left:14px;z-index:30;width:66px;border:0;background:none;padding:0;font-size:26px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 6px #000a)}.pgv small{font:800 9.5px var(--title);letter-spacing:.1em;text-transform:uppercase;color:#cfc6b0;margin-top:-2px}
+.pgb{flex-wrap:wrap}.pgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:60vh;overflow:auto}
+.pgt{position:relative;background:linear-gradient(#5b5a63,#36353d);border-radius:46% 46% 10px 10px/30% 30% 10px 10px;padding:12px 10px 10px;text-align:center;border:2px solid #77767f;box-shadow:inset 0 2px 8px #0008}
+.pga{position:relative;width:70%;margin:0 auto 6px;aspect-ratio:2/3;border-radius:40% 40% 8px 8px/24% 24% 8px 8px;overflow:hidden;background:#1c1b22;filter:grayscale(1) brightness(.75) contrast(1.1)}.pga img{position:absolute;max-width:none}.pga svg{position:absolute;inset:8% 10% 0;width:80%;height:92%}
+.pgt b{display:block;color:#f2efe6;font:800 15px var(--title)}.pgt small{display:block;color:#d0ccc0;font-size:11px}.pgt i{display:block;color:#ebe6d6;font-size:12px;margin-top:4px}.pgt em{display:block;font-style:normal;color:#bdb8aa;font-size:11px;margin-top:3px}
+.pgr{margin-top:6px;border:0;background:#0006;color:#ffb3b3;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1125,7 +1131,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}${pDM&&on?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}${on&&(pDM||(pGrave&&pGrave.L&&pGrave.L.length))?'<button class="pgv" data-pact="grave" aria-label="The Graveyard">🪦<small>Graveyard</small></button>':""}${pDM&&on?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1179,7 +1185,8 @@ function pAct(a){const k=pSel,o=pOf(k);
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
  if(a=="play"&&o)pEnter(k,o[0],false);
  if(a=="review"&&o)pEnter(k,o[0],true);
- if(a=="free"&&o)ask(`Delete ${pName(k)} from the party?`,"The player loses this card and can pick a character again. Their saved sheet is kept.",async()=>{try{await pdb.doc("party/"+o[0]).delete();toast("Deleted from the party")}catch(e){toast("Couldn't free it")}});
+ if(a=="free"&&o)pgFree(k,o);
+ if(a=="grave"){pgOpen();return}
  if(a=="claim")ask(`Play as ${pName(k)}?`,"This character gets locked to your account. Other players won't be able to open it.",async()=>{
   try{await pdb.doc("party/"+puid).set({k,t:Date.now(),look:k=="dimtor"?pLookNow():null,n:"",c:""})}catch(e){toast("Couldn't pick it. Try again");return}
   setTimeout(()=>{const w=pOf(k);if(w&&w[0]==puid)pEnter(k,puid,false);else toast("Someone else just picked that one")},400)});
@@ -1295,6 +1302,19 @@ function dimDos(){const ORD=["","1st","2nd","3rd","4th","5th","6th","7th","8th",
   saves:AB.map(([k,sc,m,sv,p])=>[k,sv,p]),pass:[["Perception",10+sk("Perception")],["Insight",10+sk("Insight")],["Investigation",10+sk("Investigation")]],
   gear:ESL.map(([k,n])=>{const it=itm(st.eq[k]);return it?[n,it.name,!!mgRow(it.name)]:null}).filter(Boolean),pack:(st.items||[]).filter(x=>!worn.includes(x.id)).length,coins:pCoins(st.coins),
   spells:Object.keys(grp).sort((a,b)=>a-b).map(l=>[+l?ORD[l]+" level":"Cantrips",grp[l]]),langs:"Common, Dwarvish, Undercommon, Primordial"}}
+let pGrave=null;
+function pgFree(k,o){const d=pDlg(`<h3>Delete ${pEsc(pName(k))}?</h3><p class="sub">Did they fall in battle? Send them to the Graveyard so the party remembers them. The player can then pick a new character. Their saved sheet is kept.</p><input id="pgEp" class="sbs" maxlength="120" placeholder="Epitaph (optional), e.g. Died holding the bridge" aria-label="Epitaph"><div class="rest pgb"><button class="btn" data-pg="x">Cancel</button><button class="btn" data-pg="del">Just delete</button><button class="btn pri" data-pg="grave">🪦 To the Graveyard</button></div>`);
+ d.onclick=async e=>{const b=e.target.closest("[data-pg]");if(!b)return;const a=b.dataset.pg;if(a=="x"){d.close();return}
+  const c=o[1],ep=(d.querySelector("#pgEp").value||"").trim().slice(0,120);d.close();
+  try{if(a=="grave"){const ent={id:Date.now(),k,n:pName(k),c:pLine(k),av:pAv(k)||"",look:c.real&&Array.isArray(c.look)?c.look:null,ep,d:new Date().toISOString().slice(0,10)};
+    const L=((pGrave&&pGrave.L)||[]).concat([ent]).slice(-60);await pdb.doc("pmap/grave").set({L})}
+   await pdb.doc("party/"+o[0]).delete();toast(a=="grave"?"Laid to rest in the Graveyard":"Deleted from the party")}catch(x){toast("Couldn't do that. Try again")}}}
+function pgOpen(){const L=((pGrave&&pGrave.L)||[]).slice().reverse();
+ const d=pDlg(`<h3>🪦 The Graveyard</h3><p class="sub">Heroes who fell on the road.</p><div class="pgl">${L.length?"":`<p class="sub">No one has fallen. Yet.</p>`}</div><div class="rest"><button class="btn pri" data-pgx="1">Close</button></div>`);
+ const box=d.querySelector(".pgl");for(const e of L){const t=document.createElement("div");t.className="pgt";t.innerHTML=`<div class="pga"></div><b></b><small></small><i></i><em></em>${pDM?`<button class="pgr" data-pgr="${+e.id}">Remove</button>`:""}`;
+  const a=t.querySelector(".pga");if(e.look)pArt(a,e.look);else if(e.av&&/^[a-z0-9-]{1,40}$/.test(e.av))pArt(a,[{s:e.av,e:"jpg",x:0,y:0,w:100,h:100}]);else a.innerHTML=SIL;
+  t.querySelector("b").textContent=e.n||"Adventurer";t.querySelector("small").textContent=e.c||"";t.querySelector("i").textContent=e.ep?"“"+e.ep+"”":"";t.querySelector("em").textContent=e.d?"Fell "+pDate(e.d):"";box.appendChild(t)}
+ d.onclick=async ev=>{if(ev.target.closest("[data-pgx]")){d.close();return}const r=ev.target.closest("[data-pgr]");if(r&&pDM){if(r.dataset.sure!="1"){r.dataset.sure="1";r.textContent="Tap again";return}try{await pdb.doc("pmap/grave").set({L:((pGrave&&pGrave.L)||[]).filter(x=>+x.id!=+r.dataset.pgr)})}catch(x){toast("Couldn't remove")}setTimeout(pgOpen,400)}}}
 function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d.id="pdlg";d.className="pdlg";document.body.appendChild(d)}d.innerHTML=html;try{d.showModal()}catch(e){d.setAttribute("open","")}return d}
 const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
@@ -1384,7 +1404,7 @@ async function partyBoot(){
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty")){if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs"))pjOpen();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
