@@ -12,6 +12,8 @@ s=open(sys.argv[1]).read()
 a="role=\"status\"></div>\n\n<script>\n{"
 assert s.count(a)==1, "main script marker not found"
 s=s.replace(a,'role="status"></div>\n\n<script src="config.js"></script>\n<script src="fb.js"></script>\n<script>\n{')
+import re
+s=re.sub(r"<title>[^<]*</title>","<title>The Party</title>",s,count=1)
 open(sys.argv[2],"w").write(s)
 PY
 touch "$OUT/.nojekyll"
