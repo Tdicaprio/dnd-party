@@ -1,6 +1,8 @@
 // Character creator + sheet for party members (5e 2014 rules). Uses window.CDATA (free rules data) and window.CX (extra PHB options).
 (()=>{
 const D=window.CDATA,X=window.CX;
+const PHBR=new Set(Object.keys(D.races));
+if(X.races&&!D.races.aasimar)for(const[k,r]of Object.entries(X.races)){const tr=r.tr.map(([n,x],i)=>{const id="x-"+k+"-"+i;D.traits[id]={n,x};return id});D.races[k]=Object.assign({},r,{abo:r.abo||null,tr,sub:[],skf:[],skc:r.skc||null})}
 const AB=["STR","DEX","CON","INT","WIS","CHA"];
 const ABN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence",WIS:"Wisdom",CHA:"Charisma"};
 const ABX={STR:"Hit hard, lift, climb",DEX:"Dodge, aim, sneak",CON:"Hit points, stay standing",INT:"Know things, wizard magic",WIS:"Notice things, cleric and druid magic",CHA:"Talk, bard/sorcerer/warlock/paladin magic"};
@@ -31,10 +33,12 @@ function asiCount(b){return lvl(b).asi||0}
 function asiBonus(b){const o={};(b.asi||[]).slice(0,asiCount(b)).forEach(a=>{if(!a)return;if(a.t=="asi")for(const k of a.a||[])o[k]=(o[k]||0)+(a.a.length==1?2:1);if(a.t=="feat"&&a.fa)o[a.fa]=(o[a.fa]||0)+1});
  if(b.vf&&b.vf.fa&&isVariant(b))o[b.vf.fa]=(o[b.vf.fa]||0)+1;return o}
 const isVariant=b=>b.sub=="variant-human";
+const raceSkc=b=>(subOf(b.sub)||{}).skc||(D.races[b.race]||{}).skc||X.raceSkillChoice[b.race]||(isVariant(b)?{n:1}:null);
+const raceSk=b=>[...(X.raceSkills[b.race]||[]),...((D.races[b.race]||{}).sk||[]),...((subOf(b.sub)||{}).sk||[])];
 function scores(b){const r=racial(b),a=asiBonus(b),o={};for(const k of AB)o[k]=Math.min(20,(b.base&&b.base[k]||8)+(r[k]||0)+(a[k]||0));return o}
 function featList(b){const o=[];(b.asi||[]).slice(0,asiCount(b)).forEach(a=>{if(a&&a.t=="feat"&&a.f)o.push(a)});if(isVariant(b)&&b.vf&&b.vf.f)o.push(b.vf);return o}
 function bgSkills(b){const g=BG[b.bg];if(!g)return[];return g[2].map((s,i)=>(b.bgr||{})[i]||s)}
-function fixedSkills(b){const s=new Set();(X.raceSkills[b.race]||[]).forEach(x=>s.add(x));(b.rsk||[]).forEach(x=>s.add(x));bgSkills(b).forEach(x=>s.add(x));return s}
+function fixedSkills(b){const s=new Set();raceSk(b).forEach(x=>s.add(x));(b.rsk||[]).forEach(x=>s.add(x));bgSkills(b).forEach(x=>s.add(x));return s}
 function allSkills(b){const s=fixedSkills(b);(b.csk||[]).forEach(x=>s.add(x));featList(b).forEach(f=>(f.sk||[]).forEach(x=>s.add(x)));return s}
 function feats(b){const c=cls(b);if(!c)return[];const L=b.level,out=c.f.filter(f=>f.lv<=L).map(f=>({...f,src:c.n}));
  const sc=D.subclasses[b.scl];if(sc&&needSub(b))sc.f.filter(f=>f.lv<=L).forEach(f=>out.push({...f,src:sc.n}));
@@ -59,7 +63,9 @@ function alwaysSpells(b){const out=[];if(!needSub(b)||b.cls=="warlock")return ou
  const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>out.push(x[1],x[2]));return out}
 function expanded(b){if(b.cls!="warlock"||!needSub(b))return[];const s=D.subclasses[b.scl],o=[];if(s)s.sp.filter(x=>x.lv<=b.level).forEach(x=>o.push(x.i));
  const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>[x[1],x[2]].forEach(n=>{const z=SPN[n.toLowerCase()];if(z)o.push(z.i)}));return o}
-function racialSpells(b){const o=[];const s=subOf(b.sub);if(s&&s.rsp)s.rsp.forEach(i=>SP[i]&&o.push(SP[i].n));if(b.race=="tiefling"){o.push("Thaumaturgy");if(b.level>=3)o.push("Hellish Rebuke");if(b.level>=5)o.push("Darkness")}if(b.sub=="high-elf"&&b.hec&&SP[b.hec])o.push(SP[b.hec].n);return o}
+function racialSpells(b){const o=[];const s=subOf(b.sub),r=D.races[b.race]||{};if(s&&s.rsp)s.rsp.forEach(i=>SP[i]&&o.push(SP[i].n));
+ for(const[n,l]of[...(r.rsp||[]),...((s&&s.rsps)||[])])if(b.level>=l)o.push(n);
+ if(b.race=="tiefling"){const t=(s&&s.tsp)||["Thaumaturgy","Hellish Rebuke","Darkness"];o.push(t[0]);if(b.level>=3)o.push(t[1]);if(b.level>=5)o.push(t[2])}if(b.sub=="high-elf"&&b.hec&&SP[b.hec])o.push(SP[b.hec].n);return o}
 function hp(b){const c=cls(b);if(!c)return 0;const S=scores(b),L=b.level,cm=mod(S.CON);let h=c.hd+cm+(L-1)*(c.hd/2+1+cm);
  if(b.sub=="hill-dwarf")h+=L;if(featList(b).some(f=>f.f=="tough"))h+=2*L;if(b.scl=="draconic")h+=L;return Math.max(1,h)}
 function speed(b){const r=D.races[b.race];let s=(subOf(b.sub)||{}).sp||(r?r.sp:30);const L=b.level;
@@ -68,11 +74,11 @@ function gearItems(b){const c=cls(b);if(!c)return[];const o=[];c.eq.forEach(([i,
  (c.eqo||[]).forEach((g,gi)=>{const pick=(b.eq||{})[gi];const opts=g.from&&g.from.options||[];const op=opts[pick==null?0:pick];if(!op)return;
   const one=x=>{if(x.option_type=="counted_reference")o.push([x.of.index,x.count]);else if(x.option_type=="choice"){const v=(b.eqc||{})[gi+"-"+opts.indexOf(op)];if(v)o.push([v,1])}else if(x.option_type=="multiple")x.items.forEach(one)};
   if(g.from.option_set_type=="equipment_category"){const v=(b.eqc||{})[gi+"-c"];if(v)o.push([v,1])}else one(op)});return o}
-function ac(b){const S=scores(b),d=mod(S.DEX);let best=10+d,armored=false,shield=false;
+function ac(b){const S=scores(b),d=mod(S.DEX),R=D.races[b.race]||{};let best=R.nat=="tortle"?17:R.nat=="lizard"?13+d:10+d,armored=false,shield=false;
  for(const[i]of gearItems(b)){const e=D.eq[i];if(!e||!e.ac)continue;if(e.acat=="Shield"){shield=true;continue}
   const v=e.ac[0]+(e.ac[1]?Math.min(d,e.ac[2]==null?99:e.ac[2]):0);if(v>best){best=v;armored=true}}
  if(!armored){if(b.cls=="barbarian")best=Math.max(best,10+d+mod(S.CON));if(b.cls=="monk"&&!shield)best=Math.max(best,10+d+mod(S.WIS));if(b.scl=="draconic")best=Math.max(best,13+d)}
- if(shield)best+=2;if(armored&&Object.values(b.ch||{}).flat().some(x=>/defense$/.test(x)))best+=1;return best}
+ if(shield)best+=2;if(R.acp)best+=1;if(armored&&Object.values(b.ch||{}).flat().some(x=>/defense$/.test(x)))best+=1;return best}
 function saves(b){const s=new Set((cls(b)||{}).sv||[]);featList(b).forEach(f=>{if(f.f=="resilient"&&f.fa)s.add(f.fa)});if(b.cls=="monk"&&b.level>=14)AB.forEach(a=>s.add(a));return s}
 function line(b){const s=subOf(b.sub),r=D.races[b.race],c=cls(b);return [s&&!/human/.test(b.sub)?s.n:(r?r.n:""),c?c.n:"","level "+b.level].filter(Boolean).join(" · ")}
 
@@ -101,12 +107,13 @@ const skn=k=>D.skills[k]?D.skills[k][0]:k;
 const R={};
 R.name=b=>`${H("Character name","What does everyone call you?")}<input class="cc-i" data-in="name" maxlength="40" value="${esc(b.name||"")}" placeholder="e.g. Lyra Swiftwind" autocomplete="off">
  ${H("Level","Everyone in this campaign starts at level 10.")}<div class="cc-row">${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(n=>chip(b.level==n,`data-set="level" data-v="${n}" data-num="1"`,n)).join("")}</div>`;
-R.race=b=>{let h=`<div class="cc-g">${Object.entries(D.races).map(([k,r])=>card(b.race==k,`data-set="race" data-v="${k}" data-reset="sub,abo,rsk,anc,vf,hec"`,r.n,Object.entries(r.ab).map(([a,v])=>`${a} +${v}`).join(", ")+(r.abo?`, +1 to ${r.abo.n} more`:"")+` · ${r.sp} ft`)).join("")}</div>`;
+R.race=b=>{const rc=([k,r])=>card(b.race==k,`data-set="race" data-v="${k}" data-reset="sub,abo,rsk,anc,vf,hec"`,r.n,[Object.entries(r.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+(r.abo?`, +1 to ${r.abo.n} more`:""),`${r.sp} ft`].filter(Boolean).join(" · ")),ents=Object.entries(D.races);
+ let h=H("Player's Handbook")+`<div class="cc-g">${ents.filter(([k])=>PHBR.has(k)).map(rc).join("")}</div>`+H("From other books","Volo's, Mordenkainen's, Elemental Evil, Eberron, Theros and more.")+`<div class="cc-g">${ents.filter(([k])=>!PHBR.has(k)).map(rc).join("")}</div>`;
  const r=D.races[b.race];if(!r)return h;
  h+=`<div class="cc-tr">${r.tr.map(t=>D.traits[t]?`<p><b>${esc(D.traits[t].n)}.</b> ${esc(D.traits[t].x)}</p>`:"").join("")}</div>`;
- const subs=subsFor(b.race);if(subs.length)h+=H("Subrace")+`<div class="cc-g">${subs.map(k=>{const s=subOf(k);return card(b.sub==k,`data-set="sub" data-v="${k}" data-reset="abo,vf,hec"`,s.n,(Object.entries(s.ab).map(([a,v])=>`${a} +${v}`).join(", ")+" ").trim()+(s.x?" · "+s.x:""))}).join("")}</div>`;
+ const subs=subsFor(b.race);if(subs.length)h+=H("Subrace")+`<div class="cc-g">${subs.map(k=>{const s=subOf(k);return card(b.sub==k,`data-set="sub" data-v="${k}" data-reset="abo,vf,hec,rsk"`,s.n,(Object.entries(s.ab).map(([a,v])=>`${a} ${sg(v)}`).join(", ")+" ").trim()+(s.x?" · "+s.x:""))}).join("")}</div>`;
  const ar=aboRule(b);if(ar)h+=H(`Pick ${ar.n} abilities to get +1`)+`<div class="cc-row">${ar.of.map(a=>chip((b.abo||[]).includes(a),`data-tog="abo" data-v="${a}" data-max="${ar.n}"`,a)).join("")}</div>`;
- const rs=X.raceSkillChoice[b.race]||(isVariant(b)?{n:1}:null);if(rs)h+=H(`Pick ${rs.n} skill${rs.n>1?"s":""}`)+`<div class="cc-row">${SKL.map(s=>chip((b.rsk||[]).includes(s),`data-tog="rsk" data-v="${s}" data-max="${rs.n}"`,skn(s))).join("")}</div>`;
+ const rs=raceSkc(b);if(rs)h+=H(`Pick ${rs.n} skill${rs.n>1?"s":""}`)+`<div class="cc-row">${SKL.filter(s=>!rs.of||rs.of.includes(s)).filter(s=>!raceSk(b).includes(s)).map(s=>chip((b.rsk||[]).includes(s),`data-tog="rsk" data-v="${s}" data-max="${rs.n}"`,skn(s))).join("")}</div>`;
  if(b.race=="dragonborn")h+=H("Dragon ancestor","Sets your breath weapon and what damage you resist.")+`<div class="cc-g">${X.dragon.map(([k,n,dt,sh])=>card(b.anc==k,`data-set="anc" data-v="${k}"`,n+" dragon",dt+" · "+sh)).join("")}</div>`;
  if(isVariant(b))h+=H("Your level 1 feat")+featPicker(b,"vf");
  return h};
@@ -116,7 +123,7 @@ R.class=b=>{let h=`<div class="cc-g">${Object.entries(D.classes).map(([k,c])=>ca
  if(needSub(b))h+=H(`Pick your ${({barbarian:"Primal Path",bard:"Bard College",cleric:"Divine Domain",druid:"Druid Circle",fighter:"Martial Archetype",monk:"Monastic Tradition",paladin:"Sacred Oath",ranger:"Ranger Archetype",rogue:"Roguish Archetype",sorcerer:"Sorcerous Origin",warlock:"Otherworldly Patron",wizard:"Arcane Tradition"})[b.cls]}`)+`<div class="cc-g">${sclsFor(b.cls).map(k=>{const s=sclOf(k);return card(b.scl==k,`data-set="scl" data-v="${k}" data-reset="ch"`,s.n,s.x)}).join("")}</div>`;
  return h};
 R.bg=b=>{let h=`<p class="cc-p">Your life before adventuring. Each gives two skills.</p><div class="cc-g">${X.backgrounds.map(([k,n,sk,f])=>card(b.bg==k,`data-set="bg" data-v="${k}" data-reset="bgr"`,n,sk.map(skn).join(", ")+" · "+f)).join("")}</div>`;
- const g=BG[b.bg];if(!g)return h;const fixed=new Set([...(X.raceSkills[b.race]||[]),...(b.rsk||[])]);
+ const g=BG[b.bg];if(!g)return h;const fixed=new Set([...raceSk(b),...(b.rsk||[])]);
  g[2].forEach((s,i)=>{if(fixed.has(s))h+=H(`You already have ${skn(s)}`,"Pick a different skill instead.")+sel(`data-sel="bgr.${i}"`,SKL.filter(x=>!fixed.has(x)&&!g[2].includes(x)).map(x=>[x,skn(x)]),(b.bgr||{})[i])});
  return h};
 const LOOK={
@@ -205,7 +212,7 @@ R.review=b=>{const e=problems(b);return (e.length?`<div class="cc-warn"><b>Still
 
 function problems(b){const e=[];if(!b.name)e.push("Give your character a name");if(!b.race)e.push("Pick a race");if(b.race&&subsFor(b.race).length&&!b.sub)e.push("Pick a subrace");
  const ar=aboRule(b);if(ar&&(b.abo||[]).length<ar.n)e.push(`Pick ${ar.n} abilities for +1`);
- const rs=X.raceSkillChoice[b.race]||(isVariant(b)?{n:1}:null);if(rs&&(b.rsk||[]).length<rs.n)e.push("Pick your race skills");
+ const rs=raceSkc(b);if(rs&&(b.rsk||[]).length<rs.n)e.push("Pick your race skills");
  if(b.race=="dragonborn"&&!b.anc)e.push("Pick a dragon ancestor");if(isVariant(b)&&!(b.vf&&b.vf.f))e.push("Pick your Variant Human feat");
  if(!b.cls)e.push("Pick a class");if(needSub(b)&&!b.scl)e.push("Pick your subclass");if(!b.bg)e.push("Pick a background");
  if(!AB.every(k=>b.base&&b.base[k]))e.push("Set all six ability scores");
@@ -312,5 +319,5 @@ function mount(app,gen,o){
 }
 function pub(b){if(!b)return null;const g=gearItems(b).map(([i])=>D.eq[i]).filter(Boolean);const arm=g.find(e=>e.ac&&e.acat!="Shield"),sh=g.some(e=>e.acat=="Shield"),wp=g.filter(e=>e.dmg).map(e=>e.n).slice(0,2);
  return{name:b.name||"",race:(subOf(b.sub)&&!/human-standard/.test(b.sub)?subOf(b.sub).n:(D.races[b.race]||{}).n)||"",cls:(cls(b)||{}).n||"",scl:(sclOf(b.scl)||{}).n||"",anc:b.anc||"",look:b.look||{},armor:arm?arm.n:"",shield:sh,weapons:wp,done:!!b.done}}
-window.CC={mount,line,pub,ready:true};
+window.CC={mount,line,pub,ready:true,_t:{ac,racialSpells,scores,hp,speed,problems,fixedSkills,subsFor,raceSkc}};
 })();

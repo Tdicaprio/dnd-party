@@ -30,19 +30,23 @@ function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
  P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
- $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Tap your character to play":"Tap the character you play";
+ $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around, tap yours to play":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
  PCH.forEach((c,i)=>{const off=i-si,sel=c.k==pSel;
   const b=document.createElement("button");b.className="fc "+c.cls+(sel?" sel":"");b.dataset.pk=c.k;b.setAttribute("aria-label",pName(c.k));
-  b.style.transform=`translateX(calc(-50% + ${off*50}%)) translateY(${off*off*7-(sel?18:0)}px) rotate(${off*7}deg) scale(${sel?1.06:.9})`;
-  b.style.zIndex=sel?9:6-Math.abs(off);if(Math.abs(off)>2){b.style.opacity=0;b.style.pointerEvents="none";b.tabIndex=-1}
   const f=document.createElement("div");f.className="fi2";const a=document.createElement("div");a.className="art";f.appendChild(a);b.appendChild(f);
   if(c.real){const o=pOf(c.k);pArt(a,(mk==c.k||(!on&&c.k=="dimtor"))?pLookNow():o&&o[1].look)}else if(pAv(c.k))pArt(a,[{s:pAv(c.k),e:"jpg",x:0,y:0,w:100,h:100}]);else a.innerHTML=SIL;
   const nm=document.createElement("div");nm.className="nm";nm.textContent=pName(c.k);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
   const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}
   fan.appendChild(b)});
- const pl=$("#pPlate"),k=pSel,c=pCh(k),o=pOf(k);
+ pPose(0);pPlate()}
+function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
+ [...fan.children].forEach((b,i)=>{const sel=b.dataset.pk==pSel;b.classList.toggle("sel",sel);const off=i-si+dr,ao=Math.abs(off),lift=Math.max(0,1-ao);
+  b.style.transform=`translateX(calc(-50% + ${off*50}%)) translateY(${off*off*7-lift*18}px) rotate(${off*7}deg) scale(${.9+.16*lift})`;
+  b.style.zIndex=Math.round(10-ao*2);const hid=ao>2.5;b.style.opacity=hid?0:"";b.style.pointerEvents=hid?"none":"";b.tabIndex=hid?-1:0})}
+function pPlate(){const mk=myK(),on=pState=="on";
+ const pl=$("#pPlate");pl.textContent="";const k=pSel,c=pCh(k),o=pOf(k);
  const h=document.createElement("h2");h.textContent=pName(k);const p=document.createElement("p");pl.append(h,p);
  const acts=document.createElement("div");acts.className="rest";pl.appendChild(acts);
  const btn=(t,a,pri)=>{const x=document.createElement("button");x.className="btn"+(pri?" pri":"");x.textContent=t;x.dataset.pact=a;acts.appendChild(x)};
@@ -58,7 +62,7 @@ function renderParty(){
  $("#pNote").textContent=on?(pDM?"DM: you can open every character. Players only ever see their own.":"Your character is locked to your account. Nobody else can open it except the DM."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.pk){pSel=b.dataset.pk;renderParty();return}
+ if(b.dataset.pk){if(pSwiped)return;pSel=b.dataset.pk;pPose(0);pPlate();return}
  const a=b.dataset.pact,k=pSel,o=pOf(k);
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
@@ -99,6 +103,21 @@ function pBack(){
  renderParty();scrollTo(0,0);
 }
 $("#toParty").addEventListener("click",pBack);
+let pSwiped=false,pX=null,pY=null,pDrag=false;
+{const P=$("#party"),cw=()=>{const f=$("#fan .fc");return f?f.offsetWidth*.9:140};
+ P.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan"))return;pX=e.clientX;pY=e.clientY;pDrag=false;pSwiped=false});
+ P.addEventListener("pointermove",e=>{if(pX==null)return;const dx=e.clientX-pX,dy=e.clientY-pY;if(!pDrag&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){pDrag=true;$("#fan").classList.add("drag")}
+  if(pDrag){const si=PCH.findIndex(c=>c.k==pSel);let dr=dx/cw();dr=Math.max(-(PCH.length-1-si)-.3,Math.min(si+.3,dr));pPose(dr)}});
+ const end=e=>{if(pX==null)return;const dx=e.clientX-pX;const f=$("#fan");if(f)f.classList.remove("drag");
+  if(pDrag){pSwiped=true;setTimeout(()=>pSwiped=false,60);const si=PCH.findIndex(c=>c.k==pSel);let n=si-Math.round(dx/cw());if(Math.abs(dx)>40&&n==si)n=si-(dx>0?1:-1);n=Math.max(0,Math.min(PCH.length-1,n));pSel=PCH[n].k;pPose(0);pPlate()}
+  pX=null;pDrag=false};
+ P.addEventListener("pointerup",end);P.addEventListener("pointercancel",e=>{pX=null;pDrag=false;const f=$("#fan");if(f)f.classList.remove("drag");pPose(0)});
+ addEventListener("keydown",e=>{if(!document.body.classList.contains("inparty")||!/^Arrow(Left|Right)$/.test(e.key))return;const si=PCH.findIndex(c=>c.k==pSel),n=Math.max(0,Math.min(PCH.length-1,si+(e.key=="ArrowRight"?1:-1)));pSel=PCH[n].k;pPose(0);pPlate()});}
+// DM view is look-only: block edits inside the app
+{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#tabs,#toParty,#party,summary"))return;
+  if(t.closest("#app button,#app input,#app select,#app textarea,#app label,#app [contenteditable]")){e.preventDefault();e.stopPropagation();if(e.type=="click")toast("DM view: look only, no changes")}};
+ for(const ev of["click","beforeinput","change","keydown"])document.addEventListener(ev,e=>{if(ev=="keydown"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||""))return;blk(e)},true);
+ const sync=()=>document.body.classList.toggle("dmro",!!PTY.ro);setInterval(sync,500);}
 $("#dmbar").addEventListener("click",e=>{if(e.target.closest("[data-pback]"))pBack()});
 function cloudSave(){if(!pdb||!PTY.k||PTY.ro||PTY.owner!=puid)return;clearTimeout(pT);pT=setTimeout(()=>{pT=null;pSaveNow()},700)}
 async function pSaveNow(){
@@ -116,7 +135,7 @@ async function pSaveNow(){
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=1")).then(()=>one("cc/creator.js?v=2")).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/creator.js?v=2")).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
