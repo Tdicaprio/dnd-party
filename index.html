@@ -1100,6 +1100,22 @@ img.sk{filter:grayscale(1) sepia(.55) contrast(1.35) brightness(1.08);mix-blend-
 .npcsk img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0}
 .npcpg p{color:#2b1d10!important}
 .npcsk{display:block!important;padding:0!important}
+/*AMED*/
+.amedrow{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin:14px 0 6px}
+a.jmed{text-decoration:none}
+.jmed.amed{width:86px}.jmed.amed small{white-space:nowrap}
+.jmed.amed.on .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 20px #e8c66acc,0 5px 12px #000c}
+.jmed:disabled{opacity:.5;filter:grayscale(.7)}
+.jmed.amed.sm{width:66px}.jmed.amed.sm .pjr{width:46px;height:46px}.jmed.amed.sm small{font-size:8.5px}
+.jmed .pjr i{position:absolute;right:-4px;bottom:-2px;z-index:2;min-width:20px;height:20px;border-radius:10px;background:#7a1f1f;border:1.5px solid #e8c66a;color:#ffe9b0;font:800 12px/17px var(--title);font-style:normal;text-align:center}
+.gcl{gap:10px;justify-content:center}.gcl small{text-align:center}
+.slide .act.amed{width:auto;min-height:0;margin:10px auto 0;display:flex}
+.slide .act.amed small{font-size:10px}
+.mtools{align-items:center}.mtools .jmed{margin-left:auto;margin-right:auto}
+.packh .jmed{margin-top:18px}
+.rest .amedrow{grid-column:1/-1;width:100%;display:flex}
+.jmed.amed.sm small{padding:2px 6px 3px;letter-spacing:.06em}.jmed.amed.sm{width:60px}
+.jmed .pjr i{top:-5px;bottom:auto;right:-6px}.gcl{gap:4px}.gcl .jmed.amed.sm{width:58px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1508,7 +1524,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=4")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=5")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1826,7 +1842,7 @@ function sheet(){
  <h2 class="turnh">Powers</h2>
  <div class="frame dkG"><div class="fi">
   <div class="pw2">${POW.map(([id,n,r,max])=>`<div class="pwr"><span class="gem">${icon(id=="wrath"?"bolt":id=="cd"?"thunder":"star")}</span><div class="pn"><b>${n}</b><small>${r}</small></div>${pipsRow(max,st.pw[id],`data-pw="${id}"`,"cd")}</div>`).join("")}</div>
-  <div class="rest"><button class="btn" data-rest="S">Short rest</button><button class="btn pri" data-rest="L">Long rest</button></div>
+  <div class="rest"><div class="amedrow"><button class="jmed amed" data-rest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-rest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div></div>
  </div></div>
 
 `;
@@ -1987,7 +2003,7 @@ function equip(){
   <div class="col">${ESL.slice(4,8).map(eslot).join("")}</div>
   <div class="bot">${ESL.slice(8).map(eslot).join("")}</div>
  </div></div>
- <div class="packh"><h2 class="turnh">Pack</h2><button class="btn pri" data-addpack="1">+ Add to pack</button></div>
+ <div class="packh"><h2 class="turnh">Pack</h2><button class="jmed amed" data-addpack="1"><span class="pjr"><img src="img/i-bag.jpg" alt=""></span><small>Add to pack</small></button></div>
  <div class="frame dkG"><div class="fi">
   ${CATS.map(c=>{const its=pack.filter(x=>catOf(x.slot)==c);const always=c[0]=="potion"||c[0]=="treasure";const po=st.packOpen||{};const op=po[c[0]]!==undefined?po[c[0]]:its.length>0;return its.length||always?`<details class="pcat" data-pc="${c[0]}"${op?" open":""}><summary class="pch">${icon(c[2])}${c[1]} <small>${its.reduce((a,x)=>a+(x.qty||1),0)}</small><i class="pcv">⌄</i></summary>${its.length?"":`<p class="colh pemp">None yet. Tap <b>+ Add to pack</b> when you find some.</p>`}<div class="pack">${its.map(x=>`<button class="pi pii" data-pi="${x.id}"><span class="ei">${iic(x,kindOf(x.slot)[2]||slotIc(x.slot))}</span><span><b>${esc(x.name)}${x.qty>1?` <em>×${x.qty}</em>`:""}</b><small>${x.note?esc(x.note):esc(kindOf(x.slot)[1])}</small></span></button>`).join("")}</div></details>`:""}).join("")}
  </div></div>
@@ -2296,7 +2312,7 @@ function journal(){const J=jr();const all=[...PLACES.map(([id,n,x,y,d])=>({id,n,
    ${all.map(p=>`<button class="mpin${p.base?"":" mine"}${p.id=="skull"?" goal":""}${J.here==p.id?" here":""}${jsel==p.id?" sel":""}" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%"><i></i><span>${esc(p.n)}</span></button>`).join("")}
    ${jnew?`<span class="mpin new" style="left:${jnew.x}%;top:${jnew.y}%"><i></i></span>`:""}
   </div></div>
-  <div class="mtools"><button class="btn tb" data-jz="-1" aria-label="Zoom out">−</button><button class="btn tb" data-jz="1" aria-label="Zoom in">+</button><button class="btn${jpin?" pri":""}" data-jpin="1">${jpin?"Tap the map…":"+ Add a pin"}</button></div>
+  <div class="mtools"><button class="btn tb" data-jz="-1" aria-label="Zoom out">−</button><button class="btn tb" data-jz="1" aria-label="Zoom in">+</button><button class="jmed amed${jpin?" on":""}" data-jpin="1"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>${jpin?"Tap the map…":"Add a pin"}</small></button></div>
   ${jnew?`<form class="pkf jpf" id="jpF"><input id="jpN" placeholder="Place name, e.g. Goblin cave" maxlength="40" required aria-label="Place name"><input id="jpD" placeholder="Note (optional), e.g. we found the map here" maxlength="120" aria-label="Note"><div class="rest"><button class="btn pri">Save pin</button><button class="btn" type="button" data-jcancel="1">Cancel</button></div></form>`:""}
   ${sel?`<div class="mcard"><b>${esc(sel.n)}</b>${J.here==sel.id?`<small class="herel">⚑ You are here</small>`:""}<p>${esc(sel.d||"")}</p><div class="rest"><button class="btn${J.here==sel.id?"":" pri"}" data-jhere="${sel.id}">${J.here==sel.id?"Clear “here”":"We are here"}</button>${sel.base?"":`<button class="btn" data-jrm="${sel.id}">Remove pin</button>`}</div></div>`:`<p class="colh">Tap a pin to see its name. Zoom in with + to show all names, then drag to look around.</p>`}
  </div></div></section>
@@ -2314,7 +2330,7 @@ function openDeck(code,start=0){
  else{const d=XD[code.slice(1)];cur={x:code.slice(1)};cards=d.cards.map(c=>xObj(d,c));title=d.n;cls=d.c}
  cur.cards=cards;
  $("#vwT").textContent=title;vw.className="vw on "+cls;
- car.innerHTML=lvTxt(cards.map((c,i)=>`<div class="slide">${tcard(c)}${c.act?`<button class="btn pri act" data-i="${i}"></button>`:""}</div>`).join(""));
+ car.innerHTML=lvTxt(cards.map((c,i)=>`<div class="slide">${tcard(c)}${c.act?`<button class="jmed amed act" data-i="${i}"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small></small></button>`:""}</div>`).join(""));
  document.body.style.overflow="hidden";car.scrollLeft=0;
  requestAnimationFrame(()=>{car.scrollLeft=start*step();place();refreshV();$("#vwX").focus()});
 }
@@ -2328,8 +2344,8 @@ function refreshV(){
  if(cur.l!==undefined){const l=cur.l;$("#vwS").innerHTML=l?`<div class="mini">${mini(l)}</div><span>${left(l)} of ${SLOTS[l]} slots left</span>`:`<span>Cantrips are free. Cast them as often as you like.</span>`}
  else $("#vwS").innerHTML=`<span>${XD[cur.x].sub}</span>`;
  for(const b of car.querySelectorAll(".act")){const a=cur.cards[+b.dataset.i].act;
-  if(a.k=="cast"){const ok=left(cur.l)>0;b.disabled=!ok;b.textContent=ok?"Cast (uses a slot)":"No slots left until long rest"}
-  else{const lf=PMAX[a.key]-st.pw[a.key];b.disabled=!lf;b.textContent=lf?`Use (${lf} of ${PMAX[a.key]} left)`:`None left until ${PRE[a.key]}`}}
+  if(a.k=="cast"){const ok=left(cur.l)>0;b.disabled=!ok;b.querySelector("img").src="img/a-arcane.jpg";b.querySelector("small").textContent=ok?"Cast (uses a slot)":"No slots left"}
+  else{const lf=PMAX[a.key]-st.pw[a.key];b.disabled=!lf;b.querySelector("img").src="img/a-star.jpg";b.querySelector("small").textContent=lf?`Use (${lf} of ${PMAX[a.key]} left)`:`None left`}}
  $("#vwN").textContent=`${Math.min(n,idx()+1)} of ${n}`;
  $("#vwP").disabled=idx()<=0;$("#vwNx").disabled=idx()>=n-1;
 }

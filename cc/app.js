@@ -61,7 +61,7 @@ function resRow(r){const u=st.gres[r.k]||0;
  return `<div class="pwr"><span class="gem">${icon(r.k=="rage"?"fist":r.k=="ki"?"wind":r.k=="cd"?"sun":r.k=="bi"?"voice":r.k=="br"?"fire":"star")}</span><div class="pn"><b>${esc(r.n)}</b><small>${r.rest=="S"?"Back on a short rest":"Back on a long rest"}</small></div>${pipsRow(Math.min(r.max,20),Math.min(u,r.max),`data-gres="${r.k}"`,"cd")}</div>`}
 function powers(){const R=pf().res;
  return `${R.length?`<div class="pw2">${R.map(resRow).join("")}</div>`:`<p class="note">No limited powers to track at this level.</p>`}
- <div class="rest"><button class="btn" data-grest="S">Short rest</button><button class="btn pri" data-grest="L">Long rest</button></div>`}
+ <div class="amedrow"><button class="jmed amed" data-grest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-grest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div>`}
 function sleepBanner(){return st.rest?`<div class="frame dkP gslp"><div class="fi"><div class="gzzb">💤</div><div><b>Asleep: long rest</b><small>The party sees you sleeping. Wake up when the rest is over to get everything back.</small></div><button class="btn pri" data-gwake="1">Wake up</button></div></div>`:""}
 const feat=(n,src,x,ch)=>`<details class="cc-d gfd"><summary><b>${esc(n)}</b><small>${esc(src||"")}</small></summary><p>${esc(x||"")}</p>${ch&&ch.length?`<p><b>Chosen:</b> ${esc(ch.join(", "))}</p>`:""}</details>`;
 
@@ -82,7 +82,7 @@ function sheet(){const p=pf(),c=p.cast;
  <h2 class="turnh">Powers</h2>${fr("dkG",powers())}
  <h2 class="turnh">Trained in</h2>${fr("dkP",`<div class="gtr">${[["Armour & weapons",p.pr.join(", ")||"None"],["Saves",p.sv.join(", ")],["Skills",p.skills.filter(s=>s.p).map(s=>s.n+(s.e?" ★":"")).join(", ")||"None"],["Languages",p.langs.join(", ")||"Common"]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`)}
  <h2 class="turnh">Features</h2>${fr("dkW",p.notes.map(([n,x])=>feat(n,"In combat",x)).join("")+p.feat.map(f=>feat(f.n,(f.src||"")+(f.lv?" · level "+f.lv:""),f.x,f.ch)).join("")+p.fl.map(f=>feat(f.n,"Feat",f.x)).join(""))}
- ${PTY.ro?"":`<button class="btn wide gedit" data-gedit="1">Change your build (level, spells, feats)</button>`}
+ ${PTY.ro?"":`<div class="amedrow"><button class="jmed amed" data-gedit="1"><span class="pjr"><img src="img/i-scroll.jpg" alt=""></span><small>Change build</small></button></div>`}
  <p class="note gattr">Rules text from the 5e System Reference Document 5.1 (CC BY 4.0). Extra options summarised from the 2014 books.</p>`}
 
 // ---------- Battle ----------
@@ -98,7 +98,7 @@ function battle(){const p=pf(),c=p.cast,b=st.gbt||(st.gbt={on:0,r:1,init:null});
  return `${sleepBanner()}${gFightBox()}
  ${specials()}
  <h2 class="turnh">Attacks</h2>${fr("dkR",`<p class="note">Tap a number to roll it, or roll your own dice.</p>${wRows()}`)}
- ${c?`<h2 class="turnh">Magic</h2>${fr("dkP",`<div class="gtr"><div><small>Spell save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Uses</small><b>${c.abn}</b></div></div>${can.length?`<div class="gcan">${can.map(s=>`<a href="#spells" class="chip2">${esc(s.n)}</a>`).join("")}</div>`:""}${slotsBox()}<a href="#spells" class="btn wide">Cast a spell</a>`)}`:""}
+ ${c?`<h2 class="turnh">Magic</h2>${fr("dkP",`<div class="gtr"><div><small>Spell save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Uses</small><b>${c.abn}</b></div></div>${can.length?`<div class="gcan">${can.map(s=>`<a href="#spells" class="chip2">${esc(s.n)}</a>`).join("")}</div>`:""}${slotsBox()}<div class="amedrow"><a class="jmed amed" href="#spells"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Cast a spell</small></a></div>`)}`:""}
  ${p.notes.length?`<h2 class="turnh">Remember</h2>${fr("dkW",`<ul class="perk">${p.notes.map(([n,x])=>`<li><b>${esc(n)}</b><span>${esc(x)}</span></li>`).join("")}</ul>`)}`:""}
  <h2 class="turnh">Powers</h2>${fr("dkG",powers())}
  ${(m=>m?`<h2 class="turnh mgh2">✦ Your magic gear</h2><div class="frame dkG mgf"><div class="fi">${m}</div></div>`:"")(magicList(1))}
@@ -111,7 +111,7 @@ function spells(){const p=pf(),c=p.cast,used=g().sl||[];
  const card=(s,rac)=>{const lv=free(s.l);const conc=s.c?`<span class="gtag">Concentration</span>`:"",rit=s.rt?`<span class="gtag">Ritual</span>`:"";
   return `<details class="gsp lv${Math.min(5,s.l)}"><summary><span class="lgem lv${Math.min(5,Math.max(1,s.l))}">${s.l||"C"}</span><span><b>${esc(s.n)}</b><small>${esc([s.t,s.r,s.d].filter(Boolean).join(" · "))}</small></span>${s.al?`<i class="gal">always</i>`:""}</summary>
   <div class="gspb">${conc}${rit}${s.s?`<span class="gtag">${esc(s.s)}</span>`:""}<p>${esc(s.x||"")}</p>${rac?`<p class="note">From your race: once per long rest, no slot needed.</p>`:""}
-  ${PTY.ro||rac?"":s.l==0?`<button class="btn wide" data-gcast="${esc(s.n)}" data-lv="0" data-c="${s.c?1:0}">Cast it (free)</button>`:lv.length?`<div class="gcl"><small>Cast with a slot:</small>${lv.map(l=>`<button class="btn${l==s.l?" pri":""}" data-gcast="${esc(s.n)}" data-lv="${l}" data-c="${s.c?1:0}">${ORDN[l].replace(" level","")}</button>`).join("")}</div>`:`<p class="note">No ${ORDN[s.l]} slots left. Rest to get them back.</p>`}</div></details>`};
+  ${PTY.ro||rac?"":s.l==0?`<div class="amedrow"><button class="jmed amed" data-gcast="${esc(s.n)}" data-lv="0" data-c="${s.c?1:0}"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Cast (free)</small></button></div>`:lv.length?`<div class="gcl"><small>Cast with a slot:</small>${lv.map(l=>`<button class="jmed amed sm${l==s.l?" on":""}" data-gcast="${esc(s.n)}" data-lv="${l}" data-c="${s.c?1:0}"><span class="pjr"><img src="img/a-arcane.jpg" alt=""><i>${l}</i></span><small>Lvl ${l}</small></button>`).join("")}</div>`:`<p class="note">No ${ORDN[s.l]} slots left. Rest to get them back.</p>`}</div></details>`};
  let h=`<section style="margin-top:6px"><h2>Spells</h2>`;
  if(c){h+=fr("dkR",`<div class="gtr"><div><small>Save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Ability</small><b>${c.abn}</b></div></div>${slotsBox()}${st.conc?`<div class="bchips"><span>Concentrating: ${esc(st.conc)}</span></div>`:""}`);
   const grp={};for(const s of c.list)(grp[s.l]=grp[s.l]||[]).push(s);
