@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#151226">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Caveat:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1a30;--deep:#151226;--panel:#272340;--panel2:#312c4f;--line:#433d68;--ink:#eeeaf8;--mute:#a9a3c6;--bolt:#a8ecff;--boltD:#4fc6ec;--cu:#e0965e;--cuL:#3a2a26;--red:#ff8a8a;--title:Cinzel,Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
@@ -1020,6 +1020,14 @@ nav.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minm
 .jmed:active .pjr{transform:scale(.94)}
 .jnh,.npch{align-items:center}
 .jnh .jmed,.npch .jmed{margin-top:24px}
+.sbst{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.sbst span{font-size:12px;padding:3px 9px;border-radius:99px;background:#2b2546;color:#cfc8ea}.sbst span.no{background:#3a1f22;color:#f0b8b8}
+/*HAND*/
+.npage p,.pjn p{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:22px;line-height:28px;font-weight:500}
+.npage h3,.pjn h3{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-weight:700;font-size:25px}
+.npcc p{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:19px;line-height:1.2;font-weight:500}
+.npcc b{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:23px;font-weight:700;line-height:1}
+body.inparty .fan{margin-top:4px}
+.npage textarea,.npage input:not([type=date]){font-family:Caveat,"Segoe Print","Bradley Hand",cursive!important;font-size:21px!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1162,7 +1170,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1288,18 +1296,21 @@ async function pSaveNow(){
 let pJS="",pJ={},whMsgs=[];
 function pjEntries(){const L=PTY.k=="dimtor"||(st.jr&&Array.isArray(st.jr.notes))?((st.jr||{}).notes||[]):((st.gen||{}).jn||[]);
  return L.filter(e=>e&&!e.priv&&(e.text||e.title)).slice(-150).map(e=>({id:String(e.id||e.date+"-"+(e.title||"")).slice(0,60),d:String(e.date||"").slice(0,10),ti:String(e.title||"").slice(0,80),x:String(e.text||"").slice(0,3000)}))}
-let sbAll=null,sbQ="";
+let sbAll=null,sbQ="",sbWho=[];
 async function sbOpen(){pDlg(`<h3>DM spellbook</h3><p class="sub">Gathering the party's spells…</p>`);
  try{await ccScripts()}catch(e){}
  const M=new Map();const add=(n,l,who,meta,txt)=>{const k=n.toLowerCase();let e=M.get(k);if(!e){e={n,l,who:[],meta,txt};M.set(k,e)}if(!e.who.includes(who))e.who.push(who);if(!e.txt&&txt)e.txt=txt;if(!e.meta&&meta)e.meta=meta};
- for(const [u,c] of Object.entries(pClaims)){const o=c&&pOf(c.k);if(!o||o[0]!=u||c.k=="dm")continue;let d=null;
-  try{const s2=await pTO(pdb.doc("chars/"+u).get(),8000);if(s2.exists)d=JSON.parse(s2.data().j||"null")}catch(e){continue}if(!d)continue;const who=pName(c.k);
-  if(c.k=="dimtor"){for(const x of SP)add(x[0],x[1],who,x[2],x[3].replace(/<[^>]+>/g,""));continue}
-  const b=d.gen&&d.gen.b;if(!b||!b.done||!window.CC||!CC.prof)continue;try{const p=CC.prof(b);for(const x of [...(p.cast?p.cast.list:[]),...p.rs])add(x.n,x.l||0,who,[x.t,x.r,x.d,x.c?"concentration":""].filter(Boolean).join(" · "),x.x||"")}catch(e){}}
+ sbWho=[];{{const who=pName("dimtor");for(const x of SP)add(x[0],x[1],who,x[2],x[3].replace(/<[^>]+>/g,""));sbWho.push({who,n:SP.length,why:""})}}
+ await Promise.all(Object.entries(pClaims).map(async([u,c])=>{const o=c&&pOf(c.k);if(!o||o[0]!=u||c.k=="dm"||c.k=="dimtor")return;const who=pName(c.k);const r={who,n:0,why:""};sbWho.push(r);let d=null;
+  try{const s2=await pTO(pdb.doc("chars/"+u).get(),15000);if(s2.exists)d=JSON.parse(s2.data().j||"null")}catch(e){r.why=/timeout/.test(e&&e.message)?"took too long to load":"couldn't be read";return}
+  if(!d){r.why="has no saved sheet yet";return}const before=()=>[...M.values()].filter(e=>e.who.includes(who)).length;
+  if(c.k=="dimtor"){for(const x of SP)add(x[0],x[1],who,x[2],x[3].replace(/<[^>]+>/g,""));r.n=before();return}
+  const b=d.gen&&d.gen.b;if(!b||!b.done){r.why="hasn't finished their character";return}if(!window.CC||!CC.prof){r.why="couldn't load the rules";return}
+  try{const p=CC.prof(b);for(const x of [...(p.cast?p.cast.list:[]),...p.rs])add(x.n,x.l||0,who,[x.t,x.r,x.d,x.c?"concentration":""].filter(Boolean).join(" · "),x.x||"");r.n=before();if(!r.n)r.why=(p.cls||"Their class")+" has no spells"}catch(e){r.why="couldn't work out their spells"}}));
  sbAll=[...M.values()].sort((a,z)=>a.l-z.l||a.n.localeCompare(z.n));sbQ="";sbDraw()}
 function sbHtml(){const q=sbQ.trim().toLowerCase(),L=sbAll.filter(e=>!q||e.n.toLowerCase().includes(q)||e.who.some(w=>w.toLowerCase().includes(q)));
  const who=[...new Set(sbAll.flatMap(e=>e.who))];const ORDS=["Cantrips","1st level","2nd level","3rd level","4th level","5th level","6th level","7th level","8th level","9th level"];
- let h=`<h3>DM spellbook</h3><p class="sub">${sbAll.length} spells across the party. Tap one to read it.</p><input id="sbS" class="sbs" type="search" placeholder="Search a spell or a player" value="${pEsc(sbQ)}" autocomplete="off" aria-label="Search spells"><div class="sbw">${who.map(w=>`<button class="sbc${q==w.toLowerCase()?" on":""}" data-sbw="${pEsc(w)}">${pEsc(w)}</button>`).join("")}</div><div class="sbl">`;
+ let h=`<h3>DM spellbook</h3><p class="sub">${sbAll.length} spells across the party. Tap one to read it.</p><p class="sbst">${sbWho.map(r=>`<span class="${r.n?"ok":"no"}"><b>${pEsc(r.who)}</b> ${r.n?r.n+" spell"+(r.n==1?"":"s"):pEsc(r.why||"no spells")}</span>`).join("")}</p><input id="sbS" class="sbs" type="search" placeholder="Search a spell or a player" value="${pEsc(sbQ)}" autocomplete="off" aria-label="Search spells"><div class="sbw">${who.map(w=>`<button class="sbc${q==w.toLowerCase()?" on":""}" data-sbw="${pEsc(w)}">${pEsc(w)}</button>`).join("")}</div><div class="sbl">`;
  let lv=-1;for(const e of L){if(e.l!=lv){lv=e.l;h+=`<p class="sbh">${ORDS[lv]||""}</p>`}h+=`<details class="sbe"><summary><b>${pEsc(e.n)}</b><small>${e.who.map(pEsc).join(", ")}</small></summary>${e.meta?`<p class="sbm">${pEsc(e.meta)}</p>`:""}<p>${pEsc(e.txt||"See the Player's Handbook.")}</p></details>`}
  if(!L.length)h+=`<p class="sub">No spells match.</p>`;return h+`</div><div class="rest"><button class="btn pri" data-sbx="1">Close</button></div>`}
 function sbDraw(){const q=sbQ.trim().toLowerCase();const d=pDlg(sbHtml()),i=d.querySelector("#sbS");if(q&&i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
