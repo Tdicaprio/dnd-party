@@ -37,7 +37,7 @@ const css=`.fbl{position:fixed;inset:0;z-index:50;background:radial-gradient(120
 .fbl .fbe{color:#ff8a8a;font-weight:700;min-height:1.4em;margin-top:10px;font-size:14px}
 .fbl textarea{width:100%;min-height:120px;margin-top:4px;border-radius:12px;border:1px solid #433d68;background:#0d0b19;color:#eeeaf8;padding:10px 12px;font-size:15px;box-sizing:border-box}
 .pxb{position:fixed;z-index:22;top:calc(10px + env(safe-area-inset-top));display:none;border:1px solid #433d68;background:#272340cc;color:#eeeaf8;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px}
-body.inparty .pxb{display:block}.pxb.l{left:12px}.pxb.r{right:12px}`;
+.fbl[hidden]{display:none!important}body.inparty .pxb{display:block}.pxb.l{left:12px}.pxb.r{right:12px}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 const L=document.createElement("div");L.className="fbl";L.hidden=true;document.body.appendChild(L);
 const show=h=>{L.innerHTML=`<div class="fbb"><h1>The Party</h1>${h}</div>`;L.hidden=false};
