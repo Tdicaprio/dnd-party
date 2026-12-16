@@ -1056,6 +1056,50 @@ body.inparty .prfb{display:block}
 .whsn.burn .whpap{animation:whburn .9s forwards}
 @keyframes whburn{0%{filter:none}40%{filter:sepia(1) brightness(.8) contrast(1.4);box-shadow:0 0 30px #ff7a1a}100%{opacity:0;transform:rotate(-6deg) scale(.7) translateY(-40px);filter:sepia(1) brightness(.2);box-shadow:0 0 60px #ff3d00}}
 .jnh+.sub{margin:2px 0 0}.npch+.sub{margin-top:2px}
+/*TAP*/
+.fc.mine .ptap{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:4;padding:3px 10px;border-radius:99px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 9px var(--title);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 8px #000a;animation:ptap 2.4s ease-in-out infinite}
+@keyframes ptap{50%{box-shadow:0 0 14px #e8c66a99,0 3px 8px #000a}}
+.fc.mine.sel .fi2{box-shadow:0 0 0 2px #e8c66a,0 0 26px #e8c66a88}
+/*TURN*/
+.ntw{position:relative;margin-top:10px}
+.nturn{display:flex!important;flex-direction:row!important;gap:0!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 14px;perspective:1100px}
+.nturn::-webkit-scrollbar{display:none}
+.nturn>*{flex:0 0 100%;min-width:100%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;margin:0!important;transition:filter .1s;will-change:transform}
+.nturn>.npage{min-height:300px}
+.ntnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.ntnav .ntl{font:700 13px var(--body);color:#cfc6b0;min-width:150px;text-align:center}
+.ntb{width:40px;height:40px;border-radius:50%;border:1.5px solid #e8c66a;background:#272340;color:#ffe9b0;font-size:24px;line-height:1;padding:0}
+.ntb:disabled{opacity:.3}
+.pjturn>.pjpg{padding:14px 10px 18px;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#d9c79f,#f4ead3 6%,#efe2c4);box-shadow:0 8px 22px #000a,inset 6px 0 0 #b8975a;display:flex;flex-direction:column;gap:16px;min-height:340px}
+.pjpgh{display:flex;align-items:center;gap:10px;color:#5a3d16;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.pjpgh b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7a1f1f;color:#ffe9b0;font:800 14px var(--title);box-shadow:0 0 0 2px #e8c66a}
+.pjpg .pjn{transform:rotate(var(--tilt,0deg));box-shadow:0 4px 10px #0005}
+/* NPC sketches + detail */
+button.npcc{display:flex;width:100%;text-align:left;font:inherit;cursor:pointer}
+.npcc em{display:block;font:600 12px var(--body);font-style:normal;color:#7a4a1a;margin-top:4px}
+.npcc.dead{filter:grayscale(.8);opacity:.75}
+img.sk{filter:grayscale(1) sepia(.55) contrast(1.35) brightness(1.08);mix-blend-mode:multiply}
+.npci{background:#f1e4c4}
+.npci img.sk{mix-blend-mode:normal}
+.npcsk{width:92px;height:92px;margin:4px auto 8px;border-radius:50%;overflow:hidden;border:3px solid #a77b2f;background:#f1e4c4;box-shadow:0 0 0 2px #f6e3b0,0 5px 14px #000a}
+.npcsk img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal!important}
+.npcsk.big{width:140px;height:140px}
+.npcvw{text-align:center}.npcvw h3{margin:4px 0 0}.npcrl{margin:2px 0 10px;color:#e8c66a;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.08em}
+.npcpg{text-align:left;padding:14px 16px;border-radius:6px;background:repeating-linear-gradient(#f4e9cf 0 27px,#d9c79f 27px 28px);color:#2b1d10}
+.npcpg h4{margin:6px 0 0;font:800 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#8a5a1c}
+.npcpg p{margin:0;font:500 21px/28px Caveat,cursive}.npcpg p span{font-size:17px;color:#7a4a1a}
+.npcpg .npcrvl{font:600 12px var(--body);color:#5a3d16;margin-top:8px}
+.npcvw.dead .npcsk{filter:grayscale(1)}
+.npcrow{display:flex;gap:12px;align-items:flex-end}.npcrow .npcf{flex:1}
+.npcf select{display:block;width:100%;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid #6b5530;background:#1c1610;color:#f3e6c8;font-size:16px}
+.npcchk{display:flex;gap:8px;align-items:center;font-size:14px;color:#e9d7ae;padding-bottom:10px}.npcchk input{width:20px;height:20px}
+.npclk{grid-template-columns:repeat(5,minmax(0,1fr))}
+.npcb img.sk{background:#f1e4c4;mix-blend-mode:normal}
+.dmnb{padding:0 12px 30px}
+.pmeds{gap:12px}.pmeds .pjic{width:70px}
+.npcsk img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0}
+.npcpg p{color:#2b1d10!important}
+.npcsk{display:block!important;padding:0!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1198,7 +1242,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1209,7 +1253,7 @@ function renderParty(){
   {const o2=pOf(c.k),s3=o2&&pStOk(o2[1].s);if(s3){a.classList.add(...pStCls(s3));a.insertAdjacentHTML("beforeend",pStFX);const md=pStMood(s3);if(md){const t=document.createElement("span");t.className="pst";t.textContent=(s3.z?"💤 ":s3.h=="down"?"☠ ":"")+md;a.appendChild(t)}}}
   const nm=document.createElement("div");nm.className="nm";const nt=document.createElement("span");nt.className="nmt";nt.textContent=pName(c.k);nm.appendChild(nt);const sm=document.createElement("small");sm.textContent=pLine(c.k);nm.appendChild(sm);a.appendChild(nm);
   if(c.dmo){const t=document.createElement("span");t.className="dmtag";t.textContent="DM";a.appendChild(t)}
-  const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}
+  const o=pOf(c.k);if(on&&o){const lk=document.createElement("span");lk.className="lk";lk.textContent=o[0]==puid?"★":pDM?"👁":"🔒";a.appendChild(lk)}if(on&&o&&o[0]==puid){b.classList.add("mine");const t=document.createElement("span");t.className="ptap";t.textContent="Tap to open";a.appendChild(t)}
   fan.appendChild(b)});
  pPose(0);pPlate();pCardFit();pRfBtn()}
 function pPose(dr){const fan=$("#fan");if(!fan)return;const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1225,7 +1269,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
  if(!on){
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
- }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Select","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
+ }else if(o&&o[0]==puid){p.textContent="Your character. Tap your card to open it.";if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
  else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],[LETTER,"Whisper","wh"],["💀","Delete","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(c.dmo&&!pDM){p.textContent="The Dungeon Master's own character, just for fun. Only the DM can make it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to remove your card if you need to switch.`}
@@ -1240,13 +1284,14 @@ function pPlate(){const mk=myK(),on=pState=="on";
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(pmMove&&e.target.closest("#pmi"))pmClick(e);return}
  if(b.dataset.pjback){pmMove=false;renderParty();return}
  if(b.closest("#pmw")||b.dataset.pm){pmClick(e);return}
- if(b.dataset.pk){if(pSwiped)return;pSel=b.dataset.pk;pPose(0);pPlate();return}
+ if(b.dataset.pk){if(pSwiped)return;const k2=b.dataset.pk,o2=pOf(k2),was=pSel==k2;pSel=k2;if(pState=="on"&&o2&&o2[0]==puid){pAct("play");return}if(was&&pDM&&o2){pAct("review");return}pPose(0);pPlate();return}
  if(b.dataset.pact)pAct(b.dataset.pact)});
 function pAct(a){const k=pSel,o=pOf(k);
  if(a=="cfg"){pCfg();return}
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
+ if(a=="dmn"&&pDM){dmOpen();return}
  if(a=="sb"&&pDM){sbOpen();return}
  if(a=="wh"&&o){whCompose(o[0],pName(k));return}
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
@@ -1419,16 +1464,23 @@ function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll()
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}${pjNpc()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}${pjNpc()}<h2 class="pjh2">Journal</h2><p class="pnote">Swipe to turn the pages. One page per game day.</p><div class="pjs" id="pjs"></div>`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
- all.forEach((e,i)=>{const n=document.createElement("article");n.className="pjn "+e.cls;n.style.setProperty("--tilt",((i*37)%7-3)*.6+"deg");
-  n.innerHTML=`<div class="pjh"><b></b><span></span></div><h3></h3><p></p>`;n.querySelector("b").textContent=e.who;n.querySelector("span").textContent=pDate(e.d);n.querySelector("h3").textContent=e.ti||"";if(!e.ti)n.querySelector("h3").remove();n.querySelector("p").textContent=e.x;box.appendChild(n)});
+ const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
+ const keys=[...G.keys()].sort();box.className="ntw";const bk=document.createElement("div");bk.className="nturn pjturn";box.appendChild(bk);
+ keys.forEach((k,pi)=>{const pg=document.createElement("section");pg.className="pjpg";pg.dataset.lbl=k=="Undated"?"Undated":pDate(k);pg.innerHTML=`<div class="pjpgh"><b>${pi+1}</b><span></span></div>`;pg.querySelector("span").textContent=k=="Undated"?"Undated":pDate(k);
+  G.get(k).forEach((e,i)=>{const n=document.createElement("article");n.className="pjn "+e.cls;n.style.setProperty("--tilt",((i*37)%7-3)*.6+"deg");
+  n.innerHTML=`<div class="pjh"><b></b></div><h3></h3><p></p>`;n.querySelector("b").textContent=e.who;n.querySelector("h3").textContent=e.ti||"";if(!e.ti)n.querySelector("h3").remove();n.querySelector("p").textContent=e.x;pg.appendChild(n)});bk.appendChild(pg)});
+ box.insertAdjacentHTML("beforeend",`<div class="ntnav"><button class="ntb" data-nt="-1" aria-label="Previous page">‹</button><span class="ntl"></span><button class="ntb" data-nt="1" aria-label="Next page">›</button></div>`);
+ requestAnimationFrame(()=>ntInit(bk));
 }
-function pjNpc(){const m=new Map();for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.npc))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;
- for(const n of v.npc){if(!n||!n.n)continue;const key=String(n.n).toLowerCase();const w=m.get(key);if(w){if(!w.who.includes(pName(v.k)))w.who.push(pName(v.k));if(!w.d&&n.d)w.d=n.d}else m.set(key,{n:n.n,d:n.d,ic:n.ic,who:[pName(v.k)]})}}
- const L=[...m.values()];if(!L.length)return "";
- return `<h2 class="pjh2">Notable NPCs</h2><div class="npcg pjnpc">${L.map(n=>`<article class="npcc"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>Met by ${pEsc(n.who.join(", "))}</small><p>${pEsc(n.d||"")}</p></div></article>`).join("")}</div>`}
+let pjNpcL=[];
+function pjNpc(){const m=new Map();const put=(n,who)=>{if(!n||!n.n)return;const key=String(n.n).toLowerCase();const w=m.get(key);if(w){if(!w.wl.includes(who))w.wl.push(who);if(!w.d&&n.d)w.d=n.d;if(!w.w&&n.w)w.w=n.w}else m.set(key,{n:n.n,d:n.d,w:n.w,s:n.s,ic:n.ic,f:n.f,wl:[who]})};
+ for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.npc))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const n of v.npc)put(n,pName(v.k))}
+ for(const n of pNpcR||[])put(n,"the DM");
+ const L=[...m.values()];L.forEach(n=>n.who=n.wl.join(", "));pjNpcL=L;if(!L.length)return "";
+ return `<h2 class="pjh2">Notable NPCs</h2><div class="npcg pjnpc">${L.map((n,i)=>`<button class="npcc" data-pjn="${i}"><span class="npci"><img class="sk" src="${npcSk(n)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>Met by ${pEsc(n.who)}</small><p>${pEsc(n.d||"")}</p>${n.w?`<em>Met: ${pEsc(n.w)}</em>`:""}</div></button>`).join("")}</div>`}
 // ---- whispers: DM -> one player, only that player (and DMs) can read ----
 async function whCompose(uid,name){let prev=[];try{const s=await pdb.doc("wh/"+uid).get();if(s.exists)prev=(s.data().m||[])}catch(e){}
  const d=pDlg(`<h3>Whisper to ${pEsc(name)}</h3><p class="sub">Only this player sees it.</p><textarea id="whT" maxlength="1000" rows="4" placeholder="e.g. You notice the innkeeper slip a note under the bar…"></textarea><div class="rest"><button class="btn" data-wh="x">Cancel</button><button class="btn pri" data-wh="send">Send whisper</button></div>${prev.length?`<h4>Sent before</h4><div class="whl">${prev.slice(-10).reverse().map(m=>`<div class="whm"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${+((pClaims[uid]||{}).wr||0)>=m.t?" · read and destroyed 🔥":" · not read yet"}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div>`:""}`);
@@ -1532,44 +1584,89 @@ const NPCB=[
 ["Smith of the town","smith","The local blacksmith, always busy at the forge."]];
 function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
-function npcCard(n,ro){return `<article class="npcc" data-npcv="${pEsc(n.id)}"><span class="npci"><img src="${npcIc(n.ic)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>${pEsc((NPCT[n.ic]||NPCT.mystery)[1])}</small><p>${pEsc(n.d||"")}</p></div>${ro?"":`<button class="npcx" data-npcdel="${pEsc(n.id)}" aria-label="Remove ${pEsc(n.n)}">✕</button>`}</article>`}
+const NPCFACE={wizard:3,noble:3,warrior:4,rogue:1,inn:2,priest:3,merchant:2,villain:1,sage:2,spy:1,healer:3,sailor:2,ghost:1,smith:2,bard:3,guide:1,angel:3,mystery:1,guard:4,storm:4};
+const NPCLOOK=[[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[0,"Role icon"]];
+function npcSk(n){const f=n.f==null?NPCFACE[n.ic]||0:+n.f;return f?`img/i-face${f}.jpg`:npcIc(n.ic)}
+const npcRole=n=>(NPCT[n.ic]||NPCT.mystery)[1];
+const PSTORE={L:()=>npcL(),put:()=>{save();render()},dm:0};
+let dmN=null;
+const DSTORE={L:()=>dmN.L,put:async()=>{try{await pdb.doc("wh/dmnpcs").set({L:dmN.L.slice(-200)});const R=dmN.L.filter(n=>n.rv).map(n=>({id:n.id,n:n.n,d:n.d||"",w:n.w||"",ic:n.ic,f:n.f==null?null:n.f}));await pdb.doc("pmap/npcs").set({L:R.slice(-80)})}catch(e){toast("Couldn't save the NPC book")}if($("#dmnb"))dmOpen(1)},dm:1};
+function npcCard(n,S,ro){return `<button class="npcc${n.st=="dead"?" dead":""}" data-npcv="${pEsc(n.id)}"${S.dm?' data-dmn="1"':""}><span class="npci"><img class="sk" src="${npcSk(n)}" alt=""></span><div><b>${pEsc(n.n)}</b><small>${pEsc(npcRole(n))}${n.st=="dead"?" · dead":""}${S.dm&&n.rv?" · shown to party":""}</small><p>${pEsc(n.d||"")}</p>${n.w?`<em>Met: ${pEsc(n.w)}</em>`:""}</div></button>`}
 function npcHTML(){const L=npcL(),ro=!!PTY.ro;
  return `<section class="npcs"><div class="npch"><h2 class="turnh">Notable NPCs</h2></div>
- <p class="sub">People you've met. Just a name, a reminder and a picture: no stats. The party sees these in the Scrapbook.</p>
- ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap Notable NPC when you meet someone worth remembering.</p>`}</section>`}
-let npcQ="",npcPick=null;const NPCF=1+Math.floor(Math.random()*4);
-function npcAdd(){npcQ="";npcPick=null;npcDraw()}
-function npcDraw(){const q=npcQ.trim().toLowerCase(),have=new Set(npcL().map(n=>n.n));
+ <p class="sub">People you've met. Tap one to see what they do and where you met. No stats. The party sees these in the Scrapbook.</p>
+ ${L.length?`<div class="npcg">${L.map(n=>npcCard(n,PSTORE,ro)).join("")}</div>`:`<p class="pnote">Nobody yet. Tap Notable NPC when you meet someone worth remembering.</p>`}</section>`}
+let npcQ="",npcPick=null,npcFace=null,npcS=PSTORE;const NPCF=1+Math.floor(Math.random()*4);
+function npcAdd(S){npcS=S||PSTORE;npcQ="";npcPick=null;npcDraw()}
+function npcWhen(){if(npcS.dm)return "";const J=st.jr&&st.jr.notes||[];const n=J.reduce((a,x)=>Math.max(a,+x.n||0),0);return n?"Session "+n:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function npcDraw(){const q=npcQ.trim().toLowerCase(),have=new Set(npcS.L().map(n=>n.n));
  const L=NPCB.filter(b=>!have.has(b[0])&&(!q||(b[0]+" "+b[2]).toLowerCase().includes(q)));
- const d=pDlg(`<h3>Add an NPC</h3><p class="sub">Pick someone from the books, or add someone new.</p>
+ const d=pDlg(`<h3>${npcS.dm?"Add to your NPC book":"Add an NPC"}</h3><p class="sub">Pick someone from the books, or add someone new.</p>
  <input id="npcS" type="search" placeholder="Search names…" value="${pEsc(npcQ)}" autocomplete="off">
- <button class="npcnew" data-npcnew="1"><span>✚</span><div><b>Someone new</b><small>Your own name, note and icon</small></div></button>
- <div class="npcbl">${L.slice(0,60).map(b=>`<button class="npcb" data-npcb="${pEsc(b[0])}"><img src="${npcIc(b[1])}" alt=""><div><b>${pEsc(b[0])}</b><small>${pEsc(b[2])}</small></div></button>`).join("")||`<p class="pnote">No match. Use "Someone new".</p>`}</div>
+ <button class="npcnew" data-npcnew="1"><span>✚</span><div><b>Someone new</b><small>Your own name, notes and sketch</small></div></button>
+ <div class="npcbl">${L.slice(0,60).map(b=>`<button class="npcb" data-npcb="${pEsc(b[0])}"><img class="sk" src="${npcSk({ic:b[1]})}" alt=""><div><b>${pEsc(b[0])}</b><small>${pEsc(b[2])}</small></div></button>`).join("")||`<p class="pnote">No match. Use "Someone new".</p>`}</div>
  <div class="rest"><button class="btn" data-npcx="1">Close</button></div>`);
  const i=d.querySelector("#npcS");i.oninput=()=>{npcQ=i.value;const p=i.selectionStart;npcDraw();const j=$("#npcS");j.focus();j.setSelectionRange(p,p)};
  d.onclick=e=>{const t=e.target.closest("[data-npcb],[data-npcnew],[data-npcx]");if(!t)return;if(t.dataset.npcx){d.close();return}
-  if(t.dataset.npcnew){npcEdit({n:npcQ.trim(),d:"",ic:"mystery"});return}
-  const b=NPCB.find(x=>x[0]==t.dataset.npcb);if(b)npcEdit({n:b[0],d:b[2],ic:b[1]})}}
-function npcEdit(o){npcPick=o.ic;const d=pDlg(`<h3>${o.n?pEsc(o.n):"Someone new"}</h3><p class="sub">Change anything you like.</p>
+  if(t.dataset.npcnew){npcEdit({n:npcQ.trim(),d:"",ic:"mystery",w:"",s:npcWhen()});return}
+  const b=NPCB.find(x=>x[0]==t.dataset.npcb);if(b)npcEdit({n:b[0],d:b[2],ic:b[1],w:"",s:npcWhen()})}}
+function npcEdit(o,S){if(S)npcS=S;npcPick=o.ic;npcFace=o.f==null?null:+o.f;const dm=npcS.dm,old=!!o.id;
+ const curF=()=>npcFace==null?NPCFACE[npcPick]||0:npcFace;
+ const d=pDlg(`<h3>${old?"Edit "+pEsc(o.n):o.n?pEsc(o.n):"Someone new"}</h3>
+ <div class="npcsk"><img class="sk" id="npcSk" src="${npcSk(o)}" alt=""></div>
  <label class="npcf">Name<input id="npcN" maxlength="60" value="${pEsc(o.n)}" placeholder="e.g. Old Mags the fishwife"></label>
- <label class="npcf">What to remember<textarea id="npcD" maxlength="300" rows="3" placeholder="Who they are, where you met, what they want">${pEsc(o.d)}</textarea></label>
- <p class="npcf">Icon</p><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div>
- <div class="rest"><button class="btn" data-npcback="1">‹ Back</button><button class="btn pri" data-npcsave="1">Add to journal</button></div>`);
- d.onclick=e=>{const t=e.target.closest("[data-npcic],[data-npcback],[data-npcsave]");if(!t)return;
-  if(t.dataset.npcic){npcPick=t.dataset.npcic;d.querySelectorAll("[data-npcic]").forEach(b=>b.classList.toggle("on",b==t));return}
-  if(t.dataset.npcback){npcDraw();return}
+ <label class="npcf">What they do<textarea id="npcD" maxlength="300" rows="3" placeholder="Who they are and what they want">${pEsc(o.d||"")}</textarea></label>
+ <label class="npcf">${dm?"Where they are / where the party meets them":"Where you met"}<input id="npcW" maxlength="80" value="${pEsc(o.w||"")}" placeholder="e.g. The Yawning Portal, Waterdeep"></label>
+ ${dm?`<label class="npcf">Secret DM notes (players never see these)<textarea id="npcX" maxlength="600" rows="3" placeholder="Motives, secrets, stats you want to remember">${pEsc(o.x||"")}</textarea></label>
+ <div class="npcrow"><label class="npcf">Status<select id="npcSt"><option value="">Alive</option><option value="dead"${o.st=="dead"?" selected":""}>Dead</option><option value="gone"${o.st=="gone"?" selected":""}>Missing</option></select></label>
+ <label class="npcchk"><input type="checkbox" id="npcRv"${o.rv?" checked":""}> Show to the party</label></div>`:`<label class="npcf">When<input id="npcWh" maxlength="40" value="${pEsc(o.s||"")}" placeholder="e.g. Session 3"></label>`}
+ <p class="npcf">Looks like</p><div class="npcic npclk">${NPCLOOK.map(([f,t])=>`<button class="${f==curF()?"on":""}" data-npcf="${f}"><img class="sk" src="${f?`img/i-face${f}.jpg`:npcIc(npcPick)}" alt=""><small>${t}</small></button>`).join("")}</div>
+ <p class="npcf">Role</p><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div>
+ <div class="rest"><button class="btn" data-npcback="1">${old?"Cancel":"‹ Back"}</button><button class="btn pri" data-npcsave="1">${old?"Save":dm?"Add to my book":"Add to journal"}</button></div>`);
+ const upd=()=>{$("#npcSk").src=npcSk({ic:npcPick,f:npcFace});const r=d.querySelector('.npclk [data-npcf="0"] img');if(r)r.src=npcIc(npcPick);d.querySelectorAll("[data-npcf]").forEach(b=>b.classList.toggle("on",+b.dataset.npcf==curF()))};
+ d.onclick=e=>{const t=e.target.closest("[data-npcic],[data-npcf],[data-npcback],[data-npcsave]");if(!t)return;
+  if(t.dataset.npcic){npcPick=t.dataset.npcic;d.querySelectorAll("[data-npcic]").forEach(b=>b.classList.toggle("on",b==t));upd();return}
+  if(t.dataset.npcf!=null){npcFace=+t.dataset.npcf;upd();return}
+  if(t.dataset.npcback){if(old)d.close();else npcDraw();return}
   const n=$("#npcN").value.trim();if(!n){toast("Give them a name");return}
-  npcL().push({id:"n"+Date.now().toString(36),n:n.slice(0,60),d:$("#npcD").value.trim().slice(0,300),ic:NPCT[npcPick]?npcPick:"mystery"});save();d.close();render();toast(n+" added")}}
-function npcPub(){return(Array.isArray(st.npc)?st.npc:[]).slice(-80).map(n=>({id:String(n.id).slice(0,20),n:String(n.n||"").slice(0,60),d:String(n.d||"").slice(0,300),ic:NPCT[n.ic]?n.ic:"mystery"}))}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#app [data-npcadd],#app [data-npcdel]");if(!t||PTY.ro)return;e.preventDefault();
- if(t.dataset.npcadd){npcAdd();return}
- const n=npcL().find(x=>x.id==t.dataset.npcdel);if(n)ask("Remove "+n.n+"?","They'll be taken off your NPC list.",()=>{st.npc=npcL().filter(x=>x!==n);save();render()})});
+  const x=old?npcS.L().find(y=>y.id==o.id):{id:"n"+Date.now().toString(36)};if(!x){d.close();return}
+  Object.assign(x,{n:n.slice(0,60),d:$("#npcD").value.trim().slice(0,300),w:$("#npcW").value.trim().slice(0,80),ic:NPCT[npcPick]?npcPick:"mystery",f:npcFace});
+  if(dm){x.x=$("#npcX").value.trim().slice(0,600);x.st=$("#npcSt").value;x.rv=$("#npcRv").checked?1:0}else x.s=$("#npcWh").value.trim().slice(0,40);
+  if(!old)npcS.L().push(x);d.close();npcS.put();toast(n+(old?" saved":" added"))}}
+function npcView(n,S,ro){npcS=S;const dm=S.dm;
+ const d=pDlg(`<div class="npcvw${n.st=="dead"?" dead":""}"><div class="npcsk big"><img class="sk" src="${npcSk(n)}" alt=""></div><h3>${pEsc(n.n)}</h3><p class="npcrl">${pEsc(npcRole(n))}${n.st=="dead"?" · dead":n.st=="gone"?" · missing":""}</p>
+ <div class="npcpg"><h4>What they do</h4><p>${pEsc(n.d||"Nothing noted yet.")}</p><h4>${dm?"Where":"Where we met"}</h4><p>${pEsc(n.w||"Not noted.")}${n.s?` <span>(${pEsc(n.s)})</span>`:""}</p>${n.who?`<h4>Met by</h4><p>${pEsc(n.who)}</p>`:""}${dm&&n.x?`<h4>Secret notes</h4><p>${pEsc(n.x)}</p>`:""}${dm?`<p class="npcrvl">${n.rv?"✓ The party can see this NPC (not your notes).":"Hidden from the party."}</p>`:""}</div></div>
+ <div class="rest">${ro?"":`<button class="btn" data-nv="del">Remove</button><button class="btn" data-nv="edit">Edit</button>`}<button class="btn pri" data-nv="x">Close</button></div>`);
+ d.onclick=e=>{const t=e.target.closest("[data-nv]");if(!t)return;const a=t.dataset.nv;if(a=="x"){d.close();return}
+  if(a=="edit"){npcEdit(Object.assign({},n),S);return}
+  if(a=="del"){d.close();ask("Remove "+n.n+"?","They'll be taken off the list.",()=>{const L=S.L(),i=L.findIndex(y=>y.id==n.id);if(i>=0)L.splice(i,1);S.put()})}}}
+function npcPub(){return(Array.isArray(st.npc)?st.npc:[]).slice(-80).map(n=>({id:String(n.id).slice(0,20),n:String(n.n||"").slice(0,60),d:String(n.d||"").slice(0,300),w:String(n.w||"").slice(0,80),s:String(n.s||"").slice(0,40),ic:NPCT[n.ic]?n.ic:"mystery",f:n.f==null?null:+n.f||0}))}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#app [data-npcadd],#app [data-npcv]");if(!t)return;e.preventDefault();
+ if(t.dataset.npcadd){if(!PTY.ro)npcAdd(PSTORE);return}
+ const n=npcL().find(x=>x.id==t.dataset.npcv);if(n)npcView(n,PSTORE,!!PTY.ro)});
+// ---- DM's own NPC book (private: wh/dmnpcs; revealed ones copied to pmap/npcs) ----
+async function dmOpen(keep){const P=$("#party");if(!keep||!dmN){P.innerHTML=`<div class="pt"><h1>DM's NPC book</h1><p>Loading…</p></div>`;try{const s=await pdb.doc("wh/dmnpcs").get();dmN={L:s.exists&&Array.isArray(s.data().L)?s.data().L:[]}}catch(e){dmN={L:[]}}}
+ const L=dmN.L;P.innerHTML=`<div class="pt"><h1>DM's NPC book</h1><p>Only DMs can see this. Tick "Show to the party" to put someone on the Scrapbook's NPC wall.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>
+ <div class="jmeds"><button class="jmed" data-dmadd="1"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>New NPC</small></button></div>
+ <div id="dmnb" class="npcg dmnb">${L.length?L.map(n=>npcCard(n,DSTORE,0)).join(""):`<p class="pnote">No NPCs yet. Add the people you bring into the story.</p>`}</div>`;
+}
+$("#party").addEventListener("click",e=>{const t=e.target.closest("[data-dmadd],[data-dmn],[data-pjn]");if(!t)return;if(t.dataset.pjn!=null){const n=pjNpcL[+t.dataset.pjn];if(n)npcView(n,PSTORE,1);return}if(!$("#dmnb"))return;if(t.dataset.dmadd){npcAdd(DSTORE);return}const n=dmN.L.find(x=>x.id==t.dataset.npcv);if(n)npcView(n,DSTORE,0)});
+let pNpcR=[];
+function ntBook(h){const t=document.createElement("template");t.innerHTML=h;const bk=t.content.querySelector(".nbook");if(!bk)return h;
+ const num=e=>{const m=/Session (\d+)/.exec((e.querySelector(".nno")||{}).textContent||"");return m?+m[1]:0};const K=[...bk.children].sort((a,b)=>num(a)-num(b));bk.append(...K);bk.classList.add("nturn");
+ const w=document.createElement("div");w.className="ntw";bk.before(w);w.appendChild(bk);w.insertAdjacentHTML("beforeend",`<div class="ntnav"><button class="ntb" data-nt="-1" aria-label="Previous page">‹</button><span class="ntl"></span><button class="ntb" data-nt="1" aria-label="Next page">›</button></div>`);return t.innerHTML}
+function ntInit(bk,start){if(!bk||bk.dataset.on)return;bk.dataset.on=1;const P=[...bk.children],w=bk.closest(".ntw"),lab=w&&w.querySelector(".ntl");if(!P.length){if(w)w.querySelector(".ntnav").remove();return}
+ const lbl=i=>{const e=P[i];const t=e&&(e.dataset.lbl||((e.querySelector(".nno")||{}).textContent))||"";return `${t||"Page "+(i+1)} · ${i+1} of ${P.length}`};
+ const fx=()=>{const W=bk.clientWidth||1,x=bk.scrollLeft;let cur=0;P.forEach((e,i)=>{const d=(e.offsetLeft-bk.offsetLeft-x)/W;if(Math.abs(d)<.5)cur=i;const a=Math.max(-1,Math.min(1,d));e.style.transformOrigin=a<0?"right center":"left center";e.style.transform=`perspective(1100px) rotateY(${a*-38}deg) scale(${1-Math.abs(a)*.08})`;e.style.filter=`brightness(${1-Math.abs(a)*.45})`});if(lab)lab.textContent=lbl(cur);w.querySelectorAll(".ntb").forEach(b=>b.disabled=(b.dataset.nt=="-1"?cur==0:cur==P.length-1))};
+ bk.addEventListener("scroll",()=>requestAnimationFrame(fx),{passive:true});
+ if(w)w.querySelector(".ntnav").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;bk.scrollBy({left:+b.dataset.nt*bk.clientWidth,behavior:"smooth"})};
+ const f=bk.querySelector("form");const i0=f?P.indexOf(f):start!=null?start:P.length-1;bk.scrollLeft=(P[i0]||P[P.length-1]).offsetLeft-bk.offsetLeft;fx()}
 const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+npcHTML();
  let map=h.slice(0,i),nb=h.slice(i);
  nb=nb.replace(/<button class="(?:jmed|btn pri)" data-jnote="new"[\s\S]*?<\/button>/,"").replace('<h2 class="turnh">Session notebook</h2></div>',`<h2 class="turnh jtop">Session notebook</h2></div><p class="sub">What happened each game, and the people you met.</p>${PTY.ro?"":`<div class="jmeds"><button class="jmed" data-jnote="new" aria-label="New entry"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>New entry</small></button><button class="jmed" data-npcadd="1" aria-label="Add a notable NPC"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>Notable NPC</small></button></div>`}`);
  nb=nb.replace(/No sessions yet\.[^<]*(<b>[^<]*<\/b>[^<]*)?/,"No entries yet. Tap New entry after each game and jot down what happened.");
  map=map.replace(/<section style="margin-top:6px"><h2>Journal<\/h2><p class="sub">Your map of the Sword Coast and notes from each session\./,'<section class="jmapsec"><h2 class="turnh">Map</h2><p class="sub">Your map of the Sword Coast.');
- return nb+npcHTML()+map};
+ nb=ntBook(nb);setTimeout(()=>ntInit($("#app .nturn")),0);return nb+npcHTML()+map};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
@@ -1587,9 +1684,9 @@ async function partyBoot(){
  if(!pdb||!puid){pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty();return}
  pdb.collection("party").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pClaims=o;
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
-  if(document.body.classList.contains("inparty")){if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
+  if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs"))pjOpen();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
