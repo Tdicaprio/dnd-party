@@ -29,8 +29,8 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="btn pjb" data-pact="pj">📖 Party journal</button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
- $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around, tap yours to play":"Swipe to find your character";
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjb" data-pact="pj"><span class="pjt"></span><span class="pji">📜</span><span class="pjl"><b>Party Scrapbook</b><small>Journal &amp; map</small></span><span class="pjs2">🗺️</span></button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
  PCH.forEach((c,i)=>{const off=i-si,sel=c.k==pSel;
@@ -49,11 +49,11 @@ function pPlate(){const mk=myK(),on=pState=="on";
  const pl=$("#pPlate");pl.textContent="";const k=pSel,c=pCh(k),o=pOf(k);
  const h=document.createElement("h2");h.textContent=pName(k);const p=document.createElement("p");pl.append(h,p);
  const acts=document.createElement("div");acts.className="rest";pl.appendChild(acts);
- const btn=(t,a,pri)=>{const x=document.createElement("button");x.className="btn"+(pri?" pri":"");x.textContent=t;x.dataset.pact=a;acts.appendChild(x)};
+ const btn=(t,a,pri)=>{const x=document.createElement("button");x.className=pri?"dndb":"btn";x.textContent=t;x.dataset.pact=a;acts.appendChild(x)};
  if(!on){
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
- }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Play","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
+ }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Select","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
  else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";btn("Review as DM","review",1);btn("Whisper","wh");btn("Free it","free")}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to free you if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
@@ -61,8 +61,9 @@ function pPlate(){const mk=myK(),on=pState=="on";
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
  $("#pNote").textContent=on?(pDM?"DM: you can open every character. Players only ever see their own.":"Your character is locked to your account. Nobody else can open it except the DM."):"";
 }
-$("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.pjback){renderParty();return}
+$("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(pmMove&&e.target.closest("#pmi"))pmClick(e);return}
+ if(b.dataset.pjback){pmMove=false;renderParty();return}
+ if(b.closest("#pmw")||b.dataset.pm){pmClick(e);return}
  if(b.dataset.pk){if(pSwiped)return;pSel=b.dataset.pk;pPose(0);pPlate();return}
  const a=b.dataset.pact,k=pSel,o=pOf(k);
  if(a=="exp"||a=="imp"){pMove(a);return}
@@ -143,10 +144,26 @@ function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d
 const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
 // ---- party journal: everyone's shared entries as a scrapbook ----
+let pMap=null,pmMove=false;
+function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&typeof pMap.x=="number"?pMap:null;
+ return `<section class="pmap"><div class="pmh"><h2>Where we are</h2>${pDM?`<button class="btn${pmMove?" pri":""}" data-pm="move">${pmMove?"Tap the map…":"Move the party"}</button>`:""}</div>
+ <p class="pnote">${m?`The party is at <b>${pEsc(m.n||"this spot")}</b>.`:pDM?"Tap Move the party, then tap the map.":"The DM hasn't marked the party yet."}${pDM?"":" Only the DM can move the marker."}</p>
+ <div class="pmw${pmMove?" moving":""}" id="pmw"><div class="pmi" id="pmi"><img src="img/map.jpg" alt="Map of the Sword Coast" draggable="false">
+ ${PL.map(([id,n,x,y])=>`<button class="pmp" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
+ ${m?`<div class="pmx" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><span>⚔️</span><b>The party</b></div>`:""}</div></div></section>`}
+async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;if($("#pjs"))pjOpen();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
+function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
+ if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pjOpen();return true}
+ if(!pDM||!pmMove)return !!b;
+ if(b&&b.dataset.pmp){const p=PL.find(q=>q[0]==b.dataset.pmp);if(p)pmSet(p[2],p[3],p[1]);return true}
+ const mi=e.target.closest("#pmi");if(!mi)return false;const r=mi.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+ let best=null,bd=4;for(const q of PL){const d=Math.hypot(q[2]-x,(q[3]-y)*.75);if(d<bd){bd=d;best=q}}
+ pmSet(x,y,best?"near "+best[1]:"");return true}
 function pjOpen(){const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Journal</h1><p>Everything the party has written, newest first.</p><button class="btn pjb" data-pjback="1">‹ Back to the party</button></div><div class="pjs" id="pjs"></div>`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
+ const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  all.forEach((e,i)=>{const n=document.createElement("article");n.className="pjn "+e.cls;n.style.setProperty("--tilt",((i*37)%7-3)*.6+"deg");
   n.innerHTML=`<div class="pjh"><b></b><span></span></div><h3></h3><p></p>`;n.querySelector("b").textContent=e.who;n.querySelector("span").textContent=pDate(e.d);n.querySelector("h3").textContent=e.ti||"";if(!e.ti)n.querySelector("h3").remove();n.querySelector("p").textContent=e.x;box.appendChild(n)});
@@ -188,8 +205,9 @@ async function partyBoot(){
  if(!pdb||!puid){pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty();return}
  pdb.collection("party").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pClaims=o;
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
-  if(document.body.classList.contains("inparty"))renderParty()},
+  if(document.body.classList.contains("inparty")){if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;if($("#pjs"))pjOpen()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
