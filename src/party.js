@@ -29,7 +29,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="btn pjb" data-pact="pj">📖 Party journal</button>':""}</div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around, tap yours to play":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -54,7 +54,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
  }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Play","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
- else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";btn("Review as DM","review",1);btn("Free it","free")}else p.textContent="Another player's character. Only they and the DM can open it."}
+ else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";btn("Review as DM","review",1);btn("Whisper","wh");btn("Free it","free")}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to free you if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
@@ -62,9 +62,12 @@ function pPlate(){const mk=myK(),on=pState=="on";
  $("#pNote").textContent=on?(pDM?"DM: you can open every character. Players only ever see their own.":"Your character is locked to your account. Nobody else can open it except the DM."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.pjback){renderParty();return}
  if(b.dataset.pk){if(pSwiped)return;pSel=b.dataset.pk;pPose(0);pPlate();return}
  const a=b.dataset.pact,k=pSel,o=pOf(k);
  if(a=="exp"||a=="imp"){pMove(a);return}
+ if(a=="pj"){pjOpen();return}
+ if(a=="wh"&&o){whCompose(o[0],pName(k));return}
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
  if(a=="play"&&o)pEnter(k,o[0],false);
  if(a=="review"&&o)pEnter(k,o[0],true);
@@ -83,7 +86,7 @@ async function pEnter(k,owner,ro){
  if(k=="dimtor"){if(saved)st=Object.assign(def(),saved);else if(ro)st=def();else{pBlank=!pHadLocal;pSaveNow()}
   if(saved&&!ro&&data.b&&pHadLocal)setTimeout(()=>ask("Use this device's Dimtor?","Your account has an almost empty Dimtor, but this device has Dimtor's saved trackers and gear. Copy this device's Dimtor into your account?",()=>{try{st=Object.assign(def(),JSON.parse(localStorage.getItem("dimtor")))}catch(e){}pBlank=false;pSaveNow();render();toast("Copied into your account")}),300)}
  else{st=saved&&typeof saved=="object"?saved:{};if(!st.gen||typeof st.gen!="object")st.gen={};if(!data&&!ro)pSaveNow()}
- pShowApp();
+ pShowApp();if(!ro)setTimeout(cloudSave,1500);
 }
 function pShowApp(){
  document.body.classList.remove("inparty");$("#party").hidden=true;
@@ -127,15 +130,46 @@ async function pSaveNow(){
   const c=pClaims[puid]||{},g=st.gen||{};
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
  pBusy=false;if(pAgain){pAgain=false;pSaveNow()}
 }
+let pJS="",pJ={},whMsgs=[];
+function pjEntries(){const L=PTY.k=="dimtor"?((st.jr||{}).notes||[]):((st.gen||{}).jn||[]);
+ return L.filter(e=>e&&!e.priv&&(e.text||e.title)).slice(-150).map(e=>({id:String(e.id||e.date+"-"+(e.title||"")).slice(0,60),d:String(e.date||"").slice(0,10),ti:String(e.title||"").slice(0,80),x:String(e.text||"").slice(0,3000)}))}
+function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d.id="pdlg";d.className="pdlg";document.body.appendChild(d)}d.innerHTML=html;try{d.showModal()}catch(e){d.setAttribute("open","")}return d}
+const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
+// ---- party journal: everyone's shared entries as a scrapbook ----
+function pjOpen(){const P=$("#party");const all=[];
+ for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
+ all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+ P.innerHTML=`<div class="pt"><h1>Party Journal</h1><p>Everything the party has written, newest first.</p><button class="btn pjb" data-pjback="1">‹ Back to the party</button></div><div class="pjs" id="pjs"></div>`;
+ const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
+ all.forEach((e,i)=>{const n=document.createElement("article");n.className="pjn "+e.cls;n.style.setProperty("--tilt",((i*37)%7-3)*.6+"deg");
+  n.innerHTML=`<div class="pjh"><b></b><span></span></div><h3></h3><p></p>`;n.querySelector("b").textContent=e.who;n.querySelector("span").textContent=pDate(e.d);n.querySelector("h3").textContent=e.ti||"";if(!e.ti)n.querySelector("h3").remove();n.querySelector("p").textContent=e.x;box.appendChild(n)});
+}
+// ---- whispers: DM -> one player, only that player (and DMs) can read ----
+async function whCompose(uid,name){let prev=[];try{const s=await pdb.doc("wh/"+uid).get();if(s.exists)prev=(s.data().m||[])}catch(e){}
+ const d=pDlg(`<h3>Whisper to ${pEsc(name)}</h3><p class="sub">Only this player sees it.</p><textarea id="whT" maxlength="1000" rows="4" placeholder="e.g. You notice the innkeeper slip a note under the bar…"></textarea><div class="rest"><button class="btn" data-wh="x">Cancel</button><button class="btn pri" data-wh="send">Send whisper</button></div>${prev.length?`<h4>Sent before</h4><div class="whl">${prev.slice(-10).reverse().map(m=>`<div class="whm"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div>`:""}`);
+ d.onclick=async e=>{const b=e.target.closest("[data-wh]");if(!b)return;if(b.dataset.wh=="x"){d.close();return}
+  const x=$("#whT").value.trim();if(!x){toast("Write something first");return}b.disabled=true;
+  try{let m=[];const s=await pdb.doc("wh/"+uid).get();if(s.exists)m=s.data().m||[];m=m.concat([{t:Date.now(),x}]).slice(-60);await pdb.doc("wh/"+uid).set({m});d.close();toast("Whisper sent")}catch(er){b.disabled=false;toast("Couldn't send it")}}}
+const whSeen=()=>{try{return +localStorage.getItem("whSeen-"+puid)||0}catch(e){return 0}};
+function whBadge(){let b=$("#whb");const n=whMsgs.filter(m=>m.t>whSeen()).length;
+ if(!whMsgs.length){if(b)b.hidden=true;return}
+ if(!b){b=document.createElement("button");b.id="whb";b.className="whb";b.setAttribute("aria-label","Whispers from the DM");b.onclick=whShow;document.body.appendChild(b)}
+ b.hidden=false;b.innerHTML=`🤫${n?`<i>${n}</i>`:""}`;b.classList.toggle("new",n>0)}
+function whShow(){const d=pDlg(`<h3>Whispers from the DM</h3><p class="sub">Only you can see these.</p><div class="whl">${whMsgs.slice().reverse().map(m=>`<div class="whm${m.t>whSeen()?" new":""}"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div><div class="rest"><button class="btn pri" data-wh="x">Got it</button></div>`);
+ d.onclick=e=>{if(e.target.closest("[data-wh]"))d.close()};try{localStorage.setItem("whSeen-"+puid,String(Date.now()))}catch(e){}whBadge()}
+async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc("wh/"+puid).get();const m=s.exists&&Array.isArray(s.data().m)?s.data().m.filter(x=>x&&typeof x.x=="string"):[];
+ const had=whMsgs.length?whMsgs[whMsgs.length-1].t:0;whMsgs=m;whBadge();const last=m.length?m[m.length-1].t:0;if(last>had&&last>whSeen())toast("🤫 The DM whispered to you")}catch(e){}}
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/creator.js?v=2")).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/creator.js?v=3")).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
@@ -156,6 +190,8 @@ async function partyBoot(){
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty"))renderParty()},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
+ try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;if($("#pjs"))pjOpen()},()=>{})}catch(e){}
+ setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
 function pMove(a){
  let d=$("#pmv");if(!d){d=document.createElement("dialog");d.id="pmv";document.body.appendChild(d)}

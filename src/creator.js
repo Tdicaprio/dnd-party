@@ -283,14 +283,22 @@ const css=`.cc{max-width:640px;margin:0 auto;padding-bottom:110px}.cc-nav{displa
 .cc-sw{width:40px;height:40px;border-radius:50%;border:3px solid #ffffff33;background:var(--c);padding:0}.cc-sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--bolt),0 0 12px var(--bolt)}
 .cc-av{float:right;width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin:0 0 6px 10px;box-shadow:0 0 0 2px var(--rim2),0 0 16px #4fc6ec55}
 .cc-gl{margin:0;padding-left:18px;color:var(--mute)}.cc-gl b{color:#fff}.cc-acts{display:flex;gap:8px;margin-top:16px}.cc-acts .btn{flex:1}
+.cc-jf{display:grid;gap:8px;margin:8px 0 14px}.cc-jf input,.cc-jf textarea{border-radius:10px;border:1px solid var(--line);background:#0d0b19;color:var(--ink);padding:10px;font-size:16px;min-height:44px}
+.cc-jp{display:flex;gap:8px;align-items:center;color:var(--mute)}.cc-jp input{min-height:0;width:20px;height:20px}
+.cc-je{background:#0d0b19cc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.cc-jh{display:flex;justify-content:space-between;gap:8px}.cc-jh small{color:var(--mute)}.cc-je p{margin:6px 0 0;white-space:pre-wrap}
+.cc-jx{margin-top:6px;background:none;border:0;color:#ff8a8a;font-weight:700;padding:6px 0;min-height:36px}
 @media(max-width:420px){.cc-abr{grid-template-columns:minmax(0,1fr) 96px 56px}.cc-st b{font-size:17px}}`;
+function jnHTML(gen,ro){const L=(gen.jn||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.id-a.id);const today=new Date().toISOString().slice(0,10);
+ return `<h3 class="cc-h">Journal</h3><p class="cc-p cc-sm">${ro?"This player's journal.":"Notes from your adventures. Entries also go in the Party Journal for everyone, unless you tick Keep private."}</p>
+ ${ro?"":`<div class="cc-jf"><input type="date" id="ccJd" value="${today}" aria-label="Date"><input id="ccJt" maxlength="80" placeholder="Title, e.g. The goblin ambush" aria-label="Title"><textarea id="ccJx" rows="4" placeholder="What happened?" aria-label="Entry"></textarea><label class="cc-jp"><input type="checkbox" id="ccJp"> Keep private</label><button type="button" class="btn pri" data-jadd="1">Add to journal</button></div>`}
+ ${L.length?L.map(e=>`<div class="cc-je"><div class="cc-jh"><b>${esc(e.title||"Untitled")}</b><small>${esc(e.date||"")}${e.priv?" · private":""}</small></div><p>${esc(e.text||"")}</p>${ro?"":`<button type="button" class="cc-jx" data-jdel="${e.id}">Delete</button>`}</div>`).join(""):`<p class="cc-p cc-sm">No entries yet.</p>`}`}
 function mount(app,gen,o){
  if(!document.getElementById("ccCss")){const s=document.createElement("style");s.id="ccCss";s.textContent=css;document.head.appendChild(s)}
  const b=gen.b||(gen.b={level:10,step:0});
  const ro=!!o.ro,save=()=>{gen.n=b.name||"";gen.c=b.cls?line(b):"";o.save()};
  const draw=()=>{const y=scrollY;render();scrollTo(0,y)};
  function render(){const old=document.querySelector(".cc-foot");if(old)old.remove();
-  if(b.done){app.innerHTML=`<section class="cc">${sheetHTML(b,gen,false)}${ro?"":`<div class="cc-acts"><button type="button" class="btn" data-lr="1">Long rest</button><button type="button" class="btn" data-edit="1">Edit character</button></div>`}<p class="cc-p cc-sm" style="margin-top:14px">Rules text from the 5e System Reference Document 5.1 (CC BY 4.0). Extra options summarised from the 2014 Player's Handbook.</p></section>`;return}
+  if(b.done){app.innerHTML=`<section class="cc">${sheetHTML(b,gen,false)}${jnHTML(gen,ro)}${ro?"":`<div class="cc-acts"><button type="button" class="btn" data-lr="1">Long rest</button><button type="button" class="btn" data-edit="1">Edit character</button></div>`}<p class="cc-p cc-sm" style="margin-top:14px">Rules text from the 5e System Reference Document 5.1 (CC BY 4.0). Extra options summarised from the 2014 Player's Handbook.</p></section>`;return}
   if(ro){app.innerHTML=`<section class="cc"><p class="cc-p">This player is still making their character.</p>${sheetHTML(b,{},true)}</section>`;return}
   const vs=vis(b);let i=Math.min(b.step||0,vs.length-1);const st=vs[i];
   app.innerHTML=`<section class="cc"><div class="cc-nav">${vs.map((s,j)=>`<button type="button" class="${j==i?"on":j<i?"done":""}" data-go="${j}" aria-label="${esc(s.t)}"></button>`).join("")}</div><div class="cc-n">STEP ${i+1} OF ${vs.length}</div><h2 class="cc-t">${esc(st.t)}</h2>${R[st.id](b)}</section>`;
@@ -307,6 +315,9 @@ function mount(app,gen,o){
   if(d.tog){if(d.tog=="hec1"){b.hec=b.hec==d.v?undefined:d.v;save();draw();return}const a=(getP(d.tog)||[]).slice(),i2=a.indexOf(d.v),max=+d.max||99;if(i2>=0)a.splice(i2,1);else{if(a.length>=max){if(max==1)a.length=0;else{window.dispatchEvent(new CustomEvent("cctoast",{detail:`You can pick ${max}. Untick one first.`}));return}}a.push(d.v)}setP(d.tog,a);save();draw();return}
   if(d.pb){const base=b.base||(b.base={}),v=(base[d.pb]||8)+(+d.d);if(v<8||v>15)return;const tmp={...base,[d.pb]:v};if(AB.reduce((s,k)=>s+COST[tmp[k]||8],0)>27){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Not enough points left"}));return}base[d.pb]=v;AB.forEach(k=>{if(!base[k])base[k]=8});save();draw();return}
   if(d.sug){const p=PRIME[b.cls]||["STR","DEX","CON"],order=[...p,...AB.filter(k=>!p.includes(k))];const vals=(b.method=="buy")?[15,15,15,8,8,8]:[15,14,13,12,10,8];b.base={};order.forEach((k,j)=>b.base[k]=vals[j]);save();draw();return}
+  if(d.jadd){const x=(document.getElementById("ccJx").value||"").trim(),ti=(document.getElementById("ccJt").value||"").trim();if(!x&&!ti){window.dispatchEvent(new CustomEvent("cctoast",{detail:"Write something first"}));return}
+   gen.jn=gen.jn||[];gen.jn.push({id:Date.now(),date:document.getElementById("ccJd").value||new Date().toISOString().slice(0,10),title:ti,text:x,priv:document.getElementById("ccJp").checked||undefined});save();draw();window.dispatchEvent(new CustomEvent("cctoast",{detail:"Added to your journal"}));return}
+  if(d.jdel){if(t.dataset.sure!="1"){t.dataset.sure="1";t.textContent="Tap again to delete";return}gen.jn=(gen.jn||[]).filter(e=>String(e.id)!==d.jdel);save();draw();return}
   if(d.edit){b.done=false;b.step=0;save();render();scrollTo(0,0);return}
   if(d.lr){gen.hp=hp(b);gen.thp=0;gen.sl=[];save();draw();window.dispatchEvent(new CustomEvent("cctoast",{detail:"Long rest: HP and spell slots back"}));return}
   if(d.slot){const i3=+d.slot,k=casting(b),n=k.slots[i3];gen.sl=gen.sl||[];const u=gen.sl[i3]||0;const j=[...t.parentNode.querySelectorAll(".cc-pip")].indexOf(t);gen.sl[i3]=j<u?u-1:Math.min(n,u+1);save();draw();return}

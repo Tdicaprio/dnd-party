@@ -26,6 +26,15 @@ service cloud.firestore {
       allow read: if true;
       allow write: if member() && request.auth.uid == uid;
     }
+    match /pj/{uid} {
+      allow read: if member();
+      allow write: if member() && request.auth.uid == uid;
+      allow delete: if isDM();
+    }
+    match /wh/{uid} {
+      allow read: if isDM() || (member() && request.auth.uid == uid);
+      allow write: if isDM();
+    }
     match /chars/{uid} {
       allow read: if (member() && request.auth.uid == uid) || isDM();
       allow write: if member() && request.auth.uid == uid;
