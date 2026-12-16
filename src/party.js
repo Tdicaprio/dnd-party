@@ -30,7 +30,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party scrapbook: journal and map"><span>📜</span><small>Journal</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -172,7 +172,10 @@ function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=ty
  const mi=e.target.closest("#pmi");if(!mi)return false;const r=mi.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
  let best=null,bd=4;for(const q of PL){const d=Math.hypot(q[2]-x,(q[3]-y)*.75);if(d<bd){bd=d;best=q}}
  pmSet(x,y,best?"near "+best[1]:"");return true}
-function pjOpen(){const P=$("#party");const all=[];
+function pjAll(){const o=[];for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const c=pOf(v.k);if(!c||c[0]!=u)continue;for(const e of v.e)o.push([u,e])}return o}
+function pjNew(){let seen;try{seen=localStorage.getItem("pjSeen-"+puid)}catch(e){}const all=pjAll();if(seen==null)return 0;const S=new Set(JSON.parse(seen||"[]"));return all.filter(([u,e])=>u!=puid&&!S.has(u+"|"+e.id)).length}
+function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll().map(([u,e])=>u+"|"+e.id)))}catch(e){}}
+function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
  P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
@@ -221,7 +224,7 @@ async function partyBoot(){
   if(document.body.classList.contains("inparty")){if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
  try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
- try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;if($("#pjs"))pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs"))pjOpen();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
 function pMove(a){

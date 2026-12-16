@@ -898,10 +898,6 @@ body.dmro .cc-hpc,body.dmro .cc-acts{display:none}
 .pjb .pjgo{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c9a96a;color:#3a2212;font:900 20px/1 var(--title)}
 /* layout pass: scrapbook icon top-left, gear bottom-right, DM icon row */
 .party{position:relative}
-.pjic{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;width:58px;height:62px;border:2px solid #c9a96a;border-radius:10px 14px 14px 10px;
- background:linear-gradient(90deg,#3a2212 0 7px,#6b3f1f 7px 8px,#8a5428 8px,#5a3418);box-shadow:inset 0 0 0 2px #4e2d15,0 4px 0 #2a170a,0 7px 14px #000b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0 0 4px}
-.pjic span{font-size:24px;line-height:1}.pjic small{font:800 8.5px var(--body);color:#ffe9b0;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
-.pjic:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #4e2d15,0 1px 0 #2a170a}
 .pcfg{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1.5px solid #c9a96a;background:linear-gradient(180deg,#3b3357,#1a1630);color:#f3e3b8;font-size:24px;box-shadow:0 4px 0 #0d0b19,0 6px 14px #000a}
 .pcfg[hidden]{display:none}
 body.inparty .whb{right:auto;left:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -914,6 +910,14 @@ body.inparty .whb{right:auto;left:14px;bottom:calc(14px + env(safe-area-inset-bo
 body.inparty button.pxb{display:none!important}
 .dmc{--rim1:#f1dcff;--rim2:#6b2fa0;--c1:#c39bff;--c2:#1c0b36}
 .fc .dmtag{position:absolute;top:5%;left:6%;padding:2px 9px;border-radius:6px;background:linear-gradient(180deg,#e8c66a,#a1711f);color:#2a1606;font:900 12px var(--title);letter-spacing:.12em;box-shadow:0 2px 6px #0008}
+.pjic{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;z-index:30;width:74px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center}
+.pjic .pjr{position:relative;display:block;width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 0 18px #4fc6ec88,0 6px 14px #000c;animation:pjg 3.2s ease-in-out infinite}
+.pjic .pjr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06}
+.pjic .pjr:after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffff55,transparent 45%);pointer-events:none}
+.pjic small{margin-top:-9px;position:relative;z-index:1;padding:2px 9px 3px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 10px var(--title);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 3px 6px #000a}
+.pjic i{position:absolute;top:0;right:2px;min-width:22px;height:22px;border-radius:11px;background:#e5484d;border:2px solid #151226;color:#fff;font:800 12px/18px var(--body);font-style:normal;padding:0 5px}
+.pjic:active .pjr{transform:scale(.94)}
+@keyframes pjg{50%{box-shadow:0 0 0 2px #2a1a06,0 0 28px #4fc6ecbb,0 6px 14px #000c}}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1056,7 +1060,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party scrapbook: journal and map"><span>📜</span><small>Journal</small></button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p>${pDM&&on?'<span class="pdm">DM ACCESS</span>':""}${on?'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>':""}<button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div><p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1198,7 +1202,10 @@ function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=ty
  const mi=e.target.closest("#pmi");if(!mi)return false;const r=mi.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
  let best=null,bd=4;for(const q of PL){const d=Math.hypot(q[2]-x,(q[3]-y)*.75);if(d<bd){bd=d;best=q}}
  pmSet(x,y,best?"near "+best[1]:"");return true}
-function pjOpen(){const P=$("#party");const all=[];
+function pjAll(){const o=[];for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const c=pOf(v.k);if(!c||c[0]!=u)continue;for(const e of v.e)o.push([u,e])}return o}
+function pjNew(){let seen;try{seen=localStorage.getItem("pjSeen-"+puid)}catch(e){}const all=pjAll();if(seen==null)return 0;const S=new Set(JSON.parse(seen||"[]"));return all.filter(([u,e])=>u!=puid&&!S.has(u+"|"+e.id)).length}
+function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll().map(([u,e])=>u+"|"+e.id)))}catch(e){}}
+function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
  P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}<h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div>`;
@@ -1247,7 +1254,7 @@ async function partyBoot(){
   if(document.body.classList.contains("inparty")){if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
  try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
- try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;if($("#pjs"))pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs"))pjOpen();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
 function pMove(a){
