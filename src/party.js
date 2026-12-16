@@ -55,7 +55,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
  }else if(o&&o[0]==puid){p.textContent="Your character.";btn("Select","play",1);if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
- else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],["🤫","Whisper","wh"],["🗑","Free","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
+ else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],[LETTER,"Whisper","wh"],["💀","Delete","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to free you if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
@@ -78,12 +78,12 @@ function pAct(a){const k=pSel,o=pOf(k);
  if(a=="local"){PTY.k="dimtor";PTY.owner=null;PTY.ro=false;pShowApp();return}
  if(a=="play"&&o)pEnter(k,o[0],false);
  if(a=="review"&&o)pEnter(k,o[0],true);
- if(a=="free"&&o)ask(`Free ${pName(k)}?`,"The player loses access to it. Their saved sheet is kept, and the next person to pick this character gets it.",async()=>{try{await pdb.doc("party/"+o[0]).delete();toast("Freed")}catch(e){toast("Couldn't free it")}});
+ if(a=="free"&&o)ask(`Delete ${pName(k)} from the party?`,"The player loses this card and can pick a character again. Their saved sheet is kept.",async()=>{try{await pdb.doc("party/"+o[0]).delete();toast("Deleted from the party")}catch(e){toast("Couldn't free it")}});
  if(a=="claim")ask(`Play as ${pName(k)}?`,"This character gets locked to your account. Other players won't be able to open it.",async()=>{
   try{await pdb.doc("party/"+puid).set({k,t:Date.now(),look:k=="dimtor"?pLookNow():null,n:"",c:""})}catch(e){toast("Couldn't pick it. Try again");return}
   setTimeout(()=>{const w=pOf(k);if(w&&w[0]==puid)pEnter(k,puid,false);else toast("Someone else just picked that one")},400)});
 }
-let pCfgL=[];
+let pCfgL=[];const LETTER='<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="21" rx="2" fill="#efe2c2" stroke="#c9a96a" stroke-width="1.5"/><path d="M2 3l14 11L30 3" fill="none" stroke="#8a6a3a" stroke-width="1.6"/><circle cx="16" cy="14" r="4.2" fill="#9b2a2a" stroke="#5e1414" stroke-width="1"/><path d="M14.3 14h3.4M16 12.3v3.4" stroke="#e8c66a" stroke-width="1"/></svg>';
 function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div><div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
  d.onclick=e=>{const b=e.target.closest("[data-pa]");if(!b)return;d.close();if(b.dataset.pa!="x")pAct(b.dataset.pa)}}
 async function pEnter(k,owner,ro){
@@ -187,11 +187,11 @@ const whSeen=()=>{try{return +localStorage.getItem("whSeen-"+puid)||0}catch(e){r
 function whBadge(){let b=$("#whb");const n=whMsgs.filter(m=>m.t>whSeen()).length;
  if(!whMsgs.length){if(b)b.hidden=true;return}
  if(!b){b=document.createElement("button");b.id="whb";b.className="whb";b.setAttribute("aria-label","Whispers from the DM");b.onclick=whShow;document.body.appendChild(b)}
- b.hidden=false;b.innerHTML=`🤫${n?`<i>${n}</i>`:""}`;b.classList.toggle("new",n>0)}
+ b.hidden=false;b.innerHTML=`${LETTER}${n?`<i>${n}</i>`:""}`;b.classList.toggle("new",n>0)}
 function whShow(){const d=pDlg(`<h3>Whispers from the DM</h3><p class="sub">Only you can see these.</p><div class="whl">${whMsgs.slice().reverse().map(m=>`<div class="whm${m.t>whSeen()?" new":""}"><small>${pEsc(new Date(m.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small><p>${pEsc(m.x)}</p></div>`).join("")}</div><div class="rest"><button class="btn pri" data-wh="x">Got it</button></div>`);
  d.onclick=e=>{if(e.target.closest("[data-wh]"))d.close()};try{localStorage.setItem("whSeen-"+puid,String(Date.now()))}catch(e){}whBadge()}
 async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc("wh/"+puid).get();const m=s.exists&&Array.isArray(s.data().m)?s.data().m.filter(x=>x&&typeof x.x=="string"):[];
- const had=whMsgs.length?whMsgs[whMsgs.length-1].t:0;whMsgs=m;whBadge();const last=m.length?m[m.length-1].t:0;if(last>had&&last>whSeen())toast("🤫 The DM whispered to you")}catch(e){}}
+ const had=whMsgs.length?whMsgs[whMsgs.length-1].t:0;whMsgs=m;whBadge();const last=m.length?m[m.length-1].t:0;if(last>had&&last>whSeen())toast("✉ The DM whispered to you")}catch(e){}}
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
