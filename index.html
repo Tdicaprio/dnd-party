@@ -1181,6 +1181,35 @@ a.jmed{text-decoration:none}
 .pbgt.on{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a88,0 0 12px #ffd27a66}
 .pfxg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .fc .art>canvas.pcv{position:absolute;inset:0;width:100%;height:100%;z-index:1}.ph .pbgi~img:not(.on){opacity:0}
+/*MEDBTN*/.hpc{display:grid;grid-template-columns:minmax(64px,1fr) repeat(3,auto);align-items:center;gap:8px}
+.hpc.bhpc{grid-template-columns:minmax(64px,1fr) repeat(2,auto)}
+.hpc input{min-width:0;height:48px}
+.jmed.hpm{width:64px}.jmed.hpm .pjr{width:48px;height:48px}
+.jmed.hpm small{font-size:9.5px}
+.jmed.hpm.hit .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 14px #ff5a5a88,0 5px 12px #000c}
+.jmed.hpm.heal .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 14px #57d38c88,0 5px 12px #000c}
+.pjr .lvn{position:absolute;inset:0;display:grid;place-items:center;font:800 19px/1 var(--title);color:#fff;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000;z-index:2}
+.jmed.lvm{width:84px;margin-top:6px}.jmed.lvm .pjr{width:52px;height:52px}
+.bround.rmed{background:none;border:0;box-shadow:none;padding:0;display:grid;place-items:center;min-width:0}
+.bround.rmed .pjr{position:relative;display:block;width:54px;height:54px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 0 14px #4fc6ec77,0 5px 12px #000c}
+.bround.rmed .pjr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06}
+.lgem{position:relative;isolation:isolate;color:#fff!important;text-shadow:0 0 3px #000,0 0 6px #000;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9)!important;box-shadow:0 0 0 1.5px #2a1a06,0 2px 6px #000a!important}
+.lgem::before{content:"";position:absolute;inset:2px;border-radius:50%;background:url(img/a-arcane.jpg) center/cover;z-index:-1}
+.lgem.lv1::before{filter:hue-rotate(-60deg)}.lgem.lv2::before{filter:hue-rotate(-110deg)}.lgem.lv4::before{filter:hue-rotate(45deg)}.lgem.lv5::before{filter:hue-rotate(95deg) saturate(1.3)}.lgem.lv0::before{filter:sepia(1) saturate(2) hue-rotate(-15deg) brightness(1.05)}
+/*COINIMG*/
+.coin i{background:none!important;box-shadow:none!important;font-size:0!important;color:transparent!important;width:46px!important;height:46px!important;border-radius:50%;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:drop-shadow(0 3px 4px #000a)}
+.c-pp i{background-image:url(img/coin-pp.webp)!important}.c-gp i{background-image:url(img/coin-gp.webp)!important}
+.c-ep i{background-image:url(img/coin-gp.webp)!important;filter:drop-shadow(0 3px 4px #000a) saturate(.35) brightness(1.15) sepia(.3)}
+.c-sp i{background-image:url(img/coin-sp.webp)!important}.c-cp i{background-image:url(img/coin-cp.webp)!important}
+@media(max-width:420px){.coin i{width:38px!important;height:38px!important}}
+/*CUSTOM*/
+.czb{display:flex;justify-content:center;margin-top:10px}
+.czw{text-align:left}.czd{width:150px;margin:0 auto 10px}.czd .dollw{border-radius:14px;overflow:hidden}.czd .hs,.czd .acs{display:none}
+.czl{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.czr{border:1.5px solid #d9a44166;border-radius:12px;padding:8px 10px;background:#0d0b19aa}
+.czn{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.czn b{font:700 14px var(--title);color:#f3dfa8}.czn small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.czr .sw{display:flex;flex-wrap:wrap;gap:7px}.czr .swb{width:30px;height:30px}
+.czh{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1595,7 +1624,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=13")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=13")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=13")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=14")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1932,7 +1961,7 @@ function sheet(){
  const cs=st.cond||[];
  return `<div class="frame dkW"><div class="fi hero2">
   <div class="port">${avatar()}</div>
-  <div class="who"><h1>Dimtor Ironov</h1><div class="cls"><span>Tempest Cleric</span><small>of Talos</small></div><button class="lvb" data-lvup="1" aria-label="Level ${CLV}. Tap to level up">Lvl ${CLV}<i>▲</i></button></div>
+  <div class="who"><h1>Dimtor Ironov</h1><div class="cls"><span>Tempest Cleric</span><small>of Talos</small></div><button class="jmed amed lvm" data-lvup="1" aria-label="Level ${CLV}. Tap to level up"><span class="pjr"><img src="img/a-star.jpg" alt=""><b class="lvn">${CLV}</b></span><small>Level up</small></button></div>
   <div class="stats">${[["20","AC"],["25 ft","Speed"],["+2","Init"],["DC "+DC,"Save DC"],[sg(SATK),"Spell atk"]].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
  </div></div>
 
@@ -1945,7 +1974,7 @@ function sheet(){
     <select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${c}">${c=="Frightened"?"Frightened (scared)":c}</option>`).join("")}</select></div>
   </div>
   ${cs.length?`<div class="stdesc">${cs.map(c=>`<p><b>${c}:</b> ${(CONDS.find(x=>x[0]==c)||["",""])[1]}</p>`).join("")}</div>`:""}
-  <div class="hpc"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="btn hit" data-hp="hit">DMG</button><button class="btn heal" data-hp="heal">HEAL</button><button class="btn tmp" data-hp="tmp">TEMP</button></div>
+  <div class="hpc"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm hit" data-hp="hit"><span class="pjr"><img src="img/a-skull.jpg" alt=""></span><small>Damage</small></button><button class="jmed amed hpm heal" data-hp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-hp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
  </div></div>
 
  ${(m=>m?`<h2 class="turnh mgh2">✦ Magic you're wearing</h2><div class="frame dkG mgf"><div class="fi">${m}</div></div>`:"")(magicList())}
@@ -2094,12 +2123,12 @@ function dollStk(){
  const br=k=>bare(k)&&!gearL(k),on=n=>n=="hands-off"?br("hands")&&bare("off"):n=="hands-main"?br("hands")&&bare("main"):br(n);
  const of=outfit(),col=(st.col||{})[of],tf=col&&CF[col]?`filter:${CF[col]}`:"";
  return `<img src="img/body.jpg?b=2" alt="" class="doll">
- ${of=="plate"&&tf?lb("c-plate",[52,201,376,557],"tint",tf):""}
+ ${of=="plate"&&tf?lb("c-plate",[52,201,376,557],"tint",tf):""}${czBeard()}
  ${LAY.map(([n,[x1,y1,x2,y2]])=>`<img src="img/off-${n}.webp?b=2" alt="" class="lay${on(n)?" on":""}" style="left:${(x1/5.6).toFixed(2)}%;top:${(y1/8.4).toFixed(2)}%;width:${((x2-x1)/5.6).toFixed(2)}%;height:${((y2-y1)/8.4).toFixed(2)}%">`).join("")}
- ${(c=>c&&!/pack|bag|quiver|sack/i.test(c.name)?lb("on-cloak",[9,10,560,799]):"")(itm(st.eq.back))}
- ${["body","belt","legs","feet","hands","head"].map(k=>(g=>g?lb(g[0],g[1])+(k=="body"&&!bare("main")?lb("on-axe",[6,381,210,709]):""):"")(gearL(k))).join("")}
- ${itm(st.eq.neck)?(g=>g?lb(g[0],g[1]):lb("on-amulet",[199,137,365,303]))(gearL("neck")):""}
- ${of=="vest"?lb("on-vest",[30,98,542,690],"vestl"):""}${of=="vest"&&tf?lb("c-vest",[38,139,445,640],"tint",tf):""}${(m=>{if(!m)return "";const w=WPN.find(([re])=>re.test(m.name));return w?lb(w[1],w[2],"",mglow(m)):""})(itm(st.eq.main))}`;
+ ${(c=>c&&!/pack|bag|quiver|sack/i.test(c.name)?lb("on-cloak",[9,10,560,799],"",czF("back")):"")(itm(st.eq.back))}
+ ${["body","belt","legs","feet","hands","head"].map(k=>(g=>g?lb(g[0],g[1],"",czF(k))+(k=="body"&&!bare("main")?lb("on-axe",[6,381,210,709]):""):"")(gearL(k))).join("")}
+ ${itm(st.eq.neck)?(g=>g?lb(g[0],g[1],"",czF("neck")):lb("on-amulet",[199,137,365,303],"",czF("neck")))(gearL("neck")):""}
+ ${of=="vest"?lb("on-vest",[30,98,542,690],"vestl"):""}${of=="vest"&&tf?lb("c-vest",[38,139,445,640],"tint",tf):""}${(m=>{if(!m)return "";const w=WPN.find(([re])=>re.test(m.name));return w?lb(w[1],w[2],"",czF("main",mglow(m))):""})(itm(st.eq.main))}`;
 ;
 }
 function dollWrap(stk){
@@ -2112,7 +2141,7 @@ function equip(){
  return `<section style="margin-top:6px"><h2>Gear</h2><p class="sub">Tap a box to put something on or take it off.</p>
  <div class="frame dkW"><div class="fi pd">
   <div class="col">${ESL.slice(0,4).map(eslot).join("")}</div>
-  <div class="mid">${doll()}${(()=>{const of=outfit();if(of!="plate"&&of!="vest")return `<p class="colh">Wear plate armour or vestments to change colour.</p>`;const cur=(st.col||{})[of]||"";return `<div class="colr"><small>${of=="plate"?"Tabard":"Robe"} colour</small><div class="sw">${COLS.map(([k,n,h])=>`<button class="swb${cur==k?" on":""}" data-col="${k}" style="--c:${h}" aria-label="${n}" title="${n}"></button>`).join("")}</div></div>`})()}</div>
+  <div class="mid">${doll()}<div class="czb"><button class="jmed amed" data-czo="1"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Customise</small></button></div></div>
   <div class="col">${ESL.slice(4,8).map(eslot).join("")}</div>
   <div class="bot">${ESL.slice(8).map(eslot).join("")}</div>
  </div></div>
@@ -2520,6 +2549,31 @@ function bshow(o){bfn=[];
 }
 function bclose(){bw.classList.remove("on");document.body.style.overflow="";save();render()}
 bw.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;if(b.dataset.b=="x")return bclose();const f=bfn[+b.dataset.b];if(f)f()});
+
+const CZC=[["","Original","linear-gradient(135deg,#bbb,#555)"],["red","Red","#a82a2a"],["blue","Storm blue","#2f6fd6"],["purple","Purple","#7b3fc9"],["green","Green","#2f8a4a"],["gold","Gold","#c99a2e"],["black","Black","#1d1d22"],["white","White","#e8e4da"]];
+const CZF={red:"sepia(1) saturate(3) hue-rotate(-32deg) brightness(1.05)",blue:CF.blue,purple:CF.purple,green:CF.green,gold:CF.gold,black:CF.black,white:CF.white};
+const HZC=[["","Natural","#7a4520"],["black","Black","#1b1b1f"],["brown","Dark brown","#3d2616"],["blond","Blond","#d9b45a"],["red","Fiery red","#c0471f"],["grey","Grey","#8d8d92"],["white","White","#eeeae0"]];
+const HZF={black:"grayscale(1) brightness(.42) contrast(1.25)",brown:"brightness(.6) saturate(.85)",blond:"sepia(1) saturate(1.8) hue-rotate(5deg) brightness(1.6)",red:"saturate(1.9) hue-rotate(-12deg) brightness(1.05)",grey:"grayscale(1) brightness(1.15)",white:"grayscale(1) brightness(1.95) contrast(.8)"};
+const czF=(k,pre)=>{const c=(st.cz||{})[k];if(!c||!CZF[c])return pre||"";const m=/filter:([^;]*);?/.exec(pre||"");return `filter:${CZF[c]}${m?" "+m[1]:""};`};
+const czBeard=()=>{const c=(st.cz||{}).hair;return c&&HZF[c]?lb("c-beard",[175,95,395,300],"",`filter:${HZF[c]}`):""};
+function czRows(){const R=[],of=outfit();
+ R.push(["hair","Beard and braids","",HZC,(st.cz||{}).hair||""]);
+ if(of=="plate"||of=="vest")R.push(["@col",of=="plate"?"Tabard":"Robe","",COLS.map(([k,n,h])=>[k,n,h]),(st.col||{})[of]||""]);
+ const nm=k=>(itm(st.eq[k])||{}).name||"";
+ [["head","Head"],["neck","Neck"],["back","Cloak"],["body","Outfit"],["hands","Hands"],["belt","Belt"],["legs","Legs"],["feet","Feet"],["main","Weapon"]].forEach(([k,n])=>{
+  const it=itm(st.eq[k]);if(!it)return;
+  const has=k=="main"?WPN.some(([re])=>re.test(it.name)):k=="back"?!/pack|bag|quiver|sack/i.test(it.name):k=="neck"?true:!!gearL(k);
+  if(!has||(k=="body"&&(of=="plate"||of=="vest")))return;
+  R.push([k,n,nm(k),CZC,(st.cz||{})[k]||""])});
+ return R}
+function czOpen(){const rows=czRows();
+ bshow({ic:"arcane",c:"dkW",t:"Customise",p:"Pick a colour for anything Dimtor is wearing or holding.",
+  extra:`<div class="czw"><div class="czd">${dollWrap(dollStk())}</div><div class="czl">${rows.map(([k,n,sub,P,cur])=>`<div class="czr"><div class="czn"><b>${n}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><div class="sw">${P.map(([c,cn,h])=>`<button class="swb${cur==c?" on":""}" data-czs="${k}" data-czc="${c}" style="--c:${h}" aria-label="${n}: ${cn}" title="${cn}"></button>`).join("")}</div></div>`).join("")}</div><p class="czh">Hair and beard styles are coming soon.</p></div>`,
+  b:[["Done","pri",bclose]]});
+ const sc=document.querySelector(".czl");if(sc&&czOpen.y)sc.scrollTop=czOpen.y}
+bw.addEventListener("click",e=>{const b=e.target.closest("[data-czs]");if(!b)return;e.stopPropagation();const k=b.dataset.czs,c=b.dataset.czc;
+ if(k=="@col"){(st.col=st.col||{})[outfit()]=c}else{st.cz=st.cz||{};if(c)st.cz[k]=c;else delete st.cz[k]}
+ const sc=document.querySelector(".czl");czOpen.y=sc?sc.scrollTop:0;save();czOpen()});
 const STEPS=[["MOVE","wind"],["ACTION","axe"],["BONUS","bolt"],["EXTRA","star"]];
 const sk=i=>`Step ${i+1} of 4 · Round ${BT().r}`;
 const mark=i=>{const b=BT();b.done=b.done||{};b.done[i]=1;save()};
@@ -2607,12 +2661,12 @@ function battle(){const b=BT(),pct=Math.max(0,Math.min(100,st.hp/MAXHP*100));
  const pw=[["wrath","Wrath of the Storm","a-bolt"],["cd","Channel Divinity","a-sun"]].map(([k,n,im])=>`<div class="bsl bpw${pl(k)?"":" none"}"><img src="img/${im}.jpg" alt=""><small>${n}</small><i>${Array.from({length:PMAX[k]},(_,j)=>`<u class="${j<pl(k)?"":"x"}"></u>`).join("")}</i></div>`).join("");
  const ORD=ORD9,sl=SLOTS.map((n,l)=>l?`<div class="bsl${left(l)?"":" none"}"><span class="lgem lv${l}">${l}</span><small>${ORD[l]} level</small><i>${Array.from({length:n},(_,j)=>`<u class="${j<left(l)?"":"x"}"></u>`).join("")}</i></div>`:"").join("");
  return `<div class="frame dkG"><div class="fi">
-  <div class="btop"><div class="port bmini">${avatar()}</div><div class="bround"><small>ROUND</small><b>${b.r}</b></div><div class="bhp">${hp}</div></div>
+  <div class="btop"><div class="port bmini">${avatar()}</div><div class="bround rmed" aria-label="Round ${b.r}"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""><b class="lvn">R${b.r}</b></span></div><div class="bhp">${hp}</div></div>
   <div class="bgo"><button class="bgb lv1" data-bt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-bt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage · Wrath · Concentration</small></span></button></div><button class="bgb dkS svbtn" data-bt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
   <div class="bsteps">${STEPS.map(([t,ic],i)=>`<button class="bstep${d[i]?" done":""}" data-bt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${["i-boot","i-axe","a-bolt","a-star"][i]}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${(m=>m?`<div class="bslh mgbh">✦ Your magic gear</div>${m}`:"")(magicList(1))}<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>
   <div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>
-  <div class="hpc bhpc"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="btn heal" data-hp="heal">HEAL</button><button class="btn tmp" data-hp="tmp">TEMP</button></div>
+  <div class="hpc bhpc"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-hp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-hp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
   <button class="btn ghost bend" data-bt="end">End combat</button>
  </div></div>`}
 app.addEventListener("click",e=>{const t=e.target.closest("[data-bt]");if(!t)return;const a=t.dataset.bt,b=BT();
@@ -2665,6 +2719,7 @@ app.addEventListener("click",e=>{
  if(d.lvup){lvStart();return}
  if(d.acinfo){const a=acNow();toast(`AC ${a.ac}: ${a.txt}`);return}
  if(d.turn){dview=(dview+(+d.turn)+4)%4;const y=scrollY;render();scrollTo(0,y);return}
+ if(d.czo){czOpen();return}
  if(d.col!==undefined){const of=outfit();(st.col=st.col||{})[of]=d.col;save();const y=scrollY;render();scrollTo(0,y);return}
  if(d.pi){openItem(d.pi);return}
  if(d.addpack){openAdd();return}

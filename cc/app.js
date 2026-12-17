@@ -54,7 +54,7 @@ function hpBox(){const hp=curHP(),mx=maxHP(),pct=Math.max(0,Math.min(100,hp/mx*1
  <select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${c}">${c}</option>`).join("")}</select></div></div>
  ${cs.length?`<div class="stdesc">${cs.map(c=>`<p><b>${c}:</b> ${(CONDS.find(x=>x[0]==c)||["",""])[1]}</p>`).join("")}</div>`:""}
  ${hp<=0?deathBox():""}
- <div class="hpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="btn hit" data-ghp="hit">DMG</button><button class="btn heal" data-ghp="heal">HEAL</button><button class="btn tmp" data-ghp="tmp">TEMP</button></div>`}
+ <div class="hpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm hit" data-ghp="hit"><span class="pjr"><img src="img/a-skull.jpg" alt=""></span><small>Damage</small></button><button class="jmed amed hpm heal" data-ghp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-ghp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>`}
 function deathBox(){const d=st.dsv||{s:0,f:0};const row=(k,n,lab)=>`<div class="gds"><small>${lab}</small>${[0,1,2].map(i=>`<button class="gdp ${k}${i<d[k]?" on":""}" data-gds="${k}" aria-label="${lab} ${i+1}"></button>`).join("")}</div>`;
  return `<div class="gdsb"><b>Death saves</b><p>At the start of your turn roll a d20. 10 or more is a success. 3 successes and you're stable, 3 fails and you die. A 20 brings you back with 1 HP.</p>${row("s",3,"Successes")}${row("f",3,"Fails")}</div>`}
 function slotsBox(){const c=pf().cast;if(!c||!c.slots.length)return "";const used=g().sl||[];
@@ -78,7 +78,7 @@ function sheet(){const p=pf(),c=p.cast;
  const stats=[[null,"AC"],[p.speed+" ft","Speed"],[sg(p.init),"Init"],c?["DC "+c.dc,"Save DC"]:[sg(p.P),"Prof"],c?[sg(c.atk),"Spell atk"]:[p.passive,"Passive"]];
  return `${sleepBanner()}<div class="frame dkW"><div class="fi hero2">
   <div class="port gport">${port()}</div>
-  <div class="who"><h1>${esc(p.name)}</h1><div class="cls"><span>${esc(p.scl||p.cls)}</span><small>${esc(p.race)} · ${esc(p.cls)}</small></div><button class="lvb" data-gedit="1" aria-label="Level ${p.L}. Tap to change your build">Lvl ${p.L}<i>✎</i></button></div>
+  <div class="who"><h1>${esc(p.name)}</h1><div class="cls"><span>${esc(p.scl||p.cls)}</span><small>${esc(p.race)} · ${esc(p.cls)}</small></div><button class="jmed amed lvm" data-gedit="1" aria-label="Level ${p.L}. Tap to change your build"><span class="pjr"><img src="img/a-star.jpg" alt=""><b class="lvn">${p.L}</b></span><small>Level up</small></button></div>
   <div class="stats">${stats.map(([v,k])=>k=="AC"?`<div><button class="gacb" data-acinfo="1" aria-label="Armour class, tap for details"><b>${acNow().ac}</b><span>AC</span></button></div>`:`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
  </div></div>
  ${fr("dkS",hpBox())}
@@ -303,12 +303,12 @@ function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
  const pw=p.res.filter(r=>!r.pool&&r.max<=12).map(r=>{const l=resL(r.k);return `<div class="bsl bpw${l?"":" none"}"><img src="img/a-star.jpg" alt=""><small>${esc(r.n)}</small><i>${Array.from({length:r.max},(_,j)=>`<u class="${j<l?"":"x"}"></u>`).join("")}</i></div>`}).join("");
  const u=g().sl||[],sl=c?c.slots.map((n,i)=>n?`<div class="bsl${(n-(u[i]||0))>0?"":" none"}"><span class="lgem lv${Math.min(5,i+1)}">${i+1}</span><small>${ORDN[i+1]}</small><i>${Array.from({length:n},(_,j)=>`<u class="${j<n-(u[i]||0)?"":"x"}"></u>`).join("")}</i></div>`:"").join(""):"";
  return `<div class="frame dkG"><div class="fi">
-  <div class="btop"><div class="port bmini gport">${port()}</div><div class="bround"><small>ROUND</small><b>${b.r}</b></div><div class="bhp"><div class="hp2"><small>HP</small><div><b>${curHP()}</b><span>/ ${maxHP()}</span></div>${g().thp?`<i>+${g().thp} temp</i>`:""}</div><div class="bar${curHP()/maxHP()<.34?" low":""}"><div style="width:${Math.max(0,Math.min(100,curHP()/maxHP()*100))}%"></div></div></div></div>
+  <div class="btop"><div class="port bmini gport">${port()}</div><div class="bround rmed" aria-label="Round ${b.r}"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""><b class="lvn">R${b.r}</b></span></div><div class="bhp"><div class="hp2"><small>HP</small><div><b>${curHP()}</b><span>/ ${maxHP()}</span></div>${g().thp?`<i>+${g().thp} temp</i>`:""}</div><div class="bar${curHP()/maxHP()<.34?" low":""}"><div style="width:${Math.max(0,Math.min(100,curHP()/maxHP()*100))}%"></div></div></div></div>
   <div class="bgo"><button class="bgb lv1" data-gt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-gt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage${bb2()}</small></span></button></div><button class="bgb dkS svbtn" data-gt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
   <div class="bsteps">${GSTEPS.map(([t,im],i)=>`<button class="bstep${d[i]?" done":""}" data-gt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${im}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}
   ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}
-  <div class="hpc bhpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="btn heal" data-ghp="heal">HEAL</button><button class="btn tmp" data-ghp="tmp">TEMP</button></div>
+  <div class="hpc bhpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-ghp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-ghp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
   ${curHP()<=0?deathBox():""}
   <button class="btn ghost bend" data-gb="end">End combat</button></div></div>`}
 function bb2(){const bb=st.gen.b;return (bb.cls=="rogue"&&bb.level>=5?" · Uncanny Dodge":st.rg?" · Rage":"")+(st.conc?" · Concentration":"")}
