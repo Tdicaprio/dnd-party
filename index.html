@@ -1626,6 +1626,28 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .dfw2{color:#cdbb95;font-size:12px}.dfw2 a{color:#e8c66a}
 .dfoff{background:none;border:1px dashed #c9a96a99;color:#e8d6a8;border-radius:20px;padding:5px 14px;font:14px "IM Fell English",Georgia,serif;cursor:pointer}
 .dfps{margin:4px auto 0}
+/*MAPSIDE*/
+.pmap .pmh{justify-content:center}
+.pmap h2.pjh2{margin-bottom:0!important;position:relative;z-index:2;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pmbox,.pmbox2{position:relative}
+.pmbox .pmw{border-top-width:3px;margin-top:-2px}
+.pmside{position:absolute;left:8px;top:10px;z-index:5;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.pmic{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pmic .pjr{display:block;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 3px 8px #000c}
+.pmic .pjr img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pmic small{font:700 9.5px/1 var(--body);color:#f6e7c1;background:#2a1a06d9;border:1px solid #c9a96a99;border-radius:8px;padding:2px 5px;letter-spacing:.03em}
+.pmic.on .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #e8c66a,0 0 12px #ffcc66}
+.pmic.dfi:not(.act) .pjr img{filter:grayscale(.6) brightness(.8)}
+.pmbadge{position:absolute;right:-6px;top:-4px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#a52a1a;border:1.5px solid #f3d98e;color:#fff;font:800 11px/15px var(--body);text-align:center}
+.pmpop{margin:10px 0 4px}
+.jmapsec .pmpop{margin:10px 12px}
+/*MAPSIDE2: rail beside the map, never over it*/
+.pmbox{display:flex;gap:8px;align-items:flex-start}
+.pmbox>.pmw{flex:1;min-width:0;margin-top:0}
+.pmbox2{display:flex!important;gap:6px;align-items:flex-start}
+.pmbox2>#mapw{flex:1;min-width:0}
+.pmside{position:static;padding-top:10px;flex:none;width:46px;align-items:center}
+.pmap h2.pjh2{margin-left:auto!important;margin-right:auto!important;transform:translateX(27px)}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1987,15 +2009,16 @@ const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));re
 // ---- party journal: everyone's shared entries as a scrapbook ----
 let pMap=null,pmMove=false;
 function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&typeof pMap.x=="number"?pMap:null;
- return `<section class="pmap"><div class="pmh"><h2>Where we are</h2>${pDM?`<button class="btn${pmMove?" pri":""}" data-pm="move">${pmMove?"Tap the map…":"Move the party"}</button>`:""}</div>
- <p class="pnote">${m?`The party is at <b>${pEsc(m.n||"this spot")}</b>.`:pDM?"Tap Move the party, then tap the map.":"The DM hasn't marked the party yet."}${pDM?"":" Only the DM can move the marker."}</p><div class="dfw">${dfHTML()}</div>
+ return `<section class="pmap"><div class="pmh"><h2>Where we are</h2></div>
+ <div class="pmbox"><div class="pmside">${m?`<button class="pmic" data-pm="here" aria-label="Where the party is"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Here</small></button>`:""}${dfIcon()}${pDM?`<button class="pmic${pmMove?" on":""}" data-pm="move" aria-label="Move the party"><span class="pjr"><img src="img/a-wind.jpg" alt=""></span><small>${pmMove?"Tap map":"Move"}</small></button>`:""}</div>
  <div class="pmw${pmMove?" moving":""}" id="pmw"><div class="pmi" id="pmi"><img src="img/map.jpg" alt="Map of the Sword Coast" draggable="false">
  ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
- ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div><div class="pmcard" id="pmcard"></div><p class="pnote pmtip">Tap a place to read about it and mark it as visited.</p></section>`}
+ ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div></div><div class="pmpop dfpop" hidden></div><div class="pmcard" id="pmcard"></div></section>`}
 let pmHere=null;
 async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;if($("#pjs"))pjOpen();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
 function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
- if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pjOpen();return true}
+ if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pjOpen();if(pmMove)toast("Tap a place or a spot on the map to move the party");return true}
+ if(b&&b.dataset.pm=="here"){const m=pMap;if(!m)return true;const w=$("#pmw");if(w)w.scrollTo({left:w.scrollWidth*m.x/100-w.clientWidth/2,top:w.scrollHeight*m.y/100-w.clientHeight/2,behavior:"smooth"});if(pmHere){pmSel=pmHere;pvDecor()}else toast("The party is at "+(m.n||"this spot"));return true}
  if(b&&b.dataset.pmp&&!(pDM&&pmMove)){pmSel=pmSel==b.dataset.pmp?null:b.dataset.pmp;pvDecor();const c=$("#pmcard");if(c&&pmSel)c.scrollIntoView({block:"nearest",behavior:"smooth"});return true}
  if(!pDM||!pmMove)return !!b;
  if(b&&b.dataset.pmp){const p=PL.find(q=>q[0]==b.dataset.pmp);if(p)pmSet(p[2],p[3],p[1]);return true}
@@ -2586,11 +2609,16 @@ async function dfSet(name,fl,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pN
 function dfHTML(){const d=dfGet();if(!d||!d[4])return `<button class="dfoff" data-df="start"><span>⛏</span> In a dungeon? Track your floor</button>`;
  const f=+d[2],lab=f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`;
  return `<div class="dfp"><button class="dfb" data-df="dn" aria-label="Down a floor">−</button><button class="dft" data-df="edit"><small>⛏ ${pEsc(d[1])}</small><b>${lab}</b></button><button class="dfb" data-df="up" aria-label="Up a floor">+</button></div>${d[3]?`<small class="dfw2">Last changed by ${pEsc(d[3])} · <a href="#" data-df="leave">we left</a></small>`:""}`}
+function dfLab(){const d=dfGet();if(!d||!d[4])return "";const f=+d[2];return f<0?"B"+(-f):f==0?"G":String(f)}
+function dfIcon(){const l=dfLab();return `<button class="pmic dfi${l?" act":""}" data-dfi="1" aria-label="Dungeon floor"><span class="pjr"><img src="img/bg-dungeon.jpg" alt=""></span>${l?`<b class="pmbadge">${l}</b>`:""}<small>${l?"Floor":"Dungeon"}</small></button>`}
 function dfPaint(){const h=dfHTML();document.querySelectorAll(".dfw").forEach(x=>{if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}});
- const mw=document.querySelector("#app .jmapsec #mapw");if(mw&&!document.querySelector("#app .dfw")){const w=document.createElement("div");w.className="dfw dfin";mw.parentNode.insertBefore(w,mw);w.dataset.h=h;w.innerHTML=h}}
+ document.querySelectorAll(".dfpop:not([hidden])").forEach(x=>{if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=`<div class="dfw">${h}</div>`}});
+ const ic=dfIcon();document.querySelectorAll("[data-dfi]").forEach(x=>{const t=document.createElement("div");t.innerHTML=ic;const n=t.firstChild;if(x.outerHTML!=n.outerHTML)x.replaceWith(n)});
+ const fi=document.querySelector("#app .jmapsec #mapw");if(fi&&!document.querySelector("#app .pmside")){const box=document.createElement("div");box.className="pmbox2";fi.parentNode.insertBefore(box,fi);const sd=document.createElement("div");sd.className="pmside";sd.innerHTML=ic;box.appendChild(sd);box.appendChild(fi);const fr=box.closest(".jmapsec");const pp=document.createElement("div");pp.className="pmpop dfpop";pp.hidden=true;(fr||box.parentNode).appendChild(pp)}}
 function dfEdit(){const d=dfGet()||[0,"Undermountain",1];const g=pDlg(`<h3>Which dungeon?</h3><label class="npcf">Dungeon<input id="dfN" maxlength="40" value="${pEsc(d[4]?d[1]:"")}" placeholder="e.g. Undermountain"></label><label class="npcf">Floor (use −1 for basements)<input id="dfF" type="number" inputmode="numeric" value="${d[4]?+d[2]:1}"></label><div class="rest"><button class="btn" data-dfx="0">Cancel</button><button class="btn pri" data-dfx="1">Save</button></div>`);
  g.onclick=e=>{const b=e.target.closest("[data-dfx]");if(!b)return;if(b.dataset.dfx=="1"){const n=$("#dfN").value.trim();if(!n){toast("Name the dungeon");return}dfSet(n,$("#dfF").value,1);toast("Floor saved")}g.close()}}
-function dfInit(){document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-df]");if(!b)return;e.preventDefault();e.stopPropagation();const d=dfGet(),a=b.dataset.df;
+function dfInit(){document.addEventListener("click",e=>{const ic=e.target.closest&&e.target.closest("[data-dfi]");if(ic){e.preventDefault();e.stopPropagation();const root=ic.closest(".pmap")||ic.closest(".jmapsec")||document;const pp=root.querySelector(".dfpop");if(!pp)return;if(!dfGet()||!dfGet()[4]){dfEdit();return}pp.hidden=!pp.hidden;ic.classList.toggle("on",!pp.hidden);if(!pp.hidden){pp.dataset.h="";dfPaint()}return}
+ const b=e.target.closest&&e.target.closest("[data-df]");if(!b)return;e.preventDefault();e.stopPropagation();const d=dfGet(),a=b.dataset.df;
  if(a=="start"||a=="edit")return dfEdit();if(!d)return;
  if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
  if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
