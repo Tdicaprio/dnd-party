@@ -1390,6 +1390,28 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .npcc small{font-size:14px!important;color:#6b4318!important}
 .npcc p{font-family:"IM Fell English",Georgia,serif!important;font-size:17.5px!important;line-height:24px!important;font-weight:400!important;color:#3a2410!important}
 .npcc p::first-letter{font-family:MedievalSharp,"IM Fell English",serif;float:left;font-size:2.5em;line-height:.82;margin:4px 5px 0 0;color:#8a1f1a;text-shadow:1px 1px 0 #e8c66a}
+/*STATROW*/
+.hero2 .stats{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+.stats>div.sti{padding:6px 1px 5px!important;gap:3px!important;justify-content:flex-start}
+.stats .stm{position:relative;width:min(48px,100%)!important;height:auto!important;aspect-ratio:1;margin:0!important}
+.stats .stm img{filter:brightness(.72) saturate(1.1)}
+.stats .stm .stv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 0 4px #000,0 0 9px #000,0 1px 2px #000;font-variant-numeric:lining-nums tabular-nums}
+.stats .stm .stv span{font:800 17px/1 var(--title)!important;color:#fff!important;transform:translateY(1px)}
+.stats .stm .stv .emsg{font:800 11px/1 var(--body);font-style:normal;color:#ffe9b0;margin-right:1px}
+.stats .stl{font-size:10px!important;line-height:1.1;text-align:center;color:var(--mute);font-weight:700;white-space:nowrap}
+.stats .sthp .stm{background:conic-gradient(from 200deg,#ffd0c0,#b8452a,#ffb3a0,#7a1818,#ffd0c0)}
+.hpst2 .hph2{width:100%}.hpst2 .hph2 .hpbar2{width:100%}.hpst2>.sbx:first-child>.bar{display:none}
+.hpst2 .hph2{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.hpst2 .gmxb{align-self:center}
+.hpst.hpst2{display:flex!important;flex-direction:column;gap:8px}
+.hpst2>.sbx{width:100%;min-height:0!important;padding:8px 10px!important}
+.hpst2 .hph2{flex-direction:row!important;align-items:center!important;gap:8px}
+.hpst2 .hph2 .hpbar2{flex:1;min-width:0}
+.hpst2 .sbx.stb{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hpst2 .sbx.stb .sth{margin:0!important}.hpst2 .sbx.stb .stn{margin:0!important;flex:1;text-align:left}
+.hpst2 .sbx.stb select{width:auto!important;margin:0!important;flex:none}
+.hpst2 .sbx.stb #condSel,.hpst2 .sbx.stb select{position:static!important;width:112px!important;max-width:40%!important;flex:0 0 auto!important;padding:8px 10px!important}
+.hpst2 .sbx.stb .stn{min-width:0;font-size:20px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2256,7 +2278,14 @@ function pPlq(){const a=document.getElementById("app");if(!a)return;const at=a.g
  for(const j of a.querySelectorAll(".ftab.jmapt:not(.dn)")){j.classList.add("dn");const sb=j.nextElementSibling;if(sb&&sb.matches("p.sub")){const f=sb.nextElementSibling;if(f&&f.classList.contains("frame")){f.after(sb);sb.classList.add("suba")}}}}
 // Sheet stat boxes (AC, Speed, Init...) get a gold medallion icon
 const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye","Spell atk":"a-arcane","Prof":"a-star","Passive":"a-eye","Hit dice":"a-heart"};
-function pStatIc(){document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});document.querySelectorAll("#app .stats>div:not(.sti)").forEach(d=>{const l=(d.querySelector("span")||{}).textContent||"",k=STIC[l.trim()]||(/dc/i.test(l)?"a-eye":/atk|attack/i.test(l)?"a-arcane":"a-star");d.classList.add("sti");d.insertAdjacentHTML("afterbegin",`<i class="stm"><img src="img/${k}.jpg" alt=""></i>`)})}
+function pStatIc(){document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
+ const sv=(v)=>{const m=/^([+\-−]?)(\d+)/.exec(v.replace(/^DC\s*/i,"").trim());return m?`${m[1]?`<i class="emsg">${m[1]=="-"?"−":m[1]}</i>`:""}<span>${m[2]}</span>`:`<span>${v}</span>`};
+ const med=(img,v,l)=>`<i class="stm"><img src="img/${img}.jpg" alt=""><b class="stv">${sv(v)}</b></i><span class="stl">${l}</span>`;
+ st0.querySelectorAll(":scope>div:not(.sti)").forEach(d=>{const l=((d.querySelector("span")||{}).textContent||"").trim(),v=((d.querySelector("b")||{}).textContent||"").trim(),k=STIC[l]||(/dc/i.test(l)?"a-eye":/atk|attack/i.test(l)?"a-arcane":"a-star");d.classList.add("sti");d.setAttribute("aria-label",l+" "+v);d.innerHTML=med(k,v,l)});
+ const hs=document.querySelector("#app .hpst"),hm=hs&&hs.querySelector('[role=img][aria-label$="hit points"]');
+ if(hm){const r=/(\d+) of (\d+)/.exec(hm.getAttribute("aria-label")||"");if(r){
+  if(hm.classList.contains("hpmd")){hm.outerHTML=hpHeart(+r[1],+r[2],1);hs.classList.add("hpst2")}
+  let h=st0.querySelector(".sthp");if(!h){h=document.createElement("div");h.className="sti sthp";st0.prepend(h)}const key=r[1]+"/"+r[2];if(h.dataset.k!=key){h.dataset.k=key;h.setAttribute("aria-label",`HP ${r[1]} of ${r[2]}`);h.innerHTML=med("a-heart",r[1],"HP")}}}}
 function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
 const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
