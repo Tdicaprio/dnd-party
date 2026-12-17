@@ -2147,7 +2147,7 @@ const NPCB=[
 function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
 const NPCFACE={wizard:3,noble:7,warrior:4,rogue:1,inn:2,priest:3,merchant:6,villain:1,sage:2,spy:1,healer:3,sailor:2,ghost:1,smith:2,bard:5,guide:1,angel:3,mystery:1,guard:4,storm:4};
-const NPCLOOK=[["Folk"],[0,"Role icon"],[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[5,"Bard"],[6,"Merchant"],[7,"King"],[8,"Queen"],["Monsters"],[9,"Goblin"],[10,"Troll"],[11,"Ogre"],[12,"Skeleton"],[13,"Vampire"],[14,"Werewolf"],[15,"Lich"],[16,"Dragon"],[17,"Demon"],[18,"Hag"],[19,"Zombie"],[20,"Minotaur"]];
+const NPCLOOK=[["Folk"],[0,"Role icon"],[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[5,"Bard"],[6,"Merchant"],[7,"King"],[8,"Queen"],["Monsters"],[9,"Goblin"],[10,"Troll"],[11,"Ogre"],[12,"Skeleton"],[13,"Vampire"],[14,"Werewolf"],[15,"Lich"],[16,"Dragon"],[17,"Demon"],[18,"Hag"],[19,"Zombie"],[20,"Minotaur"],["Animals"],[21,"Horse"],[22,"Donkey"],[23,"Tressym"],[24,"Chicken"],[25,"Dog"],[26,"Cat"],[27,"Raven"],[28,"Owl"],[29,"Wolf"],[30,"Pig"],[31,"Cow"],[32,"Goat"]];
 function npcSk(n){const f=n.f==null?NPCFACE[n.ic]||0:+n.f;return f?`img/i-face${f}.jpg`:npcIc(n.ic)}
 const npcRole=n=>(NPCT[n.ic]||NPCT.mystery)[1];
 const PSTORE={L:()=>npcL(),put:()=>{save();render()},dm:0};
