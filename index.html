@@ -1375,6 +1375,13 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .hero2 .who.whi .lvrow .lvm2{width:52px;height:52px;box-shadow:0 0 0 1.5px #2a1a06,0 0 12px #f0c75a88,0 4px 10px #000c}
 .hero2 .who.whi .lvrow .lvm2 .lvn{font-size:19px}
 .hero2 .who.whi .lvrow::after{display:none;content:"";margin-top:-7px;position:relative;z-index:3;padding:1px 6px 2px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 8px var(--title);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 3px 6px #000a}
+/*STATIC*/
+.stats>div.sti{display:flex;flex-direction:column;align-items:center;padding:7px 2px 6px;gap:1px}
+.stats .stm{display:block;width:30px;height:30px;border-radius:50%;padding:2px;margin-bottom:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 1.5px #2a1a06,0 0 8px #f0c75a44}
+.stats .stm img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid #2a1a06}
+.stats>div.sti b{font-size:17px}
+.stats>div.sti span{font-size:10.5px;letter-spacing:.02em}
+.abt em{width:36px;height:36px;padding:0!important;display:grid;place-items:center;border-radius:50%;border:3px solid transparent;background:radial-gradient(circle at 50% 38%,#8a2222 0,#5e1414 55%,#360a0a 100%) padding-box,conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9) border-box!important;color:#ffe9b0;font:800 14px/1 var(--title)!important;text-shadow:0 1px 2px #000;box-shadow:0 0 0 1.5px #2a1a06,0 3px 8px #000a!important;margin:4px 0 5px!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2239,7 +2246,10 @@ function pPlq(){const a=document.getElementById("app");if(!a)return;const at=a.g
   if(h.getBoundingClientRect().top-at<90)h.classList.add("plqtop")}
  for(const f of a.querySelectorAll(".ftab:not(.tp)")){f.classList.add("tp");if(f.getBoundingClientRect().top-at<90)f.classList.add("plqtop")}
  for(const j of a.querySelectorAll(".ftab.jmapt:not(.dn)")){j.classList.add("dn");const sb=j.nextElementSibling;if(sb&&sb.matches("p.sub")){const f=sb.nextElementSibling;if(f&&f.classList.contains("frame")){f.after(sb);sb.classList.add("suba")}}}}
-function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>pPlq()).observe(a,{childList:true,subtree:true});pPlq()}
+// Sheet stat boxes (AC, Speed, Init...) get a gold medallion icon
+const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye","Spell atk":"a-arcane","Prof":"a-star","Passive":"a-eye","Hit dice":"a-heart"};
+function pStatIc(){document.querySelectorAll("#app .stats>div:not(.sti)").forEach(d=>{const l=(d.querySelector("span")||{}).textContent||"",k=STIC[l.trim()]||(/dc/i.test(l)?"a-eye":/atk|attack/i.test(l)?"a-arcane":"a-star");d.classList.add("sti");d.insertAdjacentHTML("afterbegin",`<i class="stm"><img src="img/${k}.jpg" alt=""></i>`)})}
+function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
 const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
 const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML());
