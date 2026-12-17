@@ -1567,6 +1567,16 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 #app .mcard .btn{background:linear-gradient(180deg,#4a3318,#2a1c0c)!important;color:#f3dfa8!important;border:1.5px solid #b8862a!important;font-family:"IM Fell English",Georgia,serif!important;font-size:16px!important}
 #app .mcard .btn.pri{background:linear-gradient(180deg,#e8c25e,#a87920)!important;color:#2a1a06!important;border-color:#fff0c0!important}
 #app .mcard .plore{color:#3a2410!important}#app .mcard .pvrow .pvt{font-size:14px!important;padding:4px 10px!important;min-height:0!important;width:auto!important}
+/*LOOKS*/
+.czlk{display:block!important}.czlk .czn{margin-bottom:6px}
+.lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.lkb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px 6px;border-radius:12px;border:2px solid transparent;background:#241c12;color:#f3e6c8;cursor:pointer}
+.lkb img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #b98a3e;box-shadow:0 2px 6px #000a}
+.lkb small{font-size:10px;line-height:1.15;text-align:center}
+.lkb.on{border-color:#e7b94a;background:#3a2b12}.lkb.on img{border-color:#f3cd6b;box-shadow:0 0 0 2px #f3cd6b66,0 2px 6px #000a}
+.ph .dlks{position:absolute;left:-46.7%;top:0;width:186.7%;aspect-ratio:2/3}
+.ph .dlks img{position:absolute}.ph .dlks img.doll{left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1!important}
+.ph .dlks .lay:not(.on){display:none}.ph .dlks .lay.on{opacity:1!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1717,7 +1727,7 @@ function renderParty(){
   const b=document.createElement("button");b.className="fc "+c.cls+(sel?" sel":"");b.dataset.pk=c.k;b.setAttribute("aria-label",pName(c.k));
   const f=document.createElement("div");f.className="fi2";const a=document.createElement("div");a.className="art";f.appendChild(a);b.appendChild(f);
   if(c.real){const o=pOf(c.k),mine=(mk==c.k||(!on&&c.k=="dimtor")),pb=o&&o[1]||{},bg=mine?dBg():pBgOk(pb.bg),fx=mine?dFx():(pb.fx==null?"storm":pb.fx),lk=mine?pLookNow():pb.look;if(bg)pArtBg(a,lk,bg);else pArt(a,lk);a.insertAdjacentHTML("beforeend",pFxHTML(fx))}
-  else{const o=pOf(c.k),pb=o&&o[1]||{},bg=pBgOk(pb.bg),A=pAvO(c.k);
+  else{const o=pOf(c.k),pb=o&&o[1]||{},bg=pBgOk(pb.bg),A=avL(pAvO(c.k),pb.cz);
    if(A&&A.c&&bg)a.innerHTML=`<img class="pbgi" src="img/bg-${bg}.jpg" alt=""><img class="pcut" src="img/${A.c}.webp" alt="">`+avLayers(A,pb.cz,"pcut");
    else if(A){pArt(a,[{s:A.s,e:"jpg",x:0,y:0,w:100,h:100}]);if(pb.cz)a.insertAdjacentHTML("beforeend",avLayers(A,pb.cz,"pcut"))}
    else a.innerHTML=(bg?`<img class="pbgi" src="img/bg-${bg}.jpg" alt="">`:"")+SIL;
@@ -1848,7 +1858,7 @@ async function pSaveNow(){
   const c=pClaims[puid]||{},g=st.gen||{};
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
-  if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(pAvO(k),g.cz);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
+  if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
   try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
@@ -1992,7 +2002,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=22")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=23")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2042,7 +2052,7 @@ const pImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=
 async function pArtBg(el,look,bg){
  if(!Array.isArray(look)||!look.length)look=[{s:"body",e:"jpg",x:0,y:0,w:100,h:100}];
  const W=560,H=840,cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.className="pcv";el.appendChild(cv);
- const [bi,body,cut]=await Promise.all([pImg(`img/bg-${bg}.jpg`),pImg("img/body.jpg?b=2"),pImg("img/body-cut.webp")]);if(!body||!cut)return;
+ const lkc=look.find(L=>L&&/^dst-\d+$/.test(L.s||""));const [bi,body,cut]=await Promise.all([pImg(`img/bg-${bg}.jpg`),pImg("img/body.jpg?b=2"),pImg(lkc?`img/${lkc.s}-cut.webp`:"img/body-cut.webp")]);if(!body||!cut)return;
  const x=cv.getContext("2d",{willReadFrequently:true});
  const B=document.createElement("canvas");B.width=W;B.height=H;const bx=B.getContext("2d",{willReadFrequently:true});bx.drawImage(body,0,0,W,H);const bd=bx.getImageData(0,0,W,H).data;
  const M=document.createElement("canvas");M.width=W;M.height=H;const mx=M.getContext("2d",{willReadFrequently:true});mx.drawImage(cut,0,0,W,H);const md=mx.getImageData(0,0,W,H).data;
@@ -2050,7 +2060,7 @@ async function pArtBg(el,look,bg){
  x.drawImage(cut,0,0,W,H);
  const n=v=>Math.max(-50,Math.min(150,+v||0));
  for(const L of look.slice(0,40)){if(!L||!/^[a-z0-9-]{1,40}$/.test(L.s)||!/^(jpg|webp)$/.test(L.e)||(L.s=="body"&&L.e=="jpg"))continue;
-  const im=await pImg(`img/${L.s}.${L.e}?b=2`);if(!im)continue;
+  const im=await pImg(`img/${/^dst-\d+$/.test(L.s)?L.s+"-b":L.s}.${L.e}?b=2`);if(!im)continue;
   const lx=Math.round(n(L.x)*W/100),ly=Math.round(n(L.y)*H/100),lw=Math.max(1,Math.round(n(L.w)*W/100)),lh=Math.max(1,Math.round(n(L.h)*H/100));
   const T=document.createElement("canvas");T.width=W;T.height=H;const tx=T.getContext("2d",{willReadFrequently:true});
   if(typeof L.f=="string"&&L.f&&/^[a-z0-9().,%#\s-]{0,240}$/i.test(L.f)&&!/url/i.test(L.f)&&"filter" in tx)tx.filter=L.f;
@@ -2062,7 +2072,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{hpHeart,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
+function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -2246,9 +2256,9 @@ const AVZC=[["","Original","linear-gradient(135deg,#bbb,#555)"],["red","Red","#a
 const AVZF={red:"sepia(1) saturate(4) hue-rotate(-35deg) brightness(1.25)",blue:"sepia(1) saturate(4) hue-rotate(180deg) brightness(1.3)",purple:"sepia(1) saturate(3.5) hue-rotate(235deg) brightness(1.25)",green:"sepia(1) saturate(3) hue-rotate(60deg) brightness(1.2)",gold:"sepia(1) saturate(2.6) hue-rotate(5deg) brightness(1.6)",black:"grayscale(1) brightness(.45) contrast(1.2)",white:"grayscale(1) brightness(2.1) contrast(.8)"};
 const avCzOk=(A,cz)=>{const o={};if(!A||!A.cz||!cz||typeof cz!="object")return o;for(const k in A.cz)if(AVZF[cz[k]]&&/^[a-z0-9-]{1,40}$/.test(A.cz[k][1]))o[k]=cz[k];return o};
 const avLayers=(A,cz,cls,sty)=>{const o=avCzOk(A,cz);return Object.keys(o).map(k=>`<img src="img/${A.cz[k][1]}.webp" class="${cls}" style="${sty||""};filter:${AVZF[o[k]]}" alt="">`).join("")};
-function avCzOpen(){const A=pAvO(PTY.k);if(!A||!A.cz)return;const g=st.gen=st.gen||{},cz=g.cz||{};
- bshow({ic:"arcane",c:"dkW",t:"Customise",p:"Pick a colour for each part of your look.",
-  extra:`<div class="czw"><div class="czd">${window.GA&&GA.doll?GA.doll():""}</div><div class="czl">${Object.entries(A.cz).map(([k,[n]])=>`<div class="czr"><div class="czn"><b>${pEsc(n)}</b></div><div class="sw">${AVZC.map(([c,cn,h])=>`<button class="swb${(cz[k]||"")==c?" on":""}" data-avz="${k}" data-avc="${c}" style="--c:${h}" aria-label="${pEsc(n)}: ${cn}" title="${cn}"></button>`).join("")}</div></div>`).join("")}</div></div>`,
+function avCzOpen(){const A0=pAvO(PTY.k);if(!A0||!A0.cz)return;const g=st.gen=st.gen||{},cz=g.cz||{},A=avL(A0,cz);
+ bshow({ic:"arcane",c:"dkW",t:"Customise",p:"Pick a look, then a colour for each part.",
+  extra:`<div class="czw"><div class="czd">${window.GA&&GA.doll?GA.doll():""}</div><div class="czl">${aLookPick(A0,cz)}${Object.entries(A.cz).map(([k,[n]])=>`<div class="czr"><div class="czn"><b>${pEsc(n)}</b></div><div class="sw">${AVZC.map(([c,cn,h])=>`<button class="swb${(cz[k]||"")==c?" on":""}" data-avz="${k}" data-avc="${c}" style="--c:${h}" aria-label="${pEsc(n)}: ${cn}" title="${cn}"></button>`).join("")}</div></div>`).join("")}</div></div>`,
   b:[["Done","pri",bclose]]})}
 function avCzInit(){bw.addEventListener("click",e=>{const b=e.target.closest("[data-avz]");if(!b)return;e.stopPropagation();const g=st.gen=st.gen||{};g.cz=g.cz||{};if(b.dataset.avc)g.cz[b.dataset.avz]=b.dataset.avc;else delete g.cz[b.dataset.avz];save();avCzOpen()});}
 /*HD*/
@@ -2325,7 +2335,7 @@ function pStatIc(){try{document.querySelectorAll('#app details[data-sdd=rs] .gre
   if(hm.classList.contains("hpmd")){hm.outerHTML=hpHeart(+r[1],+r[2],1);hs.classList.add("hpst2")}
   {const stb=hs.querySelector(".sbx.stb"),hpc=hs.parentElement.querySelector(":scope>.hpc");if(stb&&hpc){const mv=[];let n=hs.nextElementSibling;while(n&&n!==hpc){mv.push(n);n=n.nextElementSibling}stb.classList.add("stb2");hpc.after(stb);let at=stb;mv.forEach(x=>{at.after(x);at=x})}}
   let h=st0.querySelector(".sthp");if(!h){h=document.createElement("div");h.className="sti sthp";st0.prepend(h)}const key=r[1]+"/"+r[2];if(h.dataset.k!=key){h.dataset.k=key;h.setAttribute("aria-label",`HP ${r[1]} of ${r[2]}`);h.innerHTML=med("a-heart",r[1],"HP")}}}}
-function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc();dtInject();pvDecor()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc();dtInject()}
+function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc();dtInject();pvDecor();dLookSheet()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc();dtInject()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
 const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
 const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML());
@@ -2343,7 +2353,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{pvInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2469,6 +2479,24 @@ function pvDecor(){try{const M=pvAll();document.querySelectorAll(".pmp[data-pmp]
   if(s){let x=mc.querySelector(".pvx");if(!x){x=document.createElement("div");x.className="pvx";const r=mc.querySelector(".rest");mc.insertBefore(x,r);const p0=mc.querySelector(":scope>p");if(p0&&PLX[s.id])p0.remove()}
    const v=pvOn(s.id),h=`${PLX[s.id]?`<p class="plore">${pEsc(PLX[s.id])}</p>`:""}<div class="pvrow">${v?`<span class="pvs">Visited</span>${v[2]?`<small class="pvw">by ${pEsc(v[2])}</small>`:""}`:`<span class="pvs no">Not visited yet</span>`}${PTY.ro?"":`<button class="btn pvt" data-pvt="${pEsc(s.id)}" data-pvon="${v?0:1}">${v?"Not visited":"✓ Visited"}</button>`}</div>`;if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}mc.classList.toggle("vis",!!v)}}}catch(e){}}
 function pvInit(){if(window.__pvI)return;window.__pvI=1;document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pvt]");if(!b)return;e.preventDefault();e.stopPropagation();pvSet(b.dataset.pvt,b.dataset.pvon=="1")},true)}
+
+// ---- Head looks: painted hair / beard / face presets (Theo 17 Dec). Dimtor = layer over his doll; created characters = whole repainted picture (AVATARS[k].hd) ----
+const DLOOK=[["","Helmet and braids"],["1","Red mohawk, forked beard, scar",[126,0,434,304]]];
+function dLook(){const k=(st.cz||{}).hd;const L=DLOOK.find(x=>x[0]==k&&x[2]);if(!L)return "";const c=(st.cz||{}).hair;return lb("dst-"+k,L[2])+(c&&typeof HZF!="undefined"&&HZF[c]?lb("dst-"+k+"-h",L[2],"",`filter:${HZF[c]}`):"")}
+function lookTiles(L,cur,attr){return `<div class="czr czlk"><div class="czn"><b>Look</b><small>Hair, beard and face</small></div><div class="lkg">${L.map(([k,n,t])=>`<button class="lkb${(cur||"")==k?" on":""}" ${attr}="${k}" aria-label="${pEsc(n)}"><img src="img/${t}.jpg" alt=""><small>${pEsc(n)}</small></button>`).join("")}</div></div>`}
+function dLookPick(){return lookTiles(DLOOK.map(([k,n])=>[k,n,"dst-"+(k||0)+"-t"]),(st.cz||{}).hd,"data-dlk")}
+// created characters: AVATARS[k].hd=[[key,label,s,c,hairMask,thumb]]; first entry is the original
+function avL(A,cz){if(!A||!Array.isArray(A.hd)||!cz)return A;const k=cz["@hd"];if(!k)return A;const L=A.hd.find(x=>x[0]==k);if(!L||!/^[a-z0-9-]{1,40}$/.test(L[2]))return A;const B=Object.assign({},A,{s:L[2],c:L[3]||A.c});if(A.cz&&A.cz.hair&&L[4])B.cz=Object.assign({},A.cz,{hair:[A.cz.hair[0],L[4]]});return B}
+function aLookPick(A,cz){if(!A||!Array.isArray(A.hd)||A.hd.length<2)return "";return lookTiles(A.hd.map(x=>[x[0],x[1],x[5]]),(cz||{})["@hd"],"data-alk")}
+function lookInit(){bw.addEventListener("click",e=>{const b=e.target.closest("[data-dlk],[data-alk]");if(!b)return;e.stopPropagation();
+ if(b.dataset.dlk!=null){st.cz=st.cz||{};if(b.dataset.dlk)st.cz.hd=b.dataset.dlk;else delete st.cz.hd;const sc=document.querySelector(".czl");czOpen.y=sc?sc.scrollTop:0;save();czOpen();return}
+ const g=st.gen=st.gen||{};g.cz=g.cz||{};if(b.dataset.alk)g.cz["@hd"]=b.dataset.alk;else delete g.cz["@hd"];save();avCzOpen()},true)}
+// Dimtor's Sheet portrait follows his look: the painted mood portraits are swapped for his own doll, framed on the head
+function dLookSheet(){try{if(window.GA&&GA.isGen())return;const k=(st.cz||{}).hd;if(!k)return;const bg=dBg();
+ document.querySelectorAll("#app .av .ph").forEach(ph=>{let html,key;
+  if(bg){const lk=pLookNow(),kk=bg+JSON.stringify(lk);if(DBGC.k!=kk||!DBGC.u){try{dollBg()}catch(e){}setTimeout(dLookSheet,500);if(ph.dataset.lk)return;key="wait";html=`<div class="dlks"><img src="img/bg-${bg}.jpg" class="doll" alt=""></div>`}else{key=kk;html=`<div class="dlks"><img src="${DBGC.u}" class="doll" alt="Dimtor"></div>`}}
+  else{key="n"+JSON.stringify(pLookNow());html=`<div class="dlks">${dollStk()}</div>`}
+  if(ph.dataset.lk==key)return;ph.dataset.lk=key;ph.innerHTML=html})}catch(e){}}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
@@ -3149,7 +3177,7 @@ const CZF={red:"sepia(1) saturate(3) hue-rotate(-32deg) brightness(1.05)",blue:C
 const HZC=[["","Natural","#7a4520"],["black","Black","#1b1b1f"],["brown","Dark brown","#3d2616"],["blond","Blond","#d9b45a"],["red","Fiery red","#c0471f"],["grey","Grey","#8d8d92"],["white","White","#eeeae0"]];
 const HZF={black:"grayscale(1) brightness(.42) contrast(1.25)",brown:"brightness(.6) saturate(.85)",blond:"sepia(1) saturate(1.8) hue-rotate(5deg) brightness(1.6)",red:"saturate(1.9) hue-rotate(-12deg) brightness(1.05)",grey:"grayscale(1) brightness(1.15)",white:"grayscale(1) brightness(1.95) contrast(.8)"};
 const czF=(k,pre)=>{const c=(st.cz||{})[k];if(!c||!CZF[c])return pre||"";const m=/filter:([^;]*);?/.exec(pre||"");return `filter:${CZF[c]}${m?" "+m[1]:""};`};
-const czBeard=()=>{const c=(st.cz||{}).hair;return c&&HZF[c]?lb("c-beard",[175,95,395,300],"",`filter:${HZF[c]}`):""};
+const czBeard=()=>{const _l=dLook();if(_l)return _l;const c=(st.cz||{}).hair;return c&&HZF[c]?lb("c-beard",[175,95,395,300],"",`filter:${HZF[c]}`):""};
 function czRows(){const R=[],of=outfit();
  R.push(["hair","Beard and braids","",HZC,(st.cz||{}).hair||""]);
  if(of=="plate"||of=="vest")R.push(["@col",of=="plate"?"Tabard":"Robe","",COLS.map(([k,n,h])=>[k,n,h]),(st.col||{})[of]||""]);
@@ -3161,8 +3189,8 @@ function czRows(){const R=[],of=outfit();
   R.push([k,n,nm(k),CZC,(st.cz||{})[k]||""])});
  return R}
 function czOpen(){const rows=czRows();
- bshow({ic:"arcane",c:"dkW",t:"Customise",p:"Pick a colour for anything Dimtor is wearing or holding.",
-  extra:`<div class="czw"><div class="czd">${dollWrap(dollStk())}</div><div class="czl">${rows.map(([k,n,sub,P,cur])=>`<div class="czr"><div class="czn"><b>${n}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><div class="sw">${P.map(([c,cn,h])=>`<button class="swb${cur==c?" on":""}" data-czs="${k}" data-czc="${c}" style="--c:${h}" aria-label="${n}: ${cn}" title="${cn}"></button>`).join("")}</div></div>`).join("")}</div><p class="czh">Hair and beard styles are coming soon.</p></div>`,
+ bshow({ic:"arcane",c:"dkW",t:"Customise",p:"Pick a look, then a colour for anything Dimtor is wearing or holding.",
+  extra:`<div class="czw"><div class="czd">${dollWrap(dollStk())}</div><div class="czl">${dLookPick()}${rows.map(([k,n,sub,P,cur])=>`<div class="czr"><div class="czn"><b>${n}</b>${sub?`<small>${esc(sub)}</small>`:""}</div><div class="sw">${P.map(([c,cn,h])=>`<button class="swb${cur==c?" on":""}" data-czs="${k}" data-czc="${c}" style="--c:${h}" aria-label="${n}: ${cn}" title="${cn}"></button>`).join("")}</div></div>`).join("")}</div></div>`,
   b:[["Done","pri",bclose]]});
  const sc=document.querySelector(".czl");if(sc&&czOpen.y)sc.scrollTop=czOpen.y}
 bw.addEventListener("click",e=>{const b=e.target.closest("[data-czs]");if(!b)return;e.stopPropagation();const k=b.dataset.czs,c=b.dataset.czc;

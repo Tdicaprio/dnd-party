@@ -39,8 +39,8 @@ const CM={Frightened:"fear",Poisoned:"pois",Charmed:"charm",Stunned:"dizzy",Para
 function stCls(s){const k=[];if(!s)return "";if(s.h=="down")k.push("a-down");else if(s.h=="low")k.push("a-low");else if(s.h=="hurt")k.push("a-hurt");if(s.z)k.push("a-sleep");if(s.k&&s.h!="down")k.push("a-conc");for(const c of s.c||[])if(CM[c])k.push("a-"+CM[c]);return k.join(" ")}
 function stMood(s){if(!s)return "";if(s.z)return "Asleep";if(s.h=="down")return "Out cold";const c=(s.c||[]).slice(-1)[0];if(c)return c;return s.h=="low"?"Badly hurt":s.h=="hurt"?"Bruised":s.k?"Concentrating":"Ready"}
 const FX=`${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div><div class="gzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div><div class="gcut" aria-hidden="true"></div>`;
-function avSrc(){const a=pAv(PTY.k);return a?`img/${a}.jpg`:null}
-function port(){const s=status(),A=X.pAvO(PTY.k),gg=g(),bg=X.pBgOk(gg.pbg),alt=esc(pf().name)+": "+stMood(s);
+function avSrc(){const a=pAv(PTY.k);if(!a)return null;const L=X.avL(X.pAvO(PTY.k),g().cz);return `img/${L&&L.s||a}.jpg`}
+function port(){const s=status(),A=X.avL(X.pAvO(PTY.k),g().cz),gg=g(),bg=X.pBgOk(gg.pbg),alt=esc(pf().name)+": "+stMood(s);
  const hb=(A&&A.hb)||[140,0,280],w=(A&&A.w)||560,sty=`width:${(w*100/hb[2]).toFixed(2)}%;left:${(-hb[0]*100/hb[2]).toFixed(2)}%;top:${(-hb[1]*100/hb[2]).toFixed(2)}%`;
  const bgi=bg?`<img src="img/bg-${bg}.jpg" class="on pbgi" alt="">`:"";
  const ph=A?(A.c&&bg?`${bgi}<img src="img/${A.c}.webp" class="on phs" style="${sty}" alt="${alt}">`:`<img src="img/${A.s}.jpg" class="on phs" style="${sty}" alt="${alt}">`)+X.avLayers(A,gg.cz,"on phs",sty):`${bgi}<div class="gsil">${SIL}</div>`;
@@ -152,7 +152,7 @@ function gAC(){const b=itm(st.eq.body),o=itm(st.eq.off);
  return CC.armourAC(st.gen.b,body,sh,xb)}
 const acNow=()=>gAC();
 function gDoll(){const src=avSrc();
- const A=X.pAvO(PTY.k),bg=X.pBgOk(g().pbg);return dollWrap(src?(A&&A.c&&bg?`<img src="img/bg-${bg}.jpg" alt="" class="doll"><img src="img/${A.c}.webp" alt="" class="doll dcut">`:`<img src="${src}" alt="" class="doll">`)+`${A?X.avLayers(A,g().cz,"czly"):""}`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
+ const A=X.avL(X.pAvO(PTY.k),g().cz),bg=X.pBgOk(g().pbg);return dollWrap(src?(A&&A.c&&bg?`<img src="img/bg-${bg}.jpg" alt="" class="doll"><img src="img/${A.c}.webp" alt="" class="doll dcut">`:`<img src="${src}" alt="" class="doll">`)+`${A?X.avLayers(A,g().cz,"czly"):""}`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
 function gEquip(){const A=X.pAvO(PTY.k);return X.equip0().replace(/<div class="czb">[\s\S]*?<\/button><\/div>/,A&&A.cz&&!PTY.ro?`<div class="czb"><button class="jmed amed" data-gczo="1"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Customise</small></button></div>`:"").replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
 
 // ---------- class specials ----------
