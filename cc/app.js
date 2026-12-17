@@ -43,7 +43,7 @@ function avSrc(){const a=pAv(PTY.k);return a?`img/${a}.jpg`:null}
 function port(){const s=status(),A=X.pAvO(PTY.k),gg=g(),bg=X.pBgOk(gg.pbg),alt=esc(pf().name)+": "+stMood(s);
  const hb=(A&&A.hb)||[140,0,280],w=(A&&A.w)||560,sty=`width:${(w*100/hb[2]).toFixed(2)}%;left:${(-hb[0]*100/hb[2]).toFixed(2)}%;top:${(-hb[1]*100/hb[2]).toFixed(2)}%`;
  const bgi=bg?`<img src="img/bg-${bg}.jpg" class="on pbgi" alt="">`:"";
- const ph=A?(A.c&&bg?`${bgi}<img src="img/${A.c}.webp" class="on phs" style="${sty}" alt="${alt}">`:`<img src="img/${A.s}.jpg" class="on phs" style="${sty}" alt="${alt}">`):`${bgi}<div class="gsil">${SIL}</div>`;
+ const ph=A?(A.c&&bg?`${bgi}<img src="img/${A.c}.webp" class="on phs" style="${sty}" alt="${alt}">`:`<img src="img/${A.s}.jpg" class="on phs" style="${sty}" alt="${alt}">`)+X.avLayers(A,gg.cz,"on phs",sty):`${bgi}<div class="gsil">${SIL}</div>`;
  return `<div class="av gav ${stCls(s)}"><div class="ph">${ph}</div>${FX}${X.pFxHTML(gg.pfx)}<div class="mood">${stMood(s)}</div></div>`}
 
 // ---------- shared bits ----------
@@ -69,7 +69,7 @@ function powers(){const R=pf().res;
 function styleBox(){const gg=g(),bg=X.pBgOk(gg.pbg),fx=X.pFxOk(gg.pfx)||"none";
  return `<div class="lab2">Background</div><div class="pbgg">${X.PBG.map(([k,n])=>`<button class="pbgt${bg==k?" on":""}" data-gbg="${k}" aria-label="${n}"><img src="img/bg-${k}.jpg" alt=""><small>${n}</small></button>`).join("")}</div>${bg?`<button class="btn sddm" data-gbg="">No background</button>`:""}
  <div class="lab2">Effect</div><div class="pfxg">${X.PFX.map(([k,n])=>`<button class="chip2${fx==k?" on":""}" data-gfx="${k}">${n}</button>`).join("")}</div><p class="note">Your party card shows the same look.</p>`}
-function restBox(){return `<div class="amedrow"><button class="jmed amed" data-grest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-grest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div>`}
+function restBox(){return `${X.hdRow()}<div class="amedrow"><button class="jmed amed" data-grest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-grest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div>`}
 function sleepBanner(){return st.rest?`<div class="frame dkP gslp"><div class="fi"><div class="gzzb">💤</div><div><b>Asleep: long rest</b><small>The party sees you sleeping. Wake up when the rest is over to get everything back.</small></div><button class="btn pri" data-gwake="1">Wake up</button></div></div>`:""}
 const feat=(n,src,x,ch)=>`<details class="cc-d gfd"><summary><b>${esc(n)}</b><small>${esc(src||"")}</small></summary><p>${esc(x||"")}</p>${ch&&ch.length?`<p><b>Chosen:</b> ${esc(ch.join(", "))}</p>`:""}</details>`;
 
@@ -152,8 +152,8 @@ function gAC(){const b=itm(st.eq.body),o=itm(st.eq.off);
  return CC.armourAC(st.gen.b,body,sh,xb)}
 const acNow=()=>gAC();
 function gDoll(){const src=avSrc();
- return dollWrap(src?`<img src="${src}" alt="" class="doll">`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
-function gEquip(){return X.equip0().replace(/<div class="czb">[\s\S]*?<\/button><\/div>/,"").replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
+ const A=X.pAvO(PTY.k);return dollWrap(src?`<img src="${src}" alt="" class="doll">${A?X.avLayers(A,g().cz,"czly"):""}`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
+function gEquip(){const A=X.pAvO(PTY.k);return X.equip0().replace(/<div class="czb">[\s\S]*?<\/button><\/div>/,A&&A.cz&&!PTY.ro?`<div class="czb"><button class="jmed amed" data-gczo="1"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Customise</small></button></div>`:"").replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
 
 // ---------- class specials ----------
 const crT=c=>c==0.25?"1/4":c==0.5?"1/2":String(c);
@@ -307,7 +307,7 @@ function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
   <div class="bgo"><button class="bgb lv1" data-gt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-gt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage${bb2()}</small></span></button></div><button class="bgb dkS svbtn" data-gt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
   <div class="bsteps">${GSTEPS.map(([t,im],i)=>`<button class="bstep${d[i]?" done":""}" data-gt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${im}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}
-  ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}
+  ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}<div class="bslh">Hit dice left</div>${X.hdRow()}
   <div class="hpc bhpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-ghp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-ghp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
   ${curHP()<=0?deathBox():""}
   <button class="btn ghost bend" data-gb="end">End combat</button></div></div>`}
@@ -320,12 +320,12 @@ function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
-window.GA={isGen,render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC};
+window.GA={isGen,render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)}};
 
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""));if(!m){const v=+expr;return{t:v,r:[]}}const r=[];for(let i=0;i<+m[1];i++)r.push(1+Math.floor(Math.random()*+m[2]));return{t:r.reduce((a,x)=>a+x,0)+(+m[3]||0),r,d:+m[2]}}
-function longRest(){const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
+function longRest(){st.hdU=Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(pf().L/2)));const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
 app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
  if(d.gbg!=null&&b.matches("[data-gbg]")&&!PTY.ro){g().pbg=X.pBgOk(d.gbg);save();render();return}
@@ -343,6 +343,7 @@ app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("bu
  if(d.grest){const L=d.grest=="L";if(L)ask("Go to sleep for a long rest?","A night's sleep. The party will see you asleep. Tap Wake up when the rest is over: HP, spell slots and every power come back.",()=>{st.rest={at:Date.now()};save();render();scrollTo(0,0);toast("Sleeping… 💤")});
   else ask("Short rest?",(n=>"An hour of downtime. "+(n.length?"These come back: "+n.join(", ")+". ":"None of your powers come back on a short rest. "))([...pf().res.filter(r=>r.rest=="S").map(r=>r.n),...(pf().cast&&pf().cast.pact?["pact slots"]:[])])+"Roll hit dice yourself and add them with Heal.",()=>{for(const r of pf().res)if(r.rest=="S")st.gres[r.k]=0;if(pf().cast&&pf().cast.pact)g().sl=[];save();redraw();toast("Short rest done")});return}
  if(d.gwake){longRest();save();render();scrollTo(0,0);toast("Fully rested");return}
+ if(d.gczo){X.avCzOpen();return}
  if(d.gedit){ask("Change your build?","Opens the character builder. Your HP, gear, coins and journal stay as they are.",()=>{st.gen.b.done=false;st.gen.b.step=0;save();render();scrollTo(0,0)});return}
  if(d.gab){const k=d.gab,p=pf();const sk=p.skills.filter(s=>s.ab==k);pDlg(`<h3>${ABF[k]} ${p.S[k]}</h3><p class="sub">Modifier ${sg(p.M[k])} · save ${sg(p.saves[k])}${p.sv.includes(k)?" (trained)":""}</p><p>${ABW[k]}</p>${sk.length?`<p>${sk.map(s=>`<b>${esc(s.n)}</b> ${sg(s.bon)}`).join(" · ")}</p>`:""}<div class="rest"><button class="btn pri" data-pa="x">OK</button></div>`).onclick=ev=>{if(ev.target.closest("[data-pa]"))$("#pdlg").close()};return}
  if(d.groll){const r=roll(d.groll),nat=r.d==20&&r.r.length==1?r.r[0]:0;toast(`${d.gwhat}: ${r.t}${r.r.length?` (rolled ${r.r.join("+")})`:""}${nat==20?" Natural 20!":nat==1?" Natural 1…":""}`);if(d.ginit){(st.gbt||(st.gbt={on:0,r:1})).init=r.t;save();redraw()}return}
