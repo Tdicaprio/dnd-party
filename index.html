@@ -1139,6 +1139,7 @@ a.jmed{text-decoration:none}
 .slm.s1 img{filter:hue-rotate(-60deg)}.slm.s2 img{filter:hue-rotate(-110deg)}.slm.s3 img{filter:none}.slm.s4 img{filter:hue-rotate(45deg)}.slm.s5 img{filter:hue-rotate(95deg) saturate(1.3)}.slm.s6 img{filter:hue-rotate(130deg) saturate(1.4)}.slm.s7 img{filter:hue-rotate(160deg) saturate(1.3)}.slm.s8 img{filter:hue-rotate(220deg)}.slm.s9 img{filter:grayscale(1) brightness(1.4)}
 .sl2{align-items:center}
 /*PWPIP*/.pw2 .pips{gap:6px}.pw2 .pip{width:30px;height:30px}
+/*PWI*/button.pmed{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button.pmed:active{transform:scale(.93)}.pw2 .pwr{row-gap:6px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1392,7 +1393,7 @@ let pSwiped=false,pX=null,pY=null,pDrag=false;
  P.addEventListener("pointerup",end);P.addEventListener("pointercancel",e=>{pX=null;pDrag=false;const f=$("#fan");if(f)f.classList.remove("drag");pPose(0)});
  addEventListener("keydown",e=>{if(!document.body.classList.contains("inparty")||!/^Arrow(Left|Right)$/.test(e.key))return;const si=PCH.findIndex(c=>c.k==pSel),n=Math.max(0,Math.min(PCH.length-1,si+(e.key=="ArrowRight"?1:-1)));pSel=PCH[n].k;pPose(0);pPlate()});}
 // DM view is look-only: block edits inside the app
-{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#dmhd,#tabs,#toParty,#party,summary,[data-open],[data-gab],[data-acinfo],[data-ab]"))return;
+{const blk=e=>{if(!PTY.ro||document.body.classList.contains("inparty"))return;const t=e.target;if(!t.closest||t.closest("#dmbar,#dmhd,#tabs,#toParty,#party,summary,[data-open],[data-gab],[data-acinfo],[data-ab],[data-pwi]"))return;
   if(t.closest("#app button,#app input,#app select,#app textarea,#app label,#app [contenteditable]")){e.preventDefault();e.stopPropagation();if(e.type=="click")toast("DM view: look only, no changes")}};
  for(const ev of["click","beforeinput","change","keydown"])document.addEventListener(ev,e=>{if(ev=="keydown"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||""))return;blk(e)},true);
  const sync=()=>document.body.classList.toggle("dmro",!!PTY.ro);setInterval(sync,500);}
@@ -1547,7 +1548,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=3")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=10")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=9")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=3")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=10")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=10")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1570,6 +1571,14 @@ const SDD=new Set();
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("sdd")){if(d.open)SDD.add(d.dataset.sdd);else SDD.delete(d.dataset.sdd)}},true);
 function sdd(id,img,t,sub,c,body){return `<details class="sdd" data-sdd="${id}"${SDD.has(id)?" open":""}><summary class="bgb ${c} svbtn"><img src="img/${img}.jpg" alt=""><span>${t}<small>${sub}</small></span><i class="sddc" aria-hidden="true"></i></summary><div class="frame ${c} sddp"><div class="fi">${body}</div></div></details>`}
 const slm=l=>`<span class="slm s${l}"><img src="img/a-arcane.jpg" alt=""><b>${l}</b></span>`;
+
+// Powers: tap the medallion for the details (Theo 17 Dec)
+function pwInfo(k,im){let n,x,left,max,rest;
+ if(!PTY.k||PTY.k=="dimtor"){const p=POW.find(q=>q[0]==k);if(!p)return;n=p[1];max=p[3];left=Math.max(0,max-(st.pw[k]||0));rest=p[2];x=p[5]+(p[6]?`<div class="eg">${p[6]}</div>`:"")}
+ else{const r=window.GA&&GA.prof().res.find(q=>q.k==k);if(!r)return;n=esc(r.n);max=r.max;left=Math.max(0,max-((st.gres||{})[k]||0));rest=(r.pool?"Pool of "+max:max+(max==1?" use":" uses"))+" · back on a "+(r.rest=="S"?"short rest":"long rest");x=esc(r.x||"")}
+ AIM.__pw=/^[a-z0-9-]{1,30}$/.test(im||"")?im:"a-star";
+ bshow({ic:"__pw",c:"dkG",t:n,p:`<b>${left} of ${max} left</b> · ${rest}<div style="margin-top:10px">${x}</div>`,b:[["Got it","pri",()=>bclose()]]})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#app [data-pwi]");if(!b)return;e.preventDefault();e.stopPropagation();pwInfo(b.dataset.pwi,b.dataset.im)},true);
 function gxMake(){return{get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
@@ -1859,7 +1868,7 @@ function sheet(){
  <button class="bgb dkS svbtn" data-bt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>The DM asks you to save? Tap here.</small></span></button>
  ${sdd("tr","d-profs","Trained in","Armour, weapons, saves and skills","dkP",`<div class="gtr">${PRF().map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("")}</div><button class="btn sddm" data-open="xprofs" data-start="0">More details</button>`)}
  ${sdd("sl","a-arcane","Spell slots",`${SLOTS.reduce((a,n,l)=>a+(l?Math.max(0,n-(st.slots[l]||0)):0),0)} slots left today`,"dkR",`<div class="slots2">${SLOTS.map((n,l)=>l?`<div class="sl2">${slm(l)}${pipsRow(n,st.slots[l],`data-slot="${l}"`,"")}</div>`:"").join("")}</div><p class="slh">Tap to use or return</p>`)}
- ${sdd("pw","a-bolt","Powers",POW.map(x=>x[1]).join(", "),"dkG",`<div class="pw2">${POW.map(([id,n,r,max])=>`<div class="pwr"><span class="pmed"><img src="img/${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}.jpg" alt=""></span><div class="pn"><b>${n}</b><small>${r}</small></div>${pipsRow(max,st.pw[id],`data-pw="${id}"`,"cd")}</div>`).join("")}</div>`)}
+ ${sdd("pw","a-bolt","Powers",POW.map(x=>x[1]).join(", "),"dkG",`<div class="pw2">${POW.map(([id,n,r,max])=>`<div class="pwr"><button class="pmed" data-pwi="${id}" data-im="${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}" aria-label="About ${n}"><img src="img/${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}.jpg" alt=""></button><div class="pn"><b>${n}</b></div>${pipsRow(max,st.pw[id],`data-pw="${id}"`,"cd")}</div>`).join("")}</div>`)}
  ${sdd("rs","i-bed","Rest","Short rest or long rest","dkP",`<div class="grest"><div class="amedrow"><button class="jmed amed" data-rest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-rest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div></div>`)}
 
 `;
