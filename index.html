@@ -1577,6 +1577,18 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .ph .dlks{position:absolute;left:-46.7%;top:0;width:186.7%;aspect-ratio:2/3}
 .ph .dlks img{position:absolute}.ph .dlks img.doll{left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1!important}
 .ph .dlks .lay:not(.on){display:none}.ph .dlks .lay.on{opacity:1!important}
+/*NPCDD*/
+.npdd{margin:10px 0;border:1px solid rgba(214,174,92,.55);border-radius:14px;background:linear-gradient(180deg,rgba(60,40,20,.55),rgba(25,16,10,.7))}
+.npdd>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:8px 12px;cursor:pointer}
+.npdd>summary::-webkit-details-marker{display:none}
+.npdd .npdi{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #d6ae5c;box-shadow:0 0 0 2px #3a2410,0 0 10px rgba(214,174,92,.35);background:#0e1430}
+.npdd .npdi img{width:100%;height:100%;object-fit:cover;display:block;filter:none;mix-blend-mode:normal}
+.npdd .npdt{flex:1;display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.npdd .npdt small{font-family:MedievalSharp,serif;color:#d6ae5c;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.npdd .npdt b{font-family:'IM Fell English',serif;font-weight:400;font-size:18px;color:#f3e6c8}
+.npdd>summary i{font-style:normal;color:#d6ae5c;transition:transform .2s}
+.npdd[open]>summary i{transform:rotate(180deg)}
+.npdd>.npcic{padding:4px 10px 12px;margin:0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2148,6 +2160,7 @@ function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
 const NPCFACE={wizard:3,noble:7,warrior:4,rogue:1,inn:2,priest:3,merchant:6,villain:1,sage:2,spy:1,healer:3,sailor:2,ghost:1,smith:2,bard:5,guide:1,angel:3,mystery:1,guard:4,storm:4};
 const NPCLOOK=[["Folk"],[0,"Role icon"],[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[5,"Bard"],[6,"Merchant"],[7,"King"],[8,"Queen"],["Monsters"],[9,"Goblin"],[10,"Troll"],[11,"Ogre"],[12,"Skeleton"],[13,"Vampire"],[14,"Werewolf"],[15,"Lich"],[16,"Dragon"],[17,"Demon"],[18,"Hag"],[19,"Zombie"],[20,"Minotaur"],["Animals"],[21,"Horse"],[22,"Donkey"],[23,"Tressym"],[24,"Chicken"],[25,"Dog"],[26,"Cat"],[27,"Raven"],[28,"Owl"],[29,"Wolf"],[30,"Pig"],[31,"Cow"],[32,"Goat"]];
+function npcFName(f){const L=NPCLOOK.find(x=>x[0]===+f&&x[1]!=null);return f&&L?L[1]:"Role icon"}
 function npcSk(n){const f=n.f==null?NPCFACE[n.ic]||0:+n.f;return f?`img/i-face${f}.jpg`:npcIc(n.ic)}
 const npcRole=n=>(NPCT[n.ic]||NPCT.mystery)[1];
 const PSTORE={L:()=>npcL(),put:()=>{save();render()},dm:0};
@@ -2182,13 +2195,13 @@ function npcEdit(o,S){if(S)npcS=S;npcPick=o.ic;npcFace=o.f==null?null:+o.f;const
  ${dm?`<label class="npcf">Secret DM notes (players never see these)<textarea id="npcX" maxlength="600" rows="3" placeholder="Motives, secrets, stats you want to remember">${pEsc(o.x||"")}</textarea></label>
  <div class="npcrow"><label class="npcf">Status<select id="npcSt"><option value="">Alive</option><option value="dead"${o.st=="dead"?" selected":""}>Dead</option><option value="gone"${o.st=="gone"?" selected":""}>Missing</option></select></label>
  <label class="npcchk"><input type="checkbox" id="npcRv"${o.rv?" checked":""}> Show to the party</label></div>`:`<label class="npcf">When<input id="npcWh" maxlength="40" value="${pEsc(o.s||"")}" placeholder="e.g. Session 3"></label>`}
- <p class="npcf">Looks like</p><div class="npcic npclk">${NPCLOOK.map(([f,t])=>t==null?`<h4 class="npclh">${f}</h4>`:`<button class="${f==curF()?"on":""}" data-npcf="${f}"><img class="sk" src="${f?`img/i-face${f}.jpg`:npcIc(npcPick)}" alt=""><small>${t}</small></button>`).join("")}</div>
- <p class="npcf">Role</p><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div>
+ <details class="npdd" id="npddF"><summary><span class="npdi"><img class="sk" id="npddFi" src="${npcSk(o)}" alt=""></span><span class="npdt"><small>Looks like</small><b id="npddFn">${pEsc(npcFName(curF()))}</b></span><i>▾</i></summary><div class="npcic npclk">${NPCLOOK.map(([f,t])=>t==null?`<h4 class="npclh">${f}</h4>`:`<button class="${f==curF()?"on":""}" data-npcf="${f}"><img class="sk" src="${f?`img/i-face${f}.jpg`:npcIc(npcPick)}" alt=""><small>${t}</small></button>`).join("")}</div></details>
+ <details class="npdd" id="npddR"><summary><span class="npdi"><img id="npddRi" src="img/${(NPCT[o.ic]||NPCT.wizard)[0]}.jpg" alt=""></span><span class="npdt"><small>Role</small><b id="npddRn">${pEsc((NPCT[o.ic]||["","Pick one"])[1])}</b></span><i>▾</i></summary><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div></details>
  <div class="rest"><button class="btn" data-npcback="1">${old?"Cancel":"‹ Back"}</button><button class="btn pri" data-npcsave="1">${old?"Save":dm?"Add to my book":"Add to journal"}</button></div>`);
- const upd=()=>{$("#npcSk").src=npcSk({ic:npcPick,f:npcFace});const r=d.querySelector('.npclk [data-npcf="0"] img');if(r)r.src=npcIc(npcPick);d.querySelectorAll("[data-npcf]").forEach(b=>b.classList.toggle("on",+b.dataset.npcf==curF()))};
+ const upd=()=>{$("#npcSk").src=npcSk({ic:npcPick,f:npcFace});{const fi=$("#npddFi"),fn=$("#npddFn"),ri=$("#npddRi"),rn=$("#npddRn"),T=NPCT[npcPick];if(fi)fi.src=npcSk({ic:npcPick,f:npcFace});if(fn)fn.textContent=npcFName(curF());if(T&&ri){ri.src=`img/${T[0]}.jpg`;rn.textContent=T[1]}}const r=d.querySelector('.npclk [data-npcf="0"] img');if(r)r.src=npcIc(npcPick);d.querySelectorAll("[data-npcf]").forEach(b=>b.classList.toggle("on",+b.dataset.npcf==curF()))};
  d.onclick=e=>{const t=e.target.closest("[data-npcic],[data-npcf],[data-npcback],[data-npcsave]");if(!t)return;
-  if(t.dataset.npcic){npcPick=t.dataset.npcic;d.querySelectorAll("[data-npcic]").forEach(b=>b.classList.toggle("on",b==t));upd();return}
-  if(t.dataset.npcf!=null){npcFace=+t.dataset.npcf;upd();return}
+  if(t.dataset.npcic){npcPick=t.dataset.npcic;d.querySelectorAll("[data-npcic]").forEach(b=>b.classList.toggle("on",b==t));upd();const D=t.closest("details");if(D)D.open=false;return}
+  if(t.dataset.npcf!=null){npcFace=+t.dataset.npcf;upd();const D=t.closest("details");if(D)D.open=false;return}
   if(t.dataset.npcback){if(old)d.close();else npcDraw();return}
   const n=$("#npcN").value.trim();if(!n){toast("Give them a name");return}
   const x=old?npcS.L().find(y=>y.id==o.id):{id:"n"+Date.now().toString(36)};if(!x){d.close();return}
