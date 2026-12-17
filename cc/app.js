@@ -307,7 +307,7 @@ function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
   <div class="bgo"><button class="bgb lv1" data-gt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-gt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage${bb2()}</small></span></button></div><button class="bgb dkS svbtn" data-gt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
   <div class="bsteps">${GSTEPS.map(([t,im],i)=>`<button class="bstep${d[i]?" done":""}" data-gt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${im}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}
-  ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}<div class="bslh">Hit dice left</div>${X.hdRow()}
+  ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}
   <div class="hpc bhpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-ghp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-ghp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
   ${curHP()<=0?deathBox():""}
   <button class="btn ghost bend" data-gb="end">End combat</button></div></div>`}

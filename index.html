@@ -1488,6 +1488,15 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 /* battle state box */
 .bstate{margin:10px 0 4px}
 .sddc{min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;box-sizing:border-box!important;flex:0 0 32px!important}
+/*REST*/
+.grest2{display:flex;flex-direction:column;gap:10px}
+.rcard{background:#0d0b19aa;border:1px solid #d9a44144;border-radius:12px;padding:10px 10px 8px}
+.rch{display:flex;align-items:center;gap:12px}
+.rch>.jmed{flex:none;width:76px!important;margin:0!important}
+.rct{min-width:0}.rct b{display:block;font:800 15px/1.2 var(--title);color:#f3dfa8;letter-spacing:.04em;text-transform:uppercase}
+.rct small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:3px}
+.rcard .hdw{margin-top:8px}
+.rct,.rct b,.rct small{text-align:left!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1912,7 +1921,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=20")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=21")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2374,7 +2383,11 @@ function pPlq(){const a=document.getElementById("app");if(!a)return;const at=a.g
  for(const j of a.querySelectorAll(".ftab.jmapt:not(.dn)")){j.classList.add("dn");const sb=j.nextElementSibling;if(sb&&sb.matches("p.sub")){const f=sb.nextElementSibling;if(f&&f.classList.contains("frame")){f.after(sb);sb.classList.add("suba")}}}}
 // Sheet stat boxes (AC, Speed, Init...) get a gold medallion icon
 const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye","Spell atk":"a-arcane","Prof":"a-star","Passive":"a-eye","Hit dice":"a-heart"};
-function pStatIc(){try{const bt=document.querySelector("#app .btop");if(bt&&!document.querySelector("#app .bstate")){const cs=(st.cond||[]);const d=document.createElement("div");d.className="sbx stb stb2 bstate";
+function pStatIc(){try{document.querySelectorAll('#app details[data-sdd=rs] .grest:not(.grest2)').forEach(g=>{g.classList.add("grest2");const hd=g.querySelector(".hdw"),sb=g.querySelector('[data-rest=S],[data-grest=S]'),lb=g.querySelector('[data-rest=L],[data-grest=L]');if(!sb||!lb)return;
+ const card=(btn,t,x)=>{const c=document.createElement("div");c.className="rcard";const h=document.createElement("div");h.className="rch";h.appendChild(btn);h.insertAdjacentHTML("beforeend",`<div class="rct"><b>${t}</b><small>${x}</small></div>`);c.appendChild(h);return c};
+ const c1=card(sb,"Short rest","An hour's breather. Tap a hit die below to roll it and heal (you add your CON). Tap a used one to undo. Then tap Short rest for any powers that come back.");if(hd){hd.insertAdjacentHTML("afterbegin","");c1.appendChild(hd)}
+ const c2=card(lb,"Long rest","Sleep through the night: full HP, spell slots and powers back, and half your hit dice return.");
+ g.innerHTML="";g.append(c1,c2)})}catch(e){}try{const bt=document.querySelector("#app .btop");if(bt&&!document.querySelector("#app .bstate")){const cs=(st.cond||[]);const d=document.createElement("div");d.className="sbx stb stb2 bstate";
  d.innerHTML=`<small class="sth">State</small>${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${pEsc(c)}" aria-label="Remove ${pEsc(c)}">${pEsc(c)} ✕</button>`).join("")}</div>`:`<div class="stn">Normal</div>`}<select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${pEsc(c)}">${pEsc(c)}</option>`).join("")}</select>`;bt.after(d)}}catch(e){}document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
  {const hf=st0.closest(".hero2")&&st0.closest(".frame");if(hf){const f=document.createElement("div");f.className="frame dkW stfr";f.innerHTML='<div class="fi"></div>';f.firstChild.appendChild(st0);hf.after(f)}}
  const sv=(v)=>{const m=/^([+\-−]?)(\d+)/.exec(v.replace(/^DC\s*/i,"").trim());return m?`${m[1]?`<i class="emsg">${m[1]=="-"?"−":m[1]}</i>`:""}<span>${m[2]}</span>`:`<span>${v}</span>`};
@@ -3227,7 +3240,7 @@ function battle(){const b=BT(),pct=Math.max(0,Math.min(100,st.hp/MAXHP*100));
   <div class="bgo"><button class="bgb lv1" data-bt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-bt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage · Wrath · Concentration</small></span></button></div><button class="bgb dkS svbtn" data-bt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
   <div class="bsteps">${STEPS.map(([t,ic],i)=>`<button class="bstep${d[i]?" done":""}" data-bt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${["i-boot","i-axe","a-bolt","a-star"][i]}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${(m=>m?`<div class="bslh mgbh">✦ Your magic gear</div>${m}`:"")(magicList(1))}<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>
-  <div class="bslh">Spell slots left</div><div class="bslots">${sl}</div><div class="bslh">Hit dice left</div>${hdRow()}
+  <div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>
   <div class="hpc bhpc"><input id="amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-hp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-hp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
   <button class="btn ghost bend" data-bt="end">End combat</button>
  </div></div>`}
