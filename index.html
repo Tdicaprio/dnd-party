@@ -1616,6 +1616,16 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .twp.sel i{background:#e8c66a;box-shadow:0 0 0 3px #a52a1a,0 0 10px #ffcc66}
 .twcard .twtip{color:#cdbb95;text-align:center;font-size:14px;margin:4px 0}
 .twcard .pvc{margin:0}
+/*DUNGEON*/
+.dfw{display:flex;flex-direction:column;align-items:center;margin:8px auto 10px;gap:4px}
+.dfp{display:flex;align-items:center;gap:8px}
+.dft{display:flex;flex-direction:column;align-items:center;min-width:170px;padding:6px 18px;border-radius:10px;border:2px solid #e8c66a;background:linear-gradient(180deg,#7a1c14,#4a0e0a);box-shadow:0 0 0 2px #2a1a06,0 4px 12px #000a,inset 0 1px 0 #ffffff33;color:#f6e7c1;cursor:pointer}
+.dft small{font:13px/1.1 MedievalSharp,serif;color:#f3d98e;letter-spacing:.03em}
+.dft b{font:400 22px/1.15 "IM Fell English",Georgia,serif;color:#fff3d6}
+.dfb{width:40px;height:40px;border-radius:50%;padding:0;border:0;font:700 22px/1 var(--body);color:#2a1a06;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 3px 8px #000a;cursor:pointer}
+.dfw2{color:#cdbb95;font-size:12px}.dfw2 a{color:#e8c66a}
+.dfoff{background:none;border:1px dashed #c9a96a99;color:#e8d6a8;border-radius:20px;padding:5px 14px;font:14px "IM Fell English",Georgia,serif;cursor:pointer}
+.dfps{margin:4px auto 0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1758,7 +1768,7 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><div class="dfw dfps"></div><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -1898,7 +1908,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -1978,7 +1988,7 @@ const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));re
 let pMap=null,pmMove=false;
 function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&typeof pMap.x=="number"?pMap:null;
  return `<section class="pmap"><div class="pmh"><h2>Where we are</h2>${pDM?`<button class="btn${pmMove?" pri":""}" data-pm="move">${pmMove?"Tap the map…":"Move the party"}</button>`:""}</div>
- <p class="pnote">${m?`The party is at <b>${pEsc(m.n||"this spot")}</b>.`:pDM?"Tap Move the party, then tap the map.":"The DM hasn't marked the party yet."}${pDM?"":" Only the DM can move the marker."}</p>
+ <p class="pnote">${m?`The party is at <b>${pEsc(m.n||"this spot")}</b>.`:pDM?"Tap Move the party, then tap the map.":"The DM hasn't marked the party yet."}${pDM?"":" Only the DM can move the marker."}</p><div class="dfw">${dfHTML()}</div>
  <div class="pmw${pmMove?" moving":""}" id="pmw"><div class="pmi" id="pmi"><img src="img/map.jpg" alt="Map of the Sword Coast" draggable="false">
  ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
  ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div><div class="pmcard" id="pmcard"></div><p class="pnote pmtip">Tap a place to read about it and mark it as visited.</p></section>`}
@@ -2394,7 +2404,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}try{dfInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2514,7 +2524,7 @@ async function pvSet(id,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(P
 function pvCard(id,n,d,here){const v=pvOn(id),lore=PLX[id]||d||"";
  return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited yet</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}${twBtn(id)}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Mark as not visited":"✓ Mark as visited"}</button>`}</div>`}
 let pmSel=null;
-function pvDecor(){try{const M=pvAll();document.querySelectorAll(".pmp[data-pmp],#app .mpin[data-pin]").forEach(b=>{const id=b.dataset.pmp||b.dataset.pin,e=M[id];b.classList.toggle("vis",!!(e&&e[1]))});
+function pvDecor(){try{dfPaint()}catch(e){}try{const M=pvAll();document.querySelectorAll(".pmp[data-pmp],#app .mpin[data-pin]").forEach(b=>{const id=b.dataset.pmp||b.dataset.pin,e=M[id];b.classList.toggle("vis",!!(e&&e[1]))});
  const pc=document.getElementById("pmcard");if(pc){const PL=typeof PLACES!="undefined"?PLACES:[];const p=PL.find(q=>q[0]==pmSel);const h=p?pvCard(p[0],p[1],p[4],pMap&&pMap.n==p[1]):"";if(pc.dataset.h!=h){pc.dataset.h=h;pc.innerHTML=h}document.querySelectorAll(".pmp[data-pmp]").forEach(b=>b.classList.toggle("sel",b.dataset.pmp==pmSel))}
  const mc=document.querySelector("#app .mcard");if(mc&&typeof jsel!="undefined"&&jsel){const J=st&&st.jr||{};const all=[...(typeof PLACES!="undefined"?PLACES:[]).map(([id,n,x,y,d])=>({id,n,d})),...(J.pins||[])];const s=all.find(p=>p.id==jsel);
   if(s){let x=mc.querySelector(".pvx");if(!x){x=document.createElement("div");x.className="pvx";const r=mc.querySelector(".rest");mc.insertBefore(x,r);const p0=mc.querySelector(":scope>p");if(p0&&PLX[s.id])p0.remove()}
@@ -2568,6 +2578,22 @@ function twInit(){document.addEventListener("click",e=>{const t=e.target.closest
  if(!t.closest("#twov"))return;e.stopPropagation();e.preventDefault();
  if(t.dataset.twx)twClose();else twPick(t.dataset.tsp)},true);
  document.addEventListener("keydown",e=>{if(e.key=="Escape"&&twCur)twClose()})}
+/*DUNGEON floor tracker (Theo 17 Dec): shared via each player's pj doc as df=[t,name,floor,by,on]; latest t wins*/
+function dfGet(){let b=null;for(const v of Object.values(pJ||{}))if(v&&Array.isArray(v.df)&&(!b||+v.df[0]>+b[0]))b=v.df;return b}
+async function dfSet(name,fl,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(PTY.k):(me.n||"")}catch(e){}if(!nm)nm=me.n||(pDM?"The DM":"");
+ const df=[Date.now(),String(name||"").trim().slice(0,40)||"The dungeon",Math.max(-99,Math.min(999,Math.round(+fl||1))),String(nm).slice(0,40),on?1:0];
+ const d=Object.assign({},me,{df});if(!("e" in d))d.e=[];pJ[puid]=d;dfPaint();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that")}}
+function dfHTML(){const d=dfGet();if(!d||!d[4])return `<button class="dfoff" data-df="start"><span>⛏</span> In a dungeon? Track your floor</button>`;
+ const f=+d[2],lab=f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`;
+ return `<div class="dfp"><button class="dfb" data-df="dn" aria-label="Down a floor">−</button><button class="dft" data-df="edit"><small>⛏ ${pEsc(d[1])}</small><b>${lab}</b></button><button class="dfb" data-df="up" aria-label="Up a floor">+</button></div>${d[3]?`<small class="dfw2">Last changed by ${pEsc(d[3])} · <a href="#" data-df="leave">we left</a></small>`:""}`}
+function dfPaint(){const h=dfHTML();document.querySelectorAll(".dfw").forEach(x=>{if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}});
+ const mw=document.querySelector("#app .jmapsec #mapw");if(mw&&!document.querySelector("#app .dfw")){const w=document.createElement("div");w.className="dfw dfin";mw.parentNode.insertBefore(w,mw);w.dataset.h=h;w.innerHTML=h}}
+function dfEdit(){const d=dfGet()||[0,"Undermountain",1];const g=pDlg(`<h3>Which dungeon?</h3><label class="npcf">Dungeon<input id="dfN" maxlength="40" value="${pEsc(d[4]?d[1]:"")}" placeholder="e.g. Undermountain"></label><label class="npcf">Floor (use −1 for basements)<input id="dfF" type="number" inputmode="numeric" value="${d[4]?+d[2]:1}"></label><div class="rest"><button class="btn" data-dfx="0">Cancel</button><button class="btn pri" data-dfx="1">Save</button></div>`);
+ g.onclick=e=>{const b=e.target.closest("[data-dfx]");if(!b)return;if(b.dataset.dfx=="1"){const n=$("#dfN").value.trim();if(!n){toast("Name the dungeon");return}dfSet(n,$("#dfF").value,1);toast("Floor saved")}g.close()}}
+function dfInit(){document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-df]");if(!b)return;e.preventDefault();e.stopPropagation();const d=dfGet(),a=b.dataset.df;
+ if(a=="start"||a=="edit")return dfEdit();if(!d)return;
+ if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
+ if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
