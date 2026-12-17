@@ -152,7 +152,7 @@ function gAC(){const b=itm(st.eq.body),o=itm(st.eq.off);
  return CC.armourAC(st.gen.b,body,sh,xb)}
 const acNow=()=>gAC();
 function gDoll(){const src=avSrc();
- const A=X.pAvO(PTY.k);return dollWrap(src?`<img src="${src}" alt="" class="doll">${A?X.avLayers(A,g().cz,"czly"):""}`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
+ const A=X.pAvO(PTY.k),bg=X.pBgOk(g().pbg);return dollWrap(src?(A&&A.c&&bg?`<img src="img/bg-${bg}.jpg" alt="" class="doll"><img src="img/${A.c}.webp" alt="" class="doll dcut">`:`<img src="${src}" alt="" class="doll">`)+`${A?X.avLayers(A,g().cz,"czly"):""}`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
 function gEquip(){const A=X.pAvO(PTY.k);return X.equip0().replace(/<div class="czb">[\s\S]*?<\/button><\/div>/,A&&A.cz&&!PTY.ro?`<div class="czb"><button class="jmed amed" data-gczo="1"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Customise</small></button></div>`:"").replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
 
 // ---------- class specials ----------
