@@ -1497,6 +1497,9 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .rct small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:3px}
 .rcard .hdw{margin-top:8px}
 .rct,.rct b,.rct small{text-align:left!important}
+
+/*NPCFACES*/.npclk .npclh{grid-column:1/-1;margin:6px 0 0;font:700 12px/1 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#d8b46a;text-align:center}
+.npclk img.sk{mix-blend-mode:normal;width:46px;height:46px;border:2px solid #b98a3e;box-shadow:0 0 0 1px #3a2410,0 2px 6px #000a}.npclk button.on img.sk{border-color:#f3cd6b;filter:sepia(.25) contrast(1.1) brightness(1.08)}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2065,8 +2068,8 @@ const NPCB=[
 ["Smith of the town","smith","The local blacksmith, always busy at the forge."]];
 function npcL(){if(!Array.isArray(st.npc))st.npc=[];return st.npc}
 function npcIc(ic){return "img/"+((NPCT[ic]||NPCT.mystery)[0])+".jpg"}
-const NPCFACE={wizard:3,noble:3,warrior:4,rogue:1,inn:2,priest:3,merchant:2,villain:1,sage:2,spy:1,healer:3,sailor:2,ghost:1,smith:2,bard:3,guide:1,angel:3,mystery:1,guard:4,storm:4};
-const NPCLOOK=[[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[0,"Role icon"]];
+const NPCFACE={wizard:3,noble:7,warrior:4,rogue:1,inn:2,priest:3,merchant:6,villain:1,sage:2,spy:1,healer:3,sailor:2,ghost:1,smith:2,bard:5,guide:1,angel:3,mystery:1,guard:4,storm:4};
+const NPCLOOK=[["Folk"],[0,"Role icon"],[1,"Hooded"],[2,"Dwarf"],[3,"Elf"],[4,"Half-orc"],[5,"Bard"],[6,"Merchant"],[7,"King"],[8,"Queen"],["Monsters"],[9,"Goblin"],[10,"Troll"],[11,"Ogre"],[12,"Skeleton"],[13,"Vampire"],[14,"Werewolf"],[15,"Lich"],[16,"Dragon"],[17,"Demon"],[18,"Hag"],[19,"Zombie"],[20,"Minotaur"]];
 function npcSk(n){const f=n.f==null?NPCFACE[n.ic]||0:+n.f;return f?`img/i-face${f}.jpg`:npcIc(n.ic)}
 const npcRole=n=>(NPCT[n.ic]||NPCT.mystery)[1];
 const PSTORE={L:()=>npcL(),put:()=>{save();render()},dm:0};
@@ -2101,7 +2104,7 @@ function npcEdit(o,S){if(S)npcS=S;npcPick=o.ic;npcFace=o.f==null?null:+o.f;const
  ${dm?`<label class="npcf">Secret DM notes (players never see these)<textarea id="npcX" maxlength="600" rows="3" placeholder="Motives, secrets, stats you want to remember">${pEsc(o.x||"")}</textarea></label>
  <div class="npcrow"><label class="npcf">Status<select id="npcSt"><option value="">Alive</option><option value="dead"${o.st=="dead"?" selected":""}>Dead</option><option value="gone"${o.st=="gone"?" selected":""}>Missing</option></select></label>
  <label class="npcchk"><input type="checkbox" id="npcRv"${o.rv?" checked":""}> Show to the party</label></div>`:`<label class="npcf">When<input id="npcWh" maxlength="40" value="${pEsc(o.s||"")}" placeholder="e.g. Session 3"></label>`}
- <p class="npcf">Looks like</p><div class="npcic npclk">${NPCLOOK.map(([f,t])=>`<button class="${f==curF()?"on":""}" data-npcf="${f}"><img class="sk" src="${f?`img/i-face${f}.jpg`:npcIc(npcPick)}" alt=""><small>${t}</small></button>`).join("")}</div>
+ <p class="npcf">Looks like</p><div class="npcic npclk">${NPCLOOK.map(([f,t])=>t==null?`<h4 class="npclh">${f}</h4>`:`<button class="${f==curF()?"on":""}" data-npcf="${f}"><img class="sk" src="${f?`img/i-face${f}.jpg`:npcIc(npcPick)}" alt=""><small>${t}</small></button>`).join("")}</div>
  <p class="npcf">Role</p><div class="npcic">${Object.entries(NPCT).map(([k,v])=>`<button class="${k==o.ic?"on":""}" data-npcic="${k}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""><small>${v[1]}</small></button>`).join("")}</div>
  <div class="rest"><button class="btn" data-npcback="1">${old?"Cancel":"‹ Back"}</button><button class="btn pri" data-npcsave="1">${old?"Save":dm?"Add to my book":"Add to journal"}</button></div>`);
  const upd=()=>{$("#npcSk").src=npcSk({ic:npcPick,f:npcFace});const r=d.querySelector('.npclk [data-npcf="0"] img');if(r)r.src=npcIc(npcPick);d.querySelectorAll("[data-npcf]").forEach(b=>b.classList.toggle("on",+b.dataset.npcf==curF()))};
