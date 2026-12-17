@@ -1,6 +1,10 @@
 // Character creator + sheet for party members (5e 2014 rules). Uses window.CDATA (free rules data) and window.CX (extra PHB options).
 (()=>{
 const D=window.CDATA,X=window.CX;
+// SRD data fixes: Rogue gets two expertise picks at 1st level (skills or thieves' tools); text fixes for the later picks
+(()=>{try{const R=D.classes.rogue,B=D.classes.bard;const f1=R&&R.f.find(f=>f.i=="rogue-expertise-1");if(f1&&f1.ch){f1.ch.n=2;if(!f1.ch.o.some(o=>o[0]=="thieves-tools"))f1.ch.o.push(["thieves-tools","Thieves' Tools",""])}
+ const f2=R&&R.f.find(f=>f.i=="rogue-expertise-2");if(f2)f2.x="At 6th level, choose two more of your proficiencies (skills or thieves' tools) to gain expertise.";
+ const b2=B&&B.f.find(f=>f.i=="bard-expertise-2");if(b2)b2.x="At 10th level, choose two more of your skill proficiencies to gain expertise."}catch(e){}})();
 const PHBR=new Set(Object.keys(D.races));
 if(X.races&&!D.races.aasimar)for(const[k,r]of Object.entries(X.races)){const tr=r.tr.map(([n,x],i)=>{const id="x-"+k+"-"+i;D.traits[id]={n,x};return id});D.races[k]=Object.assign({},r,{abo:r.abo||null,tr,sub:[],skf:[],skc:r.skc||null})}
 const AB=["STR","DEX","CON","INT","WIS","CHA"];
