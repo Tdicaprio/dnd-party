@@ -1412,6 +1412,22 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .hpst2 .sbx.stb select{width:auto!important;margin:0!important;flex:none}
 .hpst2 .sbx.stb #condSel,.hpst2 .sbx.stb select{position:static!important;width:112px!important;max-width:40%!important;flex:0 0 auto!important;padding:8px 10px!important}
 .hpst2 .sbx.stb .stn{min-width:0;font-size:20px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/*STATPANEL*/
+.stfr{margin-top:12px}
+.stfr>.fi{padding:12px 14px!important}
+.stfr .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 10px!important}
+.stfr .stats>div.sti{background:none!important;border:0!important;padding:0!important;gap:4px!important}
+.stfr .stats .stm{width:62px!important}
+.stfr .stats .stm .stv span{font-size:23px!important}
+.stfr .stats .stm .stv .emsg{font-size:14px}
+.stfr .stats .stl{font-size:11px!important;letter-spacing:.06em;text-transform:uppercase;color:#d9a441!important;font-family:var(--title)!important}
+/* blood health bar */
+.hpbf{background:linear-gradient(180deg,#ffffff55 0,#ffffff18 28%,#0000 46%,#0000 70%,#2a000655 100%),url(img/hp-blood.jpg) 0 0/auto 100% repeat-x,#9a0a18!important;box-shadow:inset 0 1px 0 #ffd0d066,inset 0 -2px 4px #3a0008aa,0 0 12px #ff2a3a66!important;animation:hpflow 14s linear infinite;border-radius:0 999px 999px 0}
+.hpbf::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;border-radius:0 999px 999px 0;background:radial-gradient(60% 80% at 30% 35%,#ffb3b388,#0000 70%)}
+@keyframes hpflow{to{background-position:0 0,512px 0,0 0}}
+.hpbt{background:linear-gradient(180deg,#1a0508,#070203) padding-box,linear-gradient(135deg,#fff2c9,#b8862a 40%,#ffe9a8 60%,#7a5418) border-box!important}
+.hpbt::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(90deg,#0000 0 24px,#ffffff0d 24px 25px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hpbf{animation:none}}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2279,6 +2295,7 @@ function pPlq(){const a=document.getElementById("app");if(!a)return;const at=a.g
 // Sheet stat boxes (AC, Speed, Init...) get a gold medallion icon
 const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye","Spell atk":"a-arcane","Prof":"a-star","Passive":"a-eye","Hit dice":"a-heart"};
 function pStatIc(){document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
+ {const hf=st0.closest(".hero2")&&st0.closest(".frame");if(hf){const f=document.createElement("div");f.className="frame dkW stfr";f.innerHTML='<div class="fi"></div>';f.firstChild.appendChild(st0);hf.after(f)}}
  const sv=(v)=>{const m=/^([+\-−]?)(\d+)/.exec(v.replace(/^DC\s*/i,"").trim());return m?`${m[1]?`<i class="emsg">${m[1]=="-"?"−":m[1]}</i>`:""}<span>${m[2]}</span>`:`<span>${v}</span>`};
  const med=(img,v,l)=>`<i class="stm"><img src="img/${img}.jpg" alt=""><b class="stv">${sv(v)}</b></i><span class="stl">${l}</span>`;
  st0.querySelectorAll(":scope>div:not(.sti)").forEach(d=>{const l=((d.querySelector("span")||{}).textContent||"").trim(),v=((d.querySelector("b")||{}).textContent||"").trim(),k=STIC[l]||(/dc/i.test(l)?"a-eye":/atk|attack/i.test(l)?"a-arcane":"a-star");d.classList.add("sti");d.setAttribute("aria-label",l+" "+v);d.innerHTML=med(k,v,l)});
