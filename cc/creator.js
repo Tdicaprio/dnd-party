@@ -36,7 +36,8 @@ function asiBonus(b){const o={};(b.asi||[]).slice(0,asiCount(b)).forEach(a=>{if(
  if(b.vf&&b.vf.fa&&isVariant(b))o[b.vf.fa]=(o[b.vf.fa]||0)+1;return o}
 const isVariant=b=>b.sub=="variant-human"||b.race=="custom-lineage";
 const raceSkc=b=>(subOf(b.sub)||{}).skc||(D.races[b.race]||{}).skc||X.raceSkillChoice[b.race]||(isVariant(b)?{n:1}:null);
-const raceSk=b=>[...(X.raceSkills[b.race]||[]),...((D.races[b.race]||{}).sk||[]),...((subOf(b.sub)||{}).sk||[])];
+const arr=v=>Array.isArray(v)?v:[];
+const raceSk=b=>[...arr(X.raceSkills[b.race]),...arr((D.races[b.race]||{}).sk),...arr((subOf(b.sub)||{}).sk)];
 function scores(b){const r=racial(b),a=asiBonus(b),o={};for(const k of AB)o[k]=Math.min(20,(b.base&&b.base[k]||8)+(r[k]||0)+(a[k]||0));return o}
 function featList(b){const o=[];(b.asi||[]).slice(0,asiCount(b)).forEach(a=>{if(a&&a.t=="feat"&&a.f)o.push(a)});if(isVariant(b)&&b.vf&&b.vf.f)o.push(b.vf);return o}
 function bgSkills(b){const g=BG[b.bg];if(!g)return[];return g[2].map((s,i)=>(b.bgr||{})[i]||s)}
