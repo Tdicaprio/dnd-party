@@ -38,10 +38,13 @@ function status(){const c=st.cond||[],hp=curHP(),mx=maxHP(),r=hp/mx;
 const CM={Frightened:"fear",Poisoned:"pois",Charmed:"charm",Stunned:"dizzy",Paralyzed:"para",Incapacitated:"dizzy",Blinded:"blind",Prone:"prone",Grappled:"bound",Restrained:"bound",Invisible:"invis",Petrified:"stone",Deafened:"deaf",Exhausted:"tired"};
 function stCls(s){const k=[];if(!s)return "";if(s.h=="down")k.push("a-down");else if(s.h=="low")k.push("a-low");else if(s.h=="hurt")k.push("a-hurt");if(s.z)k.push("a-sleep");if(s.k&&s.h!="down")k.push("a-conc");for(const c of s.c||[])if(CM[c])k.push("a-"+CM[c]);return k.join(" ")}
 function stMood(s){if(!s)return "";if(s.z)return "Asleep";if(s.h=="down")return "Out cold";const c=(s.c||[]).slice(-1)[0];if(c)return c;return s.h=="low"?"Badly hurt":s.h=="hurt"?"Bruised":s.k?"Concentrating":"Ready"}
-const FX=`<div class="flash2"></div>${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div><div class="gzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div><div class="gcut" aria-hidden="true"></div>`;
+const FX=`${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div><div class="gzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div><div class="gcut" aria-hidden="true"></div>`;
 function avSrc(){const a=pAv(PTY.k);return a?`img/${a}.jpg`:null}
-function port(){const s=status(),src=avSrc();
- return `<div class="av gav ${stCls(s)}"><div class="ph">${src?`<img src="${src}" class="on" alt="${esc(pf().name)}: ${stMood(s)}">`:`<div class="gsil">${SIL}</div>`}</div>${FX}<div class="mood">${stMood(s)}</div></div>`}
+function port(){const s=status(),A=X.pAvO(PTY.k),gg=g(),bg=X.pBgOk(gg.pbg),alt=esc(pf().name)+": "+stMood(s);
+ const hb=(A&&A.hb)||[140,0,280],w=(A&&A.w)||560,sty=`width:${(w*100/hb[2]).toFixed(2)}%;left:${(-hb[0]*100/hb[2]).toFixed(2)}%;top:${(-hb[1]*100/hb[2]).toFixed(2)}%`;
+ const bgi=bg?`<img src="img/bg-${bg}.jpg" class="on pbgi" alt="">`:"";
+ const ph=A?(A.c&&bg?`${bgi}<img src="img/${A.c}.webp" class="on phs" style="${sty}" alt="${alt}">`:`<img src="img/${A.s}.jpg" class="on phs" style="${sty}" alt="${alt}">`):`${bgi}<div class="gsil">${SIL}</div>`;
+ return `<div class="av gav ${stCls(s)}"><div class="ph">${ph}</div>${FX}${X.pFxHTML(gg.pfx)}<div class="mood">${stMood(s)}</div></div>`}
 
 // ---------- shared bits ----------
 const fr=(c,body,cls="")=>`<div class="frame ${c}"><div class="fi ${cls}">${body}</div></div>`;
@@ -63,6 +66,9 @@ function resRow(r){const u=st.gres[r.k]||0,rs=r.rest=="S"?"short rest":"long res
  return `<div class="pwr">${pmed(r.k,r.n)}<div class="pn"><b>${esc(r.n)}</b></div>${pipsRow(Math.min(r.max,20),Math.min(u,r.max),`data-gres="${r.k}"`,"cd")}</div>`}
 function powers(){const R=pf().res;
  return R.length?`<div class="pw2">${R.map(resRow).join("")}</div>`:`<p class="note">No limited powers to track at this level.</p>`}
+function styleBox(){const gg=g(),bg=X.pBgOk(gg.pbg),fx=X.pFxOk(gg.pfx)||"none";
+ return `<div class="lab2">Background</div><div class="pbgg">${X.PBG.map(([k,n])=>`<button class="pbgt${bg==k?" on":""}" data-gbg="${k}" aria-label="${n}"><img src="img/bg-${k}.jpg" alt=""><small>${n}</small></button>`).join("")}</div>${bg?`<button class="btn sddm" data-gbg="">No background</button>`:""}
+ <div class="lab2">Effect</div><div class="pfxg">${X.PFX.map(([k,n])=>`<button class="chip2${fx==k?" on":""}" data-gfx="${k}">${n}</button>`).join("")}</div><p class="note">Your party card shows the same look.</p>`}
 function restBox(){return `<div class="amedrow"><button class="jmed amed" data-grest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-grest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div>`}
 function sleepBanner(){return st.rest?`<div class="frame dkP gslp"><div class="fi"><div class="gzzb">💤</div><div><b>Asleep: long rest</b><small>The party sees you sleeping. Wake up when the rest is over to get everything back.</small></div><button class="btn pri" data-gwake="1">Wake up</button></div></div>`:""}
 const feat=(n,src,x,ch)=>`<details class="cc-d gfd"><summary><b>${esc(n)}</b><small>${esc(src||"")}</small></summary><p>${esc(x||"")}</p>${ch&&ch.length?`<p><b>Chosen:</b> ${esc(ch.join(", "))}</p>`:""}</details>`;
@@ -84,6 +90,7 @@ function sheet(){const p=pf(),c=p.cast;
  ${c&&c.slots.length?X.sdd("sl","a-arcane","Spell slots",`${c.slots.reduce((a,n,i)=>a+Math.max(0,n-((g().sl||[])[i]||0)),0)} slots left${c.pact?" · back on a short rest":" today"}`,"dkR",slotsBox()):""}
  ${X.sdd("pw","a-bolt","Powers",p.res.length?p.res.map(r=>r.n).join(", "):"Nothing to track yet","dkG",powers())}
  ${PTY.ro?"":X.sdd("rs","i-bed","Rest","Short rest or long rest","dkP",`<div class="grest">${restBox()}</div>`)}
+ ${PTY.ro?"":X.sdd("look","a-eye","Portrait style","Pick your background and effect","dkW",styleBox())}
  ${X.sdd("ft","d-rules","Features","Class, race and feat abilities","dkW",p.notes.map(([n,x])=>feat(n,"In combat",x)).join("")+p.feat.map(f=>feat(f.n,(f.src||"")+(f.lv?" · level "+f.lv:""),f.x,f.ch)).join("")+p.fl.map(f=>feat(f.n,"Feat",f.x)).join("")+(p.traits||[]).map(t=>feat(t.n,t.src,t.x)).join(""))}
  ${PTY.ro?"":`<div class="amedrow"><button class="jmed amed" data-gedit="1"><span class="pjr"><img src="img/i-scroll.jpg" alt=""></span><small>Change build</small></button></div>`}
  <p class="note gattr">Rules text from the 5e System Reference Document 5.1 (CC BY 4.0). Extra options summarised from the 2014 books.</p>`}
@@ -321,6 +328,8 @@ function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""
 function longRest(){const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
 app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
+ if(d.gbg!=null&&b.matches("[data-gbg]")&&!PTY.ro){g().pbg=X.pBgOk(d.gbg);save();render();return}
+ if(d.gfx&&!PTY.ro){g().pfx=X.pFxOk(d.gfx);save();render();return}
  if(d.gmx&&!PTY.ro){const base=pf().hp;X.bshow({ic:"heart",c:"dkS",t:"Max HP",p:`Worked out from your build: <b>${base}</b>. If your DM gave you a different total (rolled hit dice, a magic item…), type it here.<div class="hpc"><input id="gMx" type="number" inputmode="numeric" min="1" max="999" value="${maxHP()}" aria-label="Max HP"></div>`,b:[["Save","pri",()=>{const v=parseInt(($("#gMx")||{}).value,10);if(!(v>0&&v<1000))return toast("Type a number");const gg=g();gg.mx=v==base?0:v;if(gg.hp!=null)gg.hp=Math.min(gg.hp,v);X.bclose();save();render();toast("Max HP is now "+v)}],["Use "+base+" (from build)","",()=>{const gg=g();gg.mx=0;if(gg.hp!=null)gg.hp=Math.min(gg.hp,base);X.bclose();save();render();toast("Max HP is now "+base)}]]});return}
  if(d.ghp){const a=Math.abs(parseInt(($("#gAmt")||{}).value,10)||0);if(!a)return toast("Type an amount first");const gg=g(),mx=maxHP();let cur=curHP(),t=gg.thp||0;
   if(d.ghp=="hit"){const u=Math.min(t,a);t-=u;cur=Math.max(0,cur-(a-u));toast(cur?`Took ${a} damage`:"Down to 0 HP! Start death saves");if(st.conc&&a&&cur)setTimeout(()=>toast(`Concentration: CON save ${sg(pf().saves.CON)}, need ${Math.max(10,Math.floor(a/2))}`),2300);if(!cur)st.conc=""}
