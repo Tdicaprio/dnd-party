@@ -1476,6 +1476,18 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .bb.hit.hasim::after,.bb.miss.hasim::after,.bb.crit.hasim::after,.bb.hit.hasim::before,.bb.miss.hasim::before,.bb.crit.hasim::before{display:none!important}
 .sbx.stb2{flex-direction:row!important;text-align:left}
 .sbx.stb2 .chips,.sbx.stb2>div:not(.stn){flex:1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin:0!important}
+/*POLISH8*/
+/* ability modifier medallions: ruby centre with gloss and a bevelled gold ring */
+.abt em{position:relative;overflow:hidden;background:radial-gradient(70% 45% at 50% 18%,#ffffff70,#ffffff10 55%,#0000 70%) padding-box,radial-gradient(circle at 50% 120%,#ff6a5a55,#0000 55%) padding-box,url(img/hp-blood.jpg) 30% 50%/220% 100% padding-box,radial-gradient(circle at 50% 38%,#a8262a,#5e1414 60%,#2a0606) padding-box,conic-gradient(from 200deg,#fff6d8,#a8761e,#ffe9a8,#6a4410,#fff2c9,#b8862a,#fff6d8) border-box!important;box-shadow:0 0 0 1.5px #2a1a06,inset 0 0 0 1px #2a0a0a,inset 0 -3px 5px #0009,inset 0 2px 3px #ffd0c055,0 3px 8px #000a!important}
+.abt em::after{content:"";position:absolute;inset:3px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffe9a833;pointer-events:none}
+.abt em .emsg,.abt em span{position:relative;z-index:1}
+/* drop-down arrows: small gold medallion with an engraved chevron */
+.sddc{width:32px!important;height:32px!important;padding:2px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9)!important;box-shadow:0 0 0 1.5px #2a1a06,0 0 8px #f0c75a44,0 3px 8px #000a!important}
+.sddc::before{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2f5e,#1a1430 70%,#0e0b1c);border:1.5px solid #2a1a06}
+.sddc::after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:9px!important;height:9px!important;border:solid #f0c75a!important;border-width:0 2.5px 2.5px 0!important;transform:translate(-50%,-70%) rotate(45deg)!important;background:none!important;filter:drop-shadow(0 1px 0 #000)!important;margin:0!important;clip-path:none!important}
+/* battle state box */
+.bstate{margin:10px 0 4px}
+.sddc{min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;box-sizing:border-box!important;flex:0 0 32px!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1980,10 +1992,14 @@ function dollBg(){const bg=dBg();if(!bg||dview)return doll0();let lk;try{lk=pLoo
  return doll0()}
 doll=function(){return window.GA&&GA.isGen()?GA.doll():dollBg()};
 // "Combat started" toast becomes a painted banner with a clash of swords (watches #toast; toast is a const in the index)
-function cbBanner(r){try{sfx("clash")}catch(e){}const o=document.getElementById("cbban");if(o)o.remove();const d=document.createElement("div");d.id="cbban";d.className="cbban";d.setAttribute("role","status");
- d.innerHTML=`<div class="cbbi"><span class="cbm"><img src="img/d-battle.jpg" alt=""></span><b>To arms!</b><small>${r||"Combat begins"}</small></div>`;document.body.appendChild(d);
+function cbBanner(title,sub,snd){try{if(snd)sfx(snd)}catch(e){}const o=document.getElementById("cbban");if(o)o.remove();const d=document.createElement("div");d.id="cbban";d.className="cbban";d.setAttribute("role","status");
+ d.innerHTML=`<div class="cbbi"><span class="cbm"><img src="img/d-battle.jpg" alt=""></span><b>${pEsc(title)}</b>${sub?`<small>${pEsc(sub)}</small>`:""}</div>`;document.body.appendChild(d);
  setTimeout(()=>d.classList.add("out"),1700);setTimeout(()=>d.remove(),2300)}
-function cbInit(){const e=document.getElementById("toast");if(!e||e.dataset.cb)return;e.dataset.cb=1;let last="";new MutationObserver(()=>{const t=e.textContent||"";const m=/^(?:Combat|Fight) started\.?\s*(Round \d+)?/i.exec(t);if(m&&t!=last){last=t;e.classList.remove("on");e.style.visibility="hidden";setTimeout(()=>{e.style.visibility=""},2600);cbBanner(m[1])}else if(!m)last=""}).observe(e,{childList:true,characterData:true,subtree:true})}
+// combat toasts become banners: start = "Roll for Initiative!" with a sword clash; others while on the Battle tab use the same banner
+function cbInit(){const e=document.getElementById("toast");if(!e||e.dataset.cb)return;e.dataset.cb=1;let last="";new MutationObserver(()=>{const t=(e.textContent||"").trim();if(!t||t==last){if(!t)last="";return}
+ const st0=/^(?:Combat|Fight) started\.?\s*(Round \d+)?/i.exec(t),inB=location.hash=="#battle"&&!!document.querySelector("#app .btop, #bwc");
+ let B=null;if(st0)B=["Roll for Initiative!",st0[1]||"",'clash'];else if(inB&&!/^(Type |Saved|Write |Pick )/i.test(t)){const r=/^Round (\d+)/i.exec(t);if(r)B=["Round "+r[1],"Next round",'swish'];else{const m=/^(.{1,40}?[.!?…])\s+(.+)$/.exec(t);B=m&&t.length>34?[m[1],m[2],null]:[t,"",null]}}
+ if(!B)return;last=t;e.classList.remove("on");e.style.visibility="hidden";setTimeout(()=>{e.style.visibility=""},2600);cbBanner(...B)}).observe(e,{childList:true,characterData:true,subtree:true})}
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
 // ---- Notable NPCs: people the party has met (no stats, just who they are) ----
 const NPCT={wizard:["a-arcane","Wizard"],noble:["i-goblet","Noble"],warrior:["i-axe","Warrior"],rogue:["i-dag","Rogue"],inn:["i-food","Innkeeper"],priest:["a-sun","Priest"],merchant:["i-pouch","Merchant"],villain:["a-skull","Villain"],sage:["i-book","Scholar"],spy:["a-eye","Spy"],beast:["a-paw","Creature"],healer:["a-heart","Healer"],dragon:["a-fire","Dragon"],sailor:["a-water","Sailor"],ghost:["a-cloud","Spirit"],smith:["a-anvil","Smith"],bard:["a-voice","Bard"],guide:["a-compass","Traveller"],angel:["a-angel","Celestial"],mystery:["a-dice","Mystery"],guard:["a-ward","Guard"],storm:["a-thunder","Wild one"]};
@@ -2358,7 +2374,8 @@ function pPlq(){const a=document.getElementById("app");if(!a)return;const at=a.g
  for(const j of a.querySelectorAll(".ftab.jmapt:not(.dn)")){j.classList.add("dn");const sb=j.nextElementSibling;if(sb&&sb.matches("p.sub")){const f=sb.nextElementSibling;if(f&&f.classList.contains("frame")){f.after(sb);sb.classList.add("suba")}}}}
 // Sheet stat boxes (AC, Speed, Init...) get a gold medallion icon
 const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye","Spell atk":"a-arcane","Prof":"a-star","Passive":"a-eye","Hit dice":"a-heart"};
-function pStatIc(){document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
+function pStatIc(){try{const bt=document.querySelector("#app .btop");if(bt&&!document.querySelector("#app .bstate")){const cs=(st.cond||[]);const d=document.createElement("div");d.className="sbx stb stb2 bstate";
+ d.innerHTML=`<small class="sth">State</small>${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${pEsc(c)}" aria-label="Remove ${pEsc(c)}">${pEsc(c)} ✕</button>`).join("")}</div>`:`<div class="stn">Normal</div>`}<select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${pEsc(c)}">${pEsc(c)}</option>`).join("")}</select>`;bt.after(d)}}catch(e){}document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
  {const hf=st0.closest(".hero2")&&st0.closest(".frame");if(hf){const f=document.createElement("div");f.className="frame dkW stfr";f.innerHTML='<div class="fi"></div>';f.firstChild.appendChild(st0);hf.after(f)}}
  const sv=(v)=>{const m=/^([+\-−]?)(\d+)/.exec(v.replace(/^DC\s*/i,"").trim());return m?`${m[1]?`<i class="emsg">${m[1]=="-"?"−":m[1]}</i>`:""}<span>${m[2]}</span>`:`<span>${v}</span>`};
  const med=(img,v,l)=>`<i class="stm"><img src="img/${img}.jpg" alt=""><b class="stv">${sv(v)}</b></i><span class="stl">${l}</span>`;
