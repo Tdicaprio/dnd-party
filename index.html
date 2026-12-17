@@ -1180,6 +1180,7 @@ a.jmed{text-decoration:none}
 .pbgt small{position:absolute;left:0;right:0;bottom:0;padding:2px 2px 3px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(0deg,#000c,transparent);text-align:center}
 .pbgt.on{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a88,0 0 12px #ffd27a66}
 .pfxg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fc .art>canvas.pcv{position:absolute;inset:0;width:100%;height:100%;z-index:1}.ph .pbgi~img:not(.on){opacity:0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1329,7 +1330,7 @@ function renderParty(){
  PCH.forEach((c,i)=>{const off=i-si,sel=c.k==pSel;
   const b=document.createElement("button");b.className="fc "+c.cls+(sel?" sel":"");b.dataset.pk=c.k;b.setAttribute("aria-label",pName(c.k));
   const f=document.createElement("div");f.className="fi2";const a=document.createElement("div");a.className="art";f.appendChild(a);b.appendChild(f);
-  if(c.real){const o=pOf(c.k);pArt(a,(mk==c.k||(!on&&c.k=="dimtor"))?pLookNow():o&&o[1].look);a.insertAdjacentHTML("beforeend",pFxHTML("storm"))}
+  if(c.real){const o=pOf(c.k),mine=(mk==c.k||(!on&&c.k=="dimtor")),pb=o&&o[1]||{},bg=mine?dBg():pBgOk(pb.bg),fx=mine?dFx():(pb.fx==null?"storm":pb.fx),lk=mine?pLookNow():pb.look;if(bg)pArtBg(a,lk,bg);else pArt(a,lk);a.insertAdjacentHTML("beforeend",pFxHTML(fx))}
   else{const o=pOf(c.k),pb=o&&o[1]||{},bg=pBgOk(pb.bg),A=pAvO(c.k);
    if(A&&A.c&&bg)a.innerHTML=`<img class="pbgi" src="img/bg-${bg}.jpg" alt=""><img class="pcut" src="img/${A.c}.webp" alt="">`;
    else if(A)pArt(a,[{s:A.s,e:"jpg",x:0,y:0,w:100,h:100}]);
@@ -1451,7 +1452,7 @@ async function pSaveNow(){
   const c=pClaims[puid]||{},g=st.gen||{};
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
-  if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx}
+  if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
   try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
@@ -1632,6 +1633,38 @@ const PFX=[["none","None"],["storm","Lightning"],["embers","Embers"],["snow","Sn
 const pBgOk=v=>PBG.some(b=>b[0]==v)?v:"",pFxOk=v=>PFX.some(b=>b[0]==v)?v:"";
 const pAvO=k=>{const A=window.AVATARS||{},a=A[k],o=pOf(k);return a&&o&&+a.t==+o[1].t&&/^[a-z0-9-]{1,40}$/.test(a.s)&&(!a.c||/^[a-z0-9-]{1,40}$/.test(a.c))?a:null};
 function pFxHTML(fx){fx=pFxOk(fx);return !fx||fx=="none"?"":fx=="storm"?`<div class="flash2 pfl"></div><div class="pfx e-storm"></div>`:`<div class="pfx e-${fx}"></div>`}
+
+// Dimtor's portrait style: cut-out paintings over the chosen background
+const dBg=()=>pBgOk(st&&st.pbg),dFx=()=>{const v=st&&st.pfx;return v==null?"storm":pFxOk(v)||"storm"};
+function pStyleBox(bg,fx,ab,af){return `<div class="lab2">Background</div><div class="pbgg">${PBG.map(([k,n])=>`<button class="pbgt${bg==k?" on":""}" ${ab}="${k}" aria-label="${n}"><img src="img/bg-${k}.jpg" alt=""><small>${n}</small></button>`).join("")}</div>${bg?`<button class="btn sddm" ${ab}="">${ab=="data-dbg"?"Back to his storm portrait":"No background"}</button>`:""}
+ <div class="lab2">Effect</div><div class="pfxg">${PFX.map(([k,n])=>`<button class="chip2${fx==k?" on":""}" ${af}="${k}">${n}</button>`).join("")}</div><p class="note">Your party card shows the same look.</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#app [data-dbg],#app [data-dfx]");if(!b||PTY.ro||(PTY.k&&PTY.k!="dimtor"))return;e.preventDefault();e.stopPropagation();
+ if(b.hasAttribute("data-dbg"))st.pbg=pBgOk(b.dataset.dbg);else st.pfx=pFxOk(b.dataset.dfx)||"none";save();render()},true);
+// Party card for Dimtor on a chosen background: body cut-out, then each gear layer keeps only what differs from the plain painting
+const pImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function pArtBg(el,look,bg){
+ if(!Array.isArray(look)||!look.length)look=[{s:"body",e:"jpg",x:0,y:0,w:100,h:100}];
+ const W=560,H=840,cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.className="pcv";el.appendChild(cv);
+ const [bi,body,cut]=await Promise.all([pImg(`img/bg-${bg}.jpg`),pImg("img/body.jpg?b=2"),pImg("img/body-cut.webp")]);if(!body||!cut)return;
+ const x=cv.getContext("2d",{willReadFrequently:true});
+ const B=document.createElement("canvas");B.width=W;B.height=H;const bx=B.getContext("2d",{willReadFrequently:true});bx.drawImage(body,0,0,W,H);const bd=bx.getImageData(0,0,W,H).data;
+ const M=document.createElement("canvas");M.width=W;M.height=H;const mx=M.getContext("2d",{willReadFrequently:true});mx.drawImage(cut,0,0,W,H);const md=mx.getImageData(0,0,W,H).data;
+ if(bi){const s=Math.max(W/bi.width,H/bi.height),w=bi.width*s,h=bi.height*s;x.drawImage(bi,(W-w)/2,(H-h)/2,w,h)}
+ x.drawImage(cut,0,0,W,H);
+ const n=v=>Math.max(-50,Math.min(150,+v||0));
+ for(const L of look.slice(0,40)){if(!L||!/^[a-z0-9-]{1,40}$/.test(L.s)||!/^(jpg|webp)$/.test(L.e)||(L.s=="body"&&L.e=="jpg"))continue;
+  const im=await pImg(`img/${L.s}.${L.e}?b=2`);if(!im)continue;
+  const lx=Math.round(n(L.x)*W/100),ly=Math.round(n(L.y)*H/100),lw=Math.max(1,Math.round(n(L.w)*W/100)),lh=Math.max(1,Math.round(n(L.h)*H/100));
+  const T=document.createElement("canvas");T.width=W;T.height=H;const tx=T.getContext("2d",{willReadFrequently:true});
+  if(typeof L.f=="string"&&L.f&&/^[a-z0-9().,%#\s-]{0,240}$/i.test(L.f)&&!/url/i.test(L.f)&&"filter" in tx)tx.filter=L.f;
+  tx.drawImage(im,lx,ly,lw,lh);
+  const x0=Math.max(0,lx),y0=Math.max(0,ly),x1=Math.min(W,lx+lw),y1=Math.min(H,ly+lh);if(x1<=x0||y1<=y0)continue;
+  const id=tx.getImageData(x0,y0,x1-x0,y1-y0),d=id.data,rw=x1-x0;
+  for(let yy=0;yy<y1-y0;yy++)for(let xx=0;xx<rw;xx++){const p=(yy*rw+xx)*4,q=((yy+y0)*W+xx+x0)*4;if(!d[p+3])continue;
+   const a=md[q+3];if(a>140)continue;const df=Math.abs(d[p]-bd[q])+Math.abs(d[p+1]-bd[q+1])+Math.abs(d[p+2]-bd[q+2]);
+   if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
+  tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
+}
 function gxMake(){return{PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
@@ -1877,8 +1910,8 @@ function avatar(){
  const last=c.length?c[c.length-1]:null,lk=last&&(m[last]||(last=="Invisible"?"invis":null));
  const mood=k.includes("down")?"Out cold":lk?PICNAME[lk]:k.includes("low")?"Badly hurt":k.includes("hurt")?"Bruised":k.includes("conc")?"Channelling "+st.conc:"Ready for battle";
  return `<div class="av ${k.map(x=>"a-"+x).join(" ")}">
- <div class="ph">${PICS.map(n=>`<img src="img/${n}.jpg" alt="${n==img?"Dimtor: "+mood:""}" class="${n==img?"on":""}" decoding="async">`).join("")}</div>
- <div class="flash2"></div>${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div>
+ <div class="ph">${dBg()?`<img src="img/bg-${dBg()}.jpg" class="on pbgi" alt="">`:""}${PICS.map(n=>`<img src="img/${dBg()?"dc-"+n+".webp":n+".jpg"}" alt="${n==img?"Dimtor: "+mood:""}" class="${n==img?"on":""}" decoding="async">`).join("")}</div>
+ ${pFxHTML(dFx())}${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div>
  <div class="mood">${mood}</div></div>`;
 }
 
@@ -1923,6 +1956,7 @@ function sheet(){
  ${sdd("sl","a-arcane","Spell slots",`${SLOTS.reduce((a,n,l)=>a+(l?Math.max(0,n-(st.slots[l]||0)):0),0)} slots left today`,"dkR",`<div class="pw2 slw">${SLOTS.map((n,l)=>l?`<div class="pwr">${slm(l)}<div class="pn"><b>${["","1st","2nd","3rd","4th","5th","6th","7th","8th","9th"][l]} level</b></div>${pipsRow(n,st.slots[l],`data-slot="${l}"`,"")}</div>`:"").join("")}</div><p class="slh">Tap to use or return</p>`)}
  ${sdd("pw","a-bolt","Powers",POW.map(x=>x[1]).join(", "),"dkG",`<div class="pw2">${POW.map(([id,n,r,max])=>`<div class="pwr"><button class="pmed" data-pwi="${id}" data-im="${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}" aria-label="About ${n}"><img src="img/${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}.jpg" alt=""></button><div class="pn"><b>${n}</b></div>${pipsRow(max,st.pw[id],`data-pw="${id}"`,"cd")}</div>`).join("")}</div>`)}
  ${sdd("rs","i-bed","Rest","Short rest or long rest","dkP",`<div class="grest"><div class="amedrow"><button class="jmed amed" data-rest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-rest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div></div>`)}
+ ${sdd("look","a-eye","Portrait style","Pick your background and effect","dkW",pStyleBox(dBg(),dFx(),"data-dbg","data-dfx"))}
 
 `;
 }
