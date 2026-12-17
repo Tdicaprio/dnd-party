@@ -440,17 +440,23 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(sc=="aberrant-mind"&&L>=6)R("rev","Revelation in Flesh",1,"L","Spend sorcery points to change your body for 10 minutes.");
  if(sc=="clockwork-soul")R("ro","Restore Balance",P,"L","Reaction: cancel advantage or disadvantage on a roll within 60 ft.");
  if(sc=="creation"&&L>=3)R("perf","Performance of Creation",1,"L","Action: make a nonmagical item worth up to "+(20*L)+" gp.");
+ if(sc=="phantom"&&L>=3)R("wail","Wails from the Grave",P,"L","After sneak attack damage, deal half the sneak attack dice as necrotic to a second creature within 30 ft.");
+ if(sc=="wildfire"&&L>=10)R("caut","Cauterizing Flames",P,"L","When a creature dies near your spirit, make a flame that heals 2d10+WIS or deals 2d10+WIS fire.");
+ if(sc=="wild-magic-barb"){R("mawr","Magic Awareness",P,"L","Action: sense spells and magic items within 60 ft until your next turn.");if(L>=6)R("bolm","Bolstering Magic",P,"L","Touch a creature: +1d3 to its attacks and checks for 10 minutes, or it gets back a low-level spell slot.")}
+ if(sc=="swarmkeeper"&&L>=7)R("wtide","Writhing Tide",P,"L","Bonus action: fly 10 ft and hover for 1 minute.");
+ if(sc=="fey-wanderer"&&L>=7)R("mwan","Misty Wanderer",Math.max(1,M("WIS")),"L","Cast Misty Step without a slot; you can bring a willing creature within 5 ft.");
+ if(sc=="scribes"&&L>=2)R("asc","Awakened Spellbook",1,"L","When you cast a spell, swap its damage type for one from another spell in your book.");
  // race powers
- if(b.race=="goliath")R("ston","Stone's Endurance",1,"S","Reaction when hit: roll 1d12 + "+M("CON")+" and take that much less damage.");
+ if(b.race=="goliath")R("ston","Stone's Endurance",P,"L","Reaction when hit: roll 1d12 + "+M("CON")+" and take that much less damage.");
  if(b.race=="aasimar"){R("hh","Healing Hands",1,"L","Action: heal a creature you touch by "+L+" HP.");if(L>=3)R("crev","Celestial Revelation",1,"L","Action: transform for 1 minute (extra "+L+" damage once a turn).")}
- if(b.race=="hobgoblin")R("sface","Saving Face",1,"S","After a miss or failed check or save, add +1 for each ally you can see (up to +5).");
- if(b.race=="goblin")R("fury","Fury of the Small",1,"S","On a hit against a bigger creature, add "+L+" damage.");
- if(b.race=="lizardfolk")R("jaws","Hungry Jaws",1,"S","Bonus action: bite attack, and gain temp HP equal to your CON modifier on a hit.");
+ if(b.race=="hobgoblin")R("sface","Saving Face",P,"L","After a miss or failed check or save, add +1 for each ally you can see (up to +5).");
+ if(b.race=="goblin")R("fury","Fury of the Small",P,"L","On a hit against a bigger creature, add "+P+" damage (once a turn).");
+ if(b.race=="lizardfolk")R("jaws","Hungry Jaws",P,"L","Bonus action: bite attack, and gain "+P+" temp HP on a hit.");
  if(b.race=="leonin")R("roar","Daunting Roar",1,"S","Bonus action: creatures within 10 ft make a WIS save or are frightened.");
- if(b.race=="shifter")R("shift","Shifting",P,"L","Bonus action: shift for 1 minute, gain "+(L+Math.max(1,M("CON")))+" temp HP plus your shifter perk.");
+ if(b.race=="shifter")R("shift","Shifting",P,"L","Bonus action: shift for 1 minute, gain "+(2*P)+" temp HP plus your shifter perk.");
  if(b.race=="tabaxi")R("fag","Feline Agility",1,"S","Double your speed for a turn. Comes back after a turn where you don't move.");
  if(b.race=="kobold")R("gcow","Grovel, Cower and Beg",1,"S","Action: allies get advantage on attacks against enemies within 10 ft of you.");
- if(b.race=="firbolg")R("hstep","Hidden Step",1,"S","Bonus action: turn invisible until your next turn or until you attack.");
+ if(b.race=="firbolg")R("hstep","Hidden Step",P,"L","Bonus action: turn invisible until your next turn or until you attack.");
  // feat powers
  if(FL0.includes("metamagic-adept"))R("mma","Metamagic Adept points",2,"L","2 sorcery points just for your Metamagic Adept options.");
  if(FL0.includes("martial-adept"))R("mad","Martial Adept die",1,"S","A d6 superiority die for your manoeuvres.");
@@ -460,8 +466,8 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(FL0.includes("chef"))R("chef","Chef's treats",P,"L","Bake treats after a long rest; a creature can eat one as a bonus action for "+P+" temp HP.");
  if(FL0.includes("telepathic"))R("tdt","Telepathic: Detect Thoughts",1,"L","Cast Detect Thoughts without a slot.");
  if(FL0.includes("artificer-initiate"))R("ai","Artificer Initiate spell",1,"L","Cast your 1st-level spell without a slot.");
- if(b.sub=="shadar-kai")R("rq","Blessing of the Raven Queen",1,"L","Bonus action: teleport up to 30 ft"+(L>=3?". You resist all damage until your next turn.":"."));
- if(b.sub=="eladrin")R("fey","Fey Step",1,"S","Bonus action: teleport up to 30 ft.");
+ if(b.sub=="shadar-kai")R("rq","Blessing of the Raven Queen",P,"L","Bonus action: teleport up to 30 ft"+(L>=3?". You resist all damage until your next turn.":"."));
+ if(b.sub=="eladrin")R("fey","Fey Step",P,"L","Bonus action: teleport up to 30 ft.");
  if(b.race=="half-orc")R("re","Relentless Endurance",1,"L","Drop to 0 HP but not killed outright: go to 1 HP instead.");
  const FL=featList(b).map(f=>f.f);
  if(FL.includes("lucky"))R("luck","Lucky",3,"L","Spend a luck point: roll an extra d20 for an attack, check or save and pick which to use, or make an enemy reroll an attack on you.");
