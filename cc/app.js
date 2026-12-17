@@ -286,7 +286,7 @@ function gConc(a){if(!st.conc)return X.bclose();const dc=Math.max(10,Math.floor(
 function gHitFlow(){const bb=st.gen.b,b=GT();X.bshow({ic:"skull",c:"dkR",t:"You got hit!",p:"How much damage?",extra:`<input id="bAmt" class="bin" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Damage">`,
  b:[["Take it","hit",()=>{const a=Math.abs(parseInt($("#bAmt").value,10)||0);if(!a)return toast("Type an amount first");
   const o=[];if(bb.cls=="rogue"&&bb.level>=5&&b.ud!=b.r)o.push([`Uncanny Dodge <small>reaction: take ${Math.floor(a/2)} instead</small>`,"gold",()=>{b.ud=b.r;save();gTakeHit(Math.floor(a/2))}]);
-  if(st.rg)o.push([`Rage resists it <small>bludgeoning, piercing or slashing: take ${Math.floor(a/2)}</small>`,"gold",()=>gTakeHit(Math.floor(a/2))]);
+  if(st.rg&&!(window.DTL&&DTL.t&&Date.now()-DTL.at<3000))o.push([`Rage resists it <small>bludgeoning, piercing or slashing: take ${Math.floor(a/2)}</small>`,"gold",()=>gTakeHit(Math.floor(a/2))]);
   if(!o.length)return gTakeHit(a);o.push([`Take all ${a}`,"",()=>gTakeHit(a)]);X.bshow({ic:"shield",c:"dkR",t:"Soften the blow?",p:"You have a way to take less.",b:o})}]]})}
 function gSaveFlow(){const p=pf(),bb=st.gen.b;X.bshow({ic:"ward",c:"dkS",t:"Saving throw",p:"Which save did the DM ask for?",grid:0,
  b:ABL.map(k=>[`${k} <small>${ABF[k]} · ${sg(p.saves[k])}${p.sv.includes(k)?" · trained":""}</small>`,p.sv.includes(k)?"pri":"",()=>{const n=[];
@@ -325,7 +325,7 @@ window.GA={isGen,render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gD
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""));if(!m){const v=+expr;return{t:v,r:[]}}const r=[];for(let i=0;i<+m[1];i++)r.push(1+Math.floor(Math.random()*+m[2]));return{t:r.reduce((a,x)=>a+x,0)+(+m[3]||0),r,d:+m[2]}}
-function longRest(){st.hdU=Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(pf().L/2)));const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
+function longRest(){st.tres=[];st.hdU=Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(pf().L/2)));const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
 app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
  if(d.gbg!=null&&b.matches("[data-gbg]")&&!PTY.ro){g().pbg=X.pBgOk(d.gbg);save();render();return}

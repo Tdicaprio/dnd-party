@@ -1500,6 +1500,33 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 
 /*NPCFACES*/.npclk .npclh{grid-column:1/-1;margin:6px 0 0;font:700 12px/1 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#d8b46a;text-align:center}
 .npclk img.sk{mix-blend-mode:normal;width:46px;height:46px;border:2px solid #b98a3e;box-shadow:0 0 0 1px #3a2410,0 2px 6px #000a}.npclk button.on img.sk{border-color:#f3cd6b;filter:sepia(.25) contrast(1.1) brightness(1.08)}
+/*DTYPE*/
+.dtov{position:fixed;inset:0;z-index:9000;background:#05040acc;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2px)}
+.dtbx{width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:18px;padding:16px 14px 14px;border:2px solid transparent;background:linear-gradient(180deg,#1d1730,#0f0c1c) padding-box,linear-gradient(135deg,#fff2c9,#b8862a 40%,#ffe9a8 60%,#7a5418) border-box;box-shadow:0 10px 40px #000c,0 0 22px #d9a44133}
+.dth{margin:0 0 4px;text-align:center;font:800 17px/1.2 var(--title);letter-spacing:.12em;text-transform:uppercase;color:#f3dfa8;text-shadow:0 1px 2px #000}
+.dtp{margin:0 0 10px;text-align:center;font-size:13.5px;color:#d8cdb4}.dtp b{color:#fff;font-size:16px}
+.dtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin:6px 0 10px}
+.jmed.dtb{position:relative;width:auto!important;min-width:0;margin:0;padding:0;background:none;border:0}
+.jmed.dtb .pjr{width:52px!important;height:52px!important;margin:0 auto}
+.jmed.dtb small{display:block;margin-top:4px;font-size:10.5px!important;letter-spacing:.03em;color:#e9d7ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jmed.dtb.on .pjr{box-shadow:0 0 0 3px #f3cd6b,0 0 14px #f3cd6b99}
+.dtb i{position:absolute;top:-2px;right:calc(50% - 34px);min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;font:800 12px/20px var(--title);font-style:normal;text-align:center;border:1.5px solid #f3dfa8;box-shadow:0 2px 5px #000a;color:#fff}
+.dtxh{background:#2b5d9c}.dtx0{background:#3b7d3b}.dtxv{background:#9c2b2b}
+.dtf,.dtkd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.dtpl{flex:1;min-width:0;padding:10px 8px;border-radius:12px;border:1.5px solid #b8862a;background:linear-gradient(180deg,#3a2a12,#1f160a);color:#f3dfa8;font:700 13px/1.15 var(--title);letter-spacing:.05em;cursor:pointer}
+.dtpl small{display:block;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:0;color:#cdbb92;text-transform:none;margin-top:2px}
+.dtpl.on,.dtpl.pri{background:linear-gradient(180deg,#e8c25e,#a87920);color:#2a1a06;border-color:#fff0c0}.dtpl.on small{color:#3a2a10}
+.dtpl.ghost{background:transparent;border-color:#6b5530;color:#cdbb92}
+.dtw{display:block;font-size:12.5px;color:#e9d7ae;margin:4px 0 2px}.dtw input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid #6b5530;background:#1c1610;color:#f3e6c8;font-size:16px}
+.dtrow{display:flex!important;align-items:center;gap:8px;flex-wrap:nowrap}
+.dtrow .dtcs{flex:1;display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.dtc{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 3px;border-radius:14px;background:#1c1630;border:1px solid #6b5530;font-size:12px;color:#f3e6c8;line-height:1.1}
+.dtc img{width:22px;height:22px;border-radius:50%;border:1.5px solid #b98a3e;object-fit:cover}
+.dtc b{font:700 9.5px/1 var(--title);letter-spacing:.08em;text-transform:uppercase;color:#d9a441}
+.dtc.ki b{color:#8fd28f}.dtc.kv b{color:#ff8a7a}
+.dtc em{display:none}.dtc.tmp{border-style:dashed}
+.dtx{margin-left:2px;padding:0 2px;border:0;background:none;color:#e9b0a0;font-size:12px;cursor:pointer}
+.dtadd{flex:none;padding:6px 10px;border-radius:12px;border:1.5px solid #b8862a;background:linear-gradient(180deg,#3a2a12,#1f160a);color:#f3dfa8;font:700 11px/1 var(--title);letter-spacing:.05em;cursor:pointer}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1924,7 +1951,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=21")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=22")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1935,7 +1962,7 @@ function pStCls(s){if(!s)return [];const k=[];if(s.h=="down")k.push("a-down");el
 function pStMood(s){if(!s)return "";if(s.z)return "Asleep";if(s.h=="down")return "Out cold";const c=(s.c||[]).slice(-1)[0];if(c)return c;return s.h=="low"?"Badly hurt":s.h=="hurt"?"Hurt":s.k?"Concentrating":""}
 const pStFX=`${["glow","mist","rose","dark","cold","dim","arc","dust"].map(x=>`<div class="fx ${x}"></div>`).join("")}<div class="vig"></div><div class="gcut" aria-hidden="true"></div><div class="gzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>`;
 function pStat(){try{if(PTY.k=="dimtor"){const c=st.cond||[],r=st.hp/MAXHP;return{h:st.hp<=0||c.includes("Unconscious")?"down":r<.25?"low":r<.5?"hurt":"ok",z:st.rest?1:0,k:st.conc?1:0,c:c.slice(-4)}}return window.GA?GA.status():null}catch(e){return null}}
-function dimWake(){hdLong(CLV);st.hp=MAXHP;st.tmp=0;st.slots=Array(10).fill(0);st.slotLog=[];st.pw={wrath:0,cd:0,di:st.pw.di};st.conc="";st.mchg={};st.rest=null;save();render();pWk();toast("Fully rested")}
+function dimWake(){st.tres=[];hdLong(CLV);st.hp=MAXHP;st.tmp=0;st.slots=Array(10).fill(0);st.slotLog=[];st.pw={wrath:0,cd:0,di:st.pw.di};st.conc="";st.mchg={};st.rest=null;save();render();pWk();toast("Fully rested")}
 function pWk(){let w=$("#pwk");const on=!document.body.classList.contains("inparty")&&(PTY.k=="dimtor"||!PTY.k)&&st&&st.rest&&!PTY.ro;
  if(!on){if(w)w.remove();return}if(w)return;w=document.createElement("div");w.id="pwk";w.className="pwk";w.innerHTML='<span>💤</span><div><b>Asleep: long rest</b><small>The party sees you sleeping.</small></div><button class="btn pri">Wake up</button>';w.querySelector("button").onclick=dimWake;document.body.appendChild(w)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#app [data-rest="L"]');if(!b||PTY.ro||!(PTY.k=="dimtor"||!PTY.k))return;e.preventDefault();e.stopPropagation();
@@ -2231,7 +2258,7 @@ function pStatIc(){try{document.querySelectorAll('#app details[data-sdd=rs] .gre
   if(hm.classList.contains("hpmd")){hm.outerHTML=hpHeart(+r[1],+r[2],1);hs.classList.add("hpst2")}
   {const stb=hs.querySelector(".sbx.stb"),hpc=hs.parentElement.querySelector(":scope>.hpc");if(stb&&hpc){const mv=[];let n=hs.nextElementSibling;while(n&&n!==hpc){mv.push(n);n=n.nextElementSibling}stb.classList.add("stb2");hpc.after(stb);let at=stb;mv.forEach(x=>{at.after(x);at=x})}}
   let h=st0.querySelector(".sthp");if(!h){h=document.createElement("div");h.className="sti sthp";st0.prepend(h)}const key=r[1]+"/"+r[2];if(h.dataset.k!=key){h.dataset.k=key;h.setAttribute("aria-label",`HP ${r[1]} of ${r[2]}`);h.innerHTML=med("a-heart",r[1],"HP")}}}}
-function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc()}
+function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc();dtInject()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc();dtInject()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
 const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
 const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML());
@@ -2249,7 +2276,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2283,6 +2310,64 @@ function pMove(a){
    pLook="";await pSaveNow();d.close();pShowApp();toast("Dimtor brought in")}};
  try{d.showModal()}catch(e){}
 }
+
+// ---- Damage types: resistance / vulnerability / immunity (Theo 17 Dec). Works for Dimtor and created characters. ----
+const DT=[["acid","Acid","i-dt-acid"],["bludgeoning","Bludgeoning","i-dt-blud"],["cold","Cold","a-ice"],["fire","Fire","a-fire"],["force","Force","a-arcane"],["lightning","Lightning","a-bolt"],["necrotic","Necrotic","a-skull"],["piercing","Piercing","i-dt-pierce"],["poison","Poison","i-dt-poison"],["psychic","Psychic","a-eye"],["radiant","Radiant","a-sun"],["slashing","Slashing","i-dt-slash"],["thunder","Thunder","a-thunder"]];
+const DTN=Object.fromEntries(DT.map(d=>[d[0],d]));const BPS=["bludgeoning","piercing","slashing"];
+const DTR_RACE={dwarf:[["poison","r"]],tiefling:[["fire","r"]],aasimar:[["necrotic","r"],["radiant","r"]],"yuan-ti":[["poison","i"]],warforged:[["poison","r"]],kalashtar:[["psychic","r"]],triton:[["cold","r"]]};
+const DTR_SUB={"shadar-kai":[["necrotic","r"]],"stout-halfling":[["poison","r"]],"fire-genasi":[["fire","r"]],"water-genasi":[["acid","r"]],duergar:[["poison","r"]]};
+// [class or "*", subclass or "*", level, type, kind]
+const DTR_CLS=[["monk","*",10,"poison","i","Purity of Body"],["druid","land",10,"poison","i","Nature's Ward"],["cleric","forge",6,"fire","r","Soul of the Forge"],["cleric","forge",17,"fire","i","Saint of Forge and Fire"],["warlock","fathomless",6,"cold","r","Oceanic Soul"],["sorcerer","aberrant-mind",6,"psychic","r","Psychic Defenses"],["sorcerer","storm",6,"lightning","r","Heart of the Storm"],["sorcerer","storm",6,"thunder","r","Heart of the Storm"],["fighter","psi-warrior",10,"psychic","r","Guarded Mind"],["artificer","alchemist",15,"acid","r","Chemical Mastery"],["artificer","alchemist",15,"poison","r","Chemical Mastery"]];
+const DTR_ITEM=[[/ring of warmth/i,"cold"],[/brooch of shielding/i,"force"],[/frost brand/i,"fire"]];
+function dtAll(){const R={r:{},i:{},v:{}},add=(t,k,w)=>{if(t=="all"){DT.forEach(d=>R[k][d[0]]=R[k][d[0]]||w);return}R[k][t]=R[k][t]||w};
+ const gen=window.GA&&GA.isGen();
+ if(gen){const b=(st.gen||{}).b||{},rq=k=>((window.CX&&CX.races&&CX.races[k])||(window.CDATA&&CDATA.races&&CDATA.races[k])||{}).n,rn=rq(b.race)||b.race,sn=b.sub||"";
+  (DTR_RACE[b.race]||[]).forEach(([t,k])=>add(t,k,rn));(DTR_SUB[sn]||[]).forEach(([t,k])=>add(t,k,sn=="shadar-kai"?"Shadar-kai":sn.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())));
+  if(b.race=="dragonborn"&&b.anc){try{const a=(CX.dragon||[]).find(x=>x[0]==b.anc);if(a)add(a[2].toLowerCase(),"r",a[1]+" dragon ancestry")}catch(e){}}
+  DTR_CLS.forEach(([c,s,l,t,k,w])=>{if(b.cls==c&&(s=="*"||b.scl==s)&&(b.level||1)>=l)add(t,k,w)});
+  if(st.rg)BPS.forEach(t=>add(t,"r","Rage"))}
+ else add("poison","r","Hill Dwarf");
+ try{magicOn().forEach(x=>DTR_ITEM.forEach(([re,t])=>{if(re.test(x.it.name))add(t,"r",x.it.name)}))}catch(e){}
+ if((st.cond||[]).includes("Petrified"))add("all","r","Petrified");
+ (st.tres||[]).forEach(x=>add(x.t,x.k||"r",x.w||"For now"));
+ return R}
+function dtCalc(a,t){if(!t)return {f:a,k:""};const R=dtAll();if(R.i[t])return {f:0,k:"i",w:R.i[t]};
+ const r=R.r[t],v=R.v[t];if(r&&v)return {f:a,k:"rv",w:r+" / "+v};if(r)return {f:Math.floor(a/2),k:"r",w:r};if(v)return {f:a*2,k:"v",w:v};return {f:a,k:""}}
+const dtImg=t=>DTN[t]?DTN[t][2]:"a-star",dtLab=t=>t=="all"?"Everything":DTN[t]?DTN[t][1]:t;
+function dtChips(edit){const R=dtAll(),out=[],seen=new Set(),tmp=st.tres||[];
+ [["i","Immune"],["r","Resist"],["v","Weak to"]].forEach(([k,kl])=>Object.entries(R[k]).forEach(([t,w])=>{const ti=tmp.findIndex(x=>x.t==t&&(x.k||"r")==k);if(ti>=0)return;out.push(`<span class="dtc k${k}" title="${pEsc(w)}"><img src="img/${dtImg(t)}.jpg" alt=""><b>${kl}</b> ${pEsc(dtLab(t))}<em>${pEsc(w)}</em></span>`)}));
+ tmp.forEach((x,i)=>{const k=x.k||"r",kl={i:"Immune",r:"Resist",v:"Weak to"}[k];out.push(`<span class="dtc k${k} tmp"><img src="img/${x.t=="all"?"i-dt-imm":dtImg(x.t)}.jpg" alt=""><b>${kl}</b> ${pEsc(dtLab(x.t))}<em>${pEsc(x.w||"For now")}</em>${edit?`<button class="dtx" data-dtrm="${i}" aria-label="Remove">✕</button>`:""}</span>`)});
+ return out.join("")}
+function dtRowHTML(){return `<small class="sth">Defences</small><div class="dtcs">${dtChips(!PTY.ro)||'<span class="stn">No resistances</span>'}</div>${PTY.ro?"":`<button class="dtadd" data-dtadd="1">+ Add</button>`}`}
+function dtInject(){try{const hs=document.querySelector("#app .stb2:not(.bstate):not(.dtrow)"),bs=document.querySelector("#app .bstate");
+ [hs,bs].forEach(a=>{if(!a)return;let r=a.nextElementSibling;if(!r||!r.classList.contains("dtrow")){r=document.createElement("div");r.className="sbx stb stb2 dtrow";a.after(r)}const h=dtRowHTML();if(r.dataset.h!=h){r.dataset.h=h;r.innerHTML=h}})}catch(e){}}
+function dtClose(){const o=document.getElementById("dtov");if(o)o.remove()}
+function dtOpen(html,on){dtClose();const o=document.createElement("div");o.id="dtov";o.className="dtov";o.innerHTML=`<div class="dtbx" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(o);o.addEventListener("click",e=>{if(e.target===o)return dtClose();on(e)})}
+// pick a type for "a" damage, then cb(final, type, result)
+function dtPick(a,cb){const R=dtAll();
+ const badge=t=>R.i[t]?'<i class="dtx0">0</i>':R.r[t]&&!R.v[t]?'<i class="dtxh">½</i>':R.v[t]&&!R.r[t]?'<i class="dtxv">×2</i>':"";
+ dtOpen(`<h3 class="dth">What kind of damage?</h3><p class="dtp"><b>${a}</b> damage. Pick its type and the app works out resistances.</p><div class="dtg">${DT.map(([k,l,im])=>`<button class="jmed dtb" data-dtk="${k}"><span class="pjr"><img src="img/${im}.jpg" alt=""></span>${badge(k)}<small>${l}</small></button>`).join("")}</div><div class="dtf"><button class="dtpl" data-dtk="">Not sure / other type</button><button class="dtpl ghost" data-dtc="1">Cancel</button></div>`,e=>{const b=e.target.closest("[data-dtk],[data-dtc]");if(!b)return;if(b.dataset.dtc)return dtClose();const t=b.dataset.dtk;const r=dtCalc(a,t);dtClose();cb(r.f,t,r)})}
+function dtMsg(a,t,r){const n=t?dtLab(t).toLowerCase():"";if(r.k=="i")return [`Immune!`,`No ${n} damage (${r.w})`];if(r.k=="r")return ["Resisted!",`${a} ${n} becomes ${r.f} (${r.w})`];if(r.k=="v")return ["Vulnerable!",`${a} ${n} becomes ${r.f} (${r.w})`];return null}
+function dtTell(a,t,r){const m=dtMsg(a,t,r);if(!m)return;const inB=location.hash=="#battle";if(inB)cbBanner(m[0],m[1]);else toast(m[0]+" "+m[1])}
+// add a temporary resistance (spell, potion, item)
+function dtAddOpen(){let pk="",kd="r";const draw=()=>`<h3 class="dth">Add for now</h3><p class="dtp">From a spell, potion or item, e.g. Protection from Energy. It goes away on a long rest, or tap ✕ to remove it.</p><div class="dtkd">${[["r","Resist","half"],["i","Immune","none"],["v","Vulnerable","double"]].map(([k,l,s])=>`<button class="dtpl${kd==k?" on":""}" data-dtkd="${k}">${l}<small>${s}</small></button>`).join("")}</div><div class="dtg">${DT.map(([k,l,im])=>`<button class="jmed dtb${pk==k?" on":""}" data-dtt="${k}"><span class="pjr"><img src="img/${im}.jpg" alt=""></span><small>${l}</small></button>`).join("")}<button class="jmed dtb${pk=="all"?" on":""}" data-dtt="all"><span class="pjr"><img src="img/i-dt-imm.jpg" alt=""></span><small>Everything</small></button></div><label class="dtw">From what?<input id="dtW" maxlength="40" placeholder="e.g. Protection from Energy"></label><div class="dtf"><button class="dtpl pri" data-dtsave="1">Add it</button><button class="dtpl ghost" data-dtc="1">Cancel</button></div>`;
+ let wv="";const re=()=>{const o=document.querySelector("#dtov .dtbx");wv=($("#dtW")||{}).value||wv;o.innerHTML=draw();$("#dtW").value=wv};
+ dtOpen(draw(),e=>{const b=e.target.closest("[data-dtt],[data-dtkd],[data-dtsave],[data-dtc]");if(!b)return;const d=b.dataset;if(d.dtc)return dtClose();
+  if(d.dtt){pk=d.dtt;re();return}if(d.dtkd){kd=d.dtkd;re();return}
+  if(d.dtsave){if(!pk)return toast("Pick a damage type");const w=($("#dtW").value||"").trim();(st.tres=st.tres||[]).push({t:pk,k:kd,w});save();dtClose();dtInject();toast(`${{r:"Resist",i:"Immune to",v:"Vulnerable to"}[kd]} ${dtLab(pk).toLowerCase()}${w?" from "+w:""}`)}})}
+let dtPass=0;
+function dtInit(){if(window.__dtI)return;window.__dtI=1;
+ document.addEventListener("click",e=>{if(dtPass)return;const t=e.target;
+  const ad=t.closest&&t.closest("[data-dtadd],[data-dtrm]");if(ad&&ad.closest("#app")){e.preventDefault();e.stopPropagation();if(PTY.ro)return;if(ad.dataset.dtadd)return dtAddOpen();const i=+ad.dataset.dtrm;(st.tres||[]).splice(i,1);save();dtInject();return}
+  if(PTY.ro)return;
+  let btn=t.closest&&t.closest('[data-hp="hit"],[data-ghp="hit"]'),inp=null,battle=0;
+  if(btn)inp=document.getElementById(btn.dataset.hp?"amt":"gAmt");
+  else{const bb=t.closest&&t.closest("#bwc button.bb");if(bb&&/^Take it/.test(bb.textContent.trim())&&document.getElementById("bAmt")){btn=bb;inp=$("#bAmt");battle=1}}
+  if(!btn||!inp)return;const a=Math.abs(parseInt(inp.value,10)||0);if(!a)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  dtPick(a,(f,ty,r)=>{window.DTL={t:ty,at:Date.now()};
+   if(f<=0){inp.value="";if(battle){try{bclose()}catch(x){}}dtTell(a,ty,r);return}
+   inp.value=f;dtPass=1;try{btn.click()}finally{dtPass=0}setTimeout(()=>{const tt=(($("#toast")||{}).textContent||"");if(!/0 HP/.test(tt))dtTell(a,ty,r)},battle?60:30)})},true)}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
