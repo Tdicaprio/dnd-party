@@ -1362,6 +1362,19 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .sndt.on{background:#7a2a14}.sndt.on i{left:24px;background:#ffd76a}
 .sndm input[type=range]{width:100%;accent-color:#7a2a14;height:26px}
 .sndx{width:100%;margin-top:4px}
+/*LVCORNER*/
+.frame:has(>.fi.hero2 .who.whi){position:relative;overflow:visible}
+.frame:has(>.fi.hero2 .who.whi)>.fi{overflow:visible}
+.hero2:has(.who.whi){grid-template-areas:"p f" "s s"!important}
+.hero2:has(.who.whi) .port{min-height:176px!important}
+.hero2 .who.whi .wfx{align-self:stretch!important;justify-content:space-between!important;gap:6px!important;padding:2px 0!important}
+.hero2 .who.whi .wfx dd{font-size:16px}
+.hero2 .who.whi .wfx>div:first-child{padding-right:34px}
+.hero2 .who.whi .lvrow{position:absolute!important;top:-20px;right:-14px;width:auto!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:0;z-index:5}
+.hero2 .who.whi .lvrow .lvt{display:none}
+.hero2 .who.whi .lvrow .lvm2{width:52px;height:52px;box-shadow:0 0 0 1.5px #2a1a06,0 0 12px #f0c75a88,0 4px 10px #000c}
+.hero2 .who.whi .lvrow .lvm2 .lvn{font-size:19px}
+.hero2 .who.whi .lvrow::after{content:"Level";margin-top:-7px;position:relative;z-index:3;padding:1px 6px 2px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 8px var(--title);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 3px 6px #000a}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
