@@ -2581,7 +2581,16 @@ const TOWNS={dag:{n:"Daggerford",im:"town-dag",sp:[
 ["docks","River Docks",82,25,"Barges and fishing boats tie up here. Ask the boatmen for passage up or down the river."],
 ["bridge","The River Bridge",88,44,"A stone bridge over the Delimbiyr. Toll collectors sometimes stand here when the duke is short of coin."],
 ["gate","Town Gate",45,73,"The main gate onto the High Road. Travellers are checked and wagons searched during troubled times."],
-["farms","Outlying Farms",25,87,"Fields and farmsteads outside the walls. Goblin raids and wolves are a constant worry for the farmers."]]}};
+["farms","Outlying Farms",25,87,"Fields and farmsteads outside the walls. Goblin raids and wolves are a constant worry for the farmers."]]},wd:{n:"Waterdeep",im:"town-wd",sp:[
+["castle","Castle on the Peak",70,11,"The city's great fortress, high on the mountainside. The City Guard and the Watch answer to the lords who meet here."],
+["temples","Temple Quarter",36,25,"Golden domes and quiet cloisters. Healing, blessings and advice can all be bought for an honest donation."],
+["palace","The Lords' Palace",32,42,"A white marble palace where the Open Lord holds court and the masked Lords of Waterdeep keep their secrets."],
+["tower","The Wizard's Tower",66,33,"A tall, spiralling tower that seems to have no door. Its master is said to be the most powerful mage in the city."],
+["market","The Great Market",55,50,"A sprawling field of tents and wagons where you can buy almost anything, if you can haggle and keep hold of your purse."],
+["portal","The Yawning Portal",76,55,"A famous tavern built around a great well. For a coin, the barkeep will lower brave fools down into Undermountain."],
+["docks","Dock Ward",28,55,"Warehouses, fishmongers and rough sailors' taverns. Smugglers and press gangs work the alleys after dark."],
+["harbour","Harbour Wall",43,83,"Towers guard the harbour mouth. Merchant ships from across the Sea of Swords queue here to unload."],
+["gate","South Gate",87,70,"The land gate onto the Trade Way. Caravans form up outside before heading south to Daggerford and beyond."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
