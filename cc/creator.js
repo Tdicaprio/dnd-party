@@ -406,6 +406,11 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(b.scl=="divination"&&L>=2)R("pt","Portent",L>=14?3:2,"L","Swap a foretold d20 into a roll.");
  if(b.race=="dragonborn")R("br","Breath weapon",1,"S","Action: "+(L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6")+", DC "+(8+M("CON")+pb(L))+".");
  if(b.cls=="warlock"&&L>=11)R("ma","Mystic Arcanum",L>=17?4:L>=15?3:L>=13?2:1,"L","Cast your 6th+ level arcanum spell once each, no slot needed.");
+ if(b.sub=="shadar-kai")R("rq","Blessing of the Raven Queen",1,"L","Bonus action: teleport up to 30 ft"+(L>=3?". You resist all damage until your next turn.":"."));
+ if(b.sub=="eladrin")R("fey","Fey Step",1,"S","Bonus action: teleport up to 30 ft.");
+ if(b.race=="half-orc")R("re","Relentless Endurance",1,"L","Drop to 0 HP but not killed outright: go to 1 HP instead.");
+ const FL=featList(b).map(f=>f.f);
+ if(FL.includes("lucky"))R("luck","Lucky",3,"L","Spend a luck point: roll an extra d20 for an attack, check or save and pick which to use, or make an enemy reroll an attack on you.");
  return o}
 function prof(b){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),sk=allSkills(b),ex=expertise(b),k=casting(b),c=cls(b),M={};for(const a of AB)M[a]=mod(S[a]);
  const jack=b.cls=="bard"&&L>=2;
@@ -419,7 +424,7 @@ function prof(b){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),sk=allSkills(b)
  const fe=feats(b).filter(f=>f.n!="Ability Score Improvement"),chs=b.ch||{};
  const feat=fe.map(f=>({n:f.n,src:f.src,lv:f.lv,x:f.x,ch:(chs[f.i]||[]).map(v=>{const o=f.ch&&f.ch.o.find(x=>x[0]==v);return o?o[1].replace(/^[^:]+: /,""):(D.skills[v]?D.skills[v][0]:v)})}));
  const xs=X.subclasses[b.scl];if(needSub(b)&&xs&&!xs.fx)feat.push({n:xs.n,src:"Subclass",lv:0,x:xs.x+" Check the Player's Handbook for exact features at each level.",ch:[]});
- const r=D.races[b.race],s=subOf(b.sub),traits=[];if(r)r.tr.forEach(t=>{if(D.traits[t])traits.push({n:D.traits[t].n,x:D.traits[t].x,src:r.n})});if(s&&s.x)traits.push({n:s.n,x:s.x,src:"Subrace"});
+ const r=D.races[b.race],s=subOf(b.sub),traits=[];if(r)r.tr.forEach(t=>{if(D.traits[t])traits.push({n:D.traits[t].n,x:D.traits[t].x,src:r.n})});if(s&&s.tr)s.tr.forEach(([n,x])=>traits.push({n,x,src:s.n}));else if(s&&s.x)traits.push({n:s.n,x:s.x,src:"Subrace"});
  const fl=featList(b).map(f=>FEAT[f.f]).filter(Boolean).map(f=>({n:f[1],x:f[2]}));
  const g=BG[b.bg];const langs=[...new Set([...(r&&r.lang||[]),...((s&&s.lang)||[])])];
  const cs=lvl(b).cs||{},notes=[];

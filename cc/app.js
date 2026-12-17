@@ -12,7 +12,7 @@ const ABW={STR:"Lifting, climbing, shoving and hitting with heavy weapons.",DEX:
 let P=null,PK="";
 function pf(){const b=st.gen.b,k=JSON.stringify(b);if(k!==PK){P=CC.prof(b);PK=k}return P}
 const g=()=>st.gen;
-const maxHP=()=>pf().hp;
+const maxHP=()=>{const m=+(g()||{}).mx;return m>0?m:pf().hp};
 const curHP=()=>{const x=g().hp;return x==null?maxHP():Math.max(0,Math.min(maxHP(),x))};
 
 // ---------- set up a new character's items, coins and journal ----------
@@ -46,7 +46,7 @@ function port(){const s=status(),src=avSrc();
 // ---------- shared bits ----------
 const fr=(c,body,cls="")=>`<div class="frame ${c}"><div class="fi ${cls}">${body}</div></div>`;
 function hpBox(){const hp=curHP(),mx=maxHP(),pct=Math.max(0,Math.min(100,hp/mx*100)),cs=st.cond||[];
- return `<div class="hpst"><div class="sbx"><div class="hp2"><small>HP</small><div><b>${hp}</b><span>/ ${mx}</span></div>${g().thp?`<i>+${g().thp} temp</i>`:""}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
+ return `<div class="hpst"><div class="sbx"><div class="hp2"><small>HP</small><div><b>${hp}</b><span>/ ${mx}</span></div>${g().thp?`<i>+${g().thp} temp</i>`:""}${PTY.ro?"":`<button class="gmxb" data-gmx="1" aria-label="Change max HP">Max ✎</button>`}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
  <div class="sbx stb"><small class="sth">STATE</small>${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${c}" aria-label="Remove ${c}">${c} ✕</button>`).join("")}</div>`:`<div class="stn">${st.rest?"Asleep":hp?"Normal":"Down"}</div>`}
  <select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${c}">${c}</option>`).join("")}</select></div></div>
  ${cs.length?`<div class="stdesc">${cs.map(c=>`<p><b>${c}:</b> ${(CONDS.find(x=>x[0]==c)||["",""])[1]}</p>`).join("")}</div>`:""}
@@ -81,7 +81,7 @@ function sheet(){const p=pf(),c=p.cast;
  ${c&&c.slots.length?`<h2 class="turnh">Spell slots</h2>${fr("dkR",slotsBox())}`:""}
  <h2 class="turnh">Powers</h2>${fr("dkG",powers())}
  <h2 class="turnh">Trained in</h2>${fr("dkP",`<div class="gtr">${[["Armour & weapons",p.pr.join(", ")||"None"],["Saves",p.sv.join(", ")],["Skills",p.skills.filter(s=>s.p).map(s=>s.n+(s.e?" ★":"")).join(", ")||"None"],["Languages",p.langs.join(", ")||"Common"]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`)}
- <h2 class="turnh">Features</h2>${fr("dkW",p.notes.map(([n,x])=>feat(n,"In combat",x)).join("")+p.feat.map(f=>feat(f.n,(f.src||"")+(f.lv?" · level "+f.lv:""),f.x,f.ch)).join("")+p.fl.map(f=>feat(f.n,"Feat",f.x)).join(""))}
+ <h2 class="turnh">Features</h2>${fr("dkW",p.notes.map(([n,x])=>feat(n,"In combat",x)).join("")+p.feat.map(f=>feat(f.n,(f.src||"")+(f.lv?" · level "+f.lv:""),f.x,f.ch)).join("")+p.fl.map(f=>feat(f.n,"Feat",f.x)).join("")+(p.traits||[]).map(t=>feat(t.n,t.src,t.x)).join(""))}
  ${PTY.ro?"":`<div class="amedrow"><button class="jmed amed" data-gedit="1"><span class="pjr"><img src="img/i-scroll.jpg" alt=""></span><small>Change build</small></button></div>`}
  <p class="note gattr">Rules text from the 5e System Reference Document 5.1 (CC BY 4.0). Extra options summarised from the 2014 books.</p>`}
 
@@ -247,6 +247,7 @@ function gPeek(s,kind){const c=pf().cast,bon=kind=="B";const fs=s.rac||!s.l?[]:s
  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"lv"+Math.min(5,s.l),t:esc(s.n),p:info,b:fs.length?fs.map(l=>[`Cast it <small>level ${l} slot${l>s.l?" (upcast)":""}</small>`,"pri",()=>cast(l)]):[["Cast it <small>free</small>","pri",()=>cast(0)]],foot:[["← Back","ghost",()=>gSpells(kind)]]})}
 function gBonus(){const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.level,c=bb.cls;
  if(bb.scl=="soulknife"&&L>=3)o.push(["<span>🗡</span> Second psychic blade <small>1d4"+sg(Math.max(p.M.STR,p.M.DEX))+" psychic</small>","pri",()=>gHit({n:"Second blade",hit:p.P+Math.max(p.M.STR,p.M.DEX),dmg:"1d4"+sg(Math.max(p.M.STR,p.M.DEX)),dt:"psychic",props:["Finesse"],psy:1},0)]);
+ for(const [k,n] of [["rq","Blessing of the Raven Queen"],["fey","Fey Step"]])if(p.res.some(r=>r.k==k)&&resL(k))o.push([`<span>✨</span> ${n} <small>teleport up to 30 ft${k=="rq"&&L>=3?", resist all damage until your next turn":""}</small>`,"pri",()=>{resUse(k);toast(n);gmark(2);gExtra()}]);
  if(c=="rogue"&&L>=2)for(const [n,d] of [["Dash","move again"],["Disengage","no opportunity attacks"],["Hide","roll Stealth"]])o.push([`${n} <small>Cunning Action: ${d}</small>`,"",()=>{toast(n);gmark(2);gExtra()}]);
  if(c=="barbarian"&&!st.rg&&resL("rage"))o.push([`<span>💪</span> Start raging <small>${resL("rage")} rages left</small>`,"pri",()=>{resUse("rage");st.rg=1;save();toast("RAGE!");gmark(2);gExtra()}]);
  if(c=="monk"&&L>=2){const k=resL("ki");o.push([`<span>💪</span> Martial Arts strike <small>free unarmed strike after attacking</small>`,"",()=>gHit({n:"Unarmed strike",hit:p.ua.hit,dmg:p.ua.dmg,dt:p.ua.dt,props:[]},0)]);
@@ -258,6 +259,7 @@ function gBonus(){const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.level,c=bb.cls;
 function gExtra(){gmark(3);const p=pf(),bb=st.gen.b,b=GT(),r=[];
  r.push("<b>Free:</b> draw or stow a weapon, open a door, shout a few words.");
  if(st.conc)r.push(`<b>Concentrating:</b> ${esc(st.conc)}. Take damage and you roll a CON save.`);
+ if(p.res.some(x=>x.k=="luck")&&resL("luck"))r.push(`<b>Lucky:</b> ${resL("luck")} luck point${resL("luck")>1?"s":""} left. Use one to roll an extra d20 on an attack, check or save.`);
  if(st.rg)r.push("<b>Raging.</b> Attack or take damage before your next turn or it ends.");
  const re=[];re.push("Opportunity attack when someone leaves your reach");if(bb.cls=="rogue"&&bb.level>=5)re.push("Uncanny Dodge: halve one hit's damage");if(bb.cls=="monk"&&bb.level>=3)re.push("Deflect Missiles");
  const c=p.cast;if(c)for(const s of c.list)if(/reaction/i.test(s.t||""))re.push(esc(s.n)+" (spell)");
@@ -303,7 +305,7 @@ app.addEventListener("click",e=>{if(!isGen()||PTY.ro)return;const t=e.target.clo
  if(a=="turn")gTurn();else if(a=="hit")gHitFlow();else if(a=="save")gSaveFlow();else if(a[0]=="s")[gMove,gAction,gBonus,gExtra][+a[1]]()});
 
 const VIEWS={dm:()=>X.dos(dos()),sheet,battle,spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
-function renderG(){sync();init();const h=location.hash.slice(1),v=VIEWS[h]&&(h!="dm"||PTY.ro)?h:"sheet";
+function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&!PTY.ro&&gg&&gg.mxf!==f.id){gg.mx=f.mx;gg.mxf=f.id;save()}}const h=location.hash.slice(1),v=VIEWS[h]&&(h!="dm"||PTY.ro)?h:"sheet";
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
@@ -315,6 +317,7 @@ function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""
 function longRest(){const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
 app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
+ if(d.gmx&&!PTY.ro){const base=pf().hp;X.bshow({ic:"heart",c:"dkS",t:"Max HP",p:`Worked out from your build: <b>${base}</b>. If your DM gave you a different total (rolled hit dice, a magic item…), type it here.<div class="hpc"><input id="gMx" type="number" inputmode="numeric" min="1" max="999" value="${maxHP()}" aria-label="Max HP"></div>`,b:[["Save","pri",()=>{const v=parseInt(($("#gMx")||{}).value,10);if(!(v>0&&v<1000))return toast("Type a number");const gg=g();gg.mx=v==base?0:v;if(gg.hp!=null)gg.hp=Math.min(gg.hp,v);X.bclose();save();render();toast("Max HP is now "+v)}],["Use "+base+" (from build)","",()=>{const gg=g();gg.mx=0;if(gg.hp!=null)gg.hp=Math.min(gg.hp,base);X.bclose();save();render();toast("Max HP is now "+base)}]]});return}
  if(d.ghp){const a=Math.abs(parseInt(($("#gAmt")||{}).value,10)||0);if(!a)return toast("Type an amount first");const gg=g(),mx=maxHP();let cur=curHP(),t=gg.thp||0;
   if(d.ghp=="hit"){const u=Math.min(t,a);t-=u;cur=Math.max(0,cur-(a-u));toast(cur?`Took ${a} damage`:"Down to 0 HP! Start death saves");if(st.conc&&a&&cur)setTimeout(()=>toast(`Concentration: CON save ${sg(pf().saves.CON)}, need ${Math.max(10,Math.floor(a/2))}`),2300);if(!cur)st.conc=""}
   if(d.ghp=="heal"){if(cur<=0)st.dsv={s:0,f:0};cur=Math.min(mx,cur+a);toast(`Healed ${a}`)}

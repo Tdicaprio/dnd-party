@@ -1116,6 +1116,7 @@ a.jmed{text-decoration:none}
 .rest .amedrow{grid-column:1/-1;width:100%;display:flex}
 .jmed.amed.sm small{padding:2px 6px 3px;letter-spacing:.06em}.jmed.amed.sm{width:60px}
 .jmed .pjr i{top:-5px;bottom:auto;right:-6px}.gcl{gap:4px}.gcl .jmed.amed.sm{width:58px}
+/*MXHP*/.gmxb{display:inline-block;margin:4px 0 0;padding:2px 9px;border-radius:999px;border:1px solid rgba(201,162,77,.6);background:rgba(0,0,0,.25);color:#e8d29a;font:600 11px/1.6 inherit;cursor:pointer}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1524,7 +1525,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=2")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=8")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=5")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=3")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=9")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=6")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1541,7 +1542,7 @@ function pWk(){let w=$("#pwk");const on=!document.body.classList.contains("inpar
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#app [data-rest="L"]');if(!b||PTY.ro||!(PTY.k=="dimtor"||!PTY.k))return;e.preventDefault();e.stopPropagation();
  ask("Go to sleep for a long rest?","The party will see Dimtor asleep. Tap Wake up when the rest is over: HP, spell slots, Wrath, Channel Divinity and item charges all come back.",()=>{st.rest={at:Date.now()};save();pWk();toast("Sleeping… 💤")})},true);
 setInterval(pWk,1000);
-function gxMake(){return{get st(){return st},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
+function gxMake(){return{get st(){return st},hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
@@ -1690,6 +1691,7 @@ function genView(){
  window.CC.mount(app,st.gen,{ro:PTY.ro,save:()=>{if(PTY.k!==k)return;save();if(st.gen.b&&st.gen.b.done)setTimeout(()=>{if(PTY.k===k&&window.GA&&GA.isGen()){render();scrollTo(0,0)}},0);$(".brand b").textContent=st.gen.n||"Adventurer";$(".brand small").textContent=st.gen.c||"Party member"}});
 }
 async function partyBoot(){
+ try{BEM["✨"]="a-arcane"}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
  setTimeout(()=>{if(pState=="wait"){pState="slow";renderParty()}},10000);
