@@ -78,7 +78,7 @@ function sheet(){const p=pf(),c=p.cast;
  const stats=[[null,"AC"],[p.speed+" ft","Speed"],[sg(p.init),"Init"],c?["DC "+c.dc,"Save DC"]:[sg(p.P),"Prof"],c?[sg(c.atk),"Spell atk"]:[p.passive,"Passive"]];
  return `${sleepBanner()}<div class="frame dkW"><div class="fi hero2">
   <div class="port gport">${port()}</div>
-  <div class="who"><h1>${esc(p.name)}</h1><div class="cls"><span>${esc(p.scl||p.cls)}</span><small>${esc(p.race)} · ${esc(p.cls)}</small></div><button class="jmed amed lvm" data-gedit="1" aria-label="Level ${p.L}. Tap to change your build"><span class="pjr"><img src="img/a-star.jpg" alt=""><b class="lvn">${p.L}</b></span><small>Level up</small></button></div>
+  <div class="who whi"><dl class="wfx">${[["Race",p.race],["Class",p.cls],["Subclass",p.scl],["Background",(p.bg||{}).n]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><button class="lvrow" data-gedit="1" aria-label="Level ${p.L}. Tap to change your build"><span class="lvm2"><img src="img/a-star.jpg" alt=""><b class="lvn">${p.L}</b></span><span class="lvt"><b>Level ${p.L}</b><small>Tap to level up</small></span></button></div>
   <div class="stats">${stats.map(([v,k])=>k=="AC"?`<div><button class="gacb" data-acinfo="1" aria-label="Armour class, tap for details"><b>${acNow().ac}</b><span>AC</span></button></div>`:`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
  </div></div>
  ${fr("dkS",hpBox())}
@@ -153,7 +153,7 @@ function gAC(){const b=itm(st.eq.body),o=itm(st.eq.off);
 const acNow=()=>gAC();
 function gDoll(){const src=avSrc();
  return dollWrap(src?`<img src="${src}" alt="" class="doll">`:`<div class="doll gsil">${SIL}</div>`).replace(/aria-label="Dimtor"/,`aria-label="${esc(pf().name)}"`)}
-function gEquip(){return X.equip0().replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
+function gEquip(){return X.equip0().replace(/<div class="czb">[\s\S]*?<\/button><\/div>/,"").replace(/<div class="colr">[\s\S]*?<\/div><\/div>/,"").replace(/<p class="colh">Wear plate[^<]*<\/p>/,"")}
 
 // ---------- class specials ----------
 const crT=c=>c==0.25?"1/4":c==0.5?"1/2":String(c);
