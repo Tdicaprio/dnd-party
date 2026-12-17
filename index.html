@@ -1589,6 +1589,15 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .npdd>summary i{font-style:normal;color:#d6ae5c;transition:transform .2s}
 .npdd[open]>summary i{transform:rotate(180deg)}
 .npdd>.npcic{padding:4px 10px 12px;margin:0}
+/*PMX2*/
+.pmx.pmx2{transform:translate(-50%,-50%);animation:none;z-index:0;width:16px;height:16px}
+.pmx2 i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0 22%,#c0392b 30% 62%,#5e1414 70%);border:1.5px solid #e8c66a;box-shadow:0 1px 3px #000c}
+.pmx2::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #e8c66acc;animation:pmx2p 2.2s ease-out infinite}
+@keyframes pmx2p{0%{transform:scale(.45);opacity:.95}100%{transform:scale(1.35);opacity:0}}
+.pmi .pmp{z-index:1}
+.pmp.here i{position:relative;background:radial-gradient(circle,#ffe9a8 0 25%,#c0392b 35%) !important;border-color:#e8c66a !important;box-shadow:0 0 0 2px #5e1414,0 0 8px #ffcc66}
+.pmp.here i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #e8c66acc;animation:pmx2p 2.2s ease-out infinite;pointer-events:none}
+.pmp.here span::before{content:"⚑ ";color:#a52a1a}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1953,8 +1962,9 @@ function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&ty
  return `<section class="pmap"><div class="pmh"><h2>Where we are</h2>${pDM?`<button class="btn${pmMove?" pri":""}" data-pm="move">${pmMove?"Tap the map…":"Move the party"}</button>`:""}</div>
  <p class="pnote">${m?`The party is at <b>${pEsc(m.n||"this spot")}</b>.`:pDM?"Tap Move the party, then tap the map.":"The DM hasn't marked the party yet."}${pDM?"":" Only the DM can move the marker."}</p>
  <div class="pmw${pmMove?" moving":""}" id="pmw"><div class="pmi" id="pmi"><img src="img/map.jpg" alt="Map of the Sword Coast" draggable="false">
- ${PL.map(([id,n,x,y])=>`<button class="pmp" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
- ${m?`<div class="pmx" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><span>⚔️</span><b>The party</b></div>`:""}</div></div><div class="pmcard" id="pmcard"></div><p class="pnote pmtip">Tap a place to read about it and mark it as visited.</p></section>`}
+ ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
+ ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div><div class="pmcard" id="pmcard"></div><p class="pnote pmtip">Tap a place to read about it and mark it as visited.</p></section>`}
+let pmHere=null;
 async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;if($("#pjs"))pjOpen();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
 function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
  if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pjOpen();return true}
