@@ -1431,9 +1431,9 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 /*GATE*/
 #sfxh,#prfh,#toParty{display:none!important}
 .gateb{flex:none;width:46px;height:46px;padding:0;border:0;background:none;cursor:pointer;margin-left:auto}
-.gtr{display:block;width:100%;height:100%;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 1.5px #2a1a06,0 0 10px #f0c75a55,0 3px 8px #000a}
-.gtr svg{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2f5e,#1a1430 70%,#0e0b1c);border:1.5px solid #2a1a06;padding:4px}
-.gateb:active .gtr{transform:scale(.94)}
+.gatr{display:block;width:100%;height:100%;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 1.5px #2a1a06,0 0 10px #f0c75a55,0 3px 8px #000a}
+.gatr svg{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2f5e,#1a1430 70%,#0e0b1c);border:1.5px solid #2a1a06;padding:4px}
+.gateb:active .gatr{transform:scale(.94)}
 .gatem{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.45)}
 .gatec{position:absolute;top:calc(64px + env(safe-area-inset-top));right:10px;width:min(260px,calc(100% - 20px));background:linear-gradient(#f3e6c4,#e3cf9e);color:#3a2410;border-radius:12px;box-shadow:0 0 0 2px #b8913f,0 0 0 5px #3a2410,0 10px 30px #000a;padding:10px 10px 6px;font-family:"IM Fell English",Georgia,serif}
 .gatec h3{margin:2px 0 8px;text-align:center;font-family:MedievalSharp,"IM Fell English",serif;font-weight:400;font-size:21px;color:#8a1f1a}
@@ -1443,7 +1443,39 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .gtm{flex:none;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 1.5px #2a1a06}
 .gtm img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid #2a1a06}
 .gati,.gati b{color:#3a2410!important;text-shadow:none!important}
-.gtr svg{padding:2px!important}
+.gatr svg{padding:2px!important}
+/*POLISH7*/
+.hpbic{position:absolute}
+.hpbic::after{content:"HP";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 14px/1 var(--title);color:#fff;letter-spacing:.02em;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000;z-index:2}
+.hpbic img{filter:brightness(.7)}
+.hpc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:8px;justify-items:center}
+.hpc input{width:100%!important;height:52px!important;margin:0!important;text-align:center;font:800 20px var(--title)!important;border-radius:12px}
+.hpc .hpm{width:auto!important;margin:0!important;display:flex;flex-direction:column;align-items:center;gap:5px;background:none!important;border:0!important;padding:0!important}
+.hpc .hpm .pjr{width:52px!important;height:52px!important}
+.hpc .hpm small{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#d9a441!important;font:800 10.5px/1.1 var(--title)!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sbx.stb2{display:flex!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:8px 10px!important}
+.sbx.stb .sth,.sbx.stb2 .sth{font:800 11px/1 var(--title)!important;letter-spacing:.1em;text-transform:uppercase;color:#d9a441!important;margin:0!important}
+.sbx.stb .stn,.sbx.stb2 .stn{font:800 20px/1.1 var(--title)!important;color:#fff!important;text-shadow:0 1px 2px #000;margin:0!important;flex:1;text-align:left}
+.sbx.stb2 select{position:static!important;width:112px!important;max-width:40%!important;flex:0 0 auto!important;margin:0!important;padding:8px 10px!important}
+.hpst2{display:block!important}
+/* Roll to hit: just the medallions and words */
+.bb.hit.hasim,.bb.miss.hasim,.bb.crit.hasim{background:none!important;border:0!important;box-shadow:none!important;flex-direction:column!important;gap:6px!important;padding:6px 4px!important;color:#ffe9b0!important;text-shadow:0 2px 3px #000!important}
+.bb.hit .bim,.bb.miss .bim,.bb.crit .bim{width:64px!important;height:64px!important;border-radius:50%!important;box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #d9a441,0 0 0 5.5px #2a1a06,0 4px 12px #000c!important}
+.bb.hit .bt,.bb.miss .bt,.bb.crit .bt{flex:none!important;text-align:center;font:800 16px var(--title)!important;letter-spacing:.08em;text-transform:uppercase;color:#ffe9b0}
+.bb.hit .bt small,.bb.miss .bt small,.bb.crit .bt small{text-transform:none;letter-spacing:0;font:400 12px var(--body)!important;color:#ffffffa8}
+.bb.hit:active .bim,.bb.miss:active .bim,.bb.crit:active .bim{transform:scale(.94)}
+/* combat banner */
+.cbban{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,#0008,#0000 70%);animation:cbin .35s ease-out}
+.cbban.out{opacity:0;transition:opacity .5s}
+.cbbi{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 34px 14px;background:linear-gradient(#f3e6c4,#e3cf9e);border-radius:12px;box-shadow:0 0 0 2px #b8913f,0 0 0 5px #3a2410,0 12px 40px #000c;color:#3a2410}
+.cbm{width:72px;height:72px;margin-top:-50px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 6px 14px #000c}
+.cbm img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06}
+.cbbi b{font:400 34px/1 MedievalSharp,"IM Fell English",serif;color:#8a1f1a}
+.cbbi small{font:italic 18px "IM Fell English",Georgia,serif;color:#6b4318}
+@keyframes cbin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.bb.hit.hasim::after,.bb.miss.hasim::after,.bb.crit.hasim::after,.bb.hit.hasim::before,.bb.miss.hasim::before,.bb.crit.hasim::before{display:none!important}
+.sbx.stb2{flex-direction:row!important;text-align:left}
+.sbx.stb2 .chips,.sbx.stb2>div:not(.stn){flex:1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin:0!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1683,7 +1715,7 @@ function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hi
  h.onclick=e=>{const b=e.target.closest("[data-dmh]");if(!b)return;if(b.dataset.dmh=="back")pBack();else{const o=pOf(PTY.k);if(o)whCompose(o[0],pName(PTY.k))}}}
 function pRefresh(){toast("Refreshing…");try{if(pT){clearTimeout(pT);pT=null;pSaveNow()}}catch(e){}setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString())},500)}
 function pRfBtn(){if(!$("#gateh")&&$("#toParty")){const h=document.createElement("button");h.id="gateh";h.className="gateb";h.setAttribute("aria-label","Menu: party, refresh, sound, settings");h.innerHTML=GATE;h.onclick=e=>{e.stopPropagation();gateOpen()};$("#toParty").before(h)}if(!$("#sfxh")){const h=document.createElement("button");h.id="sfxh";h.className="btn prfh sfxb";h.textContent=sfxIc();h.setAttribute("aria-label","Sound settings");h.onclick=sfxToggle;$("#toParty").before(h)}if(!$("#sfxp")){const h=document.createElement("button");h.id="sfxp";h.className="prfb sfxb sfxp";h.textContent=sfxIc();h.setAttribute("aria-label","Sound settings");h.onclick=sfxToggle;document.body.appendChild(h)}if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prfb";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
-const GATE=`<span class="gtr"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ggd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#e0b450"/><stop offset="1" stop-color="#8a5c18"/></linearGradient></defs>
+const GATE=`<span class="gatr"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ggd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#e0b450"/><stop offset="1" stop-color="#8a5c18"/></linearGradient></defs>
 <path fill="url(#ggd)" stroke="#2a1a06" stroke-width="1.2" stroke-linejoin="round" d="M6 42V9h3v3h2v-3h3v3h2v-3h3v11h11V9h3v3h2v-3h3v3h2v-3h3v33H33V31a9 9 0 0 0-18 0v11z"/>
 <path fill="#1a0f22" stroke="#2a1a06" stroke-width="1" d="M15 42V31a9 9 0 0 1 18 0v11z"/>
 <path stroke="#e0b450" stroke-width="1.3" d="M18 25.5V42M22 22.4V42M26 22.4V42M30 25.5V42M15.5 29h17M15 34h18M15 39h18"/>
@@ -1947,6 +1979,11 @@ function dollBg(){const bg=dBg();if(!bg||dview)return doll0();let lk;try{lk=pLoo
  if(DBGC.k!=key){DBGC.k=key;DBGC.u=null;const d=document.createElement("div");pArtBg(d,lk,bg).then(()=>{const c=d.querySelector("canvas");if(DBGC.k!=key||!c)return;try{DBGC.u=c.toDataURL("image/jpeg",.92)}catch(e){return}document.querySelectorAll(".dollw .bre0,.dollw .bre").forEach(e=>{e.innerHTML=pic(DBGC.u)})})}
  return doll0()}
 doll=function(){return window.GA&&GA.isGen()?GA.doll():dollBg()};
+// "Combat started" toast becomes a painted banner with a clash of swords (watches #toast; toast is a const in the index)
+function cbBanner(r){try{sfx("clash")}catch(e){}const o=document.getElementById("cbban");if(o)o.remove();const d=document.createElement("div");d.id="cbban";d.className="cbban";d.setAttribute("role","status");
+ d.innerHTML=`<div class="cbbi"><span class="cbm"><img src="img/d-battle.jpg" alt=""></span><b>To arms!</b><small>${r||"Combat begins"}</small></div>`;document.body.appendChild(d);
+ setTimeout(()=>d.classList.add("out"),1700);setTimeout(()=>d.remove(),2300)}
+function cbInit(){const e=document.getElementById("toast");if(!e||e.dataset.cb)return;e.dataset.cb=1;let last="";new MutationObserver(()=>{const t=e.textContent||"";const m=/^(?:Combat|Fight) started\.?\s*(Round \d+)?/i.exec(t);if(m&&t!=last){last=t;e.classList.remove("on");e.style.visibility="hidden";setTimeout(()=>{e.style.visibility=""},2600);cbBanner(m[1])}else if(!m)last=""}).observe(e,{childList:true,characterData:true,subtree:true})}
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
 // ---- Notable NPCs: people the party has met (no stats, just who they are) ----
 const NPCT={wizard:["a-arcane","Wizard"],noble:["i-goblet","Noble"],warrior:["i-axe","Warrior"],rogue:["i-dag","Rogue"],inn:["i-food","Innkeeper"],priest:["a-sun","Priest"],merchant:["i-pouch","Merchant"],villain:["a-skull","Villain"],sage:["i-book","Scholar"],spy:["a-eye","Spy"],beast:["a-paw","Creature"],healer:["a-heart","Healer"],dragon:["a-fire","Dragon"],sailor:["a-water","Sailor"],ghost:["a-cloud","Spirit"],smith:["a-anvil","Smith"],bard:["a-voice","Bard"],guide:["a-compass","Traveller"],angel:["a-angel","Celestial"],mystery:["a-dice","Mystery"],guard:["a-ward","Guard"],storm:["a-thunder","Wild one"]};
@@ -2154,6 +2191,7 @@ const SND={
  tick:(c,o)=>sp(c,o,"page",{v:.3,r:1.15})||SND0.tick(c,o),
  page:(c,o)=>sp(c,o,"page",{v:.7,r:.95+Math.random()*.1})||SND0.page(c,o),
  scribble:(c,o)=>sp(c,o,sfR(["quill","quill2"]),{v:.9,r:.9})||SND0.scribble(c,o),
+ clash:(c,o)=>{if(!sp(c,o,"whoosh",{v:.8,r:.9}))return SND0.clang(c,o);sp(c,o,"hit",{t:.12,v:1});ring(c,o,{t:.12,v:.55,f:1450});sp(c,o,"swish",{t:.3,v:.7,r:1.1});sp(c,o,"hit",{t:.42,v:.9,r:1.15});ring(c,o,{t:.42,v:.45,f:1750});sp(c,o,"metal",{t:.12,v:.25,r:1.1})},
  swish:(c,o)=>sp(c,o,sfR(["swish","whoosh"]),{v:.9,r:.85+Math.random()*.2,lp:6000})||SND0.swish(c,o),
  clang:(c,o)=>{if(!sp(c,o,"swish",{v:.8}))return SND0.clang(c,o);sp(c,o,"hit",{t:.1,v:.9});ring(c,o,{t:.1,v:.4,f:1500+Math.random()*400})},
  thud:(c,o)=>sp(c,o,"heavy",{v:1,r:.85,lp:3000})||SND0.thud(c,o),
@@ -2328,6 +2366,7 @@ function pStatIc(){document.querySelectorAll("#app .abt em:not(.emf)").forEach(e
  const hs=document.querySelector("#app .hpst"),hm=hs&&hs.querySelector('[role=img][aria-label$="hit points"]');
  if(hm){const r=/(\d+) of (\d+)/.exec(hm.getAttribute("aria-label")||"");if(r){
   if(hm.classList.contains("hpmd")){hm.outerHTML=hpHeart(+r[1],+r[2],1);hs.classList.add("hpst2")}
+  {const stb=hs.querySelector(".sbx.stb"),hpc=hs.parentElement.querySelector(":scope>.hpc");if(stb&&hpc){const mv=[];let n=hs.nextElementSibling;while(n&&n!==hpc){mv.push(n);n=n.nextElementSibling}stb.classList.add("stb2");hpc.after(stb);let at=stb;mv.forEach(x=>{at.after(x);at=x})}}
   let h=st0.querySelector(".sthp");if(!h){h=document.createElement("div");h.className="sti sthp";st0.prepend(h)}const key=r[1]+"/"+r[2];if(h.dataset.k!=key){h.dataset.k=key;h.setAttribute("aria-label",`HP ${r[1]} of ${r[2]}`);h.innerHTML=med("a-heart",r[1],"HP")}}}}
 function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
@@ -2347,7 +2386,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -3041,7 +3080,7 @@ const BT=()=>st.bt||(st.bt={on:false,r:1});
 document.body.insertAdjacentHTML("beforeend",`<div class="bw" id="bw" role="dialog" aria-modal="true"><div class="bwc" id="bwc"></div></div>`);
 const bw=$("#bw"),bwc=$("#bwc");let bfn=[];
 const BEM={"⚔":"i-axe","⚡":"a-bolt","🌩":"d-l3","💀":"a-skull","💪":"a-fist","🛡":"i-shield","🗡":"a-hammer","💖":"a-heart"};
-const BTX=[[/^HIT$/,"i-axe"],[/^MISS$/,"i-shield"],[/^NAT 20/,"a-star"],[/^Done moving/,"i-boot"],[/^Stay put/,"a-mount"],[/ZAP THEM/,"a-bolt"],[/^Destructive Wrath/,"a-thunder"],[/^Dodge/,"i-shield"],[/^Dash/,"a-wind"],[/^Disengage/,"a-compass"],[/^Help/,"a-angel"],[/^Hide/,"a-blind"],[/^Use an object/,"i-pot"],[/^Knock them prone/,"a-fist"],[/^Push them/,"a-wind"],[/^Grapple/,"a-fist"],[/^End my turn/,"a-hourglass"],[/^Take it/,"a-skull"]];
+const BTX=[[/^HIT$/,"i-axe"],[/^MISS$/,"i-shield"],[/^NAT 20/,"a-dice"],[/^Done moving/,"i-boot"],[/^Stay put/,"a-mount"],[/ZAP THEM/,"a-bolt"],[/^Destructive Wrath/,"a-thunder"],[/^Dodge/,"i-shield"],[/^Dash/,"a-wind"],[/^Disengage/,"a-compass"],[/^Help/,"a-angel"],[/^Hide/,"a-blind"],[/^Use an object/,"i-pot"],[/^Knock them prone/,"a-fist"],[/^Push them/,"a-wind"],[/^Grapple/,"a-fist"],[/^End my turn/,"a-hourglass"],[/^Take it/,"a-skull"]];
 function bshow(o){bfn=[];
  const btn=([l,c,f,dis])=>{bfn.push(f);let im=null;const m=l.match(/^<span>(.+?)<\/span>\s*/);if(m&&BEM[m[1]]){im=BEM[m[1]];l=l.slice(m[0].length)}else{for(const [re,ic] of BTX)if(re.test(l)){im=ic;break}}
   const g=l.match(/^<span class="lgem lv(\d)">.*?<\/span>(.*)$/);if(g){const nm=g[2].split(" <small>")[0];im=AIM[TH[nm]]||"a-bolt";l=`<span class="lgem lv${g[1]}">${g[1]=="0"?"C":g[1]}</span>`+g[2]}
