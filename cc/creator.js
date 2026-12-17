@@ -66,7 +66,7 @@ function alwaysSpells(b){const out=[];if(!needSub(b)||b.cls=="warlock")return ou
  if(s&&b.scl!="land")s.sp.filter(x=>x.lv<=b.level).forEach(x=>SP[x.i]&&out.push(SP[x.i].n));
  const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>out.push(...x.slice(1)));return out}
 function expanded(b){if(b.cls!="warlock"||!needSub(b))return[];const s=D.subclasses[b.scl],o=[];if(s)s.sp.filter(x=>x.lv<=b.level).forEach(x=>o.push(x.i));
- const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>[x[1],x[2]].forEach(n=>{const z=SPN[n.toLowerCase()];if(z)o.push(z.i)}));return o}
+ const xs=X.subclasses[b.scl];if(xs&&xs.sp)xs.sp.filter(x=>x[0]<=b.level).forEach(x=>[x[1],x[2]].filter(Boolean).forEach(n=>{const z=SPN[String(n).toLowerCase()];if(z)o.push(z.i)}));return o}
 function racialSpells(b){const o=[];const s=subOf(b.sub),r=D.races[b.race]||{};if(s&&s.rsp)s.rsp.forEach(i=>SP[i]&&o.push(SP[i].n));
  for(const[n,l]of[...(r.rsp||[]),...((s&&s.rsps)||[])])if(b.level>=l)o.push(n);
  if(b.race=="tiefling"){const t=(s&&s.tsp)||["Thaumaturgy","Hellish Rebuke","Darkness"];o.push(t[0]);if(b.level>=3)o.push(t[1]);if(b.level>=5)o.push(t[2])}if(b.sub=="high-elf"&&b.hec&&SP[b.hec])o.push(SP[b.hec].n);return o}
@@ -406,6 +406,60 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(b.scl=="divination"&&L>=2)R("pt","Portent",L>=14?3:2,"L","Swap a foretold d20 into a roll.");
  if(b.race=="dragonborn")R("br","Breath weapon",1,"S","Action: "+(L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6")+", DC "+(8+M("CON")+pb(L))+".");
  if(b.cls=="warlock"&&L>=11)R("ma","Mystic Arcanum",L>=17?4:L>=15?3:L>=13?2:1,"L","Cast your 6th+ level arcanum spell once each, no slot needed.");
+ const P=pb(L),sc=b.scl,FL0=featList(b).map(f=>f.f);
+ // subclass powers
+ if(b.cls=="cleric"&&L>=10)R("dint","Divine Intervention",1,"L","Ask your god for help: roll d100, it works if you roll "+L+" or lower. Once it works, wait 7 days.");
+ if(sc=="tempest")R("wrath","Wrath of the Storm",Math.max(1,M("WIS")),"L","Reaction when hit by someone within 5 ft: they take 2d8 lightning or thunder (DEX save for half).");
+ if(sc=="light")R("flare","Warding Flare",Math.max(1,M("WIS")),"L","Reaction: give an attacker within 30 ft disadvantage.");
+ if(sc=="war")R("wpr","War Priest",Math.max(1,M("WIS")),"L","After the Attack action, make one weapon attack as a bonus action.");
+ if(sc=="grave")R("eog","Eyes of the Grave",Math.max(1,M("WIS")),"L","Action: sense undead within 60 ft until your next turn ends.");
+ if(sc=="peace")R("ebond","Emboldening Bond",P,"L","Action: bond up to "+P+" creatures for 10 minutes; once per turn each adds a d4 to a roll.");
+ if(sc=="twilight")R("vig","Vigilant Blessing",1,"L","Action: give a creature advantage on its next initiative roll. Comes back each long rest (no limit in the book, tracked as a reminder).");
+ if(sc=="forge")R("bof","Blessing of the Forge",1,"L","At the end of a long rest, give one weapon or armour +1.");
+ if(sc=="life"&&L>=6)R("blh","Blessed Healer",1,"L","Reminder: healing others with a spell also heals you 2 + spell level.");
+ if(sc=="samurai"&&L>=3)R("fsp","Fighting Spirit",3,"L","Bonus action: advantage on weapon attacks this turn and 5 temp HP.");
+ if(sc=="arcane-archer"&&L>=3)R("ash","Arcane Shot",2,"S","Once per turn when you fire an arrow, add a magical effect.");
+ if(sc=="echo-knight"&&L>=3)R("uinc","Unleash Incarnation",Math.max(1,M("CON")),"L","When you take the Attack action, one more melee attack from your echo.");
+ if(sc=="rune-knight"&&L>=3)R("gm","Giant's Might",P,"L","Bonus action: become Large for 1 minute, advantage on STR checks and saves, +1d6 damage once a turn.");
+ if(sc=="cavalier"&&L>=3)R("wman","Warding Maneuver",Math.max(1,M("CON")),"L","Reaction: add 1d8 to a friend's AC against a hit; they resist the damage if it still hits.");
+ if(b.cls=="paladin"&&L>=14)R("ctch","Cleansing Touch",Math.max(1,M("CHA")),"L","Action: end one spell on yourself or a willing creature you touch.");
+ if(b.cls=="paladin"&&sc=="glory"&&L>=3)R("pa","Peerless Athlete",1,"S","Uses your Channel Divinity: advantage on Athletics and Acrobatics for 10 minutes.");
+ if(b.cls=="rogue"&&L>=20)R("sol","Stroke of Luck",1,"S","Turn a miss into a hit, or a failed check into a 20.");
+ if(sc=="hexblade")R("hexc","Hexblade's Curse",1,"S","Bonus action: curse a creature for 1 minute: +"+P+" damage, crit on 19-20, heal when it dies.");
+ if(sc=="fiend"&&L>=6)R("dool","Dark One's Own Luck",1,"S","Add a d10 to a check or save.");
+ if(sc=="archfey")R("fpres","Fey Presence",1,"S","Action: charm or frighten creatures in a 10 ft cube (WIS save).");
+ if(sc=="celestial")R("hl","Healing Light",1+L,"L","Bonus action: spend up to "+Math.max(1,M("CHA"))+" dice (d6) to heal someone within 60 ft.",1);
+ if(sc=="genie")R("gw","Genie's Vessel: Bottled Respite",1,"L","Action: step inside your vessel for up to "+(2*P)+" hours.");
+ if(sc=="fathomless")R("tent","Tentacle of the Deeps",P,"L","Bonus action: summon a tentacle for 1 minute (1d8 cold, slows).");
+ if(sc=="abjuration")R("aw","Arcane Ward",2*L+M("INT"),"L","Your ward soaks damage for you. Casting an abjuration spell refills it by 2 x spell level.",1);
+ if(sc=="bladesinging")R("bsong","Bladesong",P,"S","Bonus action: +"+Math.max(1,M("INT"))+" AC, +10 ft speed, advantage on Acrobatics, + INT to concentration saves, for 1 minute.");
+ if(sc=="wildfire"&&L>=2)R("wsp","Summon Wildfire Spirit",1,"L","Uses a Wild Shape: call your fire spirit.");
+ if(sc=="stars"&&L>=2)R("sm","Star Map: Guiding Bolt",P,"L","Cast Guiding Bolt without a slot.");
+ if(sc=="land"&&L>=2)R("nrec","Natural Recovery",1,"L","After a short rest, get back slots adding up to "+Math.ceil(L/2)+" levels.");
+ if(sc=="draconic"&&L>=18)R("dpres","Draconic Presence",1,"L","Spend 5 sorcery points: aura of awe or fear for 1 minute.");
+ if(sc=="aberrant-mind"&&L>=6)R("rev","Revelation in Flesh",1,"L","Spend sorcery points to change your body for 10 minutes.");
+ if(sc=="clockwork-soul")R("ro","Restore Balance",P,"L","Reaction: cancel advantage or disadvantage on a roll within 60 ft.");
+ if(sc=="creation"&&L>=3)R("perf","Performance of Creation",1,"L","Action: make a nonmagical item worth up to "+(20*L)+" gp.");
+ // race powers
+ if(b.race=="goliath")R("ston","Stone's Endurance",1,"S","Reaction when hit: roll 1d12 + "+M("CON")+" and take that much less damage.");
+ if(b.race=="aasimar"){R("hh","Healing Hands",1,"L","Action: heal a creature you touch by "+L+" HP.");if(L>=3)R("crev","Celestial Revelation",1,"L","Action: transform for 1 minute (extra "+L+" damage once a turn).")}
+ if(b.race=="hobgoblin")R("sface","Saving Face",1,"S","After a miss or failed check or save, add +1 for each ally you can see (up to +5).");
+ if(b.race=="goblin")R("fury","Fury of the Small",1,"S","On a hit against a bigger creature, add "+L+" damage.");
+ if(b.race=="lizardfolk")R("jaws","Hungry Jaws",1,"S","Bonus action: bite attack, and gain temp HP equal to your CON modifier on a hit.");
+ if(b.race=="leonin")R("roar","Daunting Roar",1,"S","Bonus action: creatures within 10 ft make a WIS save or are frightened.");
+ if(b.race=="shifter")R("shift","Shifting",P,"L","Bonus action: shift for 1 minute, gain "+(L+Math.max(1,M("CON")))+" temp HP plus your shifter perk.");
+ if(b.race=="tabaxi")R("fag","Feline Agility",1,"S","Double your speed for a turn. Comes back after a turn where you don't move.");
+ if(b.race=="kobold")R("gcow","Grovel, Cower and Beg",1,"S","Action: allies get advantage on attacks against enemies within 10 ft of you.");
+ if(b.race=="firbolg")R("hstep","Hidden Step",1,"S","Bonus action: turn invisible until your next turn or until you attack.");
+ // feat powers
+ if(FL0.includes("metamagic-adept"))R("mma","Metamagic Adept points",2,"L","2 sorcery points just for your Metamagic Adept options.");
+ if(FL0.includes("martial-adept"))R("mad","Martial Adept die",1,"S","A d6 superiority die for your manoeuvres.");
+ if(FL0.includes("fey-touched"))R("ftm","Fey Touched: Misty Step",1,"L","Cast Misty Step without a slot.");
+ if(FL0.includes("shadow-touched"))R("stinv","Shadow Touched: Invisibility",1,"L","Cast Invisibility without a slot.");
+ if(FL0.includes("magic-initiate"))R("mi","Magic Initiate spell",1,"L","Cast your 1st-level Magic Initiate spell without a slot.");
+ if(FL0.includes("chef"))R("chef","Chef's treats",P,"L","Bake treats after a long rest; a creature can eat one as a bonus action for "+P+" temp HP.");
+ if(FL0.includes("telepathic"))R("tdt","Telepathic: Detect Thoughts",1,"L","Cast Detect Thoughts without a slot.");
+ if(FL0.includes("artificer-initiate"))R("ai","Artificer Initiate spell",1,"L","Cast your 1st-level spell without a slot.");
  if(b.sub=="shadar-kai")R("rq","Blessing of the Raven Queen",1,"L","Bonus action: teleport up to 30 ft"+(L>=3?". You resist all damage until your next turn.":"."));
  if(b.sub=="eladrin")R("fey","Fey Step",1,"S","Bonus action: teleport up to 30 ft.");
  if(b.race=="half-orc")R("re","Relentless Endurance",1,"L","Drop to 0 HP but not killed outright: go to 1 HP instead.");
