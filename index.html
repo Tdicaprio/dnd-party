@@ -1236,6 +1236,40 @@ a.jmed{text-decoration:none}
 .bb.hit .bim,.bb.miss .bim,.bb.crit .bim{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #d9a441,0 0 14px #000c}
 .bb.hit .bim{box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #d9a441,0 0 16px #57d38c}.bb.miss .bim{box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #d9a441,0 0 16px #ff8a8a}
 .bb.crit.hasim{flex-direction:row;gap:12px}.bb.crit .bim{width:44px;height:44px}
+/*LOOK3*/
+.hero2:has(.who.whi){grid-template-columns:minmax(0,220px) minmax(0,1fr);grid-template-areas:"p f" "l f" "s s";align-items:start;gap:12px 16px}
+@media(max-width:560px){.hero2:has(.who.whi){grid-template-columns:150px minmax(0,1fr)}}
+.hero2 .who.whi{display:contents}
+.hero2 .who.whi .wfx{grid-area:f;align-self:stretch;justify-content:space-between;padding-top:2px}
+.hero2 .who.whi .lvrow{grid-area:l;width:100%;justify-content:center;align-self:start;margin:0}
+.hero2:has(.who.whi) .port{align-self:start}
+.hph2{display:flex;flex-direction:column;align-items:center}
+.hph{position:relative;width:124px;height:112px;margin:0 auto}
+.hph svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 8px #000c)}
+.hph .hpo{fill:url(#hpg)}.hph .hpi{fill:url(#hpf);stroke:#2a0610;stroke-width:1}
+.hph b{position:absolute;left:0;right:0;top:20px;text-align:center;font:800 38px/1 var(--title)!important;color:#fff;text-shadow:0 0 4px #000,0 2px 3px #000}
+.hph small{position:absolute;left:0;right:0;top:62px;text-align:center;font:800 11px var(--body)!important;letter-spacing:.06em;color:#ffe9a8!important;text-shadow:0 1px 2px #000}
+.hph.low .hpi{animation:hpbeat 1.2s ease-in-out infinite;transform-box:fill-box}
+@keyframes hpbeat{50%{filter:brightness(1.5)}}
+.hph2 i{margin:4px 0 0!important}
+h2.plq{display:table;margin:30px auto 14px;font:800 17px/1 var(--title)!important;letter-spacing:.14em;text-transform:uppercase;color:#f3dfa8;padding:10px 22px 9px;border-radius:10px;border:2px solid transparent;background:linear-gradient(180deg,#2c2142,#141126) padding-box,linear-gradient(135deg,#fff2c9,#b8862a 40%,#ffe9a8 60%,#7a5418) border-box;box-shadow:0 4px 14px #000a,0 0 14px #d9a44133;text-shadow:0 1px 2px #000;position:relative;z-index:3}
+h2.plq::before,h2.plq::after{content:"◆";font-size:9px;color:#d9a441;margin:0 10px;vertical-align:3px}
+h2.plq+.sub{text-align:center}
+h2.plqf{margin-bottom:-18px}.frame.plqn>.fi{padding-top:30px!important}
+.jgrp .packh.jnh:empty{display:none}.jgrp .npch:empty{display:none}.jgrp section{margin:0!important}
+.jgrp>.fi>.sub:first-child,.jgrp .sub{text-align:center}
+.jmapt{margin-bottom:10px}
+.bagh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bagi{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #2a1a06,0 0 0 4px #d9a441,0 0 18px #9b6bff88}
+.bagh>div{flex:1;min-width:0}.bagh b{font:800 22px var(--title);color:#fff}.bagh b span{font-size:14px;color:var(--mute)}
+.bagh .bar{margin:6px 0 4px}.bagh small{font-size:11.5px;color:var(--mute)}
+.bagl{display:flex;flex-direction:column;gap:8px}
+.bagr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0d0b19aa;border:1px solid #ffffff1f}
+.bagr>div{flex:1;min-width:0}.bagr b{display:block;font-size:15px}.bagr b em{color:#f0c75a;font-style:normal}.bagr small{color:var(--mute);font-size:12px}
+.bagr .ei{flex:none}.bagt{min-height:38px;padding:0 12px;font-size:13px}
+.pjbag{background:#f6ecd2;color:#3a2a14;border-radius:12px;padding:12px;box-shadow:0 6px 18px #0008;margin:0 0 10px}
+.pjbag .bagh b{color:#3a2a14}.pjbag .bagh b span,.pjbag small{color:#6b5536}.pjbag .bagr{background:#fff8e4;border-color:#c9b48a}.pjbag .bagr small{color:#6b5536}
+.pjbag .bagr b{color:#3a2a14}.pjbag .bagr b em{color:#a8741a}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1508,7 +1542,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub()},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -1606,7 +1640,7 @@ function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll()
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}${pjNpc()}<h2 class="pjh2">Journal</h2><p class="pnote">Swipe to turn the pages. One page per game day.</p><div class="pjs" id="pjs"></div>`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>${pmHTML()}${pjNpc()}${pjBag()}<h2 class="pjh2">Journal</h2><p class="pnote">Swipe to turn the pages. One page per game day.</p><div class="pjs" id="pjs"></div>`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
@@ -1650,7 +1684,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=13")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=15")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=13")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=16")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -1720,7 +1754,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
+function gxMake(){return{hpHeart,PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 doll=function(){return window.GA&&GA.isGen()?GA.doll():doll0()};
 acNow=function(){return window.GA&&GA.isGen()?GA.ac():acNow0()};
@@ -1856,12 +1890,52 @@ function ntInit(bk,start){if(!bk||bk.dataset.on)return;bk.dataset.on=1;const P=[
  bk.addEventListener("scroll",()=>requestAnimationFrame(fx),{passive:true});
  if(w)w.querySelector(".ntnav").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;bk.scrollBy({left:+b.dataset.nt*bk.clientWidth,behavior:"smooth"})};
  const f=bk.querySelector("form");const i0=f?P.indexOf(f):start!=null?start:P.length-1;bk.scrollLeft=(P[i0]||P[P.length-1]).offsetLeft-bk.offsetLeft;fx()}
-const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+npcHTML();
+const HPH="M32 56C14 44 2 33 2 18 2 8 10 2 18 2c7 0 12 4 14 9 2-5 7-9 14-9 8 0 16 6 16 16 0 15-12 26-30 38z";
+function hpHeart(c,m){const low=m>0&&c/m<.34;return `<div class="hph${low?" low":""}" role="img" aria-label="${c} of ${m} hit points"><svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="hpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#7a5414"/></linearGradient><radialGradient id="hpf" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#d8404f"/><stop offset=".6" stop-color="#7a1424"/><stop offset="1" stop-color="#3a0610"/></radialGradient></defs><path class="hpo" d="${HPH}"/><path class="hpi" transform="translate(5.6 4.6) scale(.825)" d="${HPH}"/></svg><b>${c}</b><small>/ ${m} HP</small></div>`}
+/*BAG*/
+// Bag of Holding: shared party bag. Each player's put-ins live on their own pj doc as bh {L:[entries], O:[ids taken out]}.
+const BAGMAX=100;
+const bagWt=it=>{let w=(it&&it.det&&it.det.wt)||"";if(!w&&it){try{const r=phbList().find(x=>x.n.toLowerCase()==String(it.name).toLowerCase());if(r)w=r.mk().det.wt||""}catch(e){}}
+ w=String(w).replace("½",".5").replace("¼",".25");const f=/(\d+)\/(\d+)/.exec(w);if(f)return +f[1]/+f[2];const pk=+((/\((\d+)\)/.exec(it&&it.name||"")||[])[1]||1);const n=parseFloat(w)/pk;return isNaN(n)?(it&&/coin|gem|ring|scroll|potion/i.test(it.name)?0.1:1):n};
+const BAGNO=[[/bag of holding|portable hole|handy haversack|bag of devouring/i,"Putting one extradimensional bag inside another tears both open. Don't!"],[/\b(10-foot pole|ladder|lance|pike|halberd|glaive|longbow|quarterstaff|spear|trident|maul|greatclub)\b/i,"Too long. The inside is only 4 ft deep."],[/\b(shield|tent|barrel|chest|cart|wagon|sled|rowboat|keelboat|saddle|bedroll|battering ram)\b/i,"Too wide to fit through the 1 ft mouth."],[/\b(horse|pony|mule|dog|cat|creature|animal)\b/i,"Living things don't belong in there. They'd run out of air."]];
+const bagNo=n=>{for(const [re,t] of BAGNO)if(re.test(n))return t;return ""};
+function bagSt(){if(!st.bh||typeof st.bh!="object")st.bh={L:[],O:[]};st.bh.L=st.bh.L||[];st.bh.O=st.bh.O||[];return st.bh}
+function bagAll(){const O=new Set(),L=[],me=!PTY.ro&&PTY.k&&!document.body.classList.contains("inparty")&&puid;
+ const add=(u,b,n)=>{if(!b)return;(b.O||[]).forEach(i=>O.add(i));(b.L||[]).forEach(x=>L.push({...x,u,by:n}))};
+ for(const [u,v] of Object.entries(pJ||{})){if(!v||u==me)continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;add(u,v.bh,pName(v.k))}
+ if(me&&PTY.k)add(me,bagSt(),pName(PTY.k));
+ return L.filter(x=>!O.has(x.id))}
+const bagSum=B=>Math.round(B.reduce((a,x)=>a+(+x.w||0)*(+x.q||1),0)*10)/10;
+function bagRows(B,ro){return B.length?`<div class="bagl">${B.map(x=>`<div class="bagr"><span class="ei">${(()=>{try{return iic(x.it||{name:x.n},"dice")}catch(e){return ""}})()}</span><div><b>${pEsc(x.n)}${x.q>1?` <em>×${x.q}</em>`:""}</b><small>${Math.round((+x.w||0)*(+x.q||1)*10)/10} lb · put in by ${pEsc(x.by||"someone")}</small></div>${ro?"":`<button class="btn bagt" data-bagtake="${pEsc(x.id)}">Take</button>`}</div>`).join("")}</div>`:`<p class="pnote">Empty. ${ro?"":"Tap Add to bag to move something from your pack."}</p>`}
+function bagHead(B){const w=bagSum(B);return `<div class="bagh"><img class="bagi" src="img/i-boh.jpg" alt=""><div><b>${w} <span>/ ${BAGMAX} lb</span></b><div class="bar${w>BAGMAX*.85?" low":""}"><div style="width:${Math.min(100,w/BAGMAX*100)}%"></div></div><small>Shared by the whole party. The mouth is 1 ft wide and it holds up to ${BAGMAX} lb.</small></div></div>`}
+function bagHTML(){const B=bagAll(),ro=!!PTY.ro;return bagHead(B)+bagRows(B,ro)+(ro?"":`<button class="addpk" data-bagadd="1"><img src="img/i-boh.jpg" alt=""><span><b>Add to bag of holding</b><small>Move something from your pack into the party's bag.</small></span></button>`)}
+function pjBag(){const B=bagAll();return `<h2 class="pjh2">Bag of Holding</h2><div class="pjbag">${bagHead(B)}${bagRows(B,1)}</div>`}
+function bagAdd(){const eqd=new Set(Object.values(st.eq||{})),L=(st.items||[]).filter(x=>!eqd.has(x.id));
+ if(!L.length){toast("Your pack is empty. Add things to your pack first.");return}
+ bshow({ic:"dice",c:"dkW",t:"Add to bag of holding",p:"Pick something from your pack.",b:L.map(x=>[`${pEsc(x.name)}${x.qty>1?" ×"+x.qty:""} <small>${Math.round(bagWt(x)*10)/10} lb each</small>`,"sp",()=>bagQty(x)]),foot:[["Cancel","ghost",bclose]]})}
+function bagQty(x){const q=x.qty||1;if(q<2)return bagPut(x,1);const opts=[...new Set([1,2,5,10].filter(n=>n<q).concat([q]))];
+ bshow({ic:"dice",c:"dkW",t:"How many?",p:`${pEsc(x.name)}: you have ${q}.`,grid:1,b:opts.map(n=>[n==q?`All ${q}`:String(n),"",()=>bagPut(x,n)]),foot:[["← Back","ghost",bagAdd]]})}
+function bagPut(x,n){const no=bagNo(x.name);if(no){bshow({ic:"dice",c:"dkR",t:"It won't go in",p:`<b>${pEsc(x.name)}</b>: ${no}`,b:[["OK","pri",bclose]]});return}
+ const w=bagWt(x),cur=bagSum(bagAll());if(cur+w*n>BAGMAX+1e-9){bshow({ic:"dice",c:"dkR",t:"Too heavy",p:`That's ${Math.round(w*n*10)/10} lb. The bag already holds ${cur} lb of ${BAGMAX} lb.`,b:[["OK","pri",bclose]]});return}
+ const it={...x};delete it.id;delete it.qty;
+ bagSt().L.push({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),n:x.name,q:n,w,it,t:Date.now()});
+ if((x.qty||1)>n)x.qty=(x.qty||1)-n;else st.items=st.items.filter(y=>y!==x);
+ save();bclose();toast(`${x.name}${n>1?" ×"+n:""} is in the bag of holding`)}
+function bagTake(id){const x=bagAll().find(y=>y.id==id);if(!x)return;
+ bshow({ic:"dice",c:"dkW",t:"Take it out?",p:`<b>${pEsc(x.n)}${x.q>1?" ×"+x.q:""}</b> goes into your pack.`,b:[["Take it","pri",()=>{const b=bagSt();if(x.u==puid)b.L=b.L.filter(y=>y.id!=id);else b.O.push(id);
+  addItem({...(x.it||{name:x.n,slot:"loot"}),qty:x.q});save();bclose();toast(`${x.n} is in your pack`)}],["Leave it","ghost",bclose]]})}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-bagadd],[data-bagtake]");if(!a||!a.closest("#app"))return;if(PTY.ro)return;e.stopPropagation();if(a.dataset.bagadd)bagAdd();else bagTake(a.dataset.bagtake)},true);
+// gold plaque headers on the main pages
+const PLQ=/^(Spells|Who you are|Your story|Skills & powers|Gear)$/;
+function pPlq(){const a=document.getElementById("app");if(!a)return;for(const h of a.querySelectorAll("h2:not(.plq)")){if(h.closest(".frame,.dosw,.bwc,.jgrp"))continue;if(!PLQ.test(h.textContent.trim()))continue;h.classList.add("plq");const n=h.nextElementSibling;if(n&&n.classList.contains("frame")){h.classList.add("plqf");n.classList.add("plqn")}}}
+function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>pPlq()).observe(a,{childList:true,subtree:true});pPlq()}
+const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
+const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>',''))+jGrp("Bag of Holding",bagHTML());
  let map=h.slice(0,i),nb=h.slice(i);
  nb=nb.replace(/<button class="(?:jmed|btn pri)" data-jnote="new"[\s\S]*?<\/button>/,"").replace('<h2 class="turnh">Session notebook</h2></div>',`<h2 class="turnh jtop">Session notebook</h2></div><p class="sub">What happened each game, and the people you met.</p>${PTY.ro?"":`<div class="jmeds"><button class="jmed" data-jnote="new" aria-label="New entry"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>New entry</small></button><button class="jmed" data-npcadd="1" aria-label="Add a notable NPC"><span class="pjr"><img src="img/i-face${NPCF}.jpg" alt=""></span><small>Notable NPC</small></button></div>`}`);
  nb=nb.replace(/No sessions yet\.[^<]*(<b>[^<]*<\/b>[^<]*)?/,"No entries yet. Tap New entry after each game and jot down what happened.");
  map=map.replace(/<section style="margin-top:6px"><h2>Journal<\/h2><p class="sub">Your map of the Sword Coast and notes from each session\./,'<section class="jmapsec"><h2 class="turnh">Map</h2><p class="sub">Your map of the Sword Coast.');
- nb=ntBook(nb);setTimeout(()=>ntInit($("#app .nturn")),0);return nb+npcHTML()+map};
+ nb=ntBook(nb).replace('<h2 class="turnh jtop">Session notebook</h2>','');setTimeout(()=>ntInit($("#app .nturn")),0);return jGrp("Session notebook",nb)+jGrp("Notable NPCs",npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>',''))+jGrp("Bag of Holding",bagHTML())+map.replace('<h2 class="turnh">Map</h2>','<div class="ftab jmapt"><span>Map</span></div>')};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
@@ -1870,6 +1944,7 @@ function genView(){
 }
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
+ try{pPlqObs()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
  setTimeout(()=>{if(pState=="wait"){pState="slow";renderParty()}},10000);
@@ -1993,7 +2068,7 @@ function sheet(){
 
  <div class="frame dkS"><div class="fi">
   <div class="hpst">
-   <div class="sbx"><div class="hp2"><small>HP</small><div><b>${st.hp}</b><span>/ ${MAXHP}</span></div>${st.tmp?`<i>+${st.tmp} temp</i>`:""}</div>
+   <div class="sbx"><div class="hp2 hph2">${hpHeart(st.hp,MAXHP)}${st.tmp?`<i>+${st.tmp} temp</i>`:""}</div>
     <div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
    <div class="sbx stb"><small class="sth">STATE</small>
     ${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${c}" aria-label="Remove ${c}">${c} ✕</button>`).join("")}</div>`:`<div class="stn">${st.hp?"Normal":"Down"}</div>`}

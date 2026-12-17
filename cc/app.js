@@ -49,7 +49,7 @@ function port(){const s=status(),A=X.pAvO(PTY.k),gg=g(),bg=X.pBgOk(gg.pbg),alt=e
 // ---------- shared bits ----------
 const fr=(c,body,cls="")=>`<div class="frame ${c}"><div class="fi ${cls}">${body}</div></div>`;
 function hpBox(){const hp=curHP(),mx=maxHP(),pct=Math.max(0,Math.min(100,hp/mx*100)),cs=st.cond||[];
- return `<div class="hpst"><div class="sbx"><div class="hp2"><small>HP</small><div><b>${hp}</b><span>/ ${mx}</span></div>${g().thp?`<i>+${g().thp} temp</i>`:""}${PTY.ro?"":`<button class="gmxb" data-gmx="1" aria-label="Change max HP">Max ✎</button>`}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
+ return `<div class="hpst"><div class="sbx"><div class="hp2 hph2">${X.hpHeart(hp,mx)}${g().thp?`<i>+${g().thp} temp</i>`:""}${PTY.ro?"":`<button class="gmxb" data-gmx="1" aria-label="Change max HP">Max ✎</button>`}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div></div>
  <div class="sbx stb"><small class="sth">STATE</small>${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${c}" aria-label="Remove ${c}">${c} ✕</button>`).join("")}</div>`:`<div class="stn">${st.rest?"Asleep":hp?"Normal":"Down"}</div>`}
  <select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${c}">${c}</option>`).join("")}</select></div></div>
  ${cs.length?`<div class="stdesc">${cs.map(c=>`<p><b>${c}:</b> ${(CONDS.find(x=>x[0]==c)||["",""])[1]}</p>`).join("")}</div>`:""}
