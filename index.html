@@ -1598,6 +1598,24 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .pmp.here i{position:relative;background:radial-gradient(circle,#ffe9a8 0 25%,#c0392b 35%) !important;border-color:#e8c66a !important;box-shadow:0 0 0 2px #5e1414,0 0 8px #ffcc66}
 .pmp.here i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #e8c66acc;animation:pmx2p 2.2s ease-out infinite;pointer-events:none}
 .pmp.here span::before{content:"⚑ ";color:#a52a1a}
+/*TOWNS*/
+.twb{display:block;width:100%;margin:8px 0 4px}
+.twov{position:fixed;inset:0;z-index:9000;background:#0b0805e8;display:flex;align-items:center;justify-content:center;padding:10px;opacity:0;transition:opacity .35s}
+.twov .twbox{width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;gap:8px;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(.08);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.twov.on{opacity:1}.twov.on .twbox{transform:none}
+.twov.off{opacity:0}.twov.off .twbox{transform:scale(.08)}
+.twhd{display:grid;grid-template-columns:80px 1fr 80px;align-items:center}
+.twhd h2{margin:0;text-align:center;font-family:MedievalSharp,serif;color:#f3d98e;font-size:24px;text-shadow:0 2px 4px #000}
+.twx{background:linear-gradient(180deg,#5a3a18,#2b1a08);color:#f3e6c8;border:1px solid #d6ae5c;border-radius:20px;padding:6px 10px;font:700 14px var(--body)}
+.tww{overflow:auto;border-radius:10px;border:3px solid #c9a96a;box-shadow:0 8px 22px #000a;max-height:62vh;-webkit-overflow-scrolling:touch;background:#2b2113}
+.twi{position:relative;width:160%;max-width:1200px}
+.twi>img{display:block;width:100%;height:auto;user-select:none}
+.twp{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:4px;min-height:0;display:flex;flex-direction:column;align-items:center;z-index:1}
+.twp i{width:12px;height:12px;border-radius:50%;background:#a52a1a;border:2px solid #f6ecd2;box-shadow:0 1px 3px #000c}
+.twp span{font:700 11px var(--body);color:#2b1a08;background:#f6ecd2dd;border-radius:4px;padding:0 4px;margin-top:2px;white-space:nowrap}
+.twp.sel i{background:#e8c66a;box-shadow:0 0 0 3px #a52a1a,0 0 10px #ffcc66}
+.twcard .twtip{color:#cdbb95;text-align:center;font-size:14px;margin:4px 0}
+.twcard .pvc{margin:0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2376,7 +2394,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2494,13 +2512,13 @@ async function pvSet(id,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(P
  const pv=Object.assign({},me.pv||{});pv[id]=[Date.now(),on?1:0,String(nm).slice(0,40)];const d=Object.assign({},me,{pv});if(!("e" in d))d.e=[];
  pJ[puid]=d;pvDecor();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that");return}toast(on?"Marked as visited":"Marked as not visited")}
 function pvCard(id,n,d,here){const v=pvOn(id),lore=PLX[id]||d||"";
- return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited yet</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Mark as not visited":"✓ Mark as visited"}</button>`}</div>`}
+ return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited yet</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}${twBtn(id)}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Mark as not visited":"✓ Mark as visited"}</button>`}</div>`}
 let pmSel=null;
 function pvDecor(){try{const M=pvAll();document.querySelectorAll(".pmp[data-pmp],#app .mpin[data-pin]").forEach(b=>{const id=b.dataset.pmp||b.dataset.pin,e=M[id];b.classList.toggle("vis",!!(e&&e[1]))});
  const pc=document.getElementById("pmcard");if(pc){const PL=typeof PLACES!="undefined"?PLACES:[];const p=PL.find(q=>q[0]==pmSel);const h=p?pvCard(p[0],p[1],p[4],pMap&&pMap.n==p[1]):"";if(pc.dataset.h!=h){pc.dataset.h=h;pc.innerHTML=h}document.querySelectorAll(".pmp[data-pmp]").forEach(b=>b.classList.toggle("sel",b.dataset.pmp==pmSel))}
  const mc=document.querySelector("#app .mcard");if(mc&&typeof jsel!="undefined"&&jsel){const J=st&&st.jr||{};const all=[...(typeof PLACES!="undefined"?PLACES:[]).map(([id,n,x,y,d])=>({id,n,d})),...(J.pins||[])];const s=all.find(p=>p.id==jsel);
   if(s){let x=mc.querySelector(".pvx");if(!x){x=document.createElement("div");x.className="pvx";const r=mc.querySelector(".rest");mc.insertBefore(x,r);const p0=mc.querySelector(":scope>p");if(p0&&PLX[s.id])p0.remove()}
-   const v=pvOn(s.id),h=`${PLX[s.id]?`<p class="plore">${pEsc(PLX[s.id])}</p>`:""}<div class="pvrow">${v?`<span class="pvs">Visited</span>${v[2]?`<small class="pvw">by ${pEsc(v[2])}</small>`:""}`:`<span class="pvs no">Not visited yet</span>`}${PTY.ro?"":`<button class="btn pvt" data-pvt="${pEsc(s.id)}" data-pvon="${v?0:1}">${v?"Not visited":"✓ Visited"}</button>`}</div>`;if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}mc.classList.toggle("vis",!!v)}}}catch(e){}}
+   const v=pvOn(s.id),h=`${PLX[s.id]?`<p class="plore">${pEsc(PLX[s.id])}</p>`:""}${twBtn(s.id)}<div class="pvrow">${v?`<span class="pvs">Visited</span>${v[2]?`<small class="pvw">by ${pEsc(v[2])}</small>`:""}`:`<span class="pvs no">Not visited yet</span>`}${PTY.ro?"":`<button class="btn pvt" data-pvt="${pEsc(s.id)}" data-pvon="${v?0:1}">${v?"Not visited":"✓ Visited"}</button>`}</div>`;if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}mc.classList.toggle("vis",!!v)}}}catch(e){}}
 function pvInit(){if(window.__pvI)return;window.__pvI=1;document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pvt]");if(!b)return;e.preventDefault();e.stopPropagation();pvSet(b.dataset.pvt,b.dataset.pvon=="1")},true)}
 
 // ---- Head looks: painted hair / beard / face presets (Theo 17 Dec). Dimtor = layer over his doll; created characters = whole repainted picture (AVATARS[k].hd) ----
@@ -2520,6 +2538,36 @@ function dLookSheet(){try{if(window.GA&&GA.isGen())return;const k=(st.cz||{}).hd
   if(bg){const lk=pLookNow(),kk=bg+JSON.stringify(lk);if(DBGC.k!=kk||!DBGC.u){try{dollBg()}catch(e){}setTimeout(dLookSheet,500);if(ph.dataset.lk)return;key="wait";html=`<div class="dlks"><img src="img/bg-${bg}.jpg" class="doll" alt=""></div>`}else{key=kk;html=`<div class="dlks"><img src="${DBGC.u}" class="doll" alt="Dimtor"></div>`}}
   else{key="n"+JSON.stringify(pLookNow());html=`<div class="dlks">${dollStk()}</div>`}
   if(ph.dataset.lk==key)return;ph.dataset.lk=key;ph.innerHTML=html})}catch(e){}}
+/*TOWNS*/
+const TOWNS={dag:{n:"Daggerford",im:"town-dag",sp:[
+["keep","The Duke's Keep",47,13,"The duke's tall tower on the hill. Guards in green and gold watch the road, and petitions are heard in the hall below once a tenday."],
+["inn","The Shining River Tavern",26,31,"Long tables in the yard, a warm common room and a stable at the back. Merchants, drovers and adventurers all trade gossip here."],
+["market","Market Square",45,46,"Stalls ring the old well. Farmers sell bread, cheese and wool; travelling pedlars sell rope, lamp oil and the odd 'magic' trinket."],
+["temple","Temple of the Morning Lord",64,49,"A domed shrine with a quiet herb garden. The priests heal the sick for a small offering and keep the town's records."],
+["smith","The Smithy",38,58,"A busy forge that shoes horses, mends armour and will sharpen your blade while you wait."],
+["docks","River Docks",82,25,"Barges and fishing boats tie up here. Ask the boatmen for passage up or down the river."],
+["bridge","The River Bridge",88,44,"A stone bridge over the Delimbiyr. Toll collectors sometimes stand here when the duke is short of coin."],
+["gate","Town Gate",45,73,"The main gate onto the High Road. Travellers are checked and wagons searched during troubled times."],
+["farms","Outlying Farms",25,87,"Fields and farmsteads outside the walls. Goblin raids and wolves are a constant worry for the farmers."]]}};
+let twCur=null,twSel=null;
+function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
+function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
+ o=document.createElement("div");o.id="twov";o.className="twov";
+ o.innerHTML=`<div class="twbox"><div class="twhd"><button class="twx" data-twx="1" aria-label="Back to the map">‹ Map</button><h2>${pEsc(T.n)}</h2><span></span></div>
+ <div class="tww"><div class="twi"><img src="img/${T.im}.jpg" alt="Map of ${pEsc(T.n)}" draggable="false">${T.sp.map(([k,n,x,y])=>`<button class="twp" data-tsp="${k}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}</div></div>
+ <div class="twcard" id="twcard"><p class="twtip">Tap a spot on the town map to learn about it.</p></div></div>`;
+ document.body.appendChild(o);
+ if(from){const r=from.getBoundingClientRect();o.style.setProperty("--ox",(r.left+r.width/2)+"px");o.style.setProperty("--oy",(r.top+r.height/2)+"px")}
+ requestAnimationFrame(()=>{o.classList.add("on");const w=o.querySelector(".tww"),im=o.querySelector(".twi img");const c=()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2};if(im.complete)c();else im.onload=c})}
+function twClose(){const o=document.getElementById("twov");if(!o)return;o.classList.remove("on");o.classList.add("off");setTimeout(()=>o.remove(),380);twCur=null}
+function twPick(k){const T=TOWNS[twCur];if(!T)return;const s=T.sp.find(x=>x[0]==k);if(!s)return;twSel=twSel==k?null:k;
+ document.querySelectorAll("#twov .twp").forEach(b=>b.classList.toggle("sel",b.dataset.tsp==twSel));
+ const c=document.getElementById("twcard");if(c)c.innerHTML=twSel?`<div class="pvc"><div class="pvh"><b>${pEsc(s[1])}</b></div><p>${pEsc(s[4])}</p></div>`:`<p class="twtip">Tap a spot on the town map to learn about it.</p>`}
+function twInit(){document.addEventListener("click",e=>{const t=e.target.closest("[data-town],[data-tsp],[data-twx]");if(!t)return;
+ if(t.dataset.town){e.stopPropagation();e.preventDefault();const pin=document.querySelector(`.pmp[data-pmp="${t.dataset.town}"]`)||t;twOpen(t.dataset.town,pin);return}
+ if(!t.closest("#twov"))return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.twx)twClose();else twPick(t.dataset.tsp)},true);
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&twCur)twClose()})}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
