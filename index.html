@@ -1374,7 +1374,7 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .hero2 .who.whi .lvrow .lvt{display:none}
 .hero2 .who.whi .lvrow .lvm2{width:52px;height:52px;box-shadow:0 0 0 1.5px #2a1a06,0 0 12px #f0c75a88,0 4px 10px #000c}
 .hero2 .who.whi .lvrow .lvm2 .lvn{font-size:19px}
-.hero2 .who.whi .lvrow::after{content:"Level";margin-top:-7px;position:relative;z-index:3;padding:1px 6px 2px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 8px var(--title);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 3px 6px #000a}
+.hero2 .who.whi .lvrow::after{display:none;content:"";margin-top:-7px;position:relative;z-index:3;padding:1px 6px 2px;border-radius:5px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 8px var(--title);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 3px 6px #000a}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2028,7 +2028,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-hdu],[data
 // Sound effects (recorded CC0 samples in snd/snd.js, synth fallback) and tavern music (synthesised). The 🔊 button opens the Sound panel:
 // effects on/off + volume (localStorage sfx, sfxv), music on/off + volume (mus, musv).
 const sfxLs=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
-const SFX={ctx:null,on:sfxLs("sfx","1")!="0",fv:+sfxLs("sfxv","80")/100,mu:sfxLs("mus","1")!="0",mv:+sfxLs("musv","35")/100,fx:null,mg:null};
+const SFX={ctx:null,on:sfxLs("sfx","1")!="0",fv:+sfxLs("sfxv","80")/100,mu:sfxLs("mus","1")!="0",mv:+sfxLs("musv2","45")/100,fx:null,mg:null};
 function sfxCtx(){try{if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const c=new C();SFX.ctx=c;SFX.fx=c.createGain();SFX.fx.gain.value=SFX.fv;SFX.fx.connect(c.destination);try{const cv=c.createConvolver(),w=c.createGain(),n=Math.floor(c.sampleRate*1.3),ir=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4)}cv.buffer=ir;w.gain.value=.22;SFX.fx.connect(cv);cv.connect(w);w.connect(c.destination)}catch(e){}smpLoad(c);SFX.mg=c.createGain();SFX.mg.gain.value=SFX.mu?SFX.mv:0;SFX.mg.connect(c.destination)}if(SFX.ctx.state=="suspended")SFX.ctx.resume();return SFX.ctx}catch(e){return null}}
 function sfxNoise(c,dur){const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
 function sfxOut(c,vol){const g=c.createGain();g.gain.value=vol;g.connect(SFX.fx||c.destination);return g}
@@ -2067,7 +2067,7 @@ const SND0={
 const SMP={};let smpL=0;
 function smpLoad(c){if(smpL)return;smpL=1;const sc=document.createElement("script");sc.src="snd/snd.js?v=1";sc.onload=()=>{const B=window.SNDB||{};Object.keys(B).forEach(k=>{try{const bin=atob(B[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);c.decodeAudioData(u.buffer,b=>{SMP[k]=b},()=>{})}catch(e){}})};document.head.appendChild(sc)}
 function sp(c,o,k,{t=0,v=1,r=1,lp=0,dur=0}={}){const b=SMP[k];if(!b)return false;const s=c.createBufferSource(),g=c.createGain(),T=c.currentTime+t;s.buffer=b;s.playbackRate.value=r;g.gain.value=v;let n=s;if(lp){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=lp;s.connect(f);n=f}n.connect(g);g.connect(o);s.start(T);if(dur){g.gain.setValueAtTime(v,T+dur-.3);g.gain.linearRampToValueAtTime(0,T+dur);s.stop(T+dur+.05)}return true}
-function lute(c,o,notes,{t=0,gap=.035,v=.25}={}){notes.forEach((m,i)=>{try{const s=c.createBufferSource(),g=c.createGain();s.buffer=muPluck(c,m);g.gain.value=v;s.connect(g);g.connect(o);s.start(c.currentTime+t+i*gap)}catch(e){}})}
+function lute(c,o,notes,{t=0,gap=.035,v=.25}={}){notes.forEach((m,i)=>{try{if(MU.S.g&&muSmp(c,o,"g",m,c.currentTime+t+i*gap,v*1.6,2))return;const s=c.createBufferSource(),g=c.createGain();s.buffer=muPluck(c,m);g.gain.value=v;s.connect(g);g.connect(o);s.start(c.currentTime+t+i*gap)}catch(e){}})}
 function ring(c,o,{t=0,v=.3,f=1600}={}){[1,1.47,2.09,2.56,3.24].forEach((m,i)=>nz(c,o,{t,dur:.7-i*.1,type:"bandpass",f:f*m,q:45,vol:v*5/(1+i*.7),att:.002}))}
 function crackle(c,o,t,dur,v=.25){nz(c,o,{t,dur,type:"lowpass",f:900,vol:v*.8,att:.1});for(let i=0;i<dur*30;i++)nz(c,o,{t:t+Math.random()*dur,dur:.008+Math.random()*.02,type:"highpass",f:1500+Math.random()*3000,vol:v*(.4+Math.random()),att:.001})}
 const sfR=a=>a[Math.floor(Math.random()*a.length)];
@@ -2130,7 +2130,7 @@ function sfxInit(){
 }
 function sfxIc(){return SFX.on||SFX.mu?"🔊":"🔇"}
 function sfxBtnUp(){document.querySelectorAll(".sfxb").forEach(x=>{x.textContent=sfxIc();x.setAttribute("aria-label","Sound settings")})}
-function sfxSave(){try{localStorage.setItem("sfx",SFX.on?"1":"0");localStorage.setItem("sfxv",Math.round(SFX.fv*100));localStorage.setItem("mus",SFX.mu?"1":"0");localStorage.setItem("musv",Math.round(SFX.mv*100))}catch(e){}}
+function sfxSave(){try{localStorage.setItem("sfx",SFX.on?"1":"0");localStorage.setItem("sfxv",Math.round(SFX.fv*100));localStorage.setItem("mus",SFX.mu?"1":"0");localStorage.setItem("musv2",Math.round(SFX.mv*100))}catch(e){}}
 function sfxApply(){const c=SFX.ctx;if(c){const T=c.currentTime;SFX.fx.gain.setTargetAtTime(SFX.fv,T,.03);SFX.mg.gain.setTargetAtTime(SFX.mu?SFX.mv:0,T,.15)}if(SFX.mu)muStart();else muStop();sfxBtnUp();sfxSave()}
 // Sound panel (opened by every 🔊 button)
 function sfxToggle(){let P=document.getElementById("sndp");if(P){P.remove();return}
@@ -2144,43 +2144,56 @@ function sfxToggle(){let P=document.getElementById("sndp");if(P){P.remove();retu
  P.addEventListener("change",e=>{if(e.target.dataset.sndv=="fx")sfx("coins")});
 }
 /*MUSIC*/
-// Medieval tavern music: plucked lute (Karplus-Strong), recorder, drone and frame drum, composed on the fly in old modes. No recordings.
-const MU={on:false,t:0,timer:null,pc:null,i:0,buf:{},bus:null,seed:Date.now()%2147483646+1,last:-1};
-const muR=()=>(MU.seed=MU.seed*16807%2147483647)/2147483647,muP=a=>a[Math.floor(muR()*a.length)],mf=m=>440*Math.pow(2,(m-69)/12);
-const MODES={dor:[0,2,3,5,7,9,10],aeo:[0,2,3,5,7,8,10],mix:[0,2,4,5,7,9,10],ion:[0,2,4,5,7,9,11]};
-// root (midi), mode, 8-bar progression (scale degrees), meter 6/8 (j) or 3/4 (w), tempo (seconds per eighth)
-const TUNES=[{r:50,m:"dor",p:[0,6,0,4,0,6,4,0],k:"j",dt:.19},{r:57,m:"aeo",p:[0,6,0,4,5,6,4,0],k:"w",dt:.24},{r:55,m:"mix",p:[0,6,3,0,0,6,4,0],k:"j",dt:.18},{r:50,m:"ion",p:[0,3,4,0,5,3,4,0],k:"w",dt:.22},{r:52,m:"aeo",p:[0,5,6,0,3,4,0,0],k:"j",dt:.2},{r:55,m:"dor",p:[0,3,0,6,0,3,6,0],k:"w",dt:.23}];
-function muDeg(T,d){const M=MODES[T.m],o=Math.floor(d/7);return T.r+M[((d%7)+7)%7]+12*o}
+// Soft tavern music: recorded nylon guitar (lute stand-in), flute and harp samples (snd/mus.js, loaded only while music is on),
+// playing Greensleeves (public domain) and original modal tunes. Notes are "pitch:eighths", chords one per bar.
+const MU={on:false,t:0,timer:null,pc:null,i:0,buf:{},bus:null,last:-1,S:{},ld:0};
+const mf=m=>440*Math.pow(2,(m-69)/12);
 function muPluck(c,m){if(MU.buf[m])return MU.buf[m];const sr=c.sampleRate,len=Math.floor(sr*(m<55?2.6:1.8)),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/mf(m))),r=new Float32Array(N);
  for(let i=0;i<N;i++)r[i]=Math.random()*2-1;for(let k=0;k<2;k++)for(let i=1;i<N;i++)r[i]=(r[i]+r[i-1])*.5;
  let p=0,mx=0;for(let i=0;i<len;i++){const nx=(p+1)%N,v=(r[p]+r[nx])*.4985;d[i]=r[p];r[p]=v;p=nx;if(i<N)mx=Math.max(mx,Math.abs(d[i]))}
  const k=mx?.9/mx:1;for(let i=0;i<len;i++)d[i]*=k*Math.min(1,i/40);MU.buf[m]=b;return b}
-function muBus(c){if(MU.bus)return MU.bus;const g=c.createGain(),lp=c.createBiquadFilter(),cv=c.createConvolver(),wet=c.createGain();lp.type="lowpass";lp.frequency.value=4200;g.connect(lp);lp.connect(SFX.mg);lp.connect(cv);cv.connect(wet);wet.gain.value=.28;wet.connect(SFX.mg);
- const n=Math.floor(c.sampleRate*1.8),ir=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}cv.buffer=ir;MU.bus=g;return g}
-function muLute(c,t,m,v){const s=c.createBufferSource(),g=c.createGain();s.buffer=muPluck(c,m);g.gain.value=v;s.connect(g);g.connect(muBus(c));s.start(t)}
-function muFlute(c,t,m,dur,v){const o=c.createOscillator(),o2=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain(),g2=c.createGain(),f=mf(m);o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f;l.frequency.value=5.2;lg.gain.value=f*.006;l.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);g2.gain.value=.35;o2.connect(g2);g2.connect(g);o.connect(g);
- const e=Math.max(.12,dur*.92);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+e-.06);g.gain.exponentialRampToValueAtTime(0.0001,t+e);g.connect(muBus(c));[o,o2,l].forEach(x=>{x.start(t);x.stop(t+e+.05)})}
-function muDrum(c,t,v){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.22);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(0.0001,t+.3);o.connect(g);g.connect(muBus(c));o.start(t);o.stop(t+.32)}
-function muDrone(c,t,m,dur){[m-12,m-5].forEach((x,i)=>{const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type="sawtooth";o.frequency.value=mf(x)*(i?1.002:1);f.type="lowpass";f.frequency.value=380;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+1.2);g.gain.setValueAtTime(.022,t+dur-1.5);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(f);f.connect(g);g.connect(muBus(c));o.start(t);o.stop(t+dur+.1)})}
-// build one tune: A A B B, played twice (lute melody first, then the recorder); returns steps of [kind, note, volume, length]
-function muBuild(){let ti;do ti=Math.floor(muR()*TUNES.length);while(TUNES.length>1&&ti==MU.last);MU.last=ti;const T=TUNES[ti],J=T.k=="j";
- const RH=J?[[3,3],[2,1,3],[2,1,2,1],[1,1,1,3],[3,2,1],[2,1,1,1,1]]:[[2,2,2],[3,1,2],[2,1,1,2],[4,2],[2,2,1,1],[1,1,2,2]];
- const mel=bars=>{let cur=7+muP([0,2,4]);return bars.map((deg,bi)=>{const last=bi==bars.length-1,rh=last?(J?[3,3]:[2,4]):muP(RH),ch=[deg,deg+2,deg+4];let s=0;return rh.map((n,j)=>{
-   if(last&&j==rh.length-1)cur=7+(bars==null?0:0);else if(j==0){const opts=[];ch.forEach(x=>[x+7,x,x+14].forEach(y=>{if(y>=5&&y<=13)opts.push(y)}));opts.sort((a,b)=>Math.abs(a-cur)-Math.abs(b-cur));cur=opts[muR()<.7?0:Math.min(1,opts.length-1)]}
-   else{cur+=muP([-1,1,1,-1,2,-2,0]);cur=Math.max(5,Math.min(13,cur))}
-   const o=[s,cur,n];s+=n;return o})})};
- const A=T.p.slice(0,4),B=T.p.slice(4),mA=mel(A),mB=mel(B),form=[[A,mA],[A,mA],[B,mB],[B,mB]],steps=[];
- for(let pass=0;pass<2;pass++)form.forEach(([bars,ml])=>bars.forEach((deg,bi)=>{const st=[[],[],[],[],[],[]],bass=muDeg(T,deg)-12,c3=muDeg(T,deg+2)-12,c5=muDeg(T,deg+4)-12;
-  const pat=J?[bass,c3,c5,bass+12,c5,c3]:[bass,null,c5,c3,bass+12,c5];pat.forEach((m,i)=>{if(m!=null)st[i].push(["l",m,i==0?.32:.16])});
-  if(J){st[0].push(["d",0,.22]);st[3].push(["d",0,.12])}else st[0].push(["d",0,.2]);
-  ml[bi].forEach(([s,d,n])=>st[s].push(pass?["f",muDeg(T,d),.055,n]:["l",muDeg(T,d),.3]));
-  if(bi==0)st[0].push(["o",muDeg(T,0),0,24]);steps.push(...st)}));
- for(let i=0;i<8;i++)steps.push([]);return{dt:T.dt,steps}}
-function muTick(){const c=SFX.ctx;if(!c||!MU.on)return;if(c.state!="running")return;if(MU.t<c.currentTime)MU.t=c.currentTime+.05;
- while(MU.t<c.currentTime+.7){if(!MU.pc||MU.i>=MU.pc.steps.length){MU.pc=muBuild();MU.i=0}const dt=MU.pc.dt;
-  for(const[k,m,v,n]of MU.pc.steps[MU.i++]){try{if(k=="l")muLute(c,MU.t+(muR()-.5)*.012,m,v);else if(k=="f")muFlute(c,MU.t,m+12,n*dt,v);else if(k=="d")muDrum(c,MU.t,v);else if(k=="o")muDrone(c,MU.t,m,n*dt+1)}catch(e){}}
-  MU.t+=dt}}
-function muStart(){if(!SFX.mu||MU.on)return;const c=sfxCtx();if(!c)return;MU.on=true;MU.t=c.currentTime+.15;MU.timer=setInterval(muTick,150);muTick()}
+const MNOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const mN=x=>{const r=/^([A-G])([#b]?)(\d)$/.exec(x);return r?12*(+r[3]+1)+MNOTE[r[1]]+(r[2]=="#"?1:r[2]=="b"?-1:0):0};
+const mChord=c=>{const r=/^([A-G][#b]?)(m?)$/.exec(c),root=mN(r[1]+"2")%12;return[root,root+(r[2]?3:4),root+7]};
+// [name, eighths per bar, seconds per eighth, pickup, A-part melody, A chords, B-part melody, B chords, lead order]
+const TUNES=[
+ ["Greensleeves",6,.27,"A4:1","C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:2 A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:1.5 B4:.5 A4:1 G#4:1.5 F#4:.5 G#4:1 A4:6","Am G Am E Am G Am Am",
+  "G5:3 G5:1.5 F#5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:3 G5:3 G5:1.5 F#5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:1.5 B4:.5 A4:1 G#4:1.5 F#4:.5 G#4:1 A4:6","C G Am E C G Am Am","fg"],
+ ["The Wayfarer's Air",6,.3,"","E4:2 A4:2 B4:2 C5:3 B4:1 A4:2 G4:2 E4:2 G4:2 A4:6 E4:2 A4:2 B4:2 C5:3 D5:1 E5:2 D5:2 C5:2 B4:2 A4:6","Am Am Em Am Am C G Am",
+  "E5:3 D5:1 C5:2 D5:3 C5:1 B4:2 C5:2 B4:2 A4:2 E4:6 E5:3 D5:1 C5:2 D5:3 C5:1 B4:2 C5:2 B4:1 A4:1 G4:2 A4:6","Am G Am Em Am G F Am","hf"],
+ ["The Rusty Tankard",6,.2,"","D5:2 A4:1 F4:2 A4:1 C5:2 A4:1 G4:2 E4:1 D5:2 A4:1 F4:2 A4:1 G4:1 A4:1 G4:1 E4:3 D5:2 A4:1 F4:2 A4:1 C5:2 A4:1 G4:2 E4:1 F4:1 G4:1 A4:1 G4:2 E4:1 D4:6","Dm C Dm C Dm C C Dm",
+  "F5:2 E5:1 D5:2 C5:1 E5:2 D5:1 C5:2 A4:1 D5:2 C5:1 A4:2 G4:1 A4:6 F5:2 E5:1 D5:2 C5:1 E5:2 D5:1 C5:2 A4:1 F4:1 G4:1 A4:1 G4:2 E4:1 D4:6","Dm C Dm Am Dm C C Dm","gf"],
+ ["Road to the Keep",8,.24,"","G4:2 B4:2 D5:3 C5:1 B4:2 A4:2 G4:4 F4:2 A4:2 C5:3 B4:1 A4:2 G4:2 F4:4 G4:2 B4:2 D5:3 E5:1 F5:2 E5:2 D5:2 C5:2 B4:2 A4:2 B4:1 A4:1 G4:2 G4:8","G G F F G F G G",
+  "D5:3 E5:1 F5:2 E5:2 D5:2 C5:2 B4:4 C5:3 D5:1 E5:2 D5:2 C5:2 B4:2 A4:4 B4:2 C5:2 D5:2 B4:2 C5:2 A4:2 F4:2 A4:2 G4:2 A4:2 F4:2 A4:2 G4:8","Dm G C Am G F F G","hg"]];
+function muParse(str){return str.trim()?str.trim().split(/\s+/).map(x=>{const[n,d]=x.split(":");return[mN(n),+d]}):[]}
+// build the steps of one tune: AABB, first time with one lead, then again with the other
+function muBuild(){let ti;do ti=Math.floor(Math.random()*TUNES.length);while(TUNES.length>1&&ti==MU.last);MU.last=ti;
+ const[,B,dt,pk,ma,ca,mb,cb,lead]=TUNES[ti],ev=[];// ev: [timeInEighths, inst, midi, vol, lenEighths]
+ let t=0;const part=(mel,chs)=>{const C=chs.split(" ");let x=t;mel.forEach(([m,d])=>{ev.push([x,"lead",m,.5,d]);x+=d});
+  C.forEach((c,bi)=>{const[r,th,fi]=mChord(c),b0=t+bi*B,bass=36+((r-36)%12+12)%12+(r<5?12:0)-(r>9?12:0);
+   ev.push([b0,"acc",bass+12*(bass<40?1:0),.42,B]);const up=[th,fi,r+12].map(x=>48+((x%12)+12)%12+(((x%12)+12)%12<4?12:0));
+   const pat=B==6?[[1,up[0]],[2,up[1]],[3,bass+12],[4,up[2]],[5,up[1]]]:[[1,up[1]],[2,up[0]],[3,up[2]],[4,bass+7],[5,up[1]],[6,up[0]],[7,up[2]]];
+   pat.forEach(([o,m])=>ev.push([b0+o,"acc",m,.2+Math.random()*.06,2]))});
+  t+=C.length*B};
+ const A=muParse(ma),Bm=muParse(mb),P=muParse(pk);
+ for(const L of lead){const s=ev.length;if(P.length){let x=t-P.reduce((a,b)=>a+b[1],0);P.forEach(([m,d])=>{ev.push([x,"lead",m,.45,d]);x+=d})}
+  part(A,ca);part(A,ca);part(Bm,cb);part(Bm,cb);for(let i=s;i<ev.length;i++)if(ev[i][1]=="lead")ev[i][1]=L}
+ ev.forEach(e=>{if(e[1]=="acc")e[1]=lead.includes("h")&&Math.random()<.0?"h":"g"});
+ return{dt,ev:ev.filter(e=>e[0]>=0).sort((a,b)=>a[0]-b[0]),len:t+B*2}}
+function muLoad(c){if(MU.ld)return;MU.ld=1;const sc=document.createElement("script");sc.src="snd/mus.js?v=1";sc.onload=()=>{const B=window.MUSB||{};Object.keys(B).forEach(k=>{try{const bin=atob(B[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);c.decodeAudioData(u.buffer,b=>{(MU.S[k[0]]=MU.S[k[0]]||[]).push([mN(k.slice(1)),b])},()=>{})}catch(e){}})};document.head.appendChild(sc)}
+function muBus(c){if(MU.bus)return MU.bus;const g=c.createGain(),lp=c.createBiquadFilter(),cv=c.createConvolver(),wet=c.createGain();lp.type="lowpass";lp.frequency.value=5000;g.connect(lp);lp.connect(SFX.mg);lp.connect(cv);cv.connect(wet);wet.gain.value=.3;wet.connect(SFX.mg);
+ const n=Math.floor(c.sampleRate*2.2),ir=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}cv.buffer=ir;MU.bus=g;return g}
+// play a sampled note: nearest recorded pitch, retuned; flute notes fade at their end, plucked notes ring
+function muSmp(c,o,k,m,T,v,len){const L=MU.S[k];if(!L||!L.length)return false;let best=L[0];for(const x of L)if(Math.abs(x[0]-m)<Math.abs(best[0]-m))best=x;
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=best[1];s.playbackRate.value=Math.pow(2,(m-best[0])/12);s.connect(g);g.connect(o);
+ if(k=="f"){g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.06);const e=Math.min(len,2.5);g.gain.setValueAtTime(v,T+Math.max(.08,e-.12));g.gain.exponentialRampToValueAtTime(0.0001,T+e+.1);s.start(T);s.stop(T+e+.15)}
+ else{g.gain.value=v;s.start(T);s.stop(T+2.8)}return true}
+function muTick(){const c=SFX.ctx;if(!c||!MU.on||c.state!="running")return;if(!MU.S.g||!MU.S.f)return;
+ if(!MU.pc){MU.pc=muBuild();MU.i=0;MU.t=c.currentTime+.2}const P=MU.pc,bus=muBus(c);
+ while(MU.i<P.ev.length&&MU.t+P.ev[MU.i][0]*P.dt<c.currentTime+.8){const[x,k,m,v,d]=P.ev[MU.i++],T=Math.max(c.currentTime,MU.t+x*P.dt+(Math.random()-.5)*.015);
+  try{if(k=="f")muSmp(c,bus,"f",m,T,v*.6,d*P.dt);else if(k=="h")muSmp(c,bus,"h",m,T,v*.9,d*P.dt);else muSmp(c,bus,"g",m,T,v,d*P.dt)}catch(e){}}
+ if(MU.i>=P.ev.length&&c.currentTime>MU.t+P.len*P.dt)MU.pc=null}
+function muStart(){if(!SFX.mu||MU.on)return;const c=sfxCtx();if(!c)return;muLoad(c);MU.on=true;MU.pc=null;MU.timer=setInterval(muTick,150)}
 function muStop(){MU.on=false;clearInterval(MU.timer);MU.timer=null;MU.pc=null}
 document.addEventListener("visibilitychange",()=>{const c=SFX.ctx;if(!c)return;if(document.hidden){muStop();try{c.suspend()}catch(e){}}else{try{c.resume()}catch(e){}if(SFX.mu)muStart()}});
 /*BAG*/

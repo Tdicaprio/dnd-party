@@ -1,0 +1,6 @@
+Instrument samples in mus.js (nylon guitar, flute, harp) come from the tonejs-instruments sample library
+by Nicholaus Brosowsky (github.com/nbrosowsky/tonejs-instruments), published on npm as
+tonejs-instrument-guitar-nylon-mp3, tonejs-instrument-flute-mp3 and tonejs-instrument-harp-mp3 (MIT).
+The upstream library credits its recordings under CC BY 3.0; attribution is given here.
+Samples were trimmed, faded and re-encoded. The tunes are Greensleeves (traditional, public domain)
+and original melodies written for this app.
