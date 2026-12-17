@@ -280,7 +280,7 @@ function sheetHTML(b,g,preview){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),
   ${needSub(b)&&X.subclasses[b.scl]?`<details class="cc-d"><summary><b>${esc(X.subclasses[b.scl].n)}</b><small>subclass</small></summary><p>${esc(X.subclasses[b.scl].x)} Check the Player's Handbook for exact features at each level.</p></details>`:""}
   ${r?r.tr.map(t=>D.traits[t]?`<details class="cc-d"><summary><b>${esc(D.traits[t].n)}</b><small>${esc(r.n)}</small></summary><p>${esc(D.traits[t].x)}</p></details>`:"").join(""):""}
   ${s&&s.x?`<details class="cc-d"><summary><b>${esc(s.n)}</b><small>subrace</small></summary><p>${esc(s.x)}</p></details>`:""}
-  ${b.anc?`<details class="cc-d"><summary><b>Breath weapon</b><small>${esc((X.dragon.find(d=>d[0]==b.anc)||[])[1])} dragon</small></summary><p>${esc((X.dragon.find(d=>d[0]==b.anc)||[])[2])} damage, ${esc((X.dragon.find(d=>d[0]==b.anc)||[])[3])}, ${L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6"}. DC ${8+mod(S.CON)+P}. Once per short rest.</p></details>`:""}
+  ${b.anc?`<details class="cc-d"><summary><b>Breath weapon</b><small>${esc((X.dragon.find(d=>d[0]==b.anc)||[])[1])} dragon</small></summary><p>${esc(brTxt(b))}</p></details>`:""}
   ${featList(b).map(f=>FEAT[f.f]?`<details class="cc-d"><summary><b>${esc(FEAT[f.f][1])}</b><small>feat</small></summary><p>${esc(FEAT[f.f][2])}</p></details>`:"").join("")}
   ${rsp.length?`<p class="cc-p">Racial spells: ${esc(rsp.join(", "))}</p>`:""}
   ${BG[b.bg]?`<p class="cc-p"><b>${esc(BG[b.bg][1])}.</b> ${esc(BG[b.bg][3])}</p>`:""}
@@ -388,6 +388,7 @@ function armourAC(b,body,shield,extra){const S=scores(b),d=mod(S.DEX),R=D.races[
   if(e){const v=e.ac[0]+(e.ac[1]?Math.min(d,e.ac[2]==null?99:e.ac[2]):0)+(+((/\+([123])/.exec(body)||[])[1]||0));if(v>=base){base=v;armored=true;txt=e.n+" "+v}}}
  if(!armored&&!R.nat){const S2=scores(b);if(b.cls=="barbarian"){const v=10+d+mod(S2.CON);if(v>base){base=v;txt="Unarmoured 10 + DEX + CON"}}if(b.cls=="monk"&&!shield){const v=10+d+mod(S2.WIS);if(v>base){base=v;txt="Unarmoured 10 + DEX + WIS"}}if(b.scl=="draconic"){const v=13+d;if(v>base){base=v;txt="Dragon scales 13 + DEX"}}}
  let ac=base;if(shield){ac+=shield;txt+=" + Shield "+shield}if(R.acp){ac+=1;txt+=" + 1"}if(armored&&/defense$|defense\b/.test(fs)){ac+=1;txt+=" + Defense style 1"}if(extra){ac+=extra;txt+=" + magic "+extra}return{ac,txt}}
+function brTxt(b){const d=X.dragon.find(x=>x[0]==b.anc)||[],L=b.level,S=scores(b);return (d[2]?d[2]+" damage, "+d[3]+". ":"")+(L>=17?"4d10":L>=11?"3d10":L>=5?"2d10":"1d10")+", DC "+(8+mod(S.CON)+pb(L))+" (half on a save). Use it in place of one attack when you take the Attack action. Proficiency bonus times per long rest (Fizban's Treasury of Dragons)."}
 function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=>mod(S[k]),o=[];if(!c)return o;const R=(k,n,max,rest,x,pool)=>{if(max>0)o.push({k,n,max,rest,x,pool:!!pool})};
  if(b.cls=="barbarian")R("rage","Rage",L>=20?99:cs.rage_count,"L","Bonus action. +"+cs.rage_damage_bonus+" damage on STR hits, resist bludgeoning, piercing and slashing, advantage on STR checks and saves. Lasts 1 minute.");
  if(b.cls=="bard")R("bi","Bardic Inspiration",Math.max(1,M("CHA")),L>=5?"S":"L","Bonus action: give a friend a d"+(cs.bardic_inspiration_die||6)+" to add to one roll.");
@@ -404,7 +405,7 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(b.scl=="artillerist"&&L>=3)R("cnn","Free cannon",1,"L","Make an Eldritch Cannon without a slot.");
  if(b.scl=="wild-magic")R("toc","Tides of Chaos",1,"L","Advantage on one attack, check or save. Also comes back if the DM makes you surge.");
  if(b.scl=="divination"&&L>=2)R("pt","Portent",L>=14?3:2,"L","Swap a foretold d20 into a roll.");
- if(b.race=="dragonborn")R("br","Breath weapon",1,"S","Action: "+(L>=16?"5d6":L>=11?"4d6":L>=6?"3d6":"2d6")+", DC "+(8+M("CON")+pb(L))+".");
+ if(b.race=="dragonborn")R("br","Breath weapon",pb(L),"L",brTxt(b));
  if(b.cls=="warlock"&&L>=11)R("ma","Mystic Arcanum",L>=17?4:L>=15?3:L>=13?2:1,"L","Cast your 6th+ level arcanum spell once each, no slot needed.");
  const P=pb(L),sc=b.scl,FL0=featList(b).map(f=>f.f);
  // subclass powers
@@ -455,7 +456,7 @@ function resources(b){const c=cls(b),L=b.level,cs=lvl(b).cs||{},S=scores(b),M=k=
  if(b.race=="leonin")R("roar","Daunting Roar",1,"S","Bonus action: creatures within 10 ft make a WIS save or are frightened.");
  if(b.race=="shifter")R("shift","Shifting",P,"L","Bonus action: shift for 1 minute, gain "+(2*P)+" temp HP plus your shifter perk.");
  if(b.race=="tabaxi")R("fag","Feline Agility",1,"S","Double your speed for a turn. Comes back after a turn where you don't move.");
- if(b.race=="kobold")R("gcow","Grovel, Cower and Beg",1,"S","Action: allies get advantage on attacks against enemies within 10 ft of you.");
+ if(b.race=="kobold")R("dcry","Draconic Cry",pb(L),"L","Bonus action: roar. Until your next turn, you and your allies have advantage on attacks against enemies within 10 ft of you that can hear you.");
  if(b.race=="firbolg")R("hstep","Hidden Step",P,"L","Bonus action: turn invisible until your next turn or until you attack.");
  // feat powers
  if(FL0.includes("metamagic-adept"))R("mma","Metamagic Adept points",2,"L","2 sorcery points just for your Metamagic Adept options.");
@@ -484,7 +485,7 @@ function prof(b){const S=scores(b),L=b.level,P=pb(L),sv=saves(b),sk=allSkills(b)
  const fe=feats(b).filter(f=>f.n!="Ability Score Improvement"),chs=b.ch||{};
  const feat=fe.map(f=>({n:f.n,src:f.src,lv:f.lv,x:f.x,ch:(chs[f.i]||[]).map(v=>{const o=f.ch&&f.ch.o.find(x=>x[0]==v);return o?o[1].replace(/^[^:]+: /,""):(D.skills[v]?D.skills[v][0]:v)})}));
  const xs=X.subclasses[b.scl];if(needSub(b)&&xs&&!xs.fx)feat.push({n:xs.n,src:"Subclass",lv:0,x:xs.x+" Check the Player's Handbook for exact features at each level.",ch:[]});
- const r=D.races[b.race],s=subOf(b.sub),traits=[];if(r)r.tr.forEach(t=>{if(D.traits[t])traits.push({n:D.traits[t].n,x:D.traits[t].x,src:r.n})});if(s&&s.tr)s.tr.forEach(([n,x])=>traits.push({n,x,src:s.n}));else if(s&&s.x)traits.push({n:s.n,x:s.x,src:"Subrace"});
+ const r=D.races[b.race],s=subOf(b.sub),traits=[];if(r)r.tr.forEach(t=>{if(D.traits[t])traits.push({n:D.traits[t].n,x:t=="breath-weapon"&&b.anc?brTxt(b):D.traits[t].x,src:r.n})});if(s&&s.tr)s.tr.forEach(([n,x])=>traits.push({n,x,src:s.n}));else if(s&&s.x)traits.push({n:s.n,x:s.x,src:"Subrace"});
  const fl=featList(b).map(f=>FEAT[f.f]).filter(Boolean).map(f=>({n:f[1],x:f[2]}));
  const g=BG[b.bg];const langs=[...new Set([...(r&&r.lang||[]),...((s&&s.lang)||[])])];
  const cs=lvl(b).cs||{},notes=[];
