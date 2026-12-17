@@ -2590,7 +2590,16 @@ const TOWNS={dag:{n:"Daggerford",im:"town-dag",sp:[
 ["portal","The Yawning Portal",76,55,"A famous tavern built around a great well. For a coin, the barkeep will lower brave fools down into Undermountain."],
 ["docks","Dock Ward",28,55,"Warehouses, fishmongers and rough sailors' taverns. Smugglers and press gangs work the alleys after dark."],
 ["harbour","Harbour Wall",43,83,"Towers guard the harbour mouth. Merchant ships from across the Sea of Swords queue here to unload."],
-["gate","South Gate",87,70,"The land gate onto the Trade Way. Caravans form up outside before heading south to Daggerford and beyond."]]}};
+["gate","South Gate",87,70,"The land gate onto the Trade Way. Caravans form up outside before heading south to Daggerford and beyond."]]},skull:{n:"Skullport",im:"town-skull",sp:[
+["tunnel","Sea Tunnel",7,28,"A dark, flooded passage to the outside world. Only pilots who know its secrets can bring a ship through without being smashed."],
+["keep","The Iron Keep",75,15,"A grim stone fortress that serves as tavern, counting house and prison. Whoever holds its keys holds much of Skullport."],
+["ledges","The Ledges",37,17,"Shacks and dens stacked up the cavern wall, joined by creaking stairs. Cheap beds, cheaper lives."],
+["bazaar","Lantern Bazaar",55,30,"Stalls lit by lanterns sell stolen goods, strange poisons and maps of the deep. Nobody asks where anything came from."],
+["ring","The Auction Ring",79,43,"A torch-lit ring where captured treasures, beasts and worse are sold to the highest bidder. Keep your hood up."],
+["wdocks","West Docks",17,45,"Rickety piers where smugglers unload in silence. Coins change hands fast and quietly."],
+["harbour","Black Harbour",48,63,"Pirate ships ride the dark water under the cavern roof. The water glows faintly green at night, and things move beneath it."],
+["piers","Smugglers' Piers",23,77,"Crates, barrels and lookouts. The best place to find passage out, or to vanish if someone is hunting you."],
+["store","Cliffside Warehouse",90,55,"A locked warehouse watched by armed guards. Rumour says it holds a cargo nobody wants to talk about."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
