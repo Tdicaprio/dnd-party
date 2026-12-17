@@ -1344,6 +1344,10 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .whenv{background:radial-gradient(120% 100% at 50% 40%,#efdcae,#d2b273 70%,#b8924e)!important}
 .whto,.whpap .whfrom{color:#5a2a10!important}
 .hdw .pip{width:18px!important;height:18px!important;min-height:0!important}.hdw .pips{gap:4px!important;flex-wrap:wrap}
+/*SFX*/
+.prfb.sfxp{right:60px;font-size:17px}
+.prfh.sfxb{font-size:16px;margin-right:4px}
+#sfxh+#prfh{margin-left:0}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1582,7 +1586,7 @@ function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hi
  h.innerHTML=`<button class="pico" data-dmh="wh" aria-label="Whisper to this player"><span class="pir">${LETTER}</span><small>Whisper</small></button><button class="pico" data-dmh="back" aria-label="Back to the party"><span class="pir">↩</span><small>Back</small></button>`;
  h.onclick=e=>{const b=e.target.closest("[data-dmh]");if(!b)return;if(b.dataset.dmh=="back")pBack();else{const o=pOf(PTY.k);if(o)whCompose(o[0],pName(PTY.k))}}}
 function pRefresh(){toast("Refreshing…");try{if(pT){clearTimeout(pT);pT=null;pSaveNow()}}catch(e){}setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString())},500)}
-function pRfBtn(){if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prfb";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
+function pRfBtn(){if(!$("#sfxh")){const h=document.createElement("button");h.id="sfxh";h.className="btn prfh sfxb";h.textContent=SFX.on?"🔊":"🔇";h.setAttribute("aria-label","Sound on or off");h.onclick=sfxToggle;$("#toParty").before(h)}if(!$("#sfxp")){const h=document.createElement("button");h.id="sfxp";h.className="prfb sfxb sfxp";h.textContent=SFX.on?"🔊":"🔇";h.setAttribute("aria-label","Sound on or off");h.onclick=sfxToggle;document.body.appendChild(h)}if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prfb";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
 function pBack(){
  {const f=document.querySelector(".cc-foot");if(f)f.remove()}
  if(pT){clearTimeout(pT);pT=null;pSaveNow()}
@@ -1987,6 +1991,75 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-hdu],[data
  const r=1+Math.floor(Math.random()*h.d),x=Math.max(1,r+h.con);st.hdU=(st.hdU||0)+1;
  if(PTY.k=="dimtor")st.hp=Math.min(MAXHP,(st.hp||0)+x);else if(window.GA&&GA.heal)GA.heal(x);
  save();render();scrollTo(0,y);toast(`Rolled ${r} ${h.con>=0?"+":"−"} ${Math.abs(h.con)}: healed ${x} HP`)},true);
+/*SFX*/
+// Sound effects, all synthesised with Web Audio (no files, no music). Muted with the 🔊 button; choice kept in localStorage "sfx".
+const SFX={ctx:null,on:(()=>{try{return localStorage.getItem("sfx")!="0"}catch(e){return true}})()};
+function sfxCtx(){if(!SFX.on)return null;try{if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SFX.ctx=new C()}if(SFX.ctx.state=="suspended")SFX.ctx.resume();return SFX.ctx}catch(e){return null}}
+function sfxNoise(c,dur){const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
+function sfxOut(c,vol){const g=c.createGain();g.gain.value=vol;g.connect(c.destination);return g}
+// noise burst through a filter with an envelope
+function nz(c,o,{t=0,dur=.3,type="bandpass",f=1000,f2=null,q=1,vol=.3,att=.005}){const s=sfxNoise(c,dur+.05),fl=c.createBiquadFilter(),g=c.createGain(),T=c.currentTime+t;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,T);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,T+dur);g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+att);g.gain.exponentialRampToValueAtTime(0.0001,T+dur);s.connect(fl);fl.connect(g);g.connect(o);s.start(T);s.stop(T+dur+.05)}
+// tone with an envelope
+function tn(c,o,{t=0,dur=.3,f=440,f2=null,type="sine",vol=.2,att=.005}){const s=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;s.type=type;s.frequency.setValueAtTime(f,T);if(f2)s.frequency.exponentialRampToValueAtTime(f2,T+dur);g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(vol,T+att);g.gain.exponentialRampToValueAtTime(0.0001,T+dur);s.connect(g);g.connect(o);s.start(T);s.stop(T+dur+.05)}
+const SND={
+ tick:(c,o)=>tn(c,o,{f:1800,f2:1200,dur:.05,type:"triangle",vol:.08}),
+ page:(c,o)=>{nz(c,o,{dur:.28,type:"highpass",f:1500,f2:5000,vol:.18,att:.06})},
+ scribble:(c,o)=>{for(let i=0;i<9;i++)nz(c,o,{t:i*.075+Math.random()*.02,dur:.06+Math.random()*.04,type:"bandpass",f:2500+Math.random()*2500,q:3,vol:.12+Math.random()*.1,att:.01})},
+ swish:(c,o)=>nz(c,o,{dur:.32,type:"bandpass",f:600,f2:5000,q:1.6,vol:.45,att:.08}),
+ clang:(c,o)=>{[520,1340,2150,3010].forEach((f,i)=>tn(c,o,{f,dur:.6-i*.1,type:"triangle",vol:.12/(i+1)}));nz(c,o,{dur:.06,type:"highpass",f:3000,vol:.25})},
+ thud:(c,o)=>{tn(c,o,{f:120,f2:45,dur:.35,type:"sine",vol:.55});nz(c,o,{dur:.12,type:"lowpass",f:600,vol:.35})},
+ miss:(c,o)=>nz(c,o,{dur:.4,type:"bandpass",f:2500,f2:400,q:1.2,vol:.3,att:.1}),
+ crit:(c,o)=>{SND.clang(c,o);[523,659,784,1047].forEach((f,i)=>tn(c,o,{t:.12+i*.07,f,dur:.4,type:"triangle",vol:.12}))},
+ fire:(c,o)=>{tn(c,o,{f:90,f2:35,dur:.9,type:"sine",vol:.6});nz(c,o,{dur:1.1,type:"lowpass",f:1800,f2:200,vol:.6,att:.02});for(let i=0;i<10;i++)nz(c,o,{t:.1+Math.random()*.8,dur:.03,type:"highpass",f:3000,vol:.15})},
+ thunder:(c,o)=>{nz(c,o,{dur:.12,type:"highpass",f:2500,vol:.6,att:.002});nz(c,o,{t:.05,dur:1.4,type:"lowpass",f:900,f2:80,vol:.65,att:.03});tn(c,o,{t:.05,f:70,f2:30,dur:1.2,vol:.35})},
+ cold:(c,o)=>{nz(c,o,{dur:.8,type:"highpass",f:4000,vol:.18,att:.05});[1568,2093,2637,3136].forEach((f,i)=>tn(c,o,{t:i*.06,f,dur:.7,type:"sine",vol:.07}))},
+ heal:(c,o)=>[523,659,784,1047,1319].forEach((f,i)=>tn(c,o,{t:i*.08,f,dur:.7,type:"sine",vol:.12})),
+ radiant:(c,o)=>{[784,988,1175,1568].forEach((f,i)=>tn(c,o,{t:i*.05,f,dur:1,type:"triangle",vol:.09}));nz(c,o,{dur:.8,type:"highpass",f:6000,vol:.08,att:.2})},
+ necro:(c,o)=>{tn(c,o,{f:110,f2:55,dur:1.1,type:"sawtooth",vol:.12});tn(c,o,{f:116,f2:52,dur:1.1,type:"sawtooth",vol:.1});nz(c,o,{dur:1,type:"bandpass",f:400,f2:150,q:4,vol:.2,att:.2})},
+ acid:(c,o)=>{for(let i=0;i<12;i++){const f=300+Math.random()*500;tn(c,o,{t:i*.06,f,f2:f*1.8,dur:.07,type:"sine",vol:.15})}},
+ psychic:(c,o)=>{const s=c.createOscillator(),m=c.createOscillator(),mg=c.createGain(),g=c.createGain(),T=c.currentTime;s.frequency.value=440;m.frequency.value=7;mg.gain.value=120;m.connect(mg);mg.connect(s.frequency);g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(.12,T+.1);g.gain.exponentialRampToValueAtTime(0.0001,T+.9);s.connect(g);g.connect(o);s.start(T);m.start(T);s.stop(T+1);m.stop(T+1)},
+ arcane:(c,o)=>{[880,1320,1760,2640].forEach((f,i)=>tn(c,o,{t:i*.05,f,dur:.5,type:"sine",vol:.08}));nz(c,o,{dur:.4,type:"bandpass",f:3000,f2:8000,q:2,vol:.1,att:.1})},
+ coins:(c,o)=>{for(let i=0;i<5;i++){const T=i*.07+Math.random()*.03;[2100,3400,5200].forEach((f,j)=>tn(c,o,{t:T,f:f*(0.95+Math.random()*.1),dur:.25,type:"sine",vol:.06/(j+1)}))}},
+ dice:(c,o)=>{for(let i=0;i<7;i++)nz(c,o,{t:i*.06+Math.random()*.03,dur:.03,type:"bandpass",f:1800+Math.random()*1500,q:5,vol:.35})},
+ rest:(c,o)=>[392,494,587].forEach((f,i)=>tn(c,o,{t:i*.18,f,dur:1.2,type:"sine",vol:.1})),
+ levelup:(c,o)=>[523,659,784,1047,784,1047].forEach((f,i)=>tn(c,o,{t:i*.1,f,dur:i==5?.8:.2,type:"triangle",vol:.13})),
+ bag:(c,o)=>{nz(c,o,{dur:.5,type:"bandpass",f:300,f2:1200,q:2,vol:.3,att:.15});tn(c,o,{t:.4,f:300,f2:900,dur:.12,type:"sine",vol:.18})},
+ ward:(c,o)=>{tn(c,o,{f:220,dur:.6,type:"triangle",vol:.15});tn(c,o,{f:330,dur:.6,type:"triangle",vol:.1})},
+ gear:(c,o)=>{nz(c,o,{dur:.15,type:"bandpass",f:1200,q:2,vol:.25});tn(c,o,{t:.03,f:1900,dur:.15,type:"triangle",vol:.06})},
+ burn:(c,o)=>{nz(c,o,{dur:1,type:"lowpass",f:2500,f2:400,vol:.35,att:.05});for(let i=0;i<14;i++)nz(c,o,{t:Math.random()*.9,dur:.02,type:"highpass",f:3500,vol:.2})},
+};
+function sfx(k){const c=sfxCtx();if(!c||!SND[k])return;try{SND[k](c,sfxOut(c,.9))}catch(e){}}
+function sfxSpell(t){t=(t||"").toLowerCase();
+ return /heal|cure|life|restor|revivify|aid\b|bless|spare the dying|regenerat|mass heal|goodberry|lesser restoration/.test(t)?"heal":/fire|flame|burn|scorch|inferno|ember|immolat|meteor/.test(t)?"fire":/lightning|thunder|storm|shock|call lightning|thunderwave|thunderclap/.test(t)?"thunder":/cold|frost|ice|freez|snow|sleet|rime/.test(t)?"cold":/necrot|death|blight|inflict|chill touch|vampir|toll the dead|harm\b/.test(t)?"necro":/acid|poison|venom|caustic|ooze/.test(t)?"acid":/psychic|mind|charm|command|suggest|dominat|confus|fear|dissonant/.test(t)?"psychic":/radiant|sacred|guiding|sun|holy|daylight|light\b|spirit guardians/.test(t)?"radiant":/shield|ward|armor|armour|protect|sanctuary/.test(t)?"ward":"arcane"}
+function sfxPick(b){const d=b.dataset||{},t=(b.textContent||"").trim();
+ if(d.jnote=="new"||d.npcsave||d.npcadd)return "scribble";
+ if(d.bt=="start"||d.gb!==undefined)return "swish";
+ if(b.classList.contains("hit")&&b.closest(".bwc"))return "clang";
+ if(b.classList.contains("miss")&&b.closest(".bwc"))return "miss";
+ if(b.classList.contains("crit")&&b.closest(".bwc"))return "crit";
+ if(d.hp=="hit"||d.ghp=="hit"||d.gxhp&&d.d=="-1")return "thud";
+ if(d.hp=="heal"||d.ghp=="heal")return "heal";
+ if(d.hp=="tmp"||d.ghp=="tmp")return "ward";
+ if(d.hdu!==undefined)return b.classList.contains("used")?"tick":"dice";
+ if(d.groll!==undefined||d.ginit!==undefined||/roll it for me/i.test(t))return "dice";
+ if(d.coin||d.cpa||/^[+−-] ?(found|spent)|^sell|^bought it|^found it/i.test(t))return "coins";
+ if(d.bagadd||d.bagtake)return "bag";
+ if(d.rest||d.grest)return "rest";
+ if(/^level up!?$/i.test(t))return "levelup";
+ if(d.nt!==undefined)return "page";
+ if(d.es||d.pi||d.addpack)return "gear";
+ if(d.gcast||b.classList.contains("act")||/^cast\b/i.test(t)||b.querySelector(".lgem")){const box=b.closest(".slide,.tc,.bwc,.spc,.gspc")||b;return sfxSpell((d.gcast||"")+" "+box.textContent)}
+ if(b.closest(".bwc")&&b.closest(".bwc").querySelector(".lgem"))return "arcane";
+ if(b.closest("nav.tabs")||b.matches("summary"))return "page";
+ if(/^(my turn|action|bonus|move|extra|attack)/i.test(t))return "swish";
+ if(d.gt=="hit")return "thud";
+ return null}
+function sfxInit(){
+ document.addEventListener("click",e=>{const b=e.target.closest("button,a[data-v],summary,.swb");if(!b)return;const k=sfxPick(b);if(k)sfx(k)},true);
+ document.addEventListener("submit",e=>{if(e.target.closest("#app"))sfx("scribble")},true);
+}
+function sfxBtn(){return `<button class="btn sfxb" data-sfxt="1" aria-label="${SFX.on?"Sound on. Tap to mute":"Sound off. Tap to turn on"}">${SFX.on?"🔊":"🔇"}</button>`}
+function sfxToggle(){SFX.on=!SFX.on;try{localStorage.setItem("sfx",SFX.on?"1":"0")}catch(e){}document.querySelectorAll(".sfxb").forEach(x=>{x.textContent=SFX.on?"🔊":"🔇";x.setAttribute("aria-label",SFX.on?"Sound on. Tap to mute":"Sound off. Tap to turn on")});if(SFX.on)sfx("tick")}
 /*BAG*/
 // Bag of Holding: shared party bag. Each player's put-ins live on their own pj doc as bh {L:[entries], O:[ids taken out]}.
 const BAGMAX=100;
@@ -2048,6 +2121,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
+ try{sfxInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
