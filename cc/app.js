@@ -323,7 +323,7 @@ function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
-window.GA={isGen,render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons()}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg}}};
+window.GA={isGen,render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons()}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg,bg:b.bg||"",ch:Object.values(b.ch||{}).flat().map(String)}}};
 
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
