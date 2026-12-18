@@ -1839,6 +1839,14 @@ input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;pad
 .rlwhere{margin:4px 6px 0;text-align:center;font:15px/1.35 "IM Fell English",Georgia,serif;color:#cdb98a}.rlwhere b{color:#f3dfa8;font-weight:normal;font-family:"MedievalSharp",serif}
 .rltiles{grid-template-columns:repeat(4,1fr)}
 .rlquick .rlgo{width:25%!important}
+/*MAPPAGE*/
+.pmtowns{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 12px 24px}
+.pmtown{position:relative;padding:0;border:2px solid #c99a3a;border-radius:10px;overflow:hidden;background:#1a1020;cursor:pointer;aspect-ratio:4/3;box-shadow:0 4px 10px #000a}
+.pmtown img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(1.1)}
+.pmtown span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(transparent,#000d);color:#ffe9b0;font:18px "MedievalSharp",serif;text-align:center;text-shadow:0 2px 3px #000}
+.pmtown:active{transform:scale(.97)}
+.dfmap{margin:0 12px 18px;display:flex;justify-content:center}
+.jmapgo{margin-top:6px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1981,8 +1989,8 @@ function pArt(el,look){
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><div class="dfw dfps"></div><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal and map"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
- $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"Swipe to look around":"Swipe to find your character";
+ P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
+ $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
  PCH.forEach((c,i)=>{const off=i-si,sel=c.k==pSel;
@@ -2035,6 +2043,7 @@ function pAct(a){const k=pSel,o=pOf(k);
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
+ if(a=="map"){pmOpen();return}
  if(a=="dmn"&&pDM){dmOpen();return}
  if(a=="sb"&&pDM){sbOpen();return}
  if(a=="wh"&&o){whCompose(o[0],pName(k));return}
@@ -2206,9 +2215,9 @@ function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&ty
  ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
  ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div></div><div class="pmpop dfpop" hidden></div><div class="pmcard" id="pmcard"></div></section>`}
 let pmHere=null;
-async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;if($("#pjs"))pjOpen();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
+async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;pmRe();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
 function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
- if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pjOpen();if(pmMove)toast("Tap a place or a spot on the map to move the party");return true}
+ if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pmRe();if(pmMove)toast("Tap a place or a spot on the map to move the party");return true}
  if(b&&b.dataset.pm=="here"){const m=pMap;if(!m)return true;const w=$("#pmw");if(w)w.scrollTo({left:w.scrollWidth*m.x/100-w.clientWidth/2,top:w.scrollHeight*m.y/100-w.clientHeight/2,behavior:"smooth"});if(pmHere){pmSel=pmHere;pvDecor()}else toast("The party is at "+(m.n||"this spot"));return true}
  if(b&&b.dataset.pmp&&!(pDM&&pmMove)){pmSel=pmSel==b.dataset.pmp?null:b.dataset.pmp;pvDecor();const c=$("#pmcard");if(c&&pmSel)c.scrollIntoView({block:"nearest",behavior:"smooth"});return true}
  if(!pDM||!pmMove)return !!b;
@@ -2222,7 +2231,7 @@ function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll()
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}${pmHTML().replace("<h2>Where we are</h2>",'<h2 class="pjh2">Map</h2>')}`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  pvDecor();const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
@@ -2608,7 +2617,7 @@ const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<secti
  nb=nb.replace(/<button class="(?:jmed|btn pri)" data-jnote="new"[\s\S]*?<\/button>/,"").replace('<h2 class="turnh">Session notebook</h2></div>',`<h2 class="turnh jtop">Session notebook</h2></div>`);
  nb=nb.replace(/No sessions yet\.[^<]*(<b>[^<]*<\/b>[^<]*)?/,"No entries yet. Tap New entry after each game and jot down what happened.");
  map=map.replace(/<section style="margin-top:6px"><h2>Journal<\/h2><p class="sub">Your map of the Sword Coast and notes from each session\./,'<section class="jmapsec"><h2 class="turnh">Map</h2><p class="sub">Your map of the Sword Coast.');
- nb=ntBook(nb).replace('<h2 class="turnh jtop">Session notebook</h2>','');nb+=PTY.ro?"":`<button class="jbar" data-jnote="new">+ New entry</button>`;setTimeout(()=>ntInit($("#app .nturn")),0);return jGrp("Session notebook",nb)+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML())+jGrp("Roll history",rlPartyGrp())+map.replace('<h2 class="turnh">Map</h2>','<div class="ftab jmapt"><span>Map</span></div>')};
+ nb=ntBook(nb).replace('<h2 class="turnh jtop">Session notebook</h2>','');nb+=PTY.ro?"":`<button class="jbar" data-jnote="new">+ New entry</button>`;setTimeout(()=>ntInit($("#app .nturn")),0);return jGrp("Session notebook",nb)+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML())+jGrp("Roll history",rlPartyGrp())+(PTY.ro?"":`<button class="jbar jmapgo" data-jmapgo="1">🗺 Open the party map</button>`)};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
@@ -2633,7 +2642,7 @@ async function partyBoot(){
   if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
  try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
- try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs"))pjOpen();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
+ try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
 function pMove(a){
@@ -2905,6 +2914,16 @@ function dfInit(){document.addEventListener("click",e=>{const ic=e.target.closes
  if(a=="start"||a=="edit")return dfEdit();if(!d)return;
  if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
  if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
+// ---------- the Map page (party screen medallion) ----------
+function pmRe(){if($("#pmpage"))pmOpen(1);else if($("#pjs"))pjOpen()}
+function pmOpen(keep){const P=$("#party");document.body.classList.add("inparty");P.hidden=false;const y=keep?scrollY:0;
+ P.innerHTML=`<div class="pt" id="pmpage"><h1>The Map</h1><p>Where the party is, dungeon progress and town maps.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>
+ ${pmHTML().replace("<h2>Where we are</h2>",'<h2 class="pjh2">Where we are</h2>')}
+ <h2 class="pjh2">Dungeon progress</h2><div class="dfw dfmap"></div>
+ <h2 class="pjh2">Town maps</h2><div class="pmtowns">${Object.entries(typeof TOWNS!="undefined"?TOWNS:{}).map(([k,T])=>`<button class="pmtown" data-town="${k}"><img src="img/${T.im}.jpg" alt="" loading="lazy"><span>${pEsc(T.n)}</span></button>`).join("")}</div>`;
+ const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number"&&!keep)requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
+ try{pvDecor()}catch(e){}try{dfPaint()}catch(e){}scrollTo(0,y)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jmapgo]");if(!t)return;e.preventDefault();e.stopPropagation();try{pBack()}catch(_){}setTimeout(pmOpen,60)},true);
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
