@@ -2643,7 +2643,17 @@ luskan:{n:"Luskan",im:"town-luskan",sp:[
 ["market","Dockside Market",64,50,"Fish, furs, stolen goods and rumours, all sold off the backs of carts along the quay."],
 ["harbour","Pirate Harbour",82,58,"Longships and raiders crowd the anchorage. Captains here hire anyone who can swing a blade."],
 ["host","Host Tower of the Arcane",51,74,"A huge stone tower shaped like a dead tree, standing on an island in the river mouth. Home of secretive and dangerous wizards."],
-["isles","The Outer Isles",64,84,"Small rocky islands with their own little forts, each held by one captain's crew. Strangers are not welcome."]]}};
+["isles","The Outer Isles",64,84,"Small rocky islands with their own little forts, each held by one captain's crew. Strangers are not welcome."]]},
+silv:{n:"Silverymoon",im:"town-silv",sp:[
+["palace","The High Mage's Palace",31,24,"A silver-domed palace among fountains and gardens, home of the city's wise ruler. Visitors with real business are welcomed."],
+["uni","The University",70,28,"A cluster of spired colleges where bards, wizards and scholars study. Lectures are open to curious travellers."],
+["library","Vault of the Sages",19,40,"One of the greatest libraries in the North. The sages will help you find almost any answer, for a fee."],
+["temple","House of the Moon",76,45,"A shining temple with a crescent-moon roof, sacred to the moon goddess. Healers and dream-readers work here."],
+["bridge","The Moonbridge",50,49,"An invisible bridge of pure magic that arcs across the river. It shimmers silver only at its edges. Walking it feels like walking on air."],
+["gatew","West Gate",7,60,"Gate onto the road to the west. Knights in silver check travellers, politely but carefully."],
+["gatee","East Gate",92,60,"Gate onto the road east toward the dwarf holds and the wild lands beyond."],
+["market","Riverside Market",36,72,"A tidy market under blossoming trees. Fine crafts, books, herbs and elven goods."],
+["docks","River Docks",58,70,"Small boats and barges tie up here. Boatmen ferry people across for those nervous of the Moonbridge."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
