@@ -2653,7 +2653,17 @@ silv:{n:"Silverymoon",im:"town-silv",sp:[
 ["gatew","West Gate",7,60,"Gate onto the road to the west. Knights in silver check travellers, politely but carefully."],
 ["gatee","East Gate",92,60,"Gate onto the road east toward the dwarf holds and the wild lands beyond."],
 ["market","Riverside Market",36,72,"A tidy market under blossoming trees. Fine crafts, books, herbs and elven goods."],
-["docks","River Docks",58,70,"Small boats and barges tie up here. Boatmen ferry people across for those nervous of the Moonbridge."]]}};
+["docks","River Docks",58,70,"Small boats and barges tie up here. Boatmen ferry people across for those nervous of the Moonbridge."]]},
+elt:{n:"Elturel",im:"town-elt",sp:[
+["sun","The Companion",48,21,"A small second sun that hangs over the city, keeping its streets bright and holding back the undead. Some find its light comforting, others unsettling."],
+["hall","The High Hall",60,14,"A great golden-spired cathedral and seat of the city's rulers. Priests, judges and pilgrims crowd its steps."],
+["keep","Hellrider Keep",18,23,"The cliff-top fortress of the Hellriders, the city's famous holy cavalry. They are always looking for brave recruits."],
+["plaza","Grand Plaza",50,33,"A wide paved square around a statue of a winged hero. Proclamations, festivals and public trials happen here."],
+["market","Market Street",46,46,"A colourful street of stalls with blessed charms, bread, cloth and gear for travellers heading south."],
+["gate","Cliff Gate",54,58,"The great southern gate. A steep road from here winds down to the river."],
+["docks","Lower Docks",35,73,"Barges and riverboats tie up below the cliffs. Cargo is winched up the rock face or carried up the long stairs."],
+["road","Switchback Road",74,80,"A long winding road down the cliffs to the river. Carts take an hour to make the climb."],
+["farms","The Farmlands",86,30,"Orchards and wheat fields outside the walls that feed the city. Farmers are friendly but wary of strangers at night."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
