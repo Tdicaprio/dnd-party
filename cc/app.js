@@ -226,7 +226,9 @@ function gAction(){const p=pf(),c=p.cast,b=GT(),o=[];const na=nAtk();
  X.bshow({k:gsk(1),ic:"axe",c:"dkG",t:"ACTION",p:"Pick one thing to do.",b:o,foot:[["← Back","ghost",gMove],["Skip action","ghost",()=>{gmark(1);gBonus()}]]})}
 function gAtkPick(main){const b=GT(),W=gWeapons();
  X.bshow({k:gsk(main?1:2),ic:"axe",c:"dkG",t:main?(b.ak>1?`Attack ${nAtk()-b.ak+1} of ${nAtk()}`:"Attack"):"Bonus attack",p:"Which weapon?",b:W.map(w=>[`<span>${w.psy?"🗡":"⚔"}</span> ${esc(w.n)} <small>${sg(w.hit)} to hit · ${esc(w.dmg)} ${esc(w.dt)}</small>`,w.psy?"pri":"",()=>gHit(w,main)]),foot:[["← Back","ghost",main?gAction:gBonus]]})}
-function gHit(w,main){X.bshow({k:gsk(main?1:2),die:"spin",c:"dkG",t:"Roll to hit",p:`Roll <b>d20 ${sg(w.hit)}</b>${w.n=="Psychic Blade"?"":""}.<br>Did you beat their AC?`,grid:1,
+function gHit(w,main){if(X.rlGo){const b=GT();return X.rlGo({t:"at",wn:w.n,cb:{miss:()=>gAfter(w,main,"",1),done:(d,at)=>{if(d.sn)b.sa=1;if(d.sml){const sl=g().sl||(g().sl=[]);sl[d.sml-1]=(sl[d.sml-1]||0)+1}if(w.psy&&b.psy2==null)b.psy2=1;save();
+  X.bshow({k:gsk(main?1:2),ic:"axe",c:"dkG",t:at&&at.h=="crit"?"Critical hit!":"Hit!",p:`You dealt <b>${d.v} damage</b>${at&&at.tg?` to <b>${esc(at.tg)}</b>`:""}.<div class="eg">Tell the DM. It's in your roll history.</div>${w.psy?`<div class="eg">The blade vanishes after the hit. You can throw a second one as a bonus action.</div>`:""}`,b:[[gNextL(main),"pri",()=>gAfter(w,main,"",0,1)]]})}}})}
+ X.bshow({k:gsk(main?1:2),die:"spin",c:"dkG",t:"Roll to hit",p:`Roll <b>d20 ${sg(w.hit)}</b>${w.n=="Psychic Blade"?"":""}.<br>Did you beat their AC?`,grid:1,
  b:[["HIT","hit",()=>gDmg(w,0,main)],["MISS","miss",()=>gAfter(w,main,`<div class="eg">No damage this time.</div>`,1)],["NAT 20!","crit",()=>gDmg(w,1,main)]],foot:[["← Back","ghost",()=>gAtkPick(main)]]})}
 function gDmg(w,cr,main){const p=pf(),bb=st.gen.b,b=GT();let d=cr?crit(w.dmg):w.dmg;let x=[];
  if(w.psy&&b.psy2==null)b.psy2=1;
@@ -295,6 +297,7 @@ function gSaveFlow(){const p=pf(),bb=st.gen.b;X.bshow({ic:"ward",c:"dkS",t:"Savi
   if(st.rg&&k=="STR")n.push("<b>Raging:</b> advantage on STR saves.");
   if(st.conc&&k=="CON")n.push("<b>Concentrating?</b> You need 10, or half the damage if that's higher.");
   if(bb.cls=="paladin"&&bb.level>=6)n.push(`<b>Aura of Protection</b> is already in your number.`);
+  if(X.rlGo)return X.rlGo({t:"sv",ab:k,cb:{done:r=>X.bshow({die:1,dv:String(r.v),c:"dkS",t:`${ABF[k]} save: ${r.v}`,p:`Tell the DM your total. It's in your roll history.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["Another save","ghost",gSaveFlow]]})}});
   X.bshow({die:"spin",dv:sg(p.saves[k]),c:"dkS",t:`${ABF[k]} save`,p:`Roll <b>d20 ${sg(p.saves[k])}</b> and tell the DM the total.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["← Pick another","ghost",gSaveFlow]]})}]).concat([["Death save <small>at 0 HP</small>","",()=>X.bshow({die:"spin",dv:"10",c:"dkR",t:"Death save",p:"Roll a plain <b>d20</b>, no bonus.<div class='eg'>10 or more: success. 9 or less: fail. Natural 20: back up with 1 HP. Natural 1: two fails.</div>",b:[["Done","pri",X.bclose]]})]])})}
 function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
  if(!b.on)return `<div class="frame dkG"><div class="fi bst"><div class="port bport gport">${port()}</div><h1>Ready for battle?</h1><p>Roll initiative in real life: <b>d20 ${sg(p.init)}</b>.<br>Tell the DM your number, then tap start.</p>
@@ -315,7 +318,7 @@ function bb2(){const bb=st.gen.b;return (bb.cls=="rogue"&&bb.level>=5?" · Uncan
 app.addEventListener("click",e=>{if(!isGen()||PTY.ro)return;const t=e.target.closest("[data-gt]");if(!t)return;const a=t.dataset.gt;
  if(a=="turn")gTurn();else if(a=="hit")gHitFlow();else if(a=="save")gSaveFlow();else if(a[0]=="s")[gMove,gAction,gBonus,gExtra][+a[1]]()});
 
-const VIEWS={dm:()=>X.dos(dos()),sheet,battle:()=>(X.rlBar?X.rlBar():"")+battle(),rolls:()=>X.rolls?X.rolls():"",spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
+const VIEWS={dm:()=>X.dos(dos()),sheet,battle,rolls:()=>X.rolls?X.rolls():"",spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
 function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&!PTY.ro&&gg&&gg.mxf!==f.id){gg.mx=f.mx;gg.mxf=f.id;save()}}const h=location.hash.slice(1),v=VIEWS[h]&&(h!="dm"||PTY.ro)?h:"sheet";
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);

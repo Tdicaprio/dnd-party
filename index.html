@@ -2245,7 +2245,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=25")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=26")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2315,7 +2315,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar()}}
+function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -2984,7 +2984,7 @@ function rlChips(r){const E=pEsc,d=r.d||[],out=[],G=new Map();
 function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push("Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");
  const nat=rlNat(r),n20=nat==20,n1=nat==1;
  return `<li class="rli${n20?" crit":""}${n1?" fumble":""}${RLDEL==r.id?" del":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time>${mine?`<button class="rldel" data-rldel="${r.id}" aria-label="Delete this roll">${RLDEL==r.id?"Delete?":"✕"}</button>`:""}</div>
- ${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${rlChips(r)}</span><em class="rltot">${rlTot(r)}</em></div>
+ ${r.n||r.tg?`<p class="rlnote">${E([r.n,r.tg?"Target: "+r.tg:""].filter(Boolean).join(" · "))}</p>`:""}<div class="rlrow"><span class="rldd">${rlChips(r)}</span><em class="rltot">${rlTot(r)}</em></div>
  <p class="rlbd">${rlBd(r)}</p>
  ${tags.length||n20||n1?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
 const RLFL=[["all","All"],["chk","Checks"],["sv","Saves"],["at","Attacks"],["dm","Damage"]];
@@ -3003,7 +3003,7 @@ function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(
  <div class="rlquick">${RLT.slice(0,6).map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
  </div></div>
  <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
-function rlBar(){if(PTY.ro)return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
+function rlBar(){return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
 function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
 
 // ---------- the step-by-step overlay ----------
@@ -3012,6 +3012,11 @@ function rlOpen(t,ref){const p=rlProf();RL={p,t:t||"",w:"",ab:"",wn:"",n:"",k:""
  else if(t=="in"){RL.w="Initiative";rlPrep();RL.step=2}
  else if(t=="ot"){RL.step=2;RL.w=""}
  let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);rlPaint();requestAnimationFrame(()=>o.classList.add("on"))}
+// open straight at the dice step from a battle flow. o:{t,w,ab,wn,ref,cr,tog,n,cb:{done(rec),miss(rec),dtog}}
+function rlGo(o){try{if(typeof bclose=="function"&&bw&&bw.classList.contains("on")){bw.classList.remove("on");document.body.style.overflow=""}}catch(e){}
+ rlOpen(o.ref?"dm":"",o.ref||null);const R=RL;R.cb=o.cb||null;R.bat=1;
+ if(!o.ref){R.t=o.t;R.wn=o.wn||"";R.ab=o.ab||"";R.w=o.w||(o.t=="sv"&&o.ab?`${RLAN[o.ab]} save`:o.wn||"");R.cr=o.cr?1:0}
+ if(o.tog)Object.assign(R.tog,o.tog);if(o.n)R.n=o.n;R.slots=R.slots.filter(x=>!x.l);rlPrep();if(o.t=="dm"||o.ref)R.i=R.slots[0]?Math.max(0,RLD.indexOf(R.slots[0].s)):2;R.step=2;rlPaint()}
 function rlClose(){const o=document.getElementById("rlov");if(!o)return;o.classList.remove("on");setTimeout(()=>o.remove(),260);RL=null}
 // work out which dice are needed once we know what the roll is for
 function rlPrep(){const R=RL,p=R.p;const keep=R.slots.filter(s=>s.l);
@@ -3075,11 +3080,11 @@ function rlStep4(){const R=RL,p=R.p,E=pEsc;const r=rlRec();const auto=rlAuto(p,R
  <button class="dndb rlsave" data-rlsave="1">Save roll</button>`}
 function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;const R=RL;
  if(R.step=="hit"){const r=R.last,nat=rlNat(r);o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
-  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, your damage roll is next.</p>
-  <div class="rlhit">${nat==20?`<button class="dndb" data-rlhit="crit">Critical hit! Roll damage</button>`:`<button class="dndb" data-rlhit="hit">Hit! Roll damage</button>`}${nat==20?"":`<button class="rlch big" data-rlhit="crit">Critical hit</button>`}<button class="rlch big" data-rlhit="miss">Missed</button><button class="rlch big" data-rlhit="skip">Not sure yet</button></div></div>`;return}
+  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, your damage roll is next.</p><input class="rlnote" id="rlTg" maxlength="40" placeholder="Who or what did you attack? e.g. the goblin chief" value="${pEsc(R.tg||"")}">
+  <div class="rlhit">${nat==20?`<button class="dndb" data-rlhit="crit">Critical hit! Roll damage</button>`:`<button class="dndb" data-rlhit="hit">Hit! Roll damage</button>`}${nat==20?"":`<button class="rlch big" data-rlhit="crit">Critical hit</button>`}<button class="rlch big" data-rlhit="miss">Missed</button>${R.cb?"":`<button class="rlch big" data-rlhit="skip">Not sure yet</button>`}</div></div>`;return}
  const T=R.step==1?"What are you rolling?":R.step==2?"Which dice?":R.step=="pad"?"What did you roll?":"Your bonuses";
  const body=R.step==1?rlStep1():R.step==2?rlStep2():R.step=="pad"?`<div class="rlpad on">${rlPadHTML()}</div>`:rlStep4();
- o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w?`<div class="rlwhat">${pEsc(rlTN(R.t))}: <b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
+ o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w?`<div class="rlwhat">${R.w==rlTN(R.t)||R.t=="in"?"":pEsc(rlTN(R.t))+": "}<b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
  if(R.step==2)rlDrag();const ob=o.querySelector(".rlbox");if(ob)o.scrollTop=0}
 function rlSetI(i){RL.i=Math.max(0,Math.min(RLD.length-1,i));document.querySelectorAll("#rlcar .rld").forEach((b,j)=>{b.style.setProperty("--d",j-RL.i);b.style.zIndex=10-Math.abs(j-RL.i);b.classList.toggle("ctr",j==RL.i)})}
 function rlDrag(){const c=document.getElementById("rlcar");if(!c)return;rlSetI(RL.i);let x0=null,i0=0,moved=false;
@@ -3104,13 +3109,16 @@ function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
 function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
  const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
- if(r.p=="at"){RL.step="hit";RL.last=r;rlPaint();rlRefresh();return}rlClose();rlRefresh()}
+ if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
+ if(r.p=="at"){RL.step="hit";RL.last=r;rlPaint();if(!RL.bat)rlRefresh();return}
+ const cb=RL.cb;rlClose();if(cb&&cb.done){try{cb.done(r)}catch(e){console.error(e)}}else rlRefresh()}
 function rlRefresh(){const v=location.hash.slice(1);if(v=="rolls"||v=="battle"||v=="journal"){const y=scrollY;render();scrollTo(0,y)}}
 function rlInit(){
  const T=document.getElementById("tabs");if(T&&!T.querySelector('[data-v="rolls"]')){const a=document.createElement("a");a.href="#rolls";a.dataset.v="rolls";
   a.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2 7.5 9.5h9zM3 7l4.5 2.5L12 22l4.5-12.5L21 7M7.5 9.5 3 17M16.5 9.5 21 17"/></svg>Rolls';
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
- try{V.rolls=rollsView;const b0=V.battle;V.battle=()=>rlBar()+b0()}catch(e){}
+ try{V.rolls=rollsView}catch(e){}
+ rlBattleHooks();
  document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
   const D=t.dataset;
   if(!t.closest("#rlov")){
@@ -3144,10 +3152,22 @@ function rlInit(){
    R.slots=R.slots.filter(s=>s.l!=x0.l);for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null});R.si=R.slots.findIndex(s=>s.l==x.l&&s.v==null);R.ret=4;R.t100=undefined;R.step="pad";rlPaint();return}
   if(D.rlm){R.m=Math.max(-20,Math.min(30,R.m+ +D.rlm));rlPaint();return}
   if(D.rlsave){rlSave();return}
-  if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==R.last.id);if(r&&D.rlhit!="skip"){r.h=D.rlhit;save();try{pSaveNow()}catch(_){}}
-   if(D.rlhit=="hit"||D.rlhit=="crit"){rlOpen("dm",R.last.id)}else rlClose();rlRefresh();return}
+  if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==R.last.id);const tg=(document.getElementById("rlTg")||{}).value||"";if(r){if(D.rlhit!="skip")r.h=D.rlhit;if(tg.trim())r.tg=tg.trim();save();try{pSaveNow()}catch(_){}}
+   const cb=R.cb,last=R.last;
+   if(D.rlhit=="hit"||D.rlhit=="crit"){if(cb){rlGo({ref:last.id,tog:cb.dtog||null,n:tg.trim()?("Hit "+tg.trim()):"",cb:{done:d=>cb.done&&cb.done(d,last)}})}else{rlOpen("dm",last.id);if(tg.trim())RL.n="Hit "+tg.trim();rlPaint()}}
+   else{rlClose();if(cb&&cb.miss)cb.miss(last)}if(!cb)rlRefresh();return}
  },true);
  document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RL)rlClose();if(RL&&RL.step==2&&e.key=="ArrowLeft")rlSetI(RL.i-1);if(RL&&RL.step==2&&e.key=="ArrowRight")rlSetI(RL.i+1)})}
+
+// ---------- Dimtor's step-by-step battle uses the dice too ----------
+function rlBattleHooks(){
+ try{axeRoll=function(){const p=rlProf(),w=(p.wp||[])[0];if(!w){toast("No weapon in hand");return}const b=BT();
+  rlGo({t:"at",wn:w.n,cb:{dtog:b.ds?null:{dst:1},miss:()=>{missed(stepBonus,1)},done:(d,a)=>{const bb=BT();if(d.d.some(x=>x[2]=="Divine Strike"))bb.ds=1;mark(1);save();
+   const o=[["Next: bonus action","pri",stepBonus]];bshow({k:sk(1),ic:"axe",c:"dkG",t:a&&a.h=="crit"?"Critical hit!":"Hit!",p:`You dealt <b>${d.v} damage</b>${a&&a.tg?` to <b>${pEsc(a.tg)}</b>`:""}.<div class="eg">Tell the DM. It's in your roll history.</div>`,b:o})}}})}}catch(e){}
+ try{saveShow=function(k){rlGo({t:"sv",ab:k,cb:{done:r=>{bshow({die:1,dv:String(r.v),c:"dkS",t:`${RLAN[k]} save: ${r.v}`,p:"Tell the DM your total. It's in your roll history.",b:[["Done","pri",bclose]],foot:[["Another save","ghost",saveFlow]]})}}})}}catch(e){}
+ // initiative before combat starts
+ document.addEventListener("click",e=>{const t=e.target.closest('[data-bt="start"],[data-gb="start"]');if(!t||PTY.ro)return;if(t.dataset.rlok){delete t.dataset.rlok;return}
+  e.preventDefault();e.stopImmediatePropagation();rlGo({t:"in",w:"Initiative",cb:{done:r=>{toast(`Initiative ${r.v}: tell the DM`);const b2=document.querySelector('[data-bt="start"],[data-gb="start"]');if(b2){b2.dataset.rlok=1;b2.click()}}}})},true)}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
