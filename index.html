@@ -1983,6 +1983,15 @@ body.inparty .sesb,body.dmro .sesb{display:none}
 .sesa{font-style:italic}
 .sesp{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 2px;font-size:13px;color:#e9dcc0}
 .sesd .pgb{flex-wrap:wrap;gap:8px}
+.sesj .sesmb{width:96px;height:96px;animation:sesg 2.4s ease-in-out infinite}
+@keyframes sesg{50%{box-shadow:0 0 30px #ffd27acc,0 4px 10px #000a}}
+.sesk{margin:6px 0 0;font:700 12px var(--title);letter-spacing:.2em;text-transform:uppercase;color:#e8c66a}
+.sesh{margin:2px 0 6px;font:400 40px/1.1 "MedievalSharp",serif;color:#ffe9b0;text-shadow:0 2px 6px #000,0 0 18px #e8c66a66}
+.sesn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;color:#e9dcc0;font-size:14px}
+.sesn input{width:80px;padding:8px;border-radius:8px;border:1px solid #b8955a;background:#1a1206;color:#ffe9b0;font:20px "MedievalSharp",serif;text-align:center}
+.psesb{position:relative}.sesdot{position:absolute;top:2px;right:6px;width:12px;height:12px;border-radius:50%;background:#e0342c;box-shadow:0 0 8px #ff4a3a;animation:sesp 1.6s ease-in-out infinite}
+.sesb.done{border-color:#e8c66a;background:linear-gradient(#3a2a0ce8,#1a1206e8)}
+.pmeds .pjic.psesb i.sesdot{width:13px;height:13px;min-width:0;padding:0;top:2px;right:2px;font-size:0;border:1.5px solid #2a1a06}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2126,7 +2135,7 @@ const PDOCKX='<button class="pjic pwhm" id="pwhm" data-pact="whs" aria-label="A 
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1 class="ptitle ptimg"><img src="img/title-party.webp" alt="The Party"></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1 class="ptitle ptimg"><img src="img/title-party.webp" alt="The Party"></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button><button class="pjic psbk psesb" data-pact="ses" aria-label="Start or end the session"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>Session</small>'+(pSes&&pSes.on?'<i class="sesdot"></i>':'')+'</button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
  pDockFit();pBgOn();pFactsGo();try{whBadge()}catch(e){}
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"":"Swipe to find your character";
  const fan=$("#fan");
@@ -2178,7 +2187,7 @@ $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!
  if(b.dataset.pact)pAct(b.dataset.pact)});
 function pAct(a){const k=pSel,o=pOf(k);
  if(a=="cfg"){pCfg();return}
- if(a=="whs"){whShow();return}
+ if(a=="whs"){whShow();return}if(a=="ses"){sesDm();return}
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
@@ -2777,7 +2786,7 @@ async function partyBoot(){
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
@@ -3102,19 +3111,21 @@ const sesItems=()=>{const o={};for(const x of st.items||[]){const n=String(x.n||
 const sesNpcs=()=>(st.npc||[]).map(x=>String(x.n||"").trim()).filter(Boolean);
 const sesJr=()=>st.jr=st.jr||{pins:[],here:null,notes:[]};
 const sesNext=()=>(sesJr().notes||[]).reduce((a,x)=>Math.max(a,+x.n||0),0)+1;
-function sesStart(){const n=sesNext();
- st.ses={on:1,n,t0:Date.now(),hp:sesHP(),sl:sesSlots(),fon:0,fr:0,S:{dmg:0,heal:0,down:0,fights:0,rounds:0,cond:[],conc:[],slots:0,places:[]},
+function sesStart(P){const n=+P.n||sesNext();
+ st.ses={on:1,sid:+P.t0,n,t0:+P.t0||Date.now(),hp:sesHP(),sl:sesSlots(),fon:0,fr:0,S:{dmg:0,heal:0,down:0,fights:0,rounds:0,cond:[],conc:[],slots:0,places:[]},
   snap:{items:sesItems(),coins:Object.assign({},st.coins||{}),npc:sesNpcs(),cond:(st.cond||[]).slice()}};
  if(pMap&&pMap.n)st.ses.S.places.push(String(pMap.n));
- save();sesBar();toast(`Session ${n} started. Have fun!`)}
-function sesTick(){const s=st.ses;if(!s||!s.on||PTY.ro)return;const S=s.S;
+ save();sesBar();sesJoin(n)}
+function sesJoin(n){const d=pDlg(`<div class="sesd sesj"><span class="sesm sesmb"><img src="img/i-quill.jpg" alt=""></span><p class="sesk">The DM has started</p><h3 class="sesh">Session ${n}</h3><p class="sub">You've joined. Your rolls, fights, damage, loot, the people you meet and where the party goes are being recorded. When the DM ends the session, you'll get a summary to check and save to the journal.</p>
+  <div class="rest pgb"><button class="btn pri" data-sj="1">Let's adventure!</button></div></div>`);d.onclick=e=>{if(e.target.closest("[data-sj]"))d.close()}}
+function sesTick(){const s=st.ses;if(!s||!s.on||s.t1||PTY.ro)return;const S=s.S;
  const hp=sesHP();if(hp<s.hp){S.dmg+=s.hp-hp;if(hp<=0&&s.hp>0)S.down++}else if(hp>s.hp)S.heal+=hp-s.hp;s.hp=hp;
  const sl=sesSlots();if(sl>s.sl)S.slots+=sl-s.sl;s.sl=sl;
  const b=sesBT()||{};if(b.on&&!s.fon){S.fights++;s.fr=1}if(b.on)s.fr=Math.max(s.fr||1,+b.r||1);if(!b.on&&s.fon){S.rounds+=s.fr||1;s.fr=0}s.fon=b.on?1:0;
  for(const c of st.cond||[])if(!S.cond.includes(c)&&!(s.snap.cond||[]).includes(c))S.cond.push(c);
  if(st.conc&&!S.conc.includes(st.conc))S.conc.push(st.conc)}
-function sesMap(){const s=st.ses;if(!s||!s.on||PTY.ro||!pMap||!pMap.n)return;const P=s.S.places;if(P[P.length-1]!=pMap.n){P.push(String(pMap.n));save()}}
-function sesSummary(){const s=st.ses,S=s.S,L=rlArr().filter(r=>(+r.t||0)>=s.t0),out=[];
+function sesMap(){const s=st.ses;if(!s||!s.on||s.t1||PTY.ro||!pMap||!pMap.n)return;const P=s.S.places;if(P[P.length-1]!=pMap.n){P.push(String(pMap.n));save()}}
+function sesSummary(){const s=st.ses,S=s.S,L=rlArr().filter(r=>(+r.t||0)>=s.t0&&(!s.t1||(+r.t||0)<=s.t1+60000)),out=[];
  const P=S.places.filter((x,i)=>x&&x!=S.places[i-1]);if(P.length)out.push(`Where we went: ${P.join(" → ")}.`);
  const rounds=S.rounds+(s.fon?s.fr||1:0);if(S.fights)out.push(`Fights: ${S.fights} (${rounds} round${rounds==1?"":"s"}).`);
  const dealt=L.filter(r=>r.p=="dm").reduce((a,r)=>a+(+r.v||0),0),healed=L.filter(r=>r.p=="hl").reduce((a,r)=>a+(+r.v||0),0);
@@ -3136,31 +3147,43 @@ function sesSummary(){const s=st.ses,S=s.S,L=rlArr().filter(r=>(+r.t||0)>=s.t0),
  const C0=s.snap.coins||{},C1=st.coins||{},cc=[];for(const k of ["pp","gp","ep","sp","cp"]){const d=(+C1[k]||0)-(+C0[k]||0);if(d)cc.push(`${d>0?"+":"−"}${Math.abs(d)} ${k}`)}if(cc.length)out.push(`Coins: ${cc.join(", ")}.`);
  if(!out.length)out.push("A quiet session. Nothing was recorded.");
  return out.join("\n")}
-function sesDur(){const m=Math.round((Date.now()-st.ses.t0)/60000);return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`}
-function sesEnd(){if(!st.ses||!st.ses.on)return;sesTick();const s=st.ses;
- pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>End session ${s.n}?</h3><p class="sub">${sesDur()} · here's what the app recorded. Change anything you like.</p>
+function sesDur(){const m=Math.round(((st.ses.t1||Date.now())-st.ses.t0)/60000);return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`}
+function sesEnd(){if(!st.ses||!st.ses.on)return;const s=st.ses;
+ pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>Session ${s.n} is over</h3><p class="sub">${sesDur()} · here's what the app recorded. Change anything you like.</p>
   <textarea id="sesX" class="sesx" rows="9">${pEsc(sesSummary())}</textarea>
   <textarea id="sesA" class="sesx sesa" rows="3" placeholder="Anything else to add? e.g. what the party decided, a funny moment…"></textarea>
   <label class="sesp"><input type="checkbox" id="sesP"> Keep private (only you and the DM)</label>
-  <div class="rest pgb"><button class="btn" data-ses="x">Not yet</button><button class="btn sesq" data-ses="discard">End without saving</button><button class="btn pri" data-ses="save">Save to journal</button></div></div>`);
+  <div class="rest pgb"><button class="btn" data-ses="x">Later</button><button class="btn sesq" data-ses="discard">Skip it</button><button class="btn pri" data-ses="save">Save to journal</button></div></div>`);
  $("#pdlg").onclick=e=>{const b=e.target.closest("[data-ses]");if(!b)return;const a=b.dataset.ses,d=$("#pdlg");
-  if(a=="x"){d.close();return}
-  if(a=="discard"){st.ses=null;save();sesBar();d.close();toast("Session ended");return}
+  if(a=="x"){d.close();sesBar();return}
+  if(a=="discard"){st.ses=null;save();sesBar();d.close();toast("Skipped");return}
   const x=[$("#sesX").value.trim(),$("#sesA").value.trim()].filter(Boolean).join("\n\n");
   sesJr().notes.push({id:"n"+Date.now(),n:s.n,date:new Date().toISOString().slice(0,10),title:`Session ${s.n}`,text:x,priv:$("#sesP").checked||undefined});
   st.ses=null;save();try{pSaveNow()}catch(e){}sesBar();d.close();toast(`Session ${s.n} saved to your journal`);try{render()}catch(e){}}}
-function sesAsk(){if(sesAsked||!sesMine())return;sesAsked=1;const s=st.ses;
- if(s&&s.on){const h=(Date.now()-s.t0)/36e5;if(h<10){sesBar();return}
-  pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>Still in session ${s.n}?</h3><p class="sub">It started ${new Date(s.t0).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}.</p>
-   <div class="rest pgb"><button class="btn" data-sa="end">End it now</button><button class="btn pri" data-sa="go">Carry on</button></div></div>`)}
- else pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>New session?</h3><p class="sub">Start session ${sesNext()} and the app keeps track of your rolls, fights, damage, loot, the people you meet and where you go. When you end it, a summary goes into your journal.</p>
-   <div class="rest pgb"><button class="btn" data-sa="no">Not now</button><button class="btn pri" data-sa="new">Start session ${sesNext()}</button></div></div>`);
- $("#pdlg").onclick=e=>{const b=e.target.closest("[data-sa]");if(!b)return;const a=b.dataset.sa;$("#pdlg").close();
-  if(a=="new")sesStart();else if(a=="end")setTimeout(sesEnd,50);else if(a=="go")sesBar()}}
-function sesBar(){let b=$("#sesb");const on=st.ses&&st.ses.on&&sesMine();
+let pSes=null,sesShown=0;
+// players: follow the DM's session (pmap/ses {on,n,t0,t1})
+function sesSync(){if(!sesMine())return;const P=pSes,s=st.ses;
+ if(s&&s.on&&!s.t1&&(!P||!P.on||+P.t0!=s.sid)){sesTick();s.t1=P&&+P.t0==s.sid&&P.t1?+P.t1:Date.now();save()}
+ if(P&&P.on&&(!s||!s.on||s.sid!=+P.t0)){if(s&&s.on&&s.t1&&!sesShown){sesShown=1;sesBar();return sesEnd()}sesStart(P)}
+ sesBar();if(st.ses&&st.ses.on&&st.ses.t1&&!sesShown){sesShown=1;setTimeout(sesEnd,300)}}
+const sesAsk=sesSync;
+function sesBar(){let b=$("#sesb");const s=st.ses,on=s&&s.on&&sesMine();
  if(!on){if(b)b.remove();return}
- if(!b){b=document.createElement("button");b.id="sesb";b.className="sesb";b.onclick=()=>sesEnd();document.body.appendChild(b)}
- b.innerHTML=`<i></i>Session ${st.ses.n}<span>End</span>`;b.setAttribute("aria-label",`Session ${st.ses.n} is being recorded. Tap to end it.`)}
+ if(!b){b=document.createElement("button");b.id="sesb";b.className="sesb";document.body.appendChild(b)}
+ b.onclick=()=>{if(st.ses&&st.ses.t1)sesEnd();else toast(`Recording session ${st.ses.n}. The DM ends it for everyone.`)};
+ b.classList.toggle("done",!!s.t1);
+ b.innerHTML=s.t1?`Session ${s.n} is over<span>Write it up</span>`:`<i></i>Session ${s.n}`;b.setAttribute("aria-label",s.t1?`Session ${s.n} is over. Tap to write it up.`:`Session ${s.n} is being recorded`)}
+// DM: start and end the session for everyone
+function sesDm(){const P=pSes,on=P&&P.on;
+ if(on)pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>End session ${P.n} for everyone?</h3><p class="sub">Started ${new Date(+P.t0).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})}. Each player gets their summary to check and save to the journal.</p>
+  <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button><button class="btn pri" data-sd="end">End session ${P.n}</button></div></div>`);
+ else pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>Start a session?</h3><p class="sub">Everyone's app starts recording rolls, fights, damage, loot, NPCs and where the party goes. You end it for everyone.</p>
+  <label class="sesn">Session number <input id="sesN" type="number" inputmode="numeric" min="1" value="${(+(P&&P.n)||0)+1}"></label>
+  <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button><button class="btn pri" data-sd="go">Start the session</button></div></div>`);
+ $("#pdlg").onclick=async e=>{const b=e.target.closest("[data-sd]");if(!b)return;const a=b.dataset.sd,d=$("#pdlg");if(a=="x"){d.close();return}
+  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0});toast(`Session ${n} started for everyone`)}
+   else{await pdb.doc("pmap/ses").set({on:false,n:+P.n,t0:+P.t0,t1:Date.now()});toast(`Session ${P.n} ended`)}}catch(err){toast("Couldn't reach the party: try again")}
+  d.close();try{renderParty()}catch(_){}}}
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
