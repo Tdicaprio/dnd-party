@@ -1899,16 +1899,18 @@ body.inparty .party:has(.pdock){display:flex;flex-direction:column}
 body.inparty .party:has(.pdock) .pnote{margin-top:auto;padding-top:24px;font-size:12.5px;opacity:.8}
 body.inparty .whb{display:none!important}
 /*TOD*/
-#pbgx .pbgi{transition:filter 4s}
+#pbgx .pbgi{transition:filter 4s,opacity 4s}
+#pbgx .pbgd{background-image:url(img/bg-party-day.jpg);opacity:0;filter:none}
+#pbgx[data-tod=day] .pbgd,#pbgx[data-tod=dawn] .pbgd,#pbgx[data-tod=dusk] .pbgd{opacity:1}
 #pbgx .pbgt{position:absolute;inset:0;transition:opacity 4s,background 4s;opacity:0;mix-blend-mode:soft-light}
-#pbgx[data-tod=night] .pbgi{filter:hue-rotate(-28deg) saturate(.78) brightness(.88)}
+#pbgx[data-tod=night] .pbgi:not(.pbgd){filter:hue-rotate(-28deg) saturate(.78) brightness(.88)}
 #pbgx[data-tod=night] .pbgt{opacity:.35;background:linear-gradient(180deg,#123a6e,#0a1a33 60%)}
-#pbgx[data-tod=dawn] .pbgi{filter:hue-rotate(-45deg) saturate(.8) brightness(1.08)}
-#pbgx[data-tod=dawn] .pbgt{opacity:.85;mix-blend-mode:overlay;background:linear-gradient(180deg,#ff9a7a 0%,#ffc58a 30%,#7aa0c8 60%,transparent 85%)}
-#pbgx[data-tod=day] .pbgi{filter:hue-rotate(-38deg) saturate(.72) brightness(1.4) contrast(.95)}
-#pbgx[data-tod=day] .pbgt{opacity:.9;mix-blend-mode:overlay;background:linear-gradient(180deg,#9fd4ff 0%,#cfe9ff 30%,#9ccf9a 62%,transparent 90%)}
-#pbgx[data-tod=dusk] .pbgi{filter:hue-rotate(-20deg) saturate(.9) brightness(1)}
-#pbgx[data-tod=dusk] .pbgt{opacity:.9;mix-blend-mode:overlay;background:linear-gradient(180deg,#3a3f8a 0%,#ff8a4a 34%,#ffb067 46%,#5a4a7a 70%,transparent 92%)}
+#pbgx[data-tod=day] .pbgd{filter:saturate(1.05)}
+#pbgx[data-tod=dawn] .pbgd{filter:saturate(.95) brightness(.92)}
+#pbgx[data-tod=dawn] .pbgt{opacity:.8;mix-blend-mode:overlay;background:linear-gradient(180deg,#ff8f7a 0%,#ffc58a 30%,#9ab0d0 60%,transparent 85%)}
+#pbgx[data-tod=dusk] .pbgd{filter:saturate(1.1) brightness(.72)}
+#pbgx[data-tod=dusk] .pbgt{opacity:.95;mix-blend-mode:overlay;background:linear-gradient(180deg,#4a3f8a 0%,#ff7a3a 32%,#ffae5e 46%,#4a3a6a 72%,transparent 92%)}
+#pbgx[data-tod=day] .pbgv{opacity:.75}
 /* painted title */
 .party .pt h1.ptitle.ptimg{display:block;margin:0 auto -4px;line-height:0}
 .ptitle.ptimg img{width:min(300px,78vw);height:auto;filter:drop-shadow(0 6px 10px #000c)}
@@ -3013,7 +3015,7 @@ let pBgRaf=0,pTodK="";const PTODS={night:1,dawn:.35,dusk:.5,day:0};
 // sky follows the time of day in GMT (UTC): dawn 6-8, day 8-17, dusk 17-19, night 19-6
 function pTod(){const w=document.getElementById("pbgx");if(!w)return;const n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60;const k=h>=6&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<19?"dusk":"night";if(k!=pTodK){pTodK=k;w.dataset.tod=k}}
 function pBgOn(){let w=document.getElementById("pbgx");
- if(!w){w=document.createElement("div");w.id="pbgx";w.setAttribute("aria-hidden","true");w.innerHTML='<div class="pbgi"></div><div class="pbgt"></div><div class="pbgf f1"></div><div class="pbgf f2"></div><canvas class="pbgc"></canvas><div class="pbgv"></div>';document.body.prepend(w)}
+ if(!w){w=document.createElement("div");w.id="pbgx";w.setAttribute("aria-hidden","true");w.innerHTML='<div class="pbgi"></div><div class="pbgi pbgd"></div><div class="pbgt"></div><div class="pbgf f1"></div><div class="pbgf f2"></div><canvas class="pbgc"></canvas><div class="pbgv"></div>';document.body.prepend(w)}
  pTod();if(pBgRaf)return;setInterval(pTod,60000);const cv=w.querySelector("canvas"),cx=cv.getContext("2d");
  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  let W=0,H=0,R=1;const fit=()=>{R=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;cx.setTransform(R,0,0,R,0,0)};fit();addEventListener("resize",fit);
