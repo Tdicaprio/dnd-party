@@ -1932,6 +1932,12 @@ body.dmro #gateh{display:none}
 .rltile .pjr{position:relative;display:block;width:50px;height:50px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #2a1a06,0 4px 10px #000c;box-sizing:border-box}
 .rltile .pjr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06;filter:none;box-sizing:border-box}
 .rltile{padding:8px 2px 7px}
+/*PASSIVE*/
+.rlpass{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.rlpsv{display:flex;flex-direction:column;align-items:center;padding:10px 4px 9px;border-radius:12px;background:linear-gradient(180deg,#f3e3bf,#e0c993);border:1.5px solid #8a6a32;box-shadow:inset 0 0 12px #8a5a1a44,0 4px 10px #000a;color:#3a2410;text-align:center}
+.rlpsv b{font:700 30px/1 "MedievalSharp",var(--title);color:#7a1a12}
+.rlpsv span{font:700 12px var(--title);margin-top:4px}
+.rlpsv small{font:11px "IM Fell English",serif;opacity:.8;margin-top:2px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -3046,9 +3052,9 @@ function pFactsGo(){if(pFt)return;pFt=setInterval(()=>{const n=$("#pNote");if(!n
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
-const RLT=[["sk","Skill check",20,"Skill"],["ab","Ability check",6,"Ability"],["sv","Saving throw",12,"Save"],["at","Attack",20,"Attack"],["dm","Damage",8,"Damage"],["in","Initiative",10,"Initiative"],["ot","Other roll",4,"Other"],["tl","Tool check",8,"Tool"]];
-const RLTAB=["sk","ab","tl","ot"]; // the Rolls page: rolls the DM asks for outside combat
-const RLTI={sk:"d-skills",ab:"a-fist",tl:"a-anvil",ot:"a-star",sv:"a-ward",at:"i-axe",dm:"a-bolt",in:"a-hourglass"};
+const RLT=[["sk","Skill check",20,"Skill"],["ab","Ability check",6,"Ability"],["sv","Saving throw",12,"Save"],["at","Attack",20,"Attack"],["dm","Damage",8,"Damage"],["in","Initiative",10,"Initiative"],["ot","Other roll",4,"Other"],["cn","Contested check",20,"Contest"],["gr","Group check",20,"Group"],["ps","Passive check",20,"Passive"],["tl","Tool check",8,"Tool"]];
+const RLTAB=["sk","ab","tl","cn","gr","ps","ot"]; // the Rolls page: rolls the DM asks for outside combat
+const RLTI={sk:"d-skills",ab:"a-fist",tl:"a-anvil",ot:"a-star",cn:"a-hammer",gr:"a-mount",ps:"a-eye",sv:"a-ward",at:"i-axe",dm:"a-bolt",in:"a-hourglass"};
 const TLS=[["Thieves' tools","DEX","Pick a lock, disarm a trap"],["Herbalism kit","WIS","Find herbs, make antitoxin"],["Disguise kit","CHA","Pass as someone else"],["Forgery kit","DEX","Fake a document or seal"],["Navigator's tools","WIS","Find the way, read the stars"],["Poisoner's kit","INT","Spot or brew poison"],["Tinker's tools","DEX","Fix or rig a gadget"],["Smith's tools","STR","Mend metal, judge a blade"],["Alchemist's supplies","INT","Identify a potion"],["Cook's utensils","WIS","Make a meal that helps"],["Musical instrument","CHA","Play for a crowd"],["Gaming set","WIS","Win at cards or dice"],["Vehicles (land)","DEX","Drive a cart at speed"],["Vehicles (water)","DEX","Steer a boat"],["Carpenter's tools","STR","Shore up, break down"],["Mason's tools","STR","Find weak stone"],["Cartographer's tools","INT","Map where you've been"],["Leatherworker's tools","DEX","Mend armour or a saddle"],["Brewer's supplies","INT","Judge or brew a drink"],["Calligrapher's supplies","DEX","Write a fine hand, spot a fake"],["Glassblower's tools","INT","Judge or shape glass"],["Jeweler's tools","INT","Value a gem"],["Painter's supplies","WIS","Paint or study a picture"],["Potter's tools","INT","Read old pottery"],["Weaver's tools","DEX","Mend cloth, judge fabric"],["Woodcarver's tools","DEX","Carve or judge woodwork"],["Cobbler's tools","DEX","Mend boots, read footprints"]];
 // which pack item counts as which tool
 const TLRE=[[/thie(f|ves)\W?s? tools/,"Thieves' tools"],[/herbalism/,"Herbalism kit"],[/disguise/,"Disguise kit"],[/forgery/,"Forgery kit"],[/navigator/,"Navigator's tools"],[/poisoner/,"Poisoner's kit"],[/tinker/,"Tinker's tools"],[/smith'?s tools/,"Smith's tools"],[/alchemist/,"Alchemist's supplies"],[/cook'?s utensils/,"Cook's utensils"],[/\b(lute|lyre|flute|pan ?flute|horn|drum|bagpipes|dulcimer|shawm|viol|harp|fiddle|ocarina|musical instrument)\b/,"Musical instrument"],[/dice set|playing card|dragonchess|three-dragon|gaming set/,"Gaming set"],[/carpenter/,"Carpenter's tools"],[/mason/,"Mason's tools"],[/cartographer/,"Cartographer's tools"],[/leatherworker/,"Leatherworker's tools"],[/brewer/,"Brewer's supplies"],[/calligrapher/,"Calligrapher's supplies"],[/glassblower/,"Glassblower's tools"],[/jewel+er/,"Jeweler's tools"],[/painter/,"Painter's supplies"],[/potter/,"Potter's tools"],[/weaver/,"Weaver's tools"],[/woodcarver/,"Woodcarver's tools"],[/cobbler/,"Cobbler's tools"]];
@@ -3070,7 +3076,9 @@ function rlVars(k){const x=rlSt(k||rlMy());return `--dc1:${x[3]};--dc2:${x[4]};-
 const rlArr=()=>Array.isArray(st.rolls)?st.rolls:(st.rolls=[]);
 const rlSg=n=>(n<0?"−":"+")+Math.abs(n);
 const rlTN=k=>(RLT.find(t=>t[0]==k)||[0,RLOLD[k]||k||"Roll"])[1];
-const rlD20=k=>k=="sk"||k=="ab"||k=="tl"||k=="sv"||k=="at"||k=="in";
+// contested and group checks use a skill or an ability underneath
+const rlBase=R=>R.t=="cn"||R.t=="gr"?(R.ab&&R.w==RLAN[R.ab]?"ab":"sk"):R.t;
+const rlD20=k=>k=="cn"||k=="gr"||k=="sk"||k=="ab"||k=="tl"||k=="sv"||k=="at"||k=="in";
 
 // ---------- the character's numbers ----------
 function rlWpn(it,M,P){if(!it)return null;const name=it.name||"";const lo=name.toLowerCase();
@@ -3098,7 +3106,7 @@ function rlProf(){let p;
 const rlNote=(p,re)=>(p.notes||[]).find(n=>re.test(n[0]));
 const rlHas=(p,re)=>p.it.some(n=>re.test(n));
 // flat bonuses worked out automatically: [[label,value]]
-function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=R.t;const add=(l,v)=>{if(v)L.push([l,v])};const sum=()=>L.reduce((a,x)=>a+x[1],0);
+function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=rlBase(R);const add=(l,v)=>{if(v)L.push([l,v])};const sum=()=>L.reduce((a,x)=>a+x[1],0);
  const half=(ab)=>{if(p.jack)add("Jack of All Trades",Math.floor(P/2));else if(p.ra&&/STR|DEX|CON/.test(ab))add("Remarkable Athlete",Math.ceil(P/2))};
  if(t=="sk"){const s=p.skills.find(x=>x.n==R.w)||{ab:SKA[R.w]||"STR",bon:0};add(s.ab+" modifier",M[s.ab]);if(s.p)add(s.e?"Expertise (double proficiency)":"Proficiency",s.e?2*P:P);else if(p.jack)add("Jack of All Trades",Math.floor(P/2));const r=s.bon-sum();if(r)add("Other features",r);if(!s.p&&!p.jack&&p.ra&&/STR|DEX|CON/.test(s.ab))add("Remarkable Athlete",Math.ceil(P/2))}
  else if(t=="ab"){add(R.ab+" modifier",M[R.ab]);half(R.ab)}
@@ -3113,7 +3121,7 @@ function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=R.t;const add=(l,v)=>{if(v)L.push(
  if((t=="sk"||t=="ab"||t=="tl"||t=="in"||t=="sv")&&rlHas(p,/stone of good luck|luckstone/))add("Stone of Good Luck",1);
  return L}
 // extras the player can switch on: {id,l,f (flat) | n,s (dice)}
-function rlExtras(p,R){const t=R.t,o=[];const w=(p.wp||[]).find(x=>x.n==R.wn);
+function rlExtras(p,R){const t=rlBase(R),o=[];const w=(p.wp||[]).find(x=>x.n==R.wn);
  const bi={id:"bi",l:"Bardic Inspiration",n:1,s:R.bis||6,pick:[6,8,10,12]};
  if(t=="tl"&&!rlTools(p).has(R.w))o.push({id:"tp",l:"Proficient",f:p.P});
  if(t=="sk"||t=="ab"||t=="tl"||t=="in")o.push({id:"gd",l:"Guidance",n:1,s:4},bi);
@@ -3128,7 +3136,7 @@ function rlExtras(p,R){const t=R.t,o=[];const w=(p.wp||[]).find(x=>x.n==R.wn);
   o.push({id:"hm",l:"Hunter's Mark",n:1,s:6},{id:"hx",l:"Hex",n:1,s:6});
   if(w&&p.ss&&w.rng)o.push({id:"ss",l:"Sharpshooter",f:10});if(w&&p.gwm&&!w.rng)o.push({id:"gwm",l:"Great Weapon Master",f:10})}
  for(const x of o)if(x.n&&R.cr)x.n*=2;return o}
-function rlHints(p,R){const t=R.t,c=p.cond,adv=[],dis=[];const ab=t=="sk"?(SKA[R.w]||""):R.ab||"";
+function rlHints(p,R){const t=rlBase(R),c=p.cond,adv=[],dis=[];const ab=t=="sk"?(SKA[R.w]||""):R.ab||"";
  if(t=="at"){for(const k of["Poisoned","Frightened","Blinded","Prone","Restrained"])if(c.includes(k))dis.push(k);if(c.includes("Invisible"))adv.push("Invisible")}
  if(t=="sk"||t=="ab"||t=="tl"||t=="in"){for(const k of["Poisoned","Frightened","Exhausted"])if(c.includes(k))dis.push(k);if(p.rg&&ab=="STR")adv.push("Raging")}
  if(t=="sv"){if(c.includes("Restrained")&&ab=="DEX")dis.push("Restrained");if(p.rg&&ab=="STR")adv.push("Raging");if(/dwarf/i.test(p.race||""))adv.push("Dwarf: only against poison");if(ab=="DEX"&&p.cls=="barbarian"&&p.L>=2)adv.push("Danger Sense: effects you can see");if(/gnome/i.test(p.race||"")&&/INT|WIS|CHA/.test(ab))adv.push("Gnome Cunning: against magic")}
@@ -3156,14 +3164,14 @@ function rlChips(r){const E=pEsc,d=r.d||[],out=[],G=new Map();
  d.forEach((x,i)=>{if(!x[2]){out.push(`<span class="rlc${rlKept(r,i)?"":" drop"}" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(x[0],r.ds||"crimson")}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`);return}const k=x[2]+"|"+x[0];if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
  for(const a of G.values())out.push(`<span class="rlc rlbx" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(a[0][0],r.ds||"crimson")}" alt=""><i>${a.length>1?a.length:""}d${a[0][0]} ${E(a[0][2])}${a.length>1&&a.length<5?" ("+a.map(x=>x[1]).join(", ")+")":""}</i><b>${a.reduce((s,x)=>s+(+x[1]||0),0)}</b></span>`);
  return out.join("")}
-function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push("Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");if(r.h=="pass")tags.push("Saved");if(r.h=="fail")tags.push("Failed");
+function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push("Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");if(r.h=="pass")tags.push("Saved");if(r.h=="won")tags.push("Won");if(r.h=="lost")tags.push("Lost");if(r.h=="tie")tags.push("Tie");if(r.h=="gpass")tags.push("Group passed");if(r.h=="gfail")tags.push("Group failed");if(r.h=="fail")tags.push("Failed");
  const nat=rlNat(r),n20=nat==20,n1=nat==1;
  return `<li class="rli${n20?" crit":""}${n1?" fumble":""}${RLDEL==r.id?" del":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time>${mine?`<button class="rldel" data-rldel="${r.id}" aria-label="Delete this roll">${RLDEL==r.id?"Delete?":"✕"}</button>`:""}</div>
  ${r.n||r.tg?`<p class="rlnote">${E([r.n,r.tg?"Target: "+r.tg:""].filter(Boolean).join(" · "))}</p>`:""}<div class="rlrow"><span class="rldd">${rlChips(r)}</span><em class="rltot">${rlTot(r)}</em></div>
  <p class="rlbd">${rlBd(r)}</p>
  ${tags.length||n20||n1?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
 const RLFL=[["all","All"],["chk","Checks"],["sv","Saves"],["at","Attacks"],["dm","Damage"]];
-const rlFk=r=>{const p=r.p;return p=="sk"||p=="ab"||p=="tl"||p=="in"||p=="Check"||p=="Initiative"?"chk":p=="sv"||p=="Save"?"sv":p=="at"||p=="Attack"?"at":p=="dm"||p=="Damage"?"dm":"ot"};
+const rlFk=r=>{const p=r.p;return p=="sk"||p=="ab"||p=="tl"||p=="cn"||p=="gr"||p=="in"||p=="Check"||p=="Initiative"?"chk":p=="sv"||p=="Save"?"sv":p=="at"||p=="Attack"?"at":p=="dm"||p=="Damage"?"dm":"ot"};
 function rlList(L,withWho,max,mine){L=L.slice().sort((a,b)=>b.t-a.t);const more=L.length>max;L=L.slice(0,max);if(!L.length)return `<p class="rlnone">No rolls yet.</p>`;
  const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
  return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul></div>`).join("")+(more&&mine?`<button class="rlmore" data-rlmore="1">Show older rolls</button>`:"")}
@@ -3218,18 +3226,20 @@ function rlRec(){const R=RL,p=R.p;const auto=rlAuto(p,R),ex=rlExtras(p,R).filter
  const b=auto.concat(ex);if(R.m)b.push(["Other bonus",R.m]);
  const r={id:"r"+Date.now().toString(36),t:Date.now(),p:R.t||"ot",w:R.w||"",n:R.n||"",d:R.slots.filter(s=>s.v!=null).map(s=>s.l?[s.s,s.v,s.l]:[s.s,s.v]),b,k:rlD20(R.t)?R.k:"",ds:rlMy()};
  if(R.ab)r.ab=R.ab;if(R.wn)r.wn=R.wn;if(R.cr)r.cr=1;if(R.ref)r.ref=R.ref;return r}
-function rlSteps(){if(RL.t=="in")return "";const s=RL.step=="pad"?3:RL.step;const L=[["What for",1],["Dice",2],["Score",3],["Bonuses",4]];
+function rlSteps(){if(RL.t=="in"||RL.t=="ps"&&RL.step==1)return "";const s=RL.step=="pad"?3:RL.step;const L=[["What for",1],["Dice",2],["Score",3],["Bonuses",4]];
  return `<div class="rlsteps">${L.map(([l,n])=>`<button class="rlstp${s==n?" on":s>n?" done":""}" data-rlstep="${n}"${n>=s||n==3?" disabled":""}><span>${s>n?"✓":n}</span><small>${l}</small></button>`).join("<i></i>")}</div>`}
 function rlOpt(lbl,bon,attr,star,sub){return `<button class="rlopt" ${attr}><span class="rlon">${lbl}${star?`<em>${star}</em>`:""}${sub?`<small>${sub}</small>`:""}</span>${bon==null?"":`<b>${rlSg(bon)}</b>`}</button>`}
 function rlStep1(){const R=RL,p=R.p,E=pEsc;let list="";
  if(R.t=="sk"){const S=p.skills.slice().sort((a,b)=>(b.p-a.p)||a.n.localeCompare(b.n));list=`<div class="rlopts">${S.map(s=>rlOpt(E(s.n),s.bon,`data-rlw="${E(s.n)}"`,s.e?"★★":s.p?"★":"",s.ab)).join("")}</div><p class="rlkey">★ trained · ★★ expert</p>`}
  else if(R.t=="tl"){const T=rlTools(p),O=rlOwned(p);const L=TLS.filter(x=>x[0] in O).sort((a,b)=>T.has(b[0])-T.has(a[0]));list=L.length?`<div class="rlopts">${L.map(([n,a,d])=>rlOpt(E(O[n]&&O[n].toLowerCase()!=n.toLowerCase()?O[n]:n),p.M[a]+(T.has(n)?p.P:p.jack?Math.floor(p.P/2):0),`data-rlw="${E(n)}" data-rltl="${a}"`,T.has(n)?"★":"",`${a} · ${d}`)).join("")}</div><p class="rlkey">★ proficient · only tools in your pack are listed</p>`:`<p class="rltrayh">You aren't carrying any tools. Add them to your pack on the Gear tab first.</p>`}
+ else if(R.t=="cn"||R.t=="gr"){const S=p.skills.slice().sort((a,b)=>(b.p-a.p)||a.n.localeCompare(b.n));list=`<p class="rlkey">${R.t=="cn"?"You against someone else: you both roll and the higher total wins. A tie keeps things as they were.":"The whole party rolls the same check. If at least half of you pass, the group passes."}</p><div class="rlopts">${S.map(s=>rlOpt(E(s.n),s.bon,`data-rlw="${E(s.n)}"`,s.e?"★★":s.p?"★":"",s.ab)).join("")}</div>${R.t=="cn"?`<div class="rlq sm">Or a plain ability check</div><div class="rlopts g2">${RLA.map(a=>rlOpt(RLAN[a],p.M[a],`data-rlab="${a}"`,"",a)).join("")}</div>`:""}`}
+ else if(R.t=="ps"){const ob=/observant/i.test((p.feats||[]).join(" | "))?5:0;const PS=["Perception","Investigation","Insight"].map(n=>{const s=p.skills.find(x=>x.n==n)||{bon:p.M[SKA[n]]||0};const x=n!="Insight"?ob:0;return [n,10+s.bon+x,x]});list=`<div class="rlpass">${PS.map(([n,v,x])=>`<div class="rlpsv"><b>${v}</b><span>Passive ${n}</span><small>10 + ${n} ${rlSg(v-10-x)}${x?" + Observant 5":""}</small></div>`).join("")}</div><p class="rlkey">No dice for this one. The DM compares these scores with how well hidden something is, to see if you notice it without looking. Advantage adds 5, disadvantage takes 5 off.</p>`}
  else if(R.t=="ab"||R.t=="sv"){list=`<div class="rlopts g2">${RLA.map(a=>rlOpt(RLAN[a],R.t=="sv"?p.saves[a]:p.M[a],`data-rlab="${a}"`,R.t=="sv"&&p.sv.includes(a)?"★":"",a)).join("")}</div>`}
  else if(R.t=="at"||R.t=="dm"){const W=(p.wp||[]);list=`<div class="rlopts">${W.map(w=>rlOpt(E(w.n),R.t=="at"?w.hit:null,`data-rlwn="${E(w.n)}"`,"",R.t=="at"?`${w.dmg} ${w.dt||""}`:`${w.dmg}${w.ver?` · two hands ${w.ver}`:""} ${w.dt||""}`)).join("")}
   ${p.cast?rlOpt("Spell attack",R.t=="at"?p.cast.atk:null,`data-rlwn="Spell attack"`,"",R.t=="at"?`${p.cast.ab} + proficiency`:"Pick the spell's dice yourself"):""}${rlOpt("Something else",null,`data-rlwn="Other"`,"","Pick the dice yourself")}</div>`}
  return `<div class="rlq">What are you rolling for?</div><div class="rltiles">${RLT.filter(t=>RLTAB.includes(t[0])||t[0]==R.t&&R.bat).sort((a,b)=>RLTAB.indexOf(a[0])-RLTAB.indexOf(b[0])).map(t=>`<button class="rltile${R.t==t[0]?" on":""}" data-rlty="${t[0]}"><span class="pjr"><img src="img/${RLTI[t[0]]||"a-star"}.jpg" alt=""></span><small>${t[3]}</small></button>`).join("")}</div>
- <input class="rlnote" id="rlN" maxlength="80" placeholder="What happened? e.g. climbing down the rope" value="${E(R.n)}">
- ${list?`<div class="rlq sm">${{sk:"Which skill?",tl:"Which tool?",ab:"Which ability?",sv:"Which saving throw?",at:"What are you attacking with?",dm:"Damage from what?"}[R.t]}</div>${list}`:R.t?"":`<p class="rltrayh">Pick a type of roll above.</p>`}`}
+ ${R.t=="ps"?"":`<input class="rlnote" id="rlN" maxlength="80" placeholder="What happened? e.g. climbing down the rope" value="${E(R.n)}">`}
+ ${list?`<div class="rlq sm">${{cn:"What are you competing with?",gr:"Which check is the group making?",ps:"Your passive scores",sk:"Which skill?",tl:"Which tool?",ab:"Which ability?",sv:"Which saving throw?",at:"What are you attacking with?",dm:"Damage from what?"}[R.t]}</div>${list}`:R.t?"":`<p class="rltrayh">Pick a type of roll above.</p>`}`}
 function rlTrayHTML(){const R=RL;if(!R.slots.length)return `<p class="rltrayh">Swipe the dice and tap the one you rolled.</p>`;
  const r={d:R.slots.map(s=>s.l?[s.s,s.v??0,s.l]:[s.s,s.v??0]),k:R.k};
  return `<div class="rltray">${R.slots.map((s,i)=>`<button class="rlt${s.v==null?" empty":""}${s.v!=null&&!rlKept(r,i)?" drop":""}" data-rlx="${i}"><img src="${rlImg(s.s)}" alt=""><b>${s.v==null?"?":s.v}</b><i>d${s.s}${s.l?` · ${pEsc(s.l)}`:""}</i></button>`).join("")}</div>`}
@@ -3263,6 +3273,9 @@ ${ini?`<p class="rlhint">Your d20 plus your initiative bonus. <button class="rlc
  <div class="rltotal"><span>Total</span><b>${rlTot(r)}</b></div>
  <div class="rlmeds">${rlMed('data-rlsave="1"',rlImg(20),"Save roll","dice")}</div>`}
 function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;const R=RL;
+ if(R.step=="res"){const r=R.last,cn=r.p=="cn";o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${cn?"Who won?":"Did the group pass?"}</h2><button class="twx" data-rlclose="1">✕</button></div>
+  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">${cn?"Compare totals with the DM. Highest wins; a tie keeps things as they were.":"Ask the DM. If at least half the party passed, the group passes."}</p>${cn?`<input class="rlnote" id="rlTg" maxlength="40" placeholder="Against who? e.g. the bandit's Athletics 14" value="">`:""}
+  <div class="rlmeds rlhit2">${cn?rlMed('data-rlres="won"',"img/a-star.jpg","Won")+rlMed('data-rlres="lost"',"img/i-shield.jpg","Lost","miss")+rlMed('data-rlres="tie"',"img/a-hourglass.jpg","A tie"):rlMed('data-rlres="gpass"',"img/a-star.jpg","Passed")+rlMed('data-rlres="gfail"',"img/i-shield.jpg","Failed","miss")}${rlMed('data-rlres="skip"',"img/a-compass.jpg","Not sure")}</div></div>`;return}
  if(R.step=="hit"){const r=R.last,nat=rlNat(r);o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
   <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, your damage roll is next.</p><input class="rlnote" id="rlTg" maxlength="40" placeholder="Who or what did you attack? e.g. the goblin chief" value="${pEsc(R.tg||"")}">
   <div class="rlmeds rlhit2">${rlMed('data-rlhit="hit"',"img/i-axe.jpg","Hit!")}${rlMed('data-rlhit="crit"',"img/a-star.jpg","Critical","crit")}${rlMed('data-rlhit="miss"',"img/i-shield.jpg","Missed","miss")}${R.cb?"":rlMed('data-rlhit="skip"',"img/a-hourglass.jpg","Not sure")}</div></div>`;return}
@@ -3294,6 +3307,7 @@ function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toa
  const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
  if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
+ if(r.p=="cn"||r.p=="gr"){RL.step="res";RL.last=r;rlPaint();rlRefresh();return}
  if(r.p=="at"){const nat=rlNat(r),cb=RL.cb;
   if(nat==20){r.h="crit";save();try{pSaveNow()}catch(_){}toast("Natural 20! Critical hit: roll double damage dice");
    if(cb)rlGo({ref:r.id,cb:{done:d=>cb.done&&cb.done(d,r)}});else{rlOpen("dm",r.id)}if(!cb)rlRefresh();return}
@@ -3307,7 +3321,7 @@ function rlInit(){
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
  try{V.rolls=rollsView}catch(e){}
  rlBattleHooks();
- document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit],[data-rlres]");if(!t)return;
   const D=t.dataset;
   if(!t.closest("#rlov")){
    if(D.rlcz){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlCzOpen();return}
@@ -3342,6 +3356,7 @@ function rlInit(){
    R.slots=R.slots.filter(s=>s.l!=x0.l);for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null});R.si=R.slots.findIndex(s=>s.l==x.l&&s.v==null);R.ret=4;R.t100=undefined;R.step="pad";rlPaint();return}
   if(D.rlm){R.m=Math.max(-20,Math.min(30,R.m+ +D.rlm));rlPaint();return}
   if(D.rlsave){rlSave();return}
+  if(D.rlres){const L=rlArr(),r=L.find(x=>x.id==R.last.id);const tg=(document.getElementById("rlTg")||{}).value||"";if(r){if(D.rlres!="skip")r.h=D.rlres;if(tg.trim())r.tg=tg.trim();save();try{pSaveNow()}catch(_){}}rlClose();rlRefresh();return}
   if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==R.last.id);const tg=(document.getElementById("rlTg")||{}).value||"";if(r){if(D.rlhit!="skip")r.h=D.rlhit;if(tg.trim())r.tg=tg.trim();save();try{pSaveNow()}catch(_){}}
    const cb=R.cb,last=R.last;
    if(D.rlhit=="hit"||D.rlhit=="crit"){if(cb){rlGo({ref:last.id,tog:cb.dtog||null,n:tg.trim()?("Hit "+tg.trim()):"",cb:{done:d=>cb.done&&cb.done(d,last)}})}else{rlOpen("dm",last.id);if(tg.trim())RL.n="Hit "+tg.trim();rlPaint()}}
