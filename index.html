@@ -2663,7 +2663,17 @@ elt:{n:"Elturel",im:"town-elt",sp:[
 ["gate","Cliff Gate",54,58,"The great southern gate. A steep road from here winds down to the river."],
 ["docks","Lower Docks",35,73,"Barges and riverboats tie up below the cliffs. Cargo is winched up the rock face or carried up the long stairs."],
 ["road","Switchback Road",74,80,"A long winding road down the cliffs to the river. Carts take an hour to make the climb."],
-["farms","The Farmlands",86,30,"Orchards and wheat fields outside the walls that feed the city. Farmers are friendly but wary of strangers at night."]]}};
+["farms","The Farmlands",86,30,"Orchards and wheat fields outside the walls that feed the city. Farmers are friendly but wary of strangers at night."]]},
+ck:{n:"Candlekeep",im:"town-ck",sp:[
+["inn","Travellers' Inn",18,18,"Visitors without a book to offer wait here, sometimes for weeks. Good food, and full of scholars swapping stories."],
+["road","The Causeway",30,25,"The only way in: a narrow road along the clifftop to the gate. Anyone approaching is seen long before they arrive."],
+["gate","Front Gate",44,32,"Entry costs one book the library does not already own. The gatekeepers check every gift carefully."],
+["library","The Great Library",55,20,"A huge spired keep packed with the greatest collection of books and scrolls in the land. Quiet is enforced strictly."],
+["shrine","Shrine of Knowledge",43,45,"A small domed shrine to the god of knowledge, where the monks pray before beginning their research."],
+["gardens","Cloister Gardens",63,40,"Neat hedges and herb beds where readers walk to rest their eyes. A good place to overhear a scholar's gossip."],
+["scribe","The Scriptorium",75,34,"Long halls where monks copy rare books by candlelight. Copies can be ordered, at a steep price."],
+["quarters","Monks' Quarters",69,55,"Simple dormitories for the robed scholars who live and work here. Guests stay in plain guest rooms nearby."],
+["tower","Sea Tower",89,59,"A lonely lighthouse tower on the cliff edge, warning ships away from the rocks below."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
