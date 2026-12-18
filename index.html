@@ -1858,6 +1858,46 @@ input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;pad
 .rlm2.miss .pjr img{filter:saturate(.7)}
 .rlhit2{gap:10px}.rlhit2 .rlm2{width:84px}.rlhit2 .rlm2 .pjr{width:64px;height:64px}
 .rlhit2{gap:22px}.rlmeds .rlm2 small{white-space:nowrap}
+/*FRONTPAGE*/
+#pbgx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;display:none;background:#0c0a1c}
+body.inparty #pbgx{display:block}
+body.inparty .party{position:relative;z-index:1;background:none}
+#pbgx .pbgi{position:absolute;inset:-6%;background:url(img/bg-party.jpg) center 30%/cover no-repeat;animation:pbgk 60s ease-in-out infinite alternate;filter:saturate(1.08) brightness(.92)}
+@keyframes pbgk{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,1%)}100%{transform:scale(1.04) translate(1.5%,-1%)}}
+#pbgx .pbgf{position:absolute;left:-50%;width:200%;height:42%;opacity:.5;background:radial-gradient(40% 50% at 25% 50%,#b9b3ff33,transparent 70%),radial-gradient(35% 45% at 70% 55%,#9fc7ff2a,transparent 70%),radial-gradient(30% 40% at 50% 40%,#d9c7ff22,transparent 70%);filter:blur(6px)}
+#pbgx .f1{top:46%;animation:pbgfog 46s linear infinite}
+#pbgx .f2{top:64%;opacity:.42;animation:pbgfog 70s linear infinite reverse}
+@keyframes pbgfog{from{transform:translateX(0)}to{transform:translateX(25%)}}
+#pbgx .pbgc{position:absolute;inset:0;width:100%;height:100%}
+#pbgx .pbgv{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 40%,transparent 45%,#07051299 80%,#050310 100%),linear-gradient(180deg,#0a081866 0%,transparent 18%,transparent 55%,#0b0918cc 86%,#0b0918 100%)}
+@media (prefers-reduced-motion:reduce){#pbgx .pbgi,#pbgx .pbgf{animation:none}}
+/* title */
+.party .pt h1.ptitle{display:flex;flex-direction:column;align-items:center;margin:2px auto 0;line-height:1;text-shadow:none;letter-spacing:0;color:inherit}
+.ptitle .ptw{font:400 19px "MedievalSharp",var(--title);color:#f3dc9c;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;text-shadow:0 2px 6px #000,0 0 14px #ffcf6a55;margin-bottom:-4px}
+.ptitle .ptm{font:700 46px/1.08 "Cinzel Decorative",var(--title);letter-spacing:.04em;padding:0 6px;background:linear-gradient(100deg,#8a5a17 0%,#f6dc8c 18%,#fff6d0 26%,#c8922f 38%,#f9e3a0 52%,#a06a1c 66%,#ffeeb3 80%,#9a6418 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px #3a2208;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 4px 10px #000c) drop-shadow(0 0 18px #ffc65a44);animation:ptshine 7s ease-in-out infinite}
+@keyframes ptshine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.ptitle .ptorn{display:flex;align-items:center;gap:8px;margin-top:2px;width:230px}
+.ptitle .ptorn i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#e8c66a,#fff1c2);border-radius:2px;box-shadow:0 0 6px #ffcf6a88}
+.ptitle .ptorn i:last-child{background:linear-gradient(270deg,transparent,#e8c66a,#fff1c2)}
+.ptitle .ptorn b{color:#ffe7a6;font-size:14px;text-shadow:0 0 8px #ffcf6a;animation:ptsp 3.4s ease-in-out infinite}
+@keyframes ptsp{50%{transform:rotate(45deg) scale(1.25);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.ptitle .ptm,.ptitle .ptorn b{animation:none}}
+/* dock */
+body.inparty .party{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.party .pmeds.pdock{position:fixed;left:0;right:0;bottom:0;z-index:35;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;justify-content:center;gap:0;flex-wrap:nowrap;padding:14px max(8px,calc((100vw - 560px)/2)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#14102800,#120e26e6 22%,#0d0a1cf7);border-top:0}
+.party .pmeds.pdock:before{content:"";position:absolute;left:6%;right:6%;top:4px;height:2px;background:linear-gradient(90deg,transparent,#c9a96a,#fff1c2,#c9a96a,transparent);box-shadow:0 0 8px #ffcf6a66}
+.party .pmeds.pdock.pdempty{display:none}
+.party .pdock .pjic{width:auto;min-width:0;justify-self:center;position:relative;top:auto;left:auto;right:auto}
+.party .pdock .pjic[hidden]{display:none}
+.party .pdock .pjic .pjr{width:var(--md);height:var(--md)}
+.party .pdock{--md:min(58px,calc((100vw - 24px) / var(--n,4) - 16px))}
+.party .pdock .pjic small{font-size:9px;letter-spacing:.08em;padding:2px 6px 3px;white-space:nowrap}
+.party .pdock .pcfgm .pjr b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #2a1a06;background:radial-gradient(circle at 40% 35%,#3c5aa8,#14204a 70%);color:#f6dc8c;font-size:calc(var(--md) * .52);line-height:1;text-shadow:0 2px 2px #000,0 0 8px #ffcf6a88}
+.party .pdock .pcfgm .pjr{animation:none;box-shadow:0 0 0 2px #2a1a06,0 6px 14px #000c}
+.party .pdock .pwhm .pjr{box-shadow:0 0 0 2px #2a1a06,0 0 18px #ff8a5a99,0 6px 14px #000c}
+body.inparty .whb{display:none!important}
+.party .pdock.pd6 .pjic small{font-size:8px;letter-spacing:.03em;padding:2px 4px 3px}
+.party .pdock .pjic small{min-width:calc(var(--md) + 14px);text-align:center;box-sizing:border-box}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1997,10 +2037,12 @@ function pArt(el,look){
   const i=new Image();i.alt="";i.decoding="async";i.src=`img/${L.s}.${L.e}?b=2`;
   Object.assign(i.style,{left:n(L.x)+"%",top:n(L.y)+"%",width:n(L.w)+"%",height:n(L.h)+"%"});
   if(typeof L.f=="string"&&/^[a-z0-9().,%#\s-]{0,240}$/i.test(L.f)&&!/url/i.test(L.f))i.style.filter=L.f;el.appendChild(i)}}
+const PDOCKX='<button class="pjic pwhm" id="pwhm" data-pact="whs" aria-label="A secret note from the DM" hidden><span class="pjr"><img src="img/i-letter.jpg" alt=""></span><small>Whisper</small></button><button class="pjic pcfgm" id="pcfg" data-pact="cfg" aria-label="Settings" hidden><span class="pjr"><b>⚙</b></span><small>Settings</small></button>';
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1>The Party</h1><p id="pSub"></p><button class="pcfg" id="pcfg" data-pact="cfg" aria-label="Settings" hidden>⚙</button></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}</div>`:""}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1 class="ptitle" aria-label="The Party"><span class="ptw">The</span><span class="ptm">Party</span><span class="ptorn" aria-hidden="true"><i></i><b>✦</b><i></i></span></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
+ pDockFit();pBgOn();try{whBadge()}catch(e){}
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -2041,7 +2083,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
  if(document.querySelector(".pxb.r"))pCfgL.push(["Manage players & DMs","pxb-r"]);if(document.querySelector(".pxb.l"))pCfgL.push(["Sign out","pxb-l"]);
- const g=$("#pcfg");if(g)g.hidden=!pCfgL.length;
+ const g=$("#pcfg");if(g){g.hidden=!pCfgL.length;pDockFit()}
  $("#pNote").textContent=on?(pDM?"DM: you can open every character. Players only ever see their own.":"Your character is locked to your account. Nobody else can open it except the DM."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(pmMove&&e.target.closest("#pmi"))pmClick(e);return}
@@ -2051,6 +2093,7 @@ $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!
  if(b.dataset.pact)pAct(b.dataset.pact)});
 function pAct(a){const k=pSel,o=pOf(k);
  if(a=="cfg"){pCfg();return}
+ if(a=="whs"){whShow();return}
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
  if(a=="pj"){pjOpen();return}
@@ -2269,6 +2312,7 @@ const whSeen=()=>{let a=0;try{a=+localStorage.getItem("whR-"+puid)||0}catch(e){}
 const whUnread=()=>whMsgs.filter(m=>m.t>whSeen());
 function whMark(t){try{localStorage.setItem("whR-"+puid,String(t))}catch(e){}if(PTY.k&&myK()==PTY.k&&!PTY.ro&&st){st.whR=Math.max(+st.whR||0,t);save()}whBadge()}
 function whBadge(){let b=$("#whb");const n=whUnread().length;
+ {const d=$("#pwhm");if(d){const on=!!(n&&!PTY.ro);if(d.hidden==on){d.hidden=!on;pDockFit()}const q=d.querySelector("i");if(q)q.remove();if(on)d.insertAdjacentHTML("beforeend","<i>"+n+"</i>")}}
  if(!n||PTY.ro){if(b)b.hidden=true;return}
  if(!b){b=document.createElement("button");b.id="whb";b.className="whb";b.setAttribute("aria-label","A secret note from the DM");b.onclick=whShow;document.body.appendChild(b)}
  b.hidden=false;b.innerHTML=`${LETTER}<i>${n}</i>`;b.classList.add("new")}
@@ -2935,6 +2979,30 @@ function pmOpen(keep){const P=$("#party");document.body.classList.add("inparty")
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number"&&!keep)requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  try{pvDecor()}catch(e){}try{dfPaint()}catch(e){}scrollTo(0,y)}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jmapgo]");if(!t)return;e.preventDefault();e.stopPropagation();try{pBack()}catch(_){}setTimeout(pmOpen,60)},true);
+/*FRONT*/
+function pDockFit(){const d=document.querySelector("#party .pdock");if(!d)return;const n=[...d.children].filter(b=>!b.hidden).length;d.style.setProperty("--n",Math.max(n,1));d.classList.toggle("pdempty",!n);d.classList.toggle("pd6",n>=6)}
+let pBgRaf=0;
+function pBgOn(){let w=document.getElementById("pbgx");
+ if(!w){w=document.createElement("div");w.id="pbgx";w.setAttribute("aria-hidden","true");w.innerHTML='<div class="pbgi"></div><div class="pbgf f1"></div><div class="pbgf f2"></div><canvas class="pbgc"></canvas><div class="pbgv"></div>';document.body.prepend(w)}
+ if(pBgRaf)return;const cv=w.querySelector("canvas"),cx=cv.getContext("2d");
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W=0,H=0,R=1;const fit=()=>{R=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;cx.setTransform(R,0,0,R,0,0)};fit();addEventListener("resize",fit);
+ const mk=y=>({x:Math.random()*W,y:y==null?Math.random()*H:H+10,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,s:Math.random()*6.28,w:.004+Math.random()*.01,g:Math.random()<.7});
+ const P=[];for(let i=0;i<46;i++)P.push(mk());
+ const S=[];for(let i=0;i<70;i++)S.push({x:Math.random(),y:Math.random()*.42,r:.4+Math.random()*1.1,p:Math.random()*6.28,q:.01+Math.random()*.03});
+ let star=null,last=0;
+ const tick=t=>{pBgRaf=requestAnimationFrame(tick);
+  if(!document.body.classList.contains("inparty")||document.hidden||t-last<33)return;last=t;
+  cx.clearRect(0,0,W,H);
+  for(const s of S){s.p+=s.q;const a=.25+.55*(.5+.5*Math.sin(s.p));cx.fillStyle=`rgba(235,230,255,${a})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.28);cx.fill()}
+  if(!star&&Math.random()<.004)star={x:Math.random()*W*.8+W*.1,y:Math.random()*H*.25,vx:-(4+Math.random()*3),vy:2+Math.random()*1.5,l:1};
+  if(star){star.x+=star.vx;star.y+=star.vy;star.l-=.025;const g=cx.createLinearGradient(star.x,star.y,star.x-star.vx*12,star.y-star.vy*12);g.addColorStop(0,`rgba(255,255,255,${star.l})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(star.x,star.y);cx.lineTo(star.x-star.vx*12,star.y-star.vy*12);cx.stroke();if(star.l<=0)star=null}
+  for(let i=0;i<P.length;i++){const p=P[i];p.y-=p.v;p.s+=p.w;const x=p.x+Math.sin(p.s)*14;const a=(.35+.45*(.5+.5*Math.sin(p.s*3)))*Math.min(1,p.y/(H*.35));
+   if(p.y<-10){P[i]=mk(1);continue}
+   const c=p.g?"255,196,92":"170,140,255";const gr=cx.createRadialGradient(x,p.y,0,x,p.y,p.r*4);gr.addColorStop(0,`rgba(${c},${a})`);gr.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=gr;cx.beginPath();cx.arc(x,p.y,p.r*4,0,6.28);cx.fill()}
+ };
+ if(still){pBgRaf=1;return}
+ pBgRaf=requestAnimationFrame(tick)}
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
