@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#151226">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Caveat:wght@500;700&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Caveat:wght@500;700&family=IM+Fell+English:ital@0;1&family=MedievalSharp&family=Cinzel+Decorative:wght@700&family=Uncial+Antiqua&family=Almendra:wght@700&family=Pirata+One&family=Grenze+Gotisch:wght@600&family=Metamorphous&family=New+Rocker&family=Almendra+Display&family=UnifrakturMaguntia&family=Eagle+Lake&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1a30;--deep:#151226;--panel:#272340;--panel2:#312c4f;--line:#433d68;--ink:#eeeaf8;--mute:#a9a3c6;--bolt:#a8ecff;--boltD:#4fc6ec;--cu:#e0965e;--cuL:#3a2a26;--red:#ff8a8a;--title:Cinzel,Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
@@ -1820,6 +1820,22 @@ input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;pad
 .rlc.drop b{text-decoration-thickness:1px;opacity:.8}
 .rltiles{grid-template-columns:repeat(3,1fr)}
 .rlquick{display:flex!important;flex-wrap:wrap;justify-content:center}.rlquick .rlgo{width:33%!important}
+/*DICESTY*/
+.rlsec .ftab+.rlbook{padding-top:30px}
+.rlov .rln{background:radial-gradient(circle at 40% 35%,var(--dc1,#7a2020),var(--dc2,#3a0c0c));font-family:var(--dcf,"MedievalSharp"),serif}
+.rlov .rln.max{background:radial-gradient(circle at 40% 35%,#3aa04a,#145a1e)}.rlov .rln.min{background:radial-gradient(circle at 40% 35%,#555,#1a1a1a)}
+.rlov .rlt b,.rlov .rltotal b,.rlov .rlc b,.rlc b{font-family:var(--dcf,"MedievalSharp"),serif}
+.rlov .rltotal b{background:radial-gradient(circle at 40% 35%,var(--dc1,#b02a22),var(--dc2,#5e1414))}
+.rlczb{display:flex;align-items:center;gap:6px;margin:2px auto 4px;padding:3px 12px 3px 4px;border-radius:20px;border:1.5px solid #8a6a2a;background:#1a1020;color:#e9dcc0;font:700 12.5px var(--title);letter-spacing:.06em;cursor:pointer}
+.rlczb img{width:30px;height:30px;filter:drop-shadow(0 2px 3px #000)}
+.rlczg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rlczt{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 4px 8px;border-radius:12px;border:1.5px solid #6a5030;background:linear-gradient(180deg,#22142a,#140c18);color:#e9dcc0;cursor:pointer}
+.rlczt img{width:74px;height:74px;filter:drop-shadow(0 4px 6px #000)}
+.rlczt b{font:16px/1.1 var(--dcf),serif;font-weight:normal;text-align:center;margin-top:2px}
+.rlczt i{position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font:15px var(--dcf),serif;font-style:normal;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,var(--dc1),var(--dc2));border:1.5px solid #c99a3a}
+.rlczt.on{border-color:#e8c66a;box-shadow:0 0 14px #e8c66a88;background:linear-gradient(180deg,#3a2a14,#1a1008)}
+.rlczrow{display:flex;justify-content:center;gap:4px;margin:12px 0 10px}.rlczrow img{width:48px;height:48px;filter:drop-shadow(0 3px 4px #000)}
+.rlczt b{color:#ffe9b0;text-shadow:0 1px 2px #000}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2895,7 +2911,11 @@ const RLAN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence"
 const SKA={Acrobatics:"DEX","Animal Handling":"WIS",Arcana:"INT",Athletics:"STR",Deception:"CHA",History:"INT",Insight:"WIS",Intimidation:"CHA",Investigation:"INT",Medicine:"WIS",Nature:"INT",Perception:"WIS",Performance:"CHA",Persuasion:"CHA",Religion:"INT","Sleight of Hand":"DEX",Stealth:"DEX",Survival:"WIS"};
 const RLOLD={Check:"Ability check",Save:"Saving throw",Attack:"Attack",Damage:"Damage",Initiative:"Initiative",Other:"Other roll"};
 let RL=null,RLF="all",RLMORE=0,RLDEL=null;
-const rlImg=s=>`img/dice-d${s}.webp`;
+const RLSTY=[["crimson","Crimson & Gold","MedievalSharp","#7a2020","#3a0c0c"],["sapphire","Sapphire","Cinzel Decorative","#1f3f8a","#0c1a3e"],["emerald","Emerald","Uncial Antiqua","#1f6a2a","#0b2e12"],["amethyst","Amethyst","Almendra","#5a2080","#240c38"],["obsidian","Obsidian","Pirata One","#2a2622","#0a0908"],["ivory","Ivory","Grenze Gotisch","#cbbfa8","#7d6f58"],["frost","Frost & Silver","Metamorphous","#5f9ab4","#24485a"],["copper","Copper","New Rocker","#9a4a18","#4a1e06"],["jade","Jade","IM Fell English","#256a5e","#0d2e28"],["rose","Rose Quartz","Almendra Display","#a45a82","#4e2238"],["midnight","Midnight & Silver","UnifrakturMaguntia","#1c2258","#080a22"],["onyx","Onyx & Silver","Eagle Lake","#555","#1c1c1c"]];
+const rlSt=k=>RLSTY.find(x=>x[0]==k)||RLSTY[0];
+const rlMy=()=>rlSt(st&&st.dsty)[0];
+const rlImg=(s,k)=>{k=k||rlMy();return k=="crimson"?`img/dice-d${s}.webp`:`img/dice-${k}-d${s}.webp`};
+function rlVars(k){const x=rlSt(k||rlMy());return `--dc1:${x[3]};--dc2:${x[4]};--dcf:'${x[2]}'`}
 const rlArr=()=>Array.isArray(st.rolls)?st.rolls:(st.rolls=[]);
 const rlSg=n=>(n<0?"−":"+")+Math.abs(n);
 const rlTN=k=>(RLT.find(t=>t[0]==k)||[0,RLOLD[k]||k||"Roll"])[1];
@@ -2980,8 +3000,8 @@ function rlBd(r){const E=pEsc,P=[];const d=r.d||[];const main=rlMain(r),kept=mai
  for(const [l,v] of r.b||[])P.push([+v||0,l]);if(+r.m)P.push([+r.m,"bonus"]);
  return P.map(([v,l],i)=>`${i?(v<0?"− ":"+ "):(v<0?"−":"")}${Math.abs(v)} <i>${E(l)}</i>`).join(" ")+` = <b>${rlTot(r)}</b>`}
 function rlChips(r){const E=pEsc,d=r.d||[],out=[],G=new Map();
- d.forEach((x,i)=>{if(!x[2]){out.push(`<span class="rlc${rlKept(r,i)?"":" drop"}"><img src="${rlImg(x[0])}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`);return}const k=x[2]+"|"+x[0];if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
- for(const a of G.values())out.push(`<span class="rlc rlbx"><img src="${rlImg(a[0][0])}" alt=""><i>${a.length>1?a.length:""}d${a[0][0]} ${E(a[0][2])}${a.length>1&&a.length<5?" ("+a.map(x=>x[1]).join(", ")+")":""}</i><b>${a.reduce((s,x)=>s+(+x[1]||0),0)}</b></span>`);
+ d.forEach((x,i)=>{if(!x[2]){out.push(`<span class="rlc${rlKept(r,i)?"":" drop"}" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(x[0],r.ds||"crimson")}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`);return}const k=x[2]+"|"+x[0];if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ for(const a of G.values())out.push(`<span class="rlc rlbx" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(a[0][0],r.ds||"crimson")}" alt=""><i>${a.length>1?a.length:""}d${a[0][0]} ${E(a[0][2])}${a.length>1&&a.length<5?" ("+a.map(x=>x[1]).join(", ")+")":""}</i><b>${a.reduce((s,x)=>s+(+x[1]||0),0)}</b></span>`);
  return out.join("")}
 function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push("Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");if(r.h=="pass")tags.push("Saved");if(r.h=="fail")tags.push("Failed");
  const nat=rlNat(r),n20=nat==20,n1=nat==1;
@@ -3002,9 +3022,15 @@ function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><
 function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
  return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
- <div class="rlquick">${RLT.filter(t=>t[0]!="in"&&t[0]!="ot").map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
+ <button class="rlczb" data-rlcz="1"><img src="${rlImg(20)}" alt=""><span>Customise dice</span></button><div class="rlquick">${RLT.filter(t=>t[0]!="in"&&t[0]!="ot").map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
  </div></div>
  <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
+function rlCzOpen(){let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);RL={cz:1};rlCzPaint();requestAnimationFrame(()=>o.classList.add("on"))}
+function rlCzPaint(){const o=document.getElementById("rlov");if(!o)return;const my=rlMy();o.setAttribute("style",rlVars());
+ o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Your dice</h2><button class="twx" data-rlclose="1">✕</button></div><p class="rlsay">Pick a set. Your rolls show in these colours.</p>
+ <div class="rlczg">${RLSTY.map(([k,n,f,c1,c2])=>`<button class="rlczt${k==my?" on":""}" data-rlczk="${k}" style="--dc1:${c1};--dc2:${c2};--dcf:'${f}'"><img src="${rlImg(20,k)}" alt=""><b>${n}</b><i>${[17,20,8][k.length%3]}</i></button>`).join("")}</div>
+ <div class="rlczrow">${[4,6,8,10,12,100].map(d=>`<img src="${rlImg(d)}" alt="d${d}">`).join("")}</div>
+ <button class="dndb rlsave" data-rlclose="1">Done</button></div>`}
 function rlBar(){return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
 function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
 
@@ -3035,7 +3061,7 @@ const rlMainOk=()=>{const m=RL.slots.filter(s=>!s.l);return m.length>0&&m.every(
 const rlNext=()=>RL.slots.findIndex(s=>s.v==null);
 function rlRec(){const R=RL,p=R.p;const auto=rlAuto(p,R),ex=rlExtras(p,R).filter(x=>x.f&&R.tog[x.id]).map(x=>[x.l,x.f]);
  const b=auto.concat(ex);if(R.m)b.push(["Other bonus",R.m]);
- const r={id:"r"+Date.now().toString(36),t:Date.now(),p:R.t||"ot",w:R.w||"",n:R.n||"",d:R.slots.filter(s=>s.v!=null).map(s=>s.l?[s.s,s.v,s.l]:[s.s,s.v]),b,k:rlD20(R.t)?R.k:""};
+ const r={id:"r"+Date.now().toString(36),t:Date.now(),p:R.t||"ot",w:R.w||"",n:R.n||"",d:R.slots.filter(s=>s.v!=null).map(s=>s.l?[s.s,s.v,s.l]:[s.s,s.v]),b,k:rlD20(R.t)?R.k:"",ds:rlMy()};
  if(R.ab)r.ab=R.ab;if(R.wn)r.wn=R.wn;if(R.cr)r.cr=1;if(R.ref)r.ref=R.ref;return r}
 function rlSteps(){const s=RL.step=="pad"?3:RL.step;const L=[["What for",1],["Dice",2],["Score",3],["Bonuses",4]];
  return `<div class="rlsteps">${L.map(([l,n])=>`<button class="rlstp${s==n?" on":s>n?" done":""}" data-rlstep="${n}"${n>=s||n==3?" disabled":""}><span>${s>n?"✓":n}</span><small>${l}</small></button>`).join("<i></i>")}</div>`}
@@ -3086,7 +3112,7 @@ function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;con
   <div class="rlhit">${nat==20?`<button class="dndb" data-rlhit="crit">Critical hit! Roll damage</button>`:`<button class="dndb" data-rlhit="hit">Hit! Roll damage</button>`}${nat==20?"":`<button class="rlch big" data-rlhit="crit">Critical hit</button>`}<button class="rlch big" data-rlhit="miss">Missed</button>${R.cb?"":`<button class="rlch big" data-rlhit="skip">Not sure yet</button>`}</div></div>`;return}
  const T=R.step==1?"What are you rolling?":R.step==2?"Which dice?":R.step=="pad"?"What did you roll?":"Your bonuses";
  const body=R.step==1?rlStep1():R.step==2?rlStep2():R.step=="pad"?`<div class="rlpad on">${rlPadHTML()}</div>`:rlStep4();
- o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w?`<div class="rlwhat">${R.w==rlTN(R.t)||R.t=="in"?"":pEsc(rlTN(R.t))+": "}<b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
+ o.setAttribute("style",rlVars());o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w?`<div class="rlwhat">${R.w==rlTN(R.t)||R.t=="in"?"":pEsc(rlTN(R.t))+": "}<b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
  if(R.step==2)rlDrag();const ob=o.querySelector(".rlbox");if(ob)o.scrollTop=0}
 function rlSetI(i){RL.i=Math.max(0,Math.min(RLD.length-1,i));document.querySelectorAll("#rlcar .rld").forEach((b,j)=>{b.style.setProperty("--d",j-RL.i);b.style.zIndex=10-Math.abs(j-RL.i);b.classList.toggle("ctr",j==RL.i)})}
 function rlDrag(){const c=document.getElementById("rlcar");if(!c)return;rlSetI(RL.i);let x0=null,i0=0,moved=false;
@@ -3121,16 +3147,18 @@ function rlInit(){
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
  try{V.rolls=rollsView}catch(e){}
  rlBattleHooks();
- document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
   const D=t.dataset;
   if(!t.closest("#rlov")){
+   if(D.rlcz){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlCzOpen();return}
    if(D.rl!==undefined){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(D.rl);return}
    if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;RLMORE=0;rlRefresh();return}
    if(D.rlmore){e.preventDefault();e.stopPropagation();RLMORE=1;rlRefresh();return}
    if(D.rldel){e.preventDefault();e.stopPropagation();if(PTY.ro)return;if(RLDEL!=D.rldel){RLDEL=D.rldel;rlRefresh();return}const L=rlArr(),i=L.findIndex(r=>r.id==D.rldel);if(i>=0){L.splice(i,1);save();try{pSaveNow()}catch(_){}toast("Roll deleted")}RLDEL=null;rlRefresh();return}
    return}
   if(!RL)return;e.preventDefault();e.stopPropagation();const R=RL;const n=document.getElementById("rlN");if(n)R.n=n.value.trim();
-  if(D.rlclose){rlClose();return}
+  if(D.rlclose){const cz=R.cz;rlClose();if(cz)rlRefresh();return}
+  if(D.rlczk){st.dsty=D.rlczk;save();try{pSaveNow()}catch(_){}rlCzPaint();toast(rlSt(D.rlczk)[1]+" dice");return}
   if(D.rlty){R.t=D.rlty;R.w="";R.ab="";R.wn="";R.slots=[];R.tog={};R.k="";R.kset=0;R.cr=0;R.two=0;R.m=0;
    if(R.t=="in"){R.w="Initiative";rlPrep();R.step=2}else if(R.t=="ot"){R.step=2}rlPaint();return}
   if(D.rlw){R.w=D.rlw;rlPrep();R.step=2;rlPaint();return}
