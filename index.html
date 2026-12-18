@@ -2633,7 +2633,17 @@ phan:{n:"Phandalin",im:"town-phan",sp:[
 ["ruins","Old Town Ruins",17,58,"Crumbling stone walls from the ancient town that stood here before. Settlers still pull good stone from them."],
 ["shrine","Shrine of Luck",49,72,"A small open shrine to the goddess of luck, tended by a young priestess. A few coins for a blessing on the road."],
 ["bridge","Stream Bridge",79,72,"A little wooden bridge over the clear stream. Willow trees and a quiet spot to rest."],
-["road","Triboar Trail",10,90,"The rough road out of town toward Neverwinter and the wilds. Watch for goblins and bandits."]]}};
+["road","Triboar Trail",10,90,"The rough road out of town toward Neverwinter and the wilds. Watch for goblins and bandits."]]},
+luskan:{n:"Luskan",im:"town-luskan",sp:[
+["gate","North Gate",49,11,"The only land gate in the high wall. Guards here care more about bribes than about who you are."],
+["towers","The Captains' Towers",49,23,"Five tall towers on the hill, each home to a rival pirate captain who rules a piece of the city. Pick your friends carefully."],
+["inn","The Cutlass",75,30,"A loud dockside tavern where sailors, mercenaries and spies drink side by side. Brawls are part of the evening."],
+["bridge","River Bridge",54,43,"The rickety wooden bridge joining the two halves of the city. Whoever holds it can charge whatever they like."],
+["ruins","The Burned District",24,52,"A blackened, half-collapsed quarter where old ruins poke up through the ash. Thieves and worse hide here."],
+["market","Dockside Market",64,50,"Fish, furs, stolen goods and rumours, all sold off the backs of carts along the quay."],
+["harbour","Pirate Harbour",82,58,"Longships and raiders crowd the anchorage. Captains here hire anyone who can swing a blade."],
+["host","Host Tower of the Arcane",51,74,"A huge stone tower shaped like a dead tree, standing on an island in the river mouth. Home of secretive and dangerous wizards."],
+["isles","The Outer Isles",64,84,"Small rocky islands with their own little forts, each held by one captain's crew. Strangers are not welcome."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
