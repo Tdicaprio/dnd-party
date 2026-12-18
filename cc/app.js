@@ -315,7 +315,7 @@ function bb2(){const bb=st.gen.b;return (bb.cls=="rogue"&&bb.level>=5?" · Uncan
 app.addEventListener("click",e=>{if(!isGen()||PTY.ro)return;const t=e.target.closest("[data-gt]");if(!t)return;const a=t.dataset.gt;
  if(a=="turn")gTurn();else if(a=="hit")gHitFlow();else if(a=="save")gSaveFlow();else if(a[0]=="s")[gMove,gAction,gBonus,gExtra][+a[1]]()});
 
-const VIEWS={dm:()=>X.dos(dos()),sheet,battle,spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
+const VIEWS={dm:()=>X.dos(dos()),sheet,battle:()=>(X.rlBar?X.rlBar():"")+battle(),rolls:()=>X.rolls?X.rolls():"",spells,skills,equip:gEquip,journal:()=>journal().replace(/ Purple = Skullport\./,'')};
 function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&!PTY.ro&&gg&&gg.mxf!==f.id){gg.mx=f.mx;gg.mxf=f.id;save()}}const h=location.hash.slice(1),v=VIEWS[h]&&(h!="dm"||PTY.ro)?h:"sheet";
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);

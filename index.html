@@ -1648,6 +1648,105 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .pmbox2>#mapw{flex:1;min-width:0}
 .pmside{position:static;padding-top:10px;flex:none;width:46px;align-items:center}
 .pmap h2.pjh2{margin-left:auto!important;margin-right:auto!important;transform:translateX(27px)}
+/*ROLLS*/
+.rlframe .fi{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px}
+.rlstart{display:flex;flex-direction:column;align-items:center}
+.rlhero{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.rlhero img{width:132px;height:132px;filter:drop-shadow(0 10px 14px #000c) drop-shadow(0 0 18px #e8c66a55);animation:rlbob 3.2s ease-in-out infinite}
+.rlhero span{margin-top:-10px;padding:6px 16px 7px;border-radius:6px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:2px solid #e8c66a;color:#ffe9b0;font:800 13px var(--title);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 4px 10px #000b}
+.rlhero:active img{transform:scale(.94)}
+.rlhint{margin:6px 8px 0;text-align:center;color:#d9cfb8;font:15px/1.4 "IM Fell English",Georgia,serif}
+.rlquick,.rlbarb{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
+.rlgo{width:68px}.rlgo .pjr{width:50px;height:50px;background:radial-gradient(circle at 50% 40%,#3a1220,#120610)}
+.rlgo .pjr img{object-fit:contain;border-radius:0;border:0;padding:3px;filter:drop-shadow(0 2px 3px #000)}
+.rlbar{margin:0 0 12px;padding:8px 6px 6px;border:1.5px solid #8a6a2a;border-radius:10px;background:linear-gradient(180deg,#2a1a10ee,#140c08ee)}
+.rlbart{text-align:center;font:800 11px var(--title);letter-spacing:.14em;text-transform:uppercase;color:#e8c66a;margin-bottom:2px}
+@keyframes rlbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+/* parchment roll history */
+.rlbook{margin:0 0 14px;padding:12px 12px 6px;border-radius:6px;background:radial-gradient(ellipse at 30% 20%,#f6e7c1,#e9d29c 60%,#d9bb7c);box-shadow:inset 0 0 30px #8a5a1a55,0 6px 16px #000a;color:#3a2412}
+.rlday h4{margin:4px 0 6px;font:21px "MedievalSharp",var(--title),serif;color:#8a1a12;border-bottom:1px solid #8a5a1a55;padding-bottom:2px}
+.rlul{list-style:none;margin:0 0 8px;padding:0}
+.rli{padding:8px 2px 9px;border-bottom:1px dashed #8a5a1a66}
+.rli:last-child{border-bottom:0}
+.rlhd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rlhd b{font:19px/1.2 "MedievalSharp",var(--title),serif;color:#5a1a0e}
+.rlwho{color:#2b3a6a}
+.rlhd time{font:14px "IM Fell English",Georgia,serif;color:#6a4a2a;white-space:nowrap}
+.rlnote{margin:2px 0 0;font:italic 16px/1.3 "IM Fell English",Georgia,serif;color:#4a3018}
+.rlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+.rldd{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rlc{position:relative;display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 2px;border-radius:20px;background:#fff6dd99;border:1px solid #8a5a1a66}
+.rlc img{width:30px;height:30px;filter:drop-shadow(0 1px 2px #0008)}
+.rlc i{font:13px "IM Fell English",serif;color:#6a4a2a;font-style:normal}
+.rlc b{font:20px "MedievalSharp",serif;color:#3a2412}
+.rlc.drop{opacity:.45}.rlc.drop b{text-decoration:line-through}
+.rlm{font:19px "MedievalSharp",serif;color:#3a2412}
+.rltot{flex:none;min-width:48px;height:48px;display:grid;place-items:center;border-radius:50%;font:normal 24px "MedievalSharp",serif;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border:2px solid #c99a3a;box-shadow:0 3px 6px #0007}
+.rltags{margin:5px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.rltags span{font:13px "IM Fell English",serif;padding:1px 8px;border-radius:10px;background:#8a5a1a22;border:1px solid #8a5a1a55;color:#4a3018}
+.rltags span.c{background:#1f6a2a22;color:#145a1e;border-color:#1f6a2a66;font-weight:700}
+.rltags span.f{background:#8a1a1222;color:#8a1a12;border-color:#8a1a1266;font-weight:700}
+.rli.crit .rltot{background:radial-gradient(circle at 40% 35%,#3aa04a,#145a1e)}
+.rlnone{font:16px/1.4 "IM Fell English",serif;color:#4a3018;text-align:center;margin:6px 0 10px}
+/* overlay */
+.rlov{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#2a1640f2,#07040ef7);opacity:0;transition:opacity .25s;overflow:auto;-webkit-overflow-scrolling:touch}
+.rlov.on{opacity:1}
+.rlbox{width:min(560px,100%);padding:12px 12px 40px;box-sizing:border-box}
+.rlhd2{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rlhd2 h2{margin:0;font:28px "MedievalSharp",var(--title),serif;color:#f3dfa8;text-shadow:0 2px 6px #000}
+.rlps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0}
+.rlch{padding:7px 12px;border-radius:18px;border:1.5px solid #8a6a2a;background:#1a1020;color:#e9dcc0;font:700 14px var(--title);letter-spacing:.04em;cursor:pointer}
+.rlch.sm{padding:5px 9px;font-size:12px}
+.rlch.on{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;box-shadow:0 0 10px #e8c66a55}
+.rlch.big{padding:10px 18px;font-size:15px}
+input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:9px 12px;border-radius:8px;border:1.5px solid #8a6a2a;background:#f3e3bd;color:#3a2412;font:17px "IM Fell English",Georgia,serif}
+.rlstage{position:relative;height:250px;margin:6px 0 0;perspective:900px}
+.rlcar{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .25s,transform .35s}
+.rld{position:absolute;left:50%;top:8px;width:170px;margin-left:-85px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+ transform:translateX(calc(var(--d)*118px)) translateZ(calc(-1px*min(1,max(var(--d),-1*var(--d)))*160)) rotateY(calc(var(--d)*-38deg)) scale(calc(1 - min(1.6,max(var(--d),-1*var(--d)))*.16));
+ opacity:calc(1 - min(2.2,max(var(--d),-1*var(--d)))*.34);transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .35s}
+.rlcar.drag .rld{transition:none}
+.rld img{width:170px;height:170px;filter:drop-shadow(0 14px 16px #000c);pointer-events:none}
+.rld b{margin-top:-4px;padding:3px 14px;border-radius:6px;background:linear-gradient(180deg,#9b2a2a,#5e1414);border:1.5px solid #e8c66a;color:#ffe9b0;font:800 15px var(--title);letter-spacing:.1em;box-shadow:0 3px 8px #000a}
+.rld.ctr img{animation:rlbob 3s ease-in-out infinite;filter:drop-shadow(0 14px 16px #000c) drop-shadow(0 0 22px #e8c66a88)}
+.rld.spin img{animation:rlspin .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes rlspin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(250deg) scale(1.18)}100%{transform:rotate(360deg) scale(1)}}
+.rlpad{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;overflow:auto;padding:4px 0}
+.rlstage.padon{height:auto;min-height:250px}
+.rlstage.padon .rlcar{opacity:0;pointer-events:none;transform:scale(.7)}
+.rlstage.padon .rlpad{display:flex;position:relative;animation:rlin .3s ease-out}
+@keyframes rlin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rlpadh{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font:21px "MedievalSharp",serif;color:#f3dfa8;text-align:center}
+.rlpadh img{width:48px;height:48px}
+.rlgrid{display:grid;gap:7px;width:100%;max-width:360px}
+.rlgrid.g3{grid-template-columns:repeat(3,1fr)}.rlgrid.g4{grid-template-columns:repeat(4,1fr)}.rlgrid.g5{grid-template-columns:repeat(5,1fr)}
+.rlgrid.ones{margin-top:10px}.rlgrid.off{opacity:.35;pointer-events:none}
+.rln{height:50px;border-radius:50%;aspect-ratio:1;justify-self:center;border:2px solid #c99a3a;background:radial-gradient(circle at 40% 35%,#7a2020,#3a0c0c);color:#ffe9b0;font:22px "MedievalSharp",serif;box-shadow:0 3px 8px #000a,inset 0 0 8px #000a;cursor:pointer}
+.rln.max{background:radial-gradient(circle at 40% 35%,#3aa04a,#145a1e)}
+.rln.min{background:radial-gradient(circle at 40% 35%,#555,#1a1a1a)}
+.rln.on{outline:3px solid #ffe9b0}
+.rln:active{transform:scale(.92)}
+.rlcancel{margin-top:10px;background:none;border:0;color:#cdb98a;font:700 14px var(--title);text-decoration:underline;cursor:pointer}
+.rltrayh{text-align:center;color:#cdb98a;font:16px/1.4 "IM Fell English",serif;margin:8px 10px}
+.rltray{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:10px 0 6px}
+.rlt{position:relative;width:84px;border:0;background:none;padding:0;cursor:pointer;animation:rlin .3s ease-out}
+.rlt img{width:84px;height:84px;filter:drop-shadow(0 6px 8px #000c)}
+.rlt b{position:absolute;left:50%;top:40px;transform:translate(-50%,-50%);min-width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#f3e3bd;border:2px solid #c99a3a;color:#5a1a0e;font:22px "MedievalSharp",serif;box-shadow:0 2px 6px #000a}
+.rlt i{display:block;margin-top:-4px;font:700 12px var(--title);color:#e8c66a;font-style:normal}
+.rlt.drop{opacity:.45}.rlt.drop b{text-decoration:line-through}
+.rlmode{display:flex;justify-content:center;gap:6px;margin:4px 0}
+.rlmod{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 4px;color:#e9dcc0;font:700 14px var(--title);letter-spacing:.08em;text-transform:uppercase}
+.rlmod b{min-width:48px;text-align:center;font:26px "MedievalSharp",serif;color:#ffe9b0}
+.rlpm{width:42px;height:42px;border-radius:50%;border:2px solid #c99a3a;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);color:#2a1a06;font:800 22px var(--title);cursor:pointer}
+.rltotal{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 12px;color:#e9dcc0;font:700 14px var(--title);letter-spacing:.1em;text-transform:uppercase}
+.rltotal b{width:70px;height:70px;display:grid;place-items:center;border-radius:50%;font:34px "MedievalSharp",serif;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border:3px solid #e8c66a;box-shadow:0 0 18px #e8c66a55,0 6px 12px #000b}
+.rlsave{display:block;margin:0 auto}
+.rlhit{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+.rlone{margin-top:6px}
+.rlparty{margin-top:0}
+/*ROLLFIX*/.rlov{background:radial-gradient(ellipse at 50% 40%,#2a1640,#07040e)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rlnone b{color:#8a1c14;font-weight:700;background:none;text-shadow:none}
+.rlhit .rlch.big{min-width:220px;white-space:nowrap;text-align:center;justify-content:center}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -1930,7 +2029,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:Array.isArray(st.rolls)&&st.rolls.length?st.rolls.slice(-60):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -2031,7 +2130,7 @@ function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll()
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}${pmHTML().replace("<h2>Where we are</h2>",'<h2 class="pjh2">Map</h2>')}`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Where we are, and everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}${pmHTML().replace("<h2>Where we are</h2>",'<h2 class="pjh2">Map</h2>')}`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  pvDecor();const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
@@ -2075,7 +2174,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=23")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=24")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2145,7 +2244,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose()}}
+function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar()}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -2412,12 +2511,12 @@ function pStatIc(){try{document.querySelectorAll('#app details[data-sdd=rs] .gre
 function pPlqObs(){const a=document.getElementById("app");if(!a||a.dataset.plq)return;a.dataset.plq=1;new MutationObserver(()=>{pPlq();pStatIc();dtInject();pvDecor();dLookSheet()}).observe(a,{childList:true,subtree:true});pPlq();pStatIc();dtInject()}
 const npcJ=()=>npcHTML().replace('<h2 class="turnh">Notable NPCs</h2>','').replace(/<p class="sub">People you've met\.[^<]*<\/p>/,"").replace("Tap Notable NPC when","Tap Add notable NPC when")+(PTY.ro?"":`<button class="jbar" data-npcadd="1">+ Add notable NPC</button>`);
 const jGrp=(t,h)=>`<div class="ftab"><span>${t}</span></div><div class="frame dkW jgrp"><div class="fi">${h}</div></div>`;
-const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML());
+const journal0=journal;journal=function(){const h=journal0(),i=h.indexOf('<section><div class="packh jnh">');if(i<0)return h+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML())+jGrp("Roll history",rlPartyGrp());
  let map=h.slice(0,i),nb=h.slice(i);
  nb=nb.replace(/<button class="(?:jmed|btn pri)" data-jnote="new"[\s\S]*?<\/button>/,"").replace('<h2 class="turnh">Session notebook</h2></div>',`<h2 class="turnh jtop">Session notebook</h2></div>`);
  nb=nb.replace(/No sessions yet\.[^<]*(<b>[^<]*<\/b>[^<]*)?/,"No entries yet. Tap New entry after each game and jot down what happened.");
  map=map.replace(/<section style="margin-top:6px"><h2>Journal<\/h2><p class="sub">Your map of the Sword Coast and notes from each session\./,'<section class="jmapsec"><h2 class="turnh">Map</h2><p class="sub">Your map of the Sword Coast.');
- nb=ntBook(nb).replace('<h2 class="turnh jtop">Session notebook</h2>','');nb+=PTY.ro?"":`<button class="jbar" data-jnote="new">+ New entry</button>`;setTimeout(()=>ntInit($("#app .nturn")),0);return jGrp("Session notebook",nb)+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML())+map.replace('<h2 class="turnh">Map</h2>','<div class="ftab jmapt"><span>Map</span></div>')};
+ nb=ntBook(nb).replace('<h2 class="turnh jtop">Session notebook</h2>','');nb+=PTY.ro?"":`<button class="jbar" data-jnote="new">+ New entry</button>`;setTimeout(()=>ntInit($("#app .nturn")),0);return jGrp("Session notebook",nb)+jGrp("Notable NPCs",npcJ())+jGrp("Bag of Holding",bagHTML())+jGrp("Roll history",rlPartyGrp())+map.replace('<h2 class="turnh">Map</h2>','<div class="ftab jmapt"><span>Map</span></div>')};
 function genView(){
  if(!st.gen||typeof st.gen!="object")st.gen={};
  if(!window.CC){app.innerHTML=`<section class="gen"><p class="sub">Loading the character builder…</p></section>`;ccScripts().then(()=>{if(PTY.k&&PTY.k!="dimtor")render()}).catch(()=>{app.innerHTML=`<section class="gen"><p class="sub">Couldn't load the character builder. Check your connection and reload.</p></section>`});return}
@@ -2427,7 +2526,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}try{dfInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}try{dfInit()}catch(e){}try{rlInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2714,6 +2813,113 @@ function dfInit(){document.addEventListener("click",e=>{const ic=e.target.closes
  if(a=="start"||a=="edit")return dfEdit();if(!d)return;
  if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
  if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
+/*ROLLS*/
+// Roll tracker: players record the real dice they rolled at the table. Painted dice carousel, tap pads, roll history.
+const RLD=[4,6,8,10,12,20,100];
+const RLP=["Check","Save","Attack","Damage","Initiative","Other"];
+const RLA=["STR","DEX","CON","INT","WIS","CHA"];
+let RL=null;
+const rlImg=s=>`img/dice-d${s}.webp`;
+const rlArr=()=>Array.isArray(st.rolls)?st.rolls:(st.rolls=[]);
+function rlTot(r){const d=r.d||[];let v;const tw=d.filter(x=>x[0]==20);
+ if(tw.length==2&&d.length==2&&(r.k=="adv"||r.k=="dis"))v=r.k=="adv"?Math.max(tw[0][1],tw[1][1]):Math.min(tw[0][1],tw[1][1]);else v=d.reduce((a,x)=>a+(+x[1]||0),0);
+ return v+(+r.m||0)}
+function rlKept(r,i){const d=r.d||[];if(d.length==2&&d[0][0]==20&&d[1][0]==20&&(r.k=="adv"||r.k=="dis")){const hi=d[0][1]>=d[1][1]?0:1;return r.k=="adv"?i==hi:i!=hi}return true}
+function rlTitle(r){let t=r.p||"Roll";if(r.a)t+=` (${r.a})`;return t}
+function rlTime(t){const d=new Date(t);return d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+function rlDay(t){const d=new Date(t);return d.toISOString().slice(0,10)}
+function rlLi(r,who){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.h=="hit")tags.push("Hit!");if(r.h=="miss")tags.push("Miss");
+ const n20=(r.d||[]).find((x,i)=>x[0]==20&&x[1]==20&&rlKept(r,i)),n1=(r.d||[]).find((x,i)=>x[0]==20&&x[1]==1&&rlKept(r,i));
+ return `<li class="rli${n20?" crit":""}${n1?" fumble":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time></div>
+ ${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${(r.d||[]).map((x,i)=>`<span class="rlc${rlKept(r,i)?"":" drop"}"><img src="${rlImg(x[0])}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`).join("")}${+r.m?`<span class="rlm">${r.m>0?"+":"−"}${Math.abs(r.m)}</span>`:""}</span><em class="rltot">${rlTot(r)}</em></div>
+ ${tags.length?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:n20||n1?`<p class="rltags">${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
+function rlList(L,withWho,max){L=L.slice().sort((a,b)=>b.t-a.t).slice(0,max||80);if(!L.length)return `<p class="rlnone">No rolls yet. Tap <b>Record a roll</b> after you roll at the table.</p>`;
+ const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
+ return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"")).join("")}</ul></div>`).join("")}
+function rlParty(){const all=[];const me=puid,live=PTY.k&&!PTY.ro;
+ for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me)||!Array.isArray(v.rl))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of v.rl)all.push(Object.assign({who:pName(v.k)},r))}
+ if(live){const nm=pName(PTY.k);for(const r of rlArr())all.push(Object.assign({who:nm},r))}
+ return all}
+function rlBtn(p,lbl,img){return `<button class="jmed rlgo" data-rl="${p||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
+function rollsView(){const ro=PTY.ro;
+ return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
+ ${ro?"":`<div class="rlstart"><button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button><p class="rlhint">Rolled real dice at the table? Pick the die, tap the number you got, and it goes in the party's roll history.</p></div>`}
+ <div class="rlquick">${ro?"":["Check","Save","Attack","Damage","Initiative"].map(p=>rlBtn(p,p,rlImg({Check:6,Save:12,Attack:20,Damage:8,Initiative:10}[p]))).join("")}</div>
+ </div></div>
+ <div class="ftab"><span>Your roll history</span></div><div class="rlbook">${rlList(rlArr(),false,120)}</div></section>`}
+function rlBar(){if(PTY.ro)return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("Attack","Attack",rlImg(20))}${rlBtn("Damage","Damage",rlImg(8))}${rlBtn("Save","Save",rlImg(12))}${rlBtn("","Other",rlImg(6))}</div></div>`}
+function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
+// ---------- the dice overlay ----------
+function rlOpen(p,ref){RL={p:p||"",a:"",n:"",d:[],m:0,k:"sum",i:5,pad:0,ref:ref||null,step:"pick"};if(p=="Damage")RL.i=2;if(p=="Initiative"||p=="Attack"||p=="Save"||p=="Check")RL.i=5;
+ let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);rlPaint();requestAnimationFrame(()=>o.classList.add("on"))}
+function rlClose(){const o=document.getElementById("rlov");if(!o)return;o.classList.remove("on");setTimeout(()=>o.remove(),260);RL=null}
+function rlCar(){return RLD.map((s,j)=>`<button class="rld" data-rld="${j}" style="--d:${j-RL.i}"><img src="${rlImg(s)}" alt="d${s}" draggable="false"><b>d${s}</b></button>`).join("")}
+function rlPad(){const s=RL.pad;if(!s)return"";
+ if(s==100){const t=RL.t100;return `<div class="rlpadh">Your d100: first the tens die, then the ones</div><div class="rlgrid g5">${[0,10,20,30,40,50,60,70,80,90].map(v=>`<button class="rln${t===v?" on":""}" data-rlt="${v}">${v?v:"00"}</button>`).join("")}</div>
+  <div class="rlgrid g5 ones${t===undefined?" off":""}">${[0,1,2,3,4,5,6,7,8,9].map(v=>`<button class="rln" data-rlo="${v}">${v}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Cancel</button>`}
+ return `<div class="rlpadh"><img src="${rlImg(s)}" alt="">What did your d${s} land on?</div><div class="rlgrid ${s>12?"g5":s>6?"g4":"g3"}">${Array.from({length:s},(_,v)=>`<button class="rln${v+1==s?" max":""}${v==0?" min":""}" data-rlv="${v+1}">${v+1}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Cancel</button>`}
+function rlTray(){if(!RL.d.length)return `<p class="rltrayh">Swipe the dice, then tap one to enter what you rolled. Rolled two? Tap another die after the first.</p>`;
+ const two20=RL.d.length==2&&RL.d[0][0]==20&&RL.d[1][0]==20;const r={d:RL.d,m:RL.m,k:RL.k};
+ return `<div class="rltray">${RL.d.map((x,i)=>`<button class="rlt${rlKept(r,i)?"":" drop"}" data-rlx="${i}" aria-label="Remove d${x[0]}"><img src="${rlImg(x[0])}" alt=""><b>${x[1]}</b><i>d${x[0]}</i></button>`).join("")}</div>
+ ${two20?`<div class="rlmode">${[["adv","Advantage"],["dis","Disadvantage"],["sum","Add both"]].map(([k,l])=>`<button class="rlch${RL.k==k?" on":""}" data-rlk="${k}">${l}</button>`).join("")}</div>`:""}
+ <div class="rlmod"><span>Bonus</span><button class="rlpm" data-rlm="-1">−</button><b>${RL.m>0?"+":RL.m<0?"−":""}${Math.abs(RL.m)}</b><button class="rlpm" data-rlm="1">+</button></div>
+ <div class="rltotal"><span>Total</span><b>${rlTot(r)}</b></div>
+ <button class="dndb rlsave" data-rlsave="1">Save roll</button>`}
+function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;const E=pEsc;
+ if(RL.step=="hit"){const r=RL.last;o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
+  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, record your damage dice next.</p>
+  <div class="rlhit"><button class="dndb" data-rlhit="hit">Hit! Roll damage</button><button class="rlch big" data-rlhit="miss">Missed</button><button class="rlch big" data-rlhit="skip">Not sure yet</button></div></div>`;return}
+ const showA=RL.p=="Check"||RL.p=="Save"||RL.p=="Attack";
+ o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${RL.p=="Damage"&&RL.ref?"Roll damage":"Roll the dice"}</h2><button class="twx" data-rlclose="1">✕</button></div>
+ <div class="rlps">${RLP.map(p=>`<button class="rlch${RL.p==p?" on":""}" data-rlp="${p}">${p}</button>`).join("")}</div>
+ ${showA?`<div class="rlps rlas">${RLA.map(a=>`<button class="rlch sm${RL.a==a?" on":""}" data-rla="${a}">${a}</button>`).join("")}</div>`:""}
+ <input class="rlnote" id="rlN" maxlength="60" placeholder="What for? e.g. climbing the ladder" value="${E(RL.n)}">
+ <div class="rlstage${RL.pad?" padon":""}"><div class="rlcar" id="rlcar">${rlCar()}</div><div class="rlpad" id="rlpad">${rlPad()}</div></div>
+ <div id="rltr">${rlTray()}</div></div>`;
+ rlDrag()}
+function rlSetI(i){RL.i=Math.max(0,Math.min(RLD.length-1,i));document.querySelectorAll("#rlcar .rld").forEach((b,j)=>{b.style.setProperty("--d",j-RL.i);b.style.zIndex=10-Math.abs(j-RL.i);b.classList.toggle("ctr",j==RL.i)})}
+function rlDrag(){const c=document.getElementById("rlcar");if(!c)return;rlSetI(RL.i);let x0=null,i0=0,moved=false;
+ c.addEventListener("pointerdown",e=>{x0=e.clientX;i0=RL.i;moved=false;c.classList.add("drag");try{c.setPointerCapture(e.pointerId)}catch(_){}});
+ c.addEventListener("pointermove",e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;const f=i0-dx/90;c.querySelectorAll(".rld").forEach((b,j)=>{b.style.setProperty("--d",(j-f).toFixed(3));b.style.zIndex=10-Math.round(Math.abs(j-f))})});
+ const up=e=>{if(x0==null)return;const dx=e.clientX-x0;c.classList.remove("drag");x0=null;
+  if(moved){rlSetI(Math.round(i0-dx/90));return}
+  const b=document.elementFromPoint(e.clientX,e.clientY);const d=b&&b.closest&&b.closest(".rld");if(!d){rlSetI(RL.i);return}const j=+d.dataset.rld;
+  if(j!=RL.i){rlSetI(j);return}rlPick(j)};
+ c.addEventListener("pointerup",up);c.addEventListener("pointercancel",()=>{x0=null;c.classList.remove("drag");rlSetI(RL.i)});
+ c.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")rlSetI(RL.i-1);if(e.key=="ArrowRight")rlSetI(RL.i+1)})}
+function rlPick(j){const s=RLD[j];const b=document.querySelector(`#rlcar .rld[data-rld="${j}"]`);if(b){b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")}
+ if(RL.d.length>=6){toast("That's plenty of dice");return}RL.pad=s;RL.t100=undefined;setTimeout(()=>{if(!RL)return;const P=document.getElementById("rlpad");if(P)P.innerHTML=rlPad();document.querySelector("#rlov .rlstage").classList.add("padon")},380)}
+function rlPadDone(v){RL.d.push([RL.pad,v]);RL.pad=0;if(RL.d.length==2&&RL.d[0][0]==20&&RL.d[1][0]==20&&RL.k=="sum"&&(RL.p=="Attack"||RL.p=="Check"||RL.p=="Save"||RL.p=="Initiative"))RL.k="adv";rlPaint()}
+function rlSave(){if(!RL||!RL.d.length){toast("Tap a die first");return}const n=document.getElementById("rlN");if(n)RL.n=n.value.trim();
+ const r={id:"r"+Date.now().toString(36),t:Date.now(),p:RL.p||"Roll",a:RL.a||"",n:RL.n||"",d:RL.d.slice(),m:RL.m||0,k:RL.k};if(RL.ref)r.ref=RL.ref;
+ const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
+ toast(`Saved: ${rlTitle(r)} = ${rlTot(r)}`);
+ if(r.p=="Attack"){RL.step="hit";RL.last=r;rlPaint();rlRefresh();return}rlClose();rlRefresh()}
+function rlRefresh(){const v=location.hash.slice(1);if(v=="rolls"||v=="battle"||v=="journal"){const y=scrollY;render();scrollTo(0,y)}}
+function rlInit(){
+ const T=document.getElementById("tabs");if(T&&!T.querySelector('[data-v="rolls"]')){const a=document.createElement("a");a.href="#rolls";a.dataset.v="rolls";
+  a.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2 7.5 9.5h9zM3 7l4.5 2.5L12 22l4.5-12.5L21 7M7.5 9.5 3 17M16.5 9.5 21 17"/></svg>Rolls';
+  const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
+ try{V.rolls=rollsView;const b0=V.battle;V.battle=()=>rlBar()+b0()}catch(e){}
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlclose],[data-rlp],[data-rla],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlx],[data-rlk],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
+  if(t.dataset.rl!==undefined&&!t.closest("#rlov")){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(t.dataset.rl);return}
+  if(!t.closest("#rlov")||!RL)return;e.preventDefault();e.stopPropagation();const n=document.getElementById("rlN");if(n)RL.n=n.value;
+  const D=t.dataset;
+  if(D.rlclose){rlClose();return}
+  if(D.rlp){RL.p=RL.p==D.rlp?"":D.rlp;if(!(RL.p=="Check"||RL.p=="Save"||RL.p=="Attack"))RL.a="";rlPaint();return}
+  if(D.rla){RL.a=RL.a==D.rla?"":D.rla;rlPaint();return}
+  if(D.rlv){rlPadDone(+D.rlv);return}
+  if(D.rlt!==undefined){RL.t100=+D.rlt;document.getElementById("rlpad").innerHTML=rlPad();return}
+  if(D.rlo!==undefined){if(RL.t100===undefined)return;let v=RL.t100+ +D.rlo;if(v==0)v=100;rlPadDone(v);return}
+  if(D.rlpx){RL.pad=0;rlPaint();return}
+  if(D.rlx!==undefined){RL.d.splice(+D.rlx,1);if(RL.d.length<2)RL.k="sum";rlPaint();return}
+  if(D.rlk){RL.k=D.rlk;document.getElementById("rltr").innerHTML=rlTray();return}
+  if(D.rlm){RL.m=Math.max(-20,Math.min(30,RL.m+ +D.rlm));document.getElementById("rltr").innerHTML=rlTray();return}
+  if(D.rlsave){rlSave();return}
+  if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==RL.last.id);if(r&&D.rlhit!="skip"){r.h=D.rlhit;save();try{pSaveNow()}catch(_){}}
+   if(D.rlhit=="hit"){rlOpen("Damage",RL.last.id)}else rlClose();rlRefresh();return}
+ },true);
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RL)rlClose()})}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
