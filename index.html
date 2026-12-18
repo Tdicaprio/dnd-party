@@ -2622,7 +2622,18 @@ nw:{n:"Neverwinter",im:"town-nw",sp:[
 ["wyvern","Winged Wyvern Bridge",51,58,"A bridge carved like a great wyvern with spread wings, over the warm river that never freezes even in deep winter."],
 ["mask","The Moonstone Mask",70,62,"A fancy floating festhall for the rich. Music, gossip, secrets and very expensive wine."],
 ["harbour","Neverwinter Harbour",48,79,"Ships from Waterdeep, Luskan and beyond unload here. Sailors, merchants and smugglers all mix on the docks."],
-["light","The Lighthouse",29,85,"A tall stone lighthouse guarding the harbour mouth. Its keeper sees every ship that comes and goes."]]}};
+["light","The Lighthouse",29,85,"A tall stone lighthouse guarding the harbour mouth. Its keeper sees every ship that comes and goes."]]},
+phan:{n:"Phandalin",im:"town-phan",sp:[
+["manor","Ruined Manor",48,10,"An old stone manor house on the hill above town, long abandoned. Locals say to stay away from it."],
+["inn","Stonehill Inn",50,36,"A friendly new inn with clean rooms and a stable. The best place in town to hear gossip over a warm meal."],
+["store","Barthen's Provisions",27,38,"The general store. Rope, rations, lanterns, tools and nearly anything an adventurer needs for the road."],
+["farms","Alderleaf Farm",73,30,"Farmhouses, an orchard and neat fields worked by a kindly halfling family."],
+["hall","Townmaster's Hall",39,57,"A sturdy hall with a bell tower. Notices, bounties and job postings are nailed to the board out front."],
+["mine","Miner's Exchange",64,55,"Where prospectors weigh their ore and claims are recorded. Whoever runs it knows everyone's business."],
+["ruins","Old Town Ruins",17,58,"Crumbling stone walls from the ancient town that stood here before. Settlers still pull good stone from them."],
+["shrine","Shrine of Luck",49,72,"A small open shrine to the goddess of luck, tended by a young priestess. A few coins for a blessing on the road."],
+["bridge","Stream Bridge",79,72,"A little wooden bridge over the clear stream. Willow trees and a quiet spot to rest."],
+["road","Triboar Trail",10,90,"The rough road out of town toward Neverwinter and the wilds. Watch for goblins and bandits."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
