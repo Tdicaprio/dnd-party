@@ -297,7 +297,7 @@ function gSaveFlow(){const p=pf(),bb=st.gen.b;X.bshow({ic:"ward",c:"dkS",t:"Savi
   if(st.rg&&k=="STR")n.push("<b>Raging:</b> advantage on STR saves.");
   if(st.conc&&k=="CON")n.push("<b>Concentrating?</b> You need 10, or half the damage if that's higher.");
   if(bb.cls=="paladin"&&bb.level>=6)n.push(`<b>Aura of Protection</b> is already in your number.`);
-  if(X.rlGo)return X.rlGo({t:"sv",ab:k,cb:{done:r=>X.bshow({die:1,dv:String(r.v),c:"dkS",t:`${ABF[k]} save: ${r.v}`,p:`Tell the DM your total. It's in your roll history.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["Another save","ghost",gSaveFlow]]})}});
+  if(X.rlGo)return X.rlGo({t:"sv",ab:k,cb:{done:r=>X.rlSvRes(r,{show:X.bshow,close:X.bclose,hit:gHitFlow,again:gSaveFlow})}});
   X.bshow({die:"spin",dv:sg(p.saves[k]),c:"dkS",t:`${ABF[k]} save`,p:`Roll <b>d20 ${sg(p.saves[k])}</b> and tell the DM the total.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["← Pick another","ghost",gSaveFlow]]})}]).concat([["Death save <small>at 0 HP</small>","",()=>X.bshow({die:"spin",dv:"10",c:"dkR",t:"Death save",p:"Roll a plain <b>d20</b>, no bonus.<div class='eg'>10 or more: success. 9 or less: fail. Natural 20: back up with 1 HP. Natural 1: two fails.</div>",b:[["Done","pri",X.bclose]]})]])})}
 function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
  if(!b.on)return `<div class="frame dkG"><div class="fi bst"><div class="port bport gport">${port()}</div><h1>Ready for battle?</h1><p>Roll initiative in real life: <b>d20 ${sg(p.init)}</b>.<br>Tell the DM your number, then tap start.</p>
