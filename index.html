@@ -1938,6 +1938,12 @@ body.dmro #gateh{display:none}
 .rlpsv b{font:700 30px/1 "MedievalSharp",var(--title);color:#7a1a12}
 .rlpsv span{font:700 12px var(--title);margin-top:4px}
 .rlpsv small{font:11px "IM Fell English",serif;opacity:.8;margin-top:2px}
+/*FIXDICE*/
+.rlfix .rltray{margin:14px 0 10px;gap:14px}
+.rlfix .rlt{width:104px}.rlfix .rlt img{width:104px;height:104px}
+.rlfix .rlt.empty img{animation:rlpulse 1.6s ease-in-out infinite}
+@keyframes rlpulse{50%{filter:drop-shadow(0 0 14px #ffd27a) drop-shadow(0 6px 8px #000c);transform:scale(1.04)}}
+.rlsay.sm{font-size:13px;opacity:.85;margin-top:2px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -3250,7 +3256,8 @@ function rlStep2(){const R=RL,p=R.p;let top="";
  else if(R.t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);top=`<div class="rlmode">${w&&w.vs?`<button class="rlch${R.two?"":" on"}" data-rltwo="0">One hand</button><button class="rlch${R.two?" on":""}" data-rltwo="1">Two hands</button>`:""}<button class="rlch${R.cr?" on crit":""}" data-rlcr="1">Critical hit</button></div>
   <p class="rlsay">${w&&w.dn?`Roll <b>${w.dn*(R.cr?2:1)}d${R.two&&w.vs?w.vs:w.ds}</b> for your ${pEsc(w.n)}${R.cr?" (critical: double dice)":""}.`:"Tap each die you rolled."}</p>`}
  else top=`<p class="rlsay">Tap each die you rolled. Two dice? Tap both.</p>`;
- const ok=rlMainOk();
+ const ok=rlMainOk();const w0=(p.wp||[]).find(x=>x.n==R.wn);const fixed=rlD20(R.t)||R.t=="dm"&&w0&&w0.dn;
+ if(fixed)return `${top}<p class="rlsay sm">Tap the die below and enter what it landed on.</p><div id="rltr" class="rlfix">${rlTrayHTML()}</div>${ok?`<div class="rlmeds">${rlMed('data-rlgo="4"',"img/a-bolt.jpg","Next: bonuses")}</div>`:""}`;
  return `${top}<div class="rlstage"><div class="rlcar" id="rlcar">${RLD.map((s,j)=>`<button class="rld" data-rld="${j}" style="--d:${j-R.i}"><img src="${rlImg(s)}" alt="d${s}" draggable="false"><b>d${s}</b></button>`).join("")}</div></div>
  <div id="rltr">${rlTrayHTML()}</div>${ok?`<div class="rlmeds">${rlMed('data-rlgo="4"',"img/a-bolt.jpg","Next: bonuses")}</div>`:""}`}
 const rlReq=s=>!s.l&&(rlD20(RL.t)&&s.s==20||RL.t=="dm"&&RL.wn&&RL.wn!="Other"&&RL.wn!="Spell attack");
