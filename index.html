@@ -2610,7 +2610,19 @@ bg:{n:"Baldur's Gate",im:"town-bg",sp:[
 ["gate","Sea Gate",50,70,"The great gate between the harbour and the Lower City. The Fist check cargo and faces here."],
 ["mermaid","The Blushing Mermaid",27,76,"A rough dockside tavern full of sailors, smugglers and people who don't want to be found. Mind your purse."],
 ["docks","Grey Harbour",58,86,"Dozens of ships from every port on the Sword Coast. Work, rumours and passage south can all be found on the piers."],
-["outer","The Outer City",6,46,"Ramshackle sprawl outside the walls where newcomers and the poor live. Crowded, muddy and full of opportunity."]]}};
+["outer","The Outer City",6,46,"Ramshackle sprawl outside the walls where newcomers and the poor live. Crowded, muddy and full of opportunity."]]},
+nw:{n:"Neverwinter",im:"town-nw",sp:[
+["castle","Castle Never",75,18,"The old royal castle on the east bank, its spires rising over the city. Lord Neverember's people hold court here."],
+["chasm","The Chasm",29,22,"A huge scar torn into the city by a disaster decades ago. Ruins, strange creatures and danger crawl out of it."],
+["bridge1","Sleeping Dragon Bridge",53,26,"The northern bridge over the river. Guards keep a close eye on anyone coming from the Chasm side."],
+["temple","Hall of Justice",73,40,"A grand domed temple of Tyr, god of justice. Priests settle disputes and heal the wounded for a donation."],
+["market","Protector's Enclave",30,43,"The busiest, safest part of the rebuilt city. Market stalls, inns and adventurers looking for work."],
+["bridge2","Dolphin Bridge",52,43,"A graceful stone bridge in the middle of the city, always busy with carts and travellers."],
+["gate","West Gate",9,44,"The main land gate onto the coast road. Caravans and refugees queue here."],
+["wyvern","Winged Wyvern Bridge",51,58,"A bridge carved like a great wyvern with spread wings, over the warm river that never freezes even in deep winter."],
+["mask","The Moonstone Mask",70,62,"A fancy floating festhall for the rich. Music, gossip, secrets and very expensive wine."],
+["harbour","Neverwinter Harbour",48,79,"Ships from Waterdeep, Luskan and beyond unload here. Sailors, merchants and smugglers all mix on the docks."],
+["light","The Lighthouse",29,85,"A tall stone lighthouse guarding the harbour mouth. Its keeper sees every ship that comes and goes."]]}};
 let twCur=null,twSel=null;
 function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
 function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
