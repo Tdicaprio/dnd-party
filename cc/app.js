@@ -202,6 +202,9 @@ const GT=()=>st.gbt||(st.gbt={on:0,r:1,init:null});
 const GSTEPS=[["MOVE","i-boot"],["ACTION","i-axe"],["BONUS","a-bolt"],["EXTRA","a-star"]];
 const gsk=i=>`Step ${i+1} of 4 · Round ${GT().r}`;
 const gmark=i=>{const b=GT();b.done=b.done||{};b.done[i]=1;save()};
+const GSTN=["Move","Action","Bonus action"];
+function gLk(i){const b=GT();if(!(b.done&&b.done[i]))return 0;const f=[gMove,gAction,gBonus,gExtra];let j=i+1;while(j<3&&b.done[j])j++;
+ X.bshow({k:gsk(i),ic:"ward",c:"dkS",t:`${GSTN[i]} used`,p:`Your ${GSTN[i].toLowerCase()} is locked in for this round. You get a new one on your next turn.`,b:[[["","Next: action","Next: bonus action","Next: extras"][j],"pri",f[j]]]});return 1}
 const resL=k=>{const r=pf().res.find(x=>x.k==k);return r?Math.max(0,r.max-(st.gres[k]||0)):0};
 const resUse=(k,n=1)=>{st.gres[k]=(st.gres[k]||0)+n;save()};
 function nAtk(){const b=st.gen.b,L=b.level,c=b.cls,s=b.scl;if(c=="fighter")return L>=20?4:L>=11?3:L>=5?2:1;
@@ -213,10 +216,10 @@ function gWeapons(){const p=pf(),b=st.gen.b,o=[],seen=new Set();
  o.push({n:"Unarmed strike",hit:p.ua.hit,dmg:p.ua.dmg,dt:p.ua.dt,props:[]});return o}
 const crit=d=>String(d).replace(/(\d+)d(\d+)/g,(m,a,x)=>(2*a)+"d"+x);
 function slotsFree(l){const c=pf().cast;if(!c)return [];const u=g().sl||[];const o=[];c.slots.forEach((n,i)=>{if(i+1>=Math.max(1,l)&&(u[i]||0)<n)o.push(i+1)});return o}
-function gMove(){const p=pf();X.bshow({k:gsk(0),ic:"wind",c:"dkS",t:"MOVE",p:`Move up to <b>${p.speed} ft</b>. You can split it up.<div class='eg'>e.g. walk 10 ft, attack, then walk ${Math.max(5,p.speed-10)} ft.</div>${st.rg?"<div class='eg'>Raging: keep attacking or taking damage, or the rage ends.</div>":""}`,
+function gMove(){if(gLk(0))return;const p=pf();X.bshow({k:gsk(0),ic:"wind",c:"dkS",t:"MOVE",p:`Move up to <b>${p.speed} ft</b>. You can split it up.<div class='eg'>e.g. walk 10 ft, attack, then walk ${Math.max(5,p.speed-10)} ft.</div>${st.rg?"<div class='eg'>Raging: keep attacking or taking damage, or the rage ends.</div>":""}`,
  b:[["Done moving","pri",()=>{gmark(0);gAction()}],["Stay put","",()=>{gmark(0);gAction()}]]})}
-function gAction(){const p=pf(),c=p.cast,b=GT(),o=[];const na=nAtk();
- o.push([`<span>⚔</span> Attack <small>${na>1?na+" attacks with one Action":"one weapon attack"}</small>`,"pri",()=>{b.ak=na;gAtkPick(1)}]);
+function gAction(){if(gLk(1))return;const p=pf(),c=p.cast,b=GT(),o=[];const na=nAtk();
+ o.push([`<span>⚔</span> Attack <small>${na>1?na+" attacks with one Action":"one weapon attack"}</small>`,"pri",()=>{if(!b.akS){b.akS=1;b.ak=na;save()}gAtkPick(1)}]);
  if(c&&c.list.some(s=>/action/i.test(s.t)&&!/bonus/i.test(s.t)))o.push(["<span>⚡</span> Cast a spell","pri",()=>gSpells("A")]);
  const rp=p.rs.filter(s=>/action/i.test(s.t||"1 action")&&!/bonus/i.test(s.t||""));if(rp.length&&!c)o.push(["<span>⚡</span> Use a racial spell","",()=>gSpells("A")]);
  for(const r of p.res){if(["rage","ki","sp","psi","bi","sup","loh"].includes(r.k))continue;const l=r.pool?r.max-(st.gres[r.k]||0):resL(r.k);if(l>0)o.push([`<span>💖</span> ${esc(r.n)} <small>${l} left</small>`,"",()=>X.bshow({k:gsk(1),ic:"star",c:"dkG",t:esc(r.n),p:esc(r.x||"")+"<div class='eg'>Check the Battle tab's Class specials for the details.</div>",b:[[`Use it <small>${r.pool?"take 1 from the pool":"1 use"}</small>`,"pri",()=>{resUse(r.k);gmark(1);toast(r.n+" used");gBonus()}]],foot:[["← Back","ghost",gAction]]})])}
@@ -267,7 +270,7 @@ function gPeek(s,kind){const c=pf().cast,bon=kind=="B";const fs=s.rac||!s.l?[]:s
   if(sm&&X.rlSpell)return X.rlSpell(Object.assign(sm,{n:s.n,F,note:l&&l>s.l?`Cast with a level ${l} slot.`:""}));
   X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"dkW",t:"Cast "+esc(s.n),p:`If it needs a save, they roll against <b>DC ${c?c.dc:"?"}</b>. If it's a spell attack, roll <b>d20 ${c?sg(c.atk):""}</b>.${l?`<div class="eg">Used a level ${l} slot.</div>`:""}`,b:[[bon?"Next: extras":"Next: bonus action","pri",bon?gExtra:gBonus]]})};
  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"lv"+Math.min(5,s.l),t:esc(s.n),p:info,b:fs.length?fs.map(l=>[`Cast it <small>level ${l} slot${l>s.l?" (upcast)":""}</small>`,"pri",()=>cast(l)]):[["Cast it <small>free</small>","pri",()=>cast(0)]],foot:[["← Back","ghost",()=>gSpells(kind)]]})}
-function gBonus(){const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.level,c=bb.cls;
+function gBonus(){if(gLk(2))return;const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.level,c=bb.cls;
  if(bb.scl=="soulknife"&&L>=3)o.push(["<span>🗡</span> Second psychic blade <small>1d4"+sg(Math.max(p.M.STR,p.M.DEX))+" psychic</small>","pri",()=>gHit({n:"Second blade",hit:p.P+Math.max(p.M.STR,p.M.DEX),dmg:"1d4"+sg(Math.max(p.M.STR,p.M.DEX)),dt:"psychic",props:["Finesse"],psy:1},0)]);
  for(const [k,n] of [["rq","Blessing of the Raven Queen"],["fey","Fey Step"]])if(p.res.some(r=>r.k==k)&&resL(k))o.push([`<span>✨</span> ${n} <small>teleport up to 30 ft${k=="rq"&&L>=3?", resist all damage until your next turn":""}</small>`,"pri",()=>{resUse(k);toast(n);gmark(2);gExtra()}]);
  if(resL("dcry"))o.push([`<span>✨</span> Draconic Cry <small>${resL("dcry")} left · allies get advantage on enemies within 10 ft</small>`,"pri",()=>{resUse("dcry");toast("Draconic Cry!");gmark(2);gExtra()}]);
@@ -288,8 +291,8 @@ function gExtra(){gmark(3);const p=pf(),bb=st.gen.b,b=GT(),r=[];
  const c=p.cast;if(c)for(const s of c.list)if(/reaction/i.test(s.t||""))re.push(esc(s.n)+" (spell)");
  r.push(`<b>Reaction ready:</b> ${re.join(", ")}.`);
  if(bb.cls=="rogue")r.push(b.sa?"Sneak Attack used this turn.":"No Sneak Attack this turn. It can still trigger on an opportunity attack.");
- X.bshow({k:gsk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[["End my turn","pri",()=>{b.r++;b.done={};b.sa=0;b.bs=0;b.ls=0;b.ak=0;b.psy2=null;save();X.bclose();toast(`Turn over. Round ${b.r} next`)}]]})}
-function gTurn(){const b=GT();b.done={};b.sa=0;b.bs=0;b.ls=0;b.ak=0;save();gMove()}
+ X.bshow({k:gsk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[["End my turn","pri",()=>{b.r++;b.done={};b.akS=0;b.sa=0;b.bs=0;b.ls=0;b.ak=0;b.psy2=null;save();X.bclose();toast(`Turn over. Round ${b.r} next`)}]]})}
+function gTurn(){const b=GT();b.done={};b.akS=0;b.sa=0;b.bs=0;b.ls=0;b.ak=0;save();gMove()}
 function gTakeHit(a){let r=a;const gg=g(),t=Math.min(gg.thp||0,r);gg.thp=(gg.thp||0)-t;r-=t;gg.hp=Math.max(0,curHP()-r);save();toast(`Took ${a} damage`);
  if(!gg.hp){if(!(st.cond||[]).includes("Unconscious"))(st.cond=st.cond||[]).push("Unconscious");st.dsv={s:0,f:0};save();return X.bshow({ic:"skull",c:"dkR",t:"You're down!",p:"0 HP. On each of your turns roll a <b>d20</b>.<div class='eg'>10+ is a success, 3 successes and you're stable. Under 10 is a fail, 3 fails and you die.</div>",b:[["OK","pri",X.bclose]]})}
  gConc(a)}
@@ -319,7 +322,7 @@ function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
  return `<div class="frame dkG"><div class="fi">
   <div class="btop"><div class="port bmini gport">${port()}</div><div class="bround rmed" aria-label="Round ${b.r}"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""><b class="lvn">R${b.r}</b></span></div><div class="bhp"><div class="hp2 hph2">${X.hpHeart(curHP(),maxHP(),1)}${g().thp?`<i>+${g().thp} temp</i>`:""}</div><div class="bar${curHP()/maxHP()<.34?" low":""}"><div style="width:${Math.max(0,Math.min(100,curHP()/maxHP()*100))}%"></div></div></div></div>
   <div class="bgo"><button class="bgb lv1" data-gt="turn"><img src="img/d-battle.jpg" alt=""><span>My turn<small>Move · Action · Bonus</small></span></button><button class="bgb lv5" data-gt="hit"><img src="img/a-skull.jpg" alt=""><span>I got hit<small>Damage${bb2()}</small></span></button></div><button class="bgb dkS svbtn" data-gt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>Pick STR, DEX, CON, INT, WIS or CHA</small></span></button>
-  <div class="bsteps">${GSTEPS.map(([t,im],i)=>`<button class="bstep${d[i]?" done":""}" data-gt="s${i}"><span class="gem">${d[i]?"✓":`<img src="img/${im}.jpg" alt="">`}</span>${t}</button>`).join("")}</div>
+  <div class="bsteps">${GSTEPS.map(([t,im],i)=>`<button class="bstep${d[i]?" done":""}" data-gt="s${i}"><span class="gem"><img src="img/${im}.jpg" alt="">${d[i]?'<i class="bck">✓</i>':""}</span>${t}</button>`).join("")}</div>
   ${chips.length?`<div class="bchips">${chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}
   ${pw?`<div class="bslh">Powers left</div><div class="bslots bpws">${pw}</div>`:""}${sl?`<div class="bslh">Spell slots left</div><div class="bslots">${sl}</div>`:""}
   <div class="hpc bhpc"><input id="gAmt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Amount"><button class="jmed amed hpm heal" data-ghp="heal"><span class="pjr"><img src="img/a-heart.jpg" alt=""></span><small>Heal</small></button><button class="jmed amed hpm tmp" data-ghp="tmp"><span class="pjr"><img src="img/a-ward.jpg" alt=""></span><small>Temp HP</small></button></div>
