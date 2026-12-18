@@ -1747,6 +1747,77 @@ input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;pad
 /*ROLLFIX*/.rlov{background:radial-gradient(ellipse at 50% 40%,#2a1640,#07040e)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rlnone b{color:#8a1c14;font-weight:700;background:none;text-shadow:none}
 .rlhit .rlch.big{min-width:220px;white-space:nowrap;text-align:center;justify-content:center}
+/*ROLLS2*/
+.rlframe .fi{gap:4px;padding:12px 8px 10px}
+.rlquick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 0;width:100%;max-width:330px}
+.rlquick .rlgo{width:auto}
+.rlhero img{width:112px;height:112px}
+.rlsteps{display:flex;align-items:flex-start;justify-content:center;margin:0 0 10px}
+.rlsteps>i{flex:0 0 18px;height:2px;margin-top:15px;background:#8a6a2a}
+.rlstp{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;width:62px;cursor:pointer;color:#a89878}
+.rlstp:disabled{cursor:default}
+.rlstp span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:2px solid #6a5030;background:#1a1020;font:16px "MedievalSharp",serif;color:#a89878}
+.rlstp small{font:700 10.5px var(--title);letter-spacing:.06em;text-transform:uppercase}
+.rlstp.on span{background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border-color:#e8c66a;color:#ffe9b0;box-shadow:0 0 10px #e8c66a77}
+.rlstp.on small{color:#f3dfa8}
+.rlstp.done span{background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);border-color:#2a1a06;color:#2a1a06}
+.rlstp.done small{color:#e8c66a}
+.rlq{margin:6px 0 6px;text-align:center;font:21px "MedievalSharp",serif;color:#f3dfa8}
+.rlq.sm{font-size:18px;margin-top:12px}
+.rltiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rltile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 7px;border-radius:12px;border:1.5px solid #6a5030;background:linear-gradient(180deg,#22142a,#140c18);cursor:pointer;color:#e9dcc0}
+.rltile img{width:46px;height:46px;filter:drop-shadow(0 3px 4px #000)}
+.rltile small{font:700 11.5px var(--title);letter-spacing:.04em}
+.rltile.on{border-color:#e8c66a;background:linear-gradient(180deg,#6e1c1c,#3a0c0c);box-shadow:0 0 12px #e8c66a55}
+.rltile.on small{color:#ffe9b0}
+.rlopts{display:grid;grid-template-columns:1fr;gap:6px}
+.rlopts.g2{grid-template-columns:1fr 1fr}
+@media(min-width:380px){.rlopts:not(.g2){grid-template-columns:1fr 1fr}}
+.rlopt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px 7px 11px;border-radius:9px;border:1.5px solid #8a6a2a;background:radial-gradient(ellipse at 30% 20%,#f6e7c1,#e2c88e);color:#3a2412;text-align:left;cursor:pointer;box-shadow:0 2px 5px #0008}
+.rlon{display:flex;flex-direction:column;font:17px/1.15 "MedievalSharp",serif;color:#4a1a0e;min-width:0}
+.rlon em{font-style:normal;color:#b8862a;font-size:12px;margin-left:4px;position:relative;top:-2px}
+.rlon small{font:13px "IM Fell English",serif;color:#6a4a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlopt b{flex:none;min-width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font:normal 18px "MedievalSharp",serif;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border:2px solid #c99a3a}
+.rlopt:active{transform:scale(.97)}
+.rlkey{margin:6px 0 0;text-align:center;font:14px "IM Fell English",serif;color:#cdb98a}
+.rlwhat{margin:-4px 0 8px;text-align:center;font:16px "IM Fell English",serif;color:#cdb98a}
+.rlwhat b{font:18px "MedievalSharp",serif;color:#f3dfa8;font-weight:normal}
+.rlsay{margin:6px 0 0;text-align:center;font:17px "IM Fell English",serif;color:#e9dcc0}
+.rlsay b{color:#ffe9b0;font-family:"MedievalSharp",serif;font-weight:normal}
+.rlhintc{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:6px 0 0}
+.rlhintc span{font:13.5px "IM Fell English",serif;padding:2px 9px;border-radius:10px;background:#ffffff14;color:#e9dcc0;border:1px solid #8a6a2a}
+.rlhintc span.a{border-color:#3aa04a;color:#bfeac4}.rlhintc span.d{border-color:#c0443a;color:#f4c0b8}
+.rlch.crit.on{background:linear-gradient(180deg,#2f8a3c,#145a1e)}
+.rlmode.sm{margin-top:6px}
+.rlpad.on{display:flex;flex-direction:column;align-items:center;padding:6px 0;animation:rlin .3s ease-out}
+.rlt.empty b{background:#2a1a10;color:#e8c66a;border-style:dashed}
+.rlsum{margin-top:2px}
+.rlbrk{list-style:none;margin:8px 0 4px;padding:0}
+.rlbrk li{display:flex;justify-content:space-between;align-items:baseline;padding:3px 2px;border-bottom:1px dotted #8a5a1a66;font:17px "IM Fell English",serif;color:#3a2412}
+.rlbrk li b{font:19px "MedievalSharp",serif;font-weight:normal;color:#5a1a0e}
+.rlbrk li.x span{color:#2b3a6a}.rlbrk li.none{color:#6a4a2a;font-style:italic}
+.rlbd{margin:6px 0 0;font:16px/1.45 "IM Fell English",serif;color:#3a2412}
+.rlbd i{font-style:italic;color:#6a4a2a;font-size:14px}
+.rlbd b{font:19px "MedievalSharp",serif;font-weight:normal;color:#8a1a12}
+.rltogs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.rltog{display:flex;flex-direction:column;align-items:center;padding:6px 11px;border-radius:12px;border:1.5px solid #8a6a2a;background:#1a1020;color:#e9dcc0;cursor:pointer;min-width:92px}
+.rltog b{font:700 13.5px var(--title)}.rltog small{font:14px "MedievalSharp",serif;color:#e8c66a}
+.rltog.on{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;box-shadow:0 0 10px #e8c66a55}
+.rlflt{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 6px}
+.rlflt button{padding:3px 11px;border-radius:14px;border:1px solid #8a5a1a88;background:#fff6dd88;color:#4a3018;font:15px "IM Fell English",serif;cursor:pointer}
+.rlflt button.on{background:#8a1a12;color:#ffe9b0;border-color:#5e1414}
+.rldel{flex:none;margin-left:4px;border:0;background:none;color:#8a5a1a;font:15px "IM Fell English",serif;cursor:pointer;padding:0 2px}
+.rli.del .rldel{color:#fff;background:#8a1a12;border-radius:8px;padding:1px 7px}
+.rlhd time{margin-left:auto}
+.rlmore{display:block;margin:2px auto 8px;border:0;background:none;color:#8a1a12;font:16px "IM Fell English",serif;text-decoration:underline;cursor:pointer}
+.rlc.rlbx{background:#dfe6ff88}
+.rlpad.on{position:relative;inset:auto;display:flex;overflow:visible}
+.rlpad.on .rlpadh{flex-wrap:wrap;justify-content:center;font-size:20px;line-height:1.2}
+.rlpad.on .rlpadh small{font:15px "IM Fell English",serif;color:#cdb98a}
+.rlc.rlbx i{font-size:13px}
+.rldd .rlc{flex:none}.rlc img{flex:none}
+.rlc.rlbx i{white-space:nowrap;font-style:normal}
+.rlc.drop b{text-decoration-thickness:1px;opacity:.8}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2174,7 +2245,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=24")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=25")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2814,69 +2885,202 @@ function dfInit(){document.addEventListener("click",e=>{const ic=e.target.closes
  if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
  if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
 /*ROLLS*/
-// Roll tracker: players record the real dice they rolled at the table. Painted dice carousel, tap pads, roll history.
+// Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
-const RLP=["Check","Save","Attack","Damage","Initiative","Other"];
+const RLT=[["sk","Skill check",20,"Skill"],["ab","Ability check",6,"Ability"],["sv","Saving throw",12,"Save"],["at","Attack",20,"Attack"],["dm","Damage",8,"Damage"],["in","Initiative",10,"Initiative"],["ot","Other roll",4,"Other"]];
 const RLA=["STR","DEX","CON","INT","WIS","CHA"];
-let RL=null;
+const RLAN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence",WIS:"Wisdom",CHA:"Charisma"};
+const SKA={Acrobatics:"DEX","Animal Handling":"WIS",Arcana:"INT",Athletics:"STR",Deception:"CHA",History:"INT",Insight:"WIS",Intimidation:"CHA",Investigation:"INT",Medicine:"WIS",Nature:"INT",Perception:"WIS",Performance:"CHA",Persuasion:"CHA",Religion:"INT","Sleight of Hand":"DEX",Stealth:"DEX",Survival:"WIS"};
+const RLOLD={Check:"Ability check",Save:"Saving throw",Attack:"Attack",Damage:"Damage",Initiative:"Initiative",Other:"Other roll"};
+let RL=null,RLF="all",RLMORE=0,RLDEL=null;
 const rlImg=s=>`img/dice-d${s}.webp`;
 const rlArr=()=>Array.isArray(st.rolls)?st.rolls:(st.rolls=[]);
-function rlTot(r){const d=r.d||[];let v;const tw=d.filter(x=>x[0]==20);
- if(tw.length==2&&d.length==2&&(r.k=="adv"||r.k=="dis"))v=r.k=="adv"?Math.max(tw[0][1],tw[1][1]):Math.min(tw[0][1],tw[1][1]);else v=d.reduce((a,x)=>a+(+x[1]||0),0);
- return v+(+r.m||0)}
-function rlKept(r,i){const d=r.d||[];if(d.length==2&&d[0][0]==20&&d[1][0]==20&&(r.k=="adv"||r.k=="dis")){const hi=d[0][1]>=d[1][1]?0:1;return r.k=="adv"?i==hi:i!=hi}return true}
-function rlTitle(r){let t=r.p||"Roll";if(r.a)t+=` (${r.a})`;return t}
-function rlTime(t){const d=new Date(t);return d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
-function rlDay(t){const d=new Date(t);return d.toISOString().slice(0,10)}
-function rlLi(r,who){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.h=="hit")tags.push("Hit!");if(r.h=="miss")tags.push("Miss");
- const n20=(r.d||[]).find((x,i)=>x[0]==20&&x[1]==20&&rlKept(r,i)),n1=(r.d||[]).find((x,i)=>x[0]==20&&x[1]==1&&rlKept(r,i));
- return `<li class="rli${n20?" crit":""}${n1?" fumble":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time></div>
- ${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${(r.d||[]).map((x,i)=>`<span class="rlc${rlKept(r,i)?"":" drop"}"><img src="${rlImg(x[0])}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`).join("")}${+r.m?`<span class="rlm">${r.m>0?"+":"−"}${Math.abs(r.m)}</span>`:""}</span><em class="rltot">${rlTot(r)}</em></div>
- ${tags.length?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:n20||n1?`<p class="rltags">${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
-function rlList(L,withWho,max){L=L.slice().sort((a,b)=>b.t-a.t).slice(0,max||80);if(!L.length)return `<p class="rlnone">No rolls yet. Tap <b>Record a roll</b> after you roll at the table.</p>`;
+const rlSg=n=>(n<0?"−":"+")+Math.abs(n);
+const rlTN=k=>(RLT.find(t=>t[0]==k)||[0,RLOLD[k]||k||"Roll"])[1];
+const rlD20=k=>k=="sk"||k=="ab"||k=="sv"||k=="at"||k=="in";
+
+// ---------- the character's numbers ----------
+function rlWpn(it,M,P){if(!it)return null;const name=it.name||"";const lo=name.toLowerCase();
+ const mg=(typeof DMG_M!="undefined"?DMG_M:[]).find(x=>x[0].toLowerCase()==lo);const ex=mg&&mg[7]||{};
+ const base=(ex.base||name).toLowerCase();let w=null;for(const r of PHB_W)if(base.includes(r[0].toLowerCase())&&(!w||r[0].length>w[0].length))w=r;
+ if(!w||w[4]=="—")return null;const pp=w[6].toLowerCase(),rng=/ranged/i.test(w[1]),fin=/finesse/.test(pp);
+ const m=rng?M.DEX:fin?Math.max(M.STR,M.DEX):M.STR,b=ex.b||+((/\+([123])\b/.exec(name)||[])[1]||0);
+ return{n:name,hit:m+P+b,die:w[4],dmg:w[4]+(m+b?rlSg(m+b).replace("−","-"):""),dt:w[5],ver:(pp.match(/versatile \((\w+)\)/)||[])[1]||null,rng,prof:true,props:w[6].split(/, (?![^(]*\))/),x:ex.x||null}}
+function rlDimW(M){const ids=[st.eq&&st.eq.main,st.eq&&st.eq.off,...(st.items||[]).filter(i=>i.slot=="main"||i.slot=="off").map(i=>i.id)];const out=[],seen=new Set();
+ for(const id of ids){if(!id||seen.has(id))continue;seen.add(id);const w=rlWpn(itm(id),M,PB);if(w&&!out.some(o=>o.n==w.n))out.push(w)}
+ out.push({n:"Unarmed strike",hit:M.STR+PB,dmg:String(Math.max(1,1+M.STR)),dt:"bludgeoning",props:[],prof:true});return out}
+function rlProf(){let p;
+ if(window.GA&&GA.isGen&&GA.isGen()&&GA.rlp){p=GA.rlp();p.dim=0}
+ else{const M={},sv={},svp=[];for(const [k,sc,m,s,pr] of AB){M[k]=parseInt(m)||0;sv[k]=parseInt(s)||0;if(pr)svp.push(k)}
+  const tr=new Set(SK.filter(x=>x[3]).map(x=>x[0]));
+  p={M,P:PB,L:CLV,cls:"cleric",scl:"tempest",race:"Hill Dwarf",saves:sv,sv:svp,skills:Object.entries(SKA).map(([n,ab])=>({n,ab,p:tr.has(n),e:false,bon:M[ab]+(tr.has(n)?PB:0)})),
+   init:M.DEX,cast:{ab:"WIS",atk:SATK},wp:rlDimW(M),notes:[["Divine Strike","+"+(CLV>=14?"2d8":"1d8")+" thunder"]],feats:[],rg:false,dim:1}}
+ for(const w of p.wp||[]){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(String(w.dmg).replace(/\s/g,""));if(m){w.dn=+m[1];w.ds=+m[2];w.df=+m[3]||0}else{w.dn=0;w.ds=0;w.df=parseInt(w.dmg)||0}
+  if(w.ver&&typeof w.ver=="string"){const v=/(\d+)d(\d+)/.exec(w.ver);if(v)w.vs=+v[2]}
+  w.mb=+((/\+([123])\b/.exec(w.n)||[])[1]||0);if(!w.x){const mg=(typeof DMG_M!="undefined"?DMG_M:[]).find(x=>x[0].toLowerCase()==String(w.n).toLowerCase());if(mg&&mg[7]&&mg[7].x)w.x=mg[7].x}}
+ const ft=(p.feats||[]).join(" | ");p.jack=p.cls=="bard"&&p.L>=2;p.ra=p.scl=="champion"&&p.L>=7;p.aura=p.cls=="paladin"&&p.L>=6?Math.max(1,p.M.CHA):0;
+ p.ss=/sharpshooter/i.test(ft);p.gwm=/great weapon master/i.test(ft);p.alert=/\balert\b/i.test(ft);
+ p.it=Object.values(st.eq||{}).map(id=>itm(id)).filter(Boolean).map(i=>i.name.toLowerCase());
+ p.cond=(st.cond||[]).slice();return p}
+const rlNote=(p,re)=>(p.notes||[]).find(n=>re.test(n[0]));
+const rlHas=(p,re)=>p.it.some(n=>re.test(n));
+// flat bonuses worked out automatically: [[label,value]]
+function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=R.t;const add=(l,v)=>{if(v)L.push([l,v])};const sum=()=>L.reduce((a,x)=>a+x[1],0);
+ const half=(ab)=>{if(p.jack)add("Jack of All Trades",Math.floor(P/2));else if(p.ra&&/STR|DEX|CON/.test(ab))add("Remarkable Athlete",Math.ceil(P/2))};
+ if(t=="sk"){const s=p.skills.find(x=>x.n==R.w)||{ab:SKA[R.w]||"STR",bon:0};add(s.ab+" modifier",M[s.ab]);if(s.p)add(s.e?"Expertise (double proficiency)":"Proficiency",s.e?2*P:P);else if(p.jack)add("Jack of All Trades",Math.floor(P/2));const r=s.bon-sum();if(r)add("Other features",r);if(!s.p&&!p.jack&&p.ra&&/STR|DEX|CON/.test(s.ab))add("Remarkable Athlete",Math.ceil(P/2))}
+ else if(t=="ab"){add(R.ab+" modifier",M[R.ab]);half(R.ab)}
+ else if(t=="in"){add("DEX modifier",M.DEX);const r=p.init-M.DEX;if(r)add(p.alert?"Alert feat":"Other features",r);half("DEX")}
+ else if(t=="sv"){add(R.ab+" modifier",M[R.ab]);if(p.sv.includes(R.ab))add("Proficiency",P);const r=(p.saves[R.ab]||0)-sum();if(r)add("Other features",r);
+  if(p.aura)add("Aura of Protection",p.aura);if(rlHas(p,/cloak of protection/))add("Cloak of Protection",1);if(rlHas(p,/ring of protection/))add("Ring of Protection",1)}
+ else if(t=="at"){if(R.wn=="Spell attack"&&p.cast){add(p.cast.ab+" modifier",M[p.cast.ab]);add("Proficiency",P);const r=p.cast.atk-sum();if(r)add("Other features",r)}
+  else{const w=(p.wp||[]).find(x=>x.n==R.wn);if(w){const ab=w.rng?"DEX":(w.props||[]).some(x=>/finesse/i.test(x))||w.psy?(M.DEX>M.STR?"DEX":"STR"):"STR";add(ab+" modifier",M[ab]);if(w.prof!==false)add("Proficiency",P);if(w.mb)add("Magic weapon",w.mb);const r=w.hit-sum();if(r)add(w.rng&&r==2?"Archery style":"Other features",r)}}}
+ else if(t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);if(w){if(w.dn){const ab=w.rng?"DEX":(w.props||[]).some(x=>/finesse/i.test(x))||w.psy?(M.DEX>M.STR?"DEX":"STR"):"STR";add(ab+" modifier",M[ab]);if(w.mb)add("Magic weapon",w.mb);const r=w.df-sum();if(r)add(r==2&&!w.rng?"Dueling style":"Other features",r)}else add("Flat damage",w.df);
+  if(w.rng&&/bow/i.test(w.n)&&rlHas(p,/bracers of archery/))add("Bracers of Archery",2)}}
+ if((t=="sk"||t=="ab"||t=="in"||t=="sv")&&rlHas(p,/stone of good luck|luckstone/))add("Stone of Good Luck",1);
+ return L}
+// extras the player can switch on: {id,l,f (flat) | n,s (dice)}
+function rlExtras(p,R){const t=R.t,o=[];const w=(p.wp||[]).find(x=>x.n==R.wn);
+ const bi={id:"bi",l:"Bardic Inspiration",n:1,s:R.bis||6,pick:[6,8,10,12]};
+ if(t=="sk"||t=="ab"||t=="in")o.push({id:"gd",l:"Guidance",n:1,s:4},bi);
+ if(t=="sv")o.push({id:"bl",l:"Bless",n:1,s:4},{id:"rs",l:"Resistance",n:1,s:4},bi);
+ if(t=="at"){o.push({id:"bl",l:"Bless",n:1,s:4},bi);if(w&&p.ss&&w.rng)o.push({id:"ss",l:"Sharpshooter",f:-5});if(w&&p.gwm&&!w.rng)o.push({id:"gwm",l:"Great Weapon Master",f:-5})}
+ if(t=="dm"){const melee=w&&!w.rng;const sn=rlNote(p,/^Sneak Attack/);if(sn){const m=/\+(\d+)d6/.exec(sn[1]);if(m)o.push({id:"sn",l:"Sneak Attack",n:+m[1],s:6})}
+  const rg=rlNote(p,/^Rage damage/);if(rg&&melee){const m=/\+(\d+)/.exec(rg[1]);o.push({id:"rg",l:"Rage",f:m?+m[1]:2,on:p.rg})}
+  if(rlNote(p,/^Divine Smite/)&&melee)o.push({id:"sm",l:"Divine Smite",n:1+(R.sml||1),s:8,pick:"lvl"});
+  if(p.cls=="paladin"&&p.L>=11&&melee)o.push({id:"ids",l:"Improved Divine Smite",n:1,s:8,on:1});
+  const ds=rlNote(p,/^Divine Strike/);if(ds&&w&&w.n!="Unarmed strike"){const m=/(\d+)d8/.exec(ds[1]);o.push({id:"dst",l:"Divine Strike",n:m?+m[1]:1,s:8})}
+  if(w&&w.x){const m=/\+(\d+)d(\d+)\s*([a-z ]*)/i.exec(w.x);if(m)o.push({id:"mx",l:(m[3]||"Magic").trim().replace(/^vs /,"vs ")||"Magic",n:+m[1],s:+m[2]})}
+  o.push({id:"hm",l:"Hunter's Mark",n:1,s:6},{id:"hx",l:"Hex",n:1,s:6});
+  if(w&&p.ss&&w.rng)o.push({id:"ss",l:"Sharpshooter",f:10});if(w&&p.gwm&&!w.rng)o.push({id:"gwm",l:"Great Weapon Master",f:10})}
+ for(const x of o)if(x.n&&R.cr)x.n*=2;return o}
+function rlHints(p,R){const t=R.t,c=p.cond,adv=[],dis=[];const ab=t=="sk"?(SKA[R.w]||""):R.ab||"";
+ if(t=="at"){for(const k of["Poisoned","Frightened","Blinded","Prone","Restrained"])if(c.includes(k))dis.push(k);if(c.includes("Invisible"))adv.push("Invisible")}
+ if(t=="sk"||t=="ab"||t=="in"){for(const k of["Poisoned","Frightened","Exhausted"])if(c.includes(k))dis.push(k);if(p.rg&&ab=="STR")adv.push("Raging")}
+ if(t=="sv"){if(c.includes("Restrained")&&ab=="DEX")dis.push("Restrained");if(p.rg&&ab=="STR")adv.push("Raging");if(/dwarf/i.test(p.race||""))adv.push("Dwarf: only against poison");if(ab=="DEX"&&p.cls=="barbarian"&&p.L>=2)adv.push("Danger Sense: effects you can see");if(/gnome/i.test(p.race||"")&&/INT|WIS|CHA/.test(ab))adv.push("Gnome Cunning: against magic")}
+ if(t=="sk"&&R.w=="Stealth"&&rlHas(p,/plate|splint|half plate|ring mail|chain mail/)&&!rlHas(p,/mithral/))dis.push("Heavy armour");
+ if(t=="sk"&&R.w=="Stealth"&&rlHas(p,/elvenkind/))adv.push("Elvenkind");
+ return{adv,dis}}
+
+// ---------- maths on a saved roll ----------
+function rlMain(r){return(r.d||[]).map((x,i)=>[x,i]).filter(([x])=>!x[2])}
+function rlKept(r,i){const m=rlMain(r);if(m.length==2&&m[0][0][0]==20&&m[1][0][0]==20&&(r.k=="adv"||r.k=="dis")){const [a,b]=m;const hi=a[0][1]>=b[0][1]?a[1]:b[1];return r.k=="adv"?i==hi||(i!=a[1]&&i!=b[1]):i!=hi}return true}
+function rlTot(r){if(r.v!=null)return r.v;const d=r.d||[];let v=0;d.forEach((x,i)=>{if(rlKept(r,i))v+=+x[1]||0});v+=(r.b||[]).reduce((a,x)=>a+(+x[1]||0),0);return v+(+r.m||0)}
+function rlNat(r){const m=rlMain(r).filter(([x,i])=>x[0]==20&&rlKept(r,i));return rlD20(r.p)||r.p=="Attack"||r.p=="Check"||r.p=="Save"||r.p=="Initiative"?(m.length==1?m[0][0][1]:0):0}
+function rlTitle(r){const t=rlTN(r.p);if(r.w)return `${t}: ${r.w}`;if(r.a)return `${t} (${r.a})`;return t}
+function rlTime(t){return new Date(t).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+function rlDay(t){const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function rlBd(r){const E=pEsc,P=[];const d=r.d||[];const main=rlMain(r),kept=main.filter(([x,i])=>rlKept(r,i));
+ if(main.length){const sd=kept.length&&kept.every(([x])=>x[0]==kept[0][0][0])?kept[0][0][0]:0;
+  const lb=main.length==2&&kept.length==1?`d20, ${r.k=="dis"?"lower":"higher"} of two`:sd?`${kept.length>1?kept.length:""}d${sd}`:"dice";
+  P.push([kept.reduce((a,[x])=>a+(+x[1]||0),0),lb])}
+ const G=new Map();for(const x of d)if(x[2]){if(!G.has(x[2]))G.set(x[2],[]);G.get(x[2]).push(x)}
+ for(const [l,a] of G)P.push([a.reduce((s,x)=>s+(+x[1]||0),0),`${l} ${a.length>1?a.length:""}d${a[0][0]}`]);
+ for(const [l,v] of r.b||[])P.push([+v||0,l]);if(+r.m)P.push([+r.m,"bonus"]);
+ return P.map(([v,l],i)=>`${i?(v<0?"− ":"+ "):(v<0?"−":"")}${Math.abs(v)} <i>${E(l)}</i>`).join(" ")+` = <b>${rlTot(r)}</b>`}
+function rlChips(r){const E=pEsc,d=r.d||[],out=[],G=new Map();
+ d.forEach((x,i)=>{if(!x[2]){out.push(`<span class="rlc${rlKept(r,i)?"":" drop"}"><img src="${rlImg(x[0])}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`);return}const k=x[2]+"|"+x[0];if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ for(const a of G.values())out.push(`<span class="rlc rlbx"><img src="${rlImg(a[0][0])}" alt=""><i>${a.length>1?a.length:""}d${a[0][0]} ${E(a[0][2])}${a.length>1&&a.length<5?" ("+a.map(x=>x[1]).join(", ")+")":""}</i><b>${a.reduce((s,x)=>s+(+x[1]||0),0)}</b></span>`);
+ return out.join("")}
+function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push("Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");
+ const nat=rlNat(r),n20=nat==20,n1=nat==1;
+ return `<li class="rli${n20?" crit":""}${n1?" fumble":""}${RLDEL==r.id?" del":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time>${mine?`<button class="rldel" data-rldel="${r.id}" aria-label="Delete this roll">${RLDEL==r.id?"Delete?":"✕"}</button>`:""}</div>
+ ${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${rlChips(r)}</span><em class="rltot">${rlTot(r)}</em></div>
+ <p class="rlbd">${rlBd(r)}</p>
+ ${tags.length||n20||n1?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
+const RLFL=[["all","All"],["chk","Checks"],["sv","Saves"],["at","Attacks"],["dm","Damage"]];
+const rlFk=r=>{const p=r.p;return p=="sk"||p=="ab"||p=="in"||p=="Check"||p=="Initiative"?"chk":p=="sv"||p=="Save"?"sv":p=="at"||p=="Attack"?"at":p=="dm"||p=="Damage"?"dm":"ot"};
+function rlList(L,withWho,max,mine){L=L.slice().sort((a,b)=>b.t-a.t);const more=L.length>max;L=L.slice(0,max);if(!L.length)return `<p class="rlnone">No rolls yet.</p>`;
  const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
- return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"")).join("")}</ul></div>`).join("")}
+ return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul></div>`).join("")+(more&&mine?`<button class="rlmore" data-rlmore="1">Show older rolls</button>`:"")}
 function rlParty(){const all=[];const me=puid,live=PTY.k&&!PTY.ro;
  for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me)||!Array.isArray(v.rl))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of v.rl)all.push(Object.assign({who:pName(v.k)},r))}
  if(live){const nm=pName(PTY.k);for(const r of rlArr())all.push(Object.assign({who:nm},r))}
  return all}
-function rlBtn(p,lbl,img){return `<button class="jmed rlgo" data-rl="${p||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
-function rollsView(){const ro=PTY.ro;
+function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
+function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
  return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
- ${ro?"":`<div class="rlstart"><button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button><p class="rlhint">Rolled real dice at the table? Pick the die, tap the number you got, and it goes in the party's roll history.</p></div>`}
- <div class="rlquick">${ro?"":["Check","Save","Attack","Damage","Initiative"].map(p=>rlBtn(p,p,rlImg({Check:6,Save:12,Attack:20,Damage:8,Initiative:10}[p]))).join("")}</div>
+ ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
+ <div class="rlquick">${RLT.slice(0,6).map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
  </div></div>
- <div class="ftab"><span>Your roll history</span></div><div class="rlbook">${rlList(rlArr(),false,120)}</div></section>`}
-function rlBar(){if(PTY.ro)return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("Attack","Attack",rlImg(20))}${rlBtn("Damage","Damage",rlImg(8))}${rlBtn("Save","Save",rlImg(12))}${rlBtn("","Other",rlImg(6))}</div></div>`}
+ <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
+function rlBar(){if(PTY.ro)return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
 function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
-// ---------- the dice overlay ----------
-function rlOpen(p,ref){RL={p:p||"",a:"",n:"",d:[],m:0,k:"sum",i:5,pad:0,ref:ref||null,step:"pick"};if(p=="Damage")RL.i=2;if(p=="Initiative"||p=="Attack"||p=="Save"||p=="Check")RL.i=5;
+
+// ---------- the step-by-step overlay ----------
+function rlOpen(t,ref){const p=rlProf();RL={p,t:t||"",w:"",ab:"",wn:"",n:"",k:"",slots:[],tog:{},m:0,cr:0,two:0,i:5,step:1,ref:ref||null,bis:6,sml:1};
+ if(ref){const r=rlArr().find(x=>x.id==ref);if(r){RL.t="dm";RL.wn=r.wn||"";RL.w=r.w||"";RL.n=r.n||"";RL.cr=r.h=="crit"?1:0;if(RL.wn)rlPrep(),RL.step=2}}
+ else if(t=="in"){RL.w="Initiative";rlPrep();RL.step=2}
+ else if(t=="ot"){RL.step=2;RL.w=""}
  let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);rlPaint();requestAnimationFrame(()=>o.classList.add("on"))}
 function rlClose(){const o=document.getElementById("rlov");if(!o)return;o.classList.remove("on");setTimeout(()=>o.remove(),260);RL=null}
-function rlCar(){return RLD.map((s,j)=>`<button class="rld" data-rld="${j}" style="--d:${j-RL.i}"><img src="${rlImg(s)}" alt="d${s}" draggable="false"><b>d${s}</b></button>`).join("")}
-function rlPad(){const s=RL.pad;if(!s)return"";
- if(s==100){const t=RL.t100;return `<div class="rlpadh">Your d100: first the tens die, then the ones</div><div class="rlgrid g5">${[0,10,20,30,40,50,60,70,80,90].map(v=>`<button class="rln${t===v?" on":""}" data-rlt="${v}">${v?v:"00"}</button>`).join("")}</div>
-  <div class="rlgrid g5 ones${t===undefined?" off":""}">${[0,1,2,3,4,5,6,7,8,9].map(v=>`<button class="rln" data-rlo="${v}">${v}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Cancel</button>`}
- return `<div class="rlpadh"><img src="${rlImg(s)}" alt="">What did your d${s} land on?</div><div class="rlgrid ${s>12?"g5":s>6?"g4":"g3"}">${Array.from({length:s},(_,v)=>`<button class="rln${v+1==s?" max":""}${v==0?" min":""}" data-rlv="${v+1}">${v+1}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Cancel</button>`}
-function rlTray(){if(!RL.d.length)return `<p class="rltrayh">Swipe the dice, then tap one to enter what you rolled. Rolled two? Tap another die after the first.</p>`;
- const two20=RL.d.length==2&&RL.d[0][0]==20&&RL.d[1][0]==20;const r={d:RL.d,m:RL.m,k:RL.k};
- return `<div class="rltray">${RL.d.map((x,i)=>`<button class="rlt${rlKept(r,i)?"":" drop"}" data-rlx="${i}" aria-label="Remove d${x[0]}"><img src="${rlImg(x[0])}" alt=""><b>${x[1]}</b><i>d${x[0]}</i></button>`).join("")}</div>
- ${two20?`<div class="rlmode">${[["adv","Advantage"],["dis","Disadvantage"],["sum","Add both"]].map(([k,l])=>`<button class="rlch${RL.k==k?" on":""}" data-rlk="${k}">${l}</button>`).join("")}</div>`:""}
- <div class="rlmod"><span>Bonus</span><button class="rlpm" data-rlm="-1">−</button><b>${RL.m>0?"+":RL.m<0?"−":""}${Math.abs(RL.m)}</b><button class="rlpm" data-rlm="1">+</button></div>
+// work out which dice are needed once we know what the roll is for
+function rlPrep(){const R=RL,p=R.p;const keep=R.slots.filter(s=>s.l);
+ if(rlD20(R.t)){const h=rlHints(p,R);if(!R.kset){const a=h.adv.filter(x=>!/only|against|effects/.test(x)).length,d=h.dis.length;R.k=a&&!d?"adv":d&&!a?"dis":""}
+  const n=R.k?2:1;const old=R.slots.filter(s=>!s.l);R.slots=Array.from({length:n},(_,i)=>({s:20,l:"",v:old[i]&&old[i].s==20?old[i].v:null})).concat(keep);R.i=5}
+ else if(R.t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);const old=R.slots.filter(s=>!s.l);
+  if(w&&w.dn){const s=R.two&&w.vs?w.vs:w.ds,n=w.dn*(R.cr?2:1);R.slots=Array.from({length:n},(_,i)=>({s,l:"",v:old[i]&&old[i].s==s?old[i].v:null}));R.i=Math.max(0,RLD.indexOf(s))}
+  else R.slots=old.length?old:[];
+  // dice extras that are switched on
+  for(const x of rlExtras(p,R))if(x.n&&R.tog[x.id]){const prev=keep.filter(s=>s.l==x.l);for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:prev[i]&&prev[i].s==x.s?prev[i].v:null})}
+  return}
+ for(const x of rlExtras(p,R))if(x.n&&R.tog[x.id]&&!R.slots.some(s=>s.l==x.l))for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null})}
+const rlMainOk=()=>{const m=RL.slots.filter(s=>!s.l);return m.length>0&&m.every(s=>s.v!=null)};
+const rlNext=()=>RL.slots.findIndex(s=>s.v==null);
+function rlRec(){const R=RL,p=R.p;const auto=rlAuto(p,R),ex=rlExtras(p,R).filter(x=>x.f&&R.tog[x.id]).map(x=>[x.l,x.f]);
+ const b=auto.concat(ex);if(R.m)b.push(["Other bonus",R.m]);
+ const r={id:"r"+Date.now().toString(36),t:Date.now(),p:R.t||"ot",w:R.w||"",n:R.n||"",d:R.slots.filter(s=>s.v!=null).map(s=>s.l?[s.s,s.v,s.l]:[s.s,s.v]),b,k:rlD20(R.t)?R.k:""};
+ if(R.ab)r.ab=R.ab;if(R.wn)r.wn=R.wn;if(R.cr)r.cr=1;if(R.ref)r.ref=R.ref;return r}
+function rlSteps(){const s=RL.step=="pad"?3:RL.step;const L=[["What for",1],["Dice",2],["Score",3],["Bonuses",4]];
+ return `<div class="rlsteps">${L.map(([l,n])=>`<button class="rlstp${s==n?" on":s>n?" done":""}" data-rlstep="${n}"${n>=s||n==3?" disabled":""}><span>${s>n?"✓":n}</span><small>${l}</small></button>`).join("<i></i>")}</div>`}
+function rlOpt(lbl,bon,attr,star,sub){return `<button class="rlopt" ${attr}><span class="rlon">${lbl}${star?`<em>${star}</em>`:""}${sub?`<small>${sub}</small>`:""}</span>${bon==null?"":`<b>${rlSg(bon)}</b>`}</button>`}
+function rlStep1(){const R=RL,p=R.p,E=pEsc;let list="";
+ if(R.t=="sk"){const S=p.skills.slice().sort((a,b)=>(b.p-a.p)||a.n.localeCompare(b.n));list=`<div class="rlopts">${S.map(s=>rlOpt(E(s.n),s.bon,`data-rlw="${E(s.n)}"`,s.e?"★★":s.p?"★":"",s.ab)).join("")}</div><p class="rlkey">★ trained · ★★ expert</p>`}
+ else if(R.t=="ab"||R.t=="sv"){list=`<div class="rlopts g2">${RLA.map(a=>rlOpt(RLAN[a],R.t=="sv"?p.saves[a]:p.M[a],`data-rlab="${a}"`,R.t=="sv"&&p.sv.includes(a)?"★":"",a)).join("")}</div>`}
+ else if(R.t=="at"||R.t=="dm"){const W=(p.wp||[]);list=`<div class="rlopts">${W.map(w=>rlOpt(E(w.n),R.t=="at"?w.hit:null,`data-rlwn="${E(w.n)}"`,"",R.t=="at"?`${w.dmg} ${w.dt||""}`:`${w.dmg}${w.ver?` · two hands ${w.ver}`:""} ${w.dt||""}`)).join("")}
+  ${p.cast?rlOpt("Spell attack",R.t=="at"?p.cast.atk:null,`data-rlwn="Spell attack"`,"",R.t=="at"?`${p.cast.ab} + proficiency`:"Pick the spell's dice yourself"):""}${rlOpt("Something else",null,`data-rlwn="Other"`,"","Pick the dice yourself")}</div>`}
+ return `<div class="rlq">What are you rolling for?</div><div class="rltiles">${RLT.map(t=>`<button class="rltile${R.t==t[0]?" on":""}" data-rlty="${t[0]}"><img src="${rlImg(t[2])}" alt=""><small>${t[3]}</small></button>`).join("")}</div>
+ <input class="rlnote" id="rlN" maxlength="80" placeholder="What happened? e.g. climbing down the rope" value="${E(R.n)}">
+ ${list?`<div class="rlq sm">${{sk:"Which skill?",ab:"Which ability?",sv:"Which saving throw?",at:"What are you attacking with?",dm:"Damage from what?"}[R.t]}</div>${list}`:R.t?"":`<p class="rltrayh">Pick a type of roll above.</p>`}`}
+function rlTrayHTML(){const R=RL;if(!R.slots.length)return `<p class="rltrayh">Swipe the dice and tap the one you rolled.</p>`;
+ const r={d:R.slots.map(s=>s.l?[s.s,s.v??0,s.l]:[s.s,s.v??0]),k:R.k};
+ return `<div class="rltray">${R.slots.map((s,i)=>`<button class="rlt${s.v==null?" empty":""}${s.v!=null&&!rlKept(r,i)?" drop":""}" data-rlx="${i}"><img src="${rlImg(s.s)}" alt=""><b>${s.v==null?"?":s.v}</b><i>d${s.s}${s.l?` · ${pEsc(s.l)}`:""}</i></button>`).join("")}</div>`}
+function rlStep2(){const R=RL,p=R.p;let top="";
+ if(rlD20(R.t)){const h=rlHints(p,R);top=`<div class="rlmode">${[["","Normal"],["adv","Advantage"],["dis","Disadvantage"]].map(([k,l])=>`<button class="rlch${R.k==k?" on":""}" data-rlk="${k||"n"}">${l}</button>`).join("")}</div>
+  ${h.adv.length||h.dis.length?`<p class="rlhintc">${h.adv.map(x=>`<span class="a">Advantage: ${pEsc(x)}</span>`).join("")}${h.dis.map(x=>`<span class="d">Disadvantage: ${pEsc(x)}</span>`).join("")}${h.adv.length&&h.dis.length?"<span>Both? Then they cancel out: roll normally.</span>":""}</p>`:""}
+  <p class="rlsay">${R.k?"Roll <b>two d20</b> and enter both.":"Roll <b>one d20</b>."}</p>`}
+ else if(R.t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);top=`<div class="rlmode">${w&&w.vs?`<button class="rlch${R.two?"":" on"}" data-rltwo="0">One hand</button><button class="rlch${R.two?" on":""}" data-rltwo="1">Two hands</button>`:""}<button class="rlch${R.cr?" on crit":""}" data-rlcr="1">Critical hit</button></div>
+  <p class="rlsay">${w&&w.dn?`Roll <b>${w.dn*(R.cr?2:1)}d${R.two&&w.vs?w.vs:w.ds}</b> for your ${pEsc(w.n)}${R.cr?" (critical: double dice)":""}.`:"Tap each die you rolled."}</p>`}
+ else top=`<p class="rlsay">Tap each die you rolled. Two dice? Tap both.</p>`;
+ const ok=rlMainOk();
+ return `${top}<div class="rlstage"><div class="rlcar" id="rlcar">${RLD.map((s,j)=>`<button class="rld" data-rld="${j}" style="--d:${j-R.i}"><img src="${rlImg(s)}" alt="d${s}" draggable="false"><b>d${s}</b></button>`).join("")}</div></div>
+ <div id="rltr">${rlTrayHTML()}</div>${ok?`<button class="dndb rlsave" data-rlgo="4">Next: bonuses</button>`:""}`}
+const rlReq=s=>!s.l&&(rlD20(RL.t)&&s.s==20||RL.t=="dm"&&RL.wn&&RL.wn!="Other"&&RL.wn!="Spell attack");
+function rlPadHTML(){const R=RL,s=R.slots[R.si];if(!s)return"";const rm=!s.l&&!rlReq(s)&&s.v!=null?`<button class="rlcancel" data-rlrm="1">Remove this die</button>`:"";const same=R.slots.filter(x=>x.s==s.s&&x.l==s.l),k=same.indexOf(s)+1;
+ const what=`${s.l?pEsc(s.l)+": ":""}d${s.s}${same.length>1?` <small>(${k} of ${same.length})</small>`:""}`;
+ if(s.s==100){const t=R.t100;return `<div class="rlpadh"><img src="${rlImg(100)}" alt="">${what}: tens die, then ones</div><div class="rlgrid g5">${[0,10,20,30,40,50,60,70,80,90].map(v=>`<button class="rln${t===v?" on":""}" data-rlt="${v}">${v?v:"00"}</button>`).join("")}</div>
+  <div class="rlgrid g5 ones${t===undefined?" off":""}">${[0,1,2,3,4,5,6,7,8,9].map(v=>`<button class="rln" data-rlo="${v}">${v}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Back</button>${rm}`}
+ return `<div class="rlpadh"><img src="${rlImg(s.s)}" alt="">What did your ${what} land on?</div><div class="rlgrid ${s.s>12?"g5":s.s>6?"g4":"g3"}">${Array.from({length:s.s},(_,v)=>`<button class="rln${v+1==s.s?" max":""}${v==0?" min":""}" data-rlv="${v+1}">${v+1}</button>`).join("")}</div><button class="rlcancel" data-rlpx="1">Back</button>${rm}`}
+function rlStep4(){const R=RL,p=R.p,E=pEsc;const r=rlRec();const auto=rlAuto(p,R),ex=rlExtras(p,R);
+ const dice=rlChips(r);
+ const nat=rlD20(R.t)?rlNat(r):0;
+ return `<div class="rlbook rlsum"><div class="rlhd"><b>${E(rlTitle(r))}</b></div>${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${dice}</span></div>
+  <ul class="rlbrk">${auto.length?auto.map(([l,v])=>`<li><span>${E(l)}</span><b>${rlSg(v)}</b></li>`).join(""):`<li class="none"><span>No bonus from your character for this roll</span></li>`}
+  ${ex.filter(x=>x.f&&R.tog[x.id]).map(x=>`<li class="x"><span>${E(x.l)}</span><b>${rlSg(x.f)}</b></li>`).join("")}${R.m?`<li class="x"><span>Other bonus</span><b>${rlSg(R.m)}</b></li>`:""}</ul>
+  <p class="rlbd">${rlBd(r)}</p>${nat==20?`<p class="rltags"><span class=c>Natural 20!</span></p>`:nat==1?`<p class="rltags"><span class=f>Natural 1</span></p>`:""}</div>
+ ${ex.length?`<div class="rlq sm">Anything else helping?</div><div class="rltogs">${ex.map(x=>`<button class="rltog${R.tog[x.id]?" on":""}" data-rltog="${x.id}"><b>${E(x.l)}</b><small>${x.f?rlSg(x.f):`+${x.n}d${x.s}`}</small></button>`).join("")}</div>
+  ${R.tog.bi?`<div class="rlmode sm">${[6,8,10,12].map(s=>`<button class="rlch sm${R.bis==s?" on":""}" data-rlbis="${s}">d${s}</button>`).join("")}</div>`:""}
+  ${R.tog.sm?`<div class="rlmode sm">${[1,2,3,4].map(l=>`<button class="rlch sm${R.sml==l?" on":""}" data-rlsml="${l}">${["","1st","2nd","3rd","4th"][l]} slot</button>`).join("")}</div>`:""}`:""}
+ <div class="rlmod"><span>Other bonus</span><button class="rlpm" data-rlm="-1">−</button><b>${R.m?rlSg(R.m):"0"}</b><button class="rlpm" data-rlm="1">+</button></div>
  <div class="rltotal"><span>Total</span><b>${rlTot(r)}</b></div>
  <button class="dndb rlsave" data-rlsave="1">Save roll</button>`}
-function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;const E=pEsc;
- if(RL.step=="hit"){const r=RL.last;o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
-  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, record your damage dice next.</p>
-  <div class="rlhit"><button class="dndb" data-rlhit="hit">Hit! Roll damage</button><button class="rlch big" data-rlhit="miss">Missed</button><button class="rlch big" data-rlhit="skip">Not sure yet</button></div></div>`;return}
- const showA=RL.p=="Check"||RL.p=="Save"||RL.p=="Attack";
- o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${RL.p=="Damage"&&RL.ref?"Roll damage":"Roll the dice"}</h2><button class="twx" data-rlclose="1">✕</button></div>
- <div class="rlps">${RLP.map(p=>`<button class="rlch${RL.p==p?" on":""}" data-rlp="${p}">${p}</button>`).join("")}</div>
- ${showA?`<div class="rlps rlas">${RLA.map(a=>`<button class="rlch sm${RL.a==a?" on":""}" data-rla="${a}">${a}</button>`).join("")}</div>`:""}
- <input class="rlnote" id="rlN" maxlength="60" placeholder="What for? e.g. climbing the ladder" value="${E(RL.n)}">
- <div class="rlstage${RL.pad?" padon":""}"><div class="rlcar" id="rlcar">${rlCar()}</div><div class="rlpad" id="rlpad">${rlPad()}</div></div>
- <div id="rltr">${rlTray()}</div></div>`;
- rlDrag()}
+function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;const R=RL;
+ if(R.step=="hit"){const r=R.last,nat=rlNat(r);o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
+  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, your damage roll is next.</p>
+  <div class="rlhit">${nat==20?`<button class="dndb" data-rlhit="crit">Critical hit! Roll damage</button>`:`<button class="dndb" data-rlhit="hit">Hit! Roll damage</button>`}${nat==20?"":`<button class="rlch big" data-rlhit="crit">Critical hit</button>`}<button class="rlch big" data-rlhit="miss">Missed</button><button class="rlch big" data-rlhit="skip">Not sure yet</button></div></div>`;return}
+ const T=R.step==1?"What are you rolling?":R.step==2?"Which dice?":R.step=="pad"?"What did you roll?":"Your bonuses";
+ const body=R.step==1?rlStep1():R.step==2?rlStep2():R.step=="pad"?`<div class="rlpad on">${rlPadHTML()}</div>`:rlStep4();
+ o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w?`<div class="rlwhat">${pEsc(rlTN(R.t))}: <b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
+ if(R.step==2)rlDrag();const ob=o.querySelector(".rlbox");if(ob)o.scrollTop=0}
 function rlSetI(i){RL.i=Math.max(0,Math.min(RLD.length-1,i));document.querySelectorAll("#rlcar .rld").forEach((b,j)=>{b.style.setProperty("--d",j-RL.i);b.style.zIndex=10-Math.abs(j-RL.i);b.classList.toggle("ctr",j==RL.i)})}
 function rlDrag(){const c=document.getElementById("rlcar");if(!c)return;rlSetI(RL.i);let x0=null,i0=0,moved=false;
  c.addEventListener("pointerdown",e=>{x0=e.clientX;i0=RL.i;moved=false;c.classList.add("drag");try{c.setPointerCapture(e.pointerId)}catch(_){}});
@@ -2885,41 +3089,65 @@ function rlDrag(){const c=document.getElementById("rlcar");if(!c)return;rlSetI(R
   if(moved){rlSetI(Math.round(i0-dx/90));return}
   const b=document.elementFromPoint(e.clientX,e.clientY);const d=b&&b.closest&&b.closest(".rld");if(!d){rlSetI(RL.i);return}const j=+d.dataset.rld;
   if(j!=RL.i){rlSetI(j);return}rlPick(j)};
- c.addEventListener("pointerup",up);c.addEventListener("pointercancel",()=>{x0=null;c.classList.remove("drag");rlSetI(RL.i)});
- c.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")rlSetI(RL.i-1);if(e.key=="ArrowRight")rlSetI(RL.i+1)})}
+ c.addEventListener("pointerup",up);c.addEventListener("pointercancel",()=>{x0=null;c.classList.remove("drag");rlSetI(RL.i)})}
 function rlPick(j){const s=RLD[j];const b=document.querySelector(`#rlcar .rld[data-rld="${j}"]`);if(b){b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")}
- if(RL.d.length>=6){toast("That's plenty of dice");return}RL.pad=s;RL.t100=undefined;setTimeout(()=>{if(!RL)return;const P=document.getElementById("rlpad");if(P)P.innerHTML=rlPad();document.querySelector("#rlov .rlstage").classList.add("padon")},380)}
-function rlPadDone(v){RL.d.push([RL.pad,v]);RL.pad=0;if(RL.d.length==2&&RL.d[0][0]==20&&RL.d[1][0]==20&&RL.k=="sum"&&(RL.p=="Attack"||RL.p=="Check"||RL.p=="Save"||RL.p=="Initiative"))RL.k="adv";rlPaint()}
-function rlSave(){if(!RL||!RL.d.length){toast("Tap a die first");return}const n=document.getElementById("rlN");if(n)RL.n=n.value.trim();
- const r={id:"r"+Date.now().toString(36),t:Date.now(),p:RL.p||"Roll",a:RL.a||"",n:RL.n||"",d:RL.d.slice(),m:RL.m||0,k:RL.k};if(RL.ref)r.ref=RL.ref;
+ let i=RL.slots.findIndex(x=>x.v==null&&x.s==s&&!x.l);
+ if(i<0){if(rlD20(RL.t)&&s==20&&!RL.k&&RL.slots.filter(x=>!x.l&&x.s==20).length==1){RL.k="adv";RL.kset=1;RL.slots.push({s:20,l:"",v:null});i=RL.slots.length-1}
+  else{if(RL.slots.length>=12){toast("That's plenty of dice");return}RL.slots.push({s,l:"",v:null});i=RL.slots.length-1}}
+ RL.si=i;RL.t100=undefined;RL.ret=2;setTimeout(()=>{if(!RL)return;RL.step="pad";rlPaint()},380)}
+function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
+ const nx=R.slots.findIndex(x=>x.v==null&&x.s==s.s&&x.l==s.l);
+ if(nx>=0){R.si=nx;R.t100=undefined;rlPaint();return}
+ if(R.ret==4){const n2=R.slots.findIndex(x=>x.v==null&&x.l);if(n2>=0){R.si=n2;rlPaint();return}R.step=4;rlPaint();return}
+ // main dice: auto move on when every needed die has a number
+ if(rlMainOk()&&(rlD20(R.t)||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
+function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
  const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
- toast(`Saved: ${rlTitle(r)} = ${rlTot(r)}`);
- if(r.p=="Attack"){RL.step="hit";RL.last=r;rlPaint();rlRefresh();return}rlClose();rlRefresh()}
+ toast(`Saved: ${rlTitle(r)} = ${r.v}`);
+ if(r.p=="at"){RL.step="hit";RL.last=r;rlPaint();rlRefresh();return}rlClose();rlRefresh()}
 function rlRefresh(){const v=location.hash.slice(1);if(v=="rolls"||v=="battle"||v=="journal"){const y=scrollY;render();scrollTo(0,y)}}
 function rlInit(){
  const T=document.getElementById("tabs");if(T&&!T.querySelector('[data-v="rolls"]')){const a=document.createElement("a");a.href="#rolls";a.dataset.v="rolls";
   a.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2 7.5 9.5h9zM3 7l4.5 2.5L12 22l4.5-12.5L21 7M7.5 9.5 3 17M16.5 9.5 21 17"/></svg>Rolls';
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
  try{V.rolls=rollsView;const b0=V.battle;V.battle=()=>rlBar()+b0()}catch(e){}
- document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlclose],[data-rlp],[data-rla],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlx],[data-rlk],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
-  if(t.dataset.rl!==undefined&&!t.closest("#rlov")){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(t.dataset.rl);return}
-  if(!t.closest("#rlov")||!RL)return;e.preventDefault();e.stopPropagation();const n=document.getElementById("rlN");if(n)RL.n=n.value;
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit]");if(!t)return;
   const D=t.dataset;
+  if(!t.closest("#rlov")){
+   if(D.rl!==undefined){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(D.rl);return}
+   if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;RLMORE=0;rlRefresh();return}
+   if(D.rlmore){e.preventDefault();e.stopPropagation();RLMORE=1;rlRefresh();return}
+   if(D.rldel){e.preventDefault();e.stopPropagation();if(PTY.ro)return;if(RLDEL!=D.rldel){RLDEL=D.rldel;rlRefresh();return}const L=rlArr(),i=L.findIndex(r=>r.id==D.rldel);if(i>=0){L.splice(i,1);save();try{pSaveNow()}catch(_){}toast("Roll deleted")}RLDEL=null;rlRefresh();return}
+   return}
+  if(!RL)return;e.preventDefault();e.stopPropagation();const R=RL;const n=document.getElementById("rlN");if(n)R.n=n.value.trim();
   if(D.rlclose){rlClose();return}
-  if(D.rlp){RL.p=RL.p==D.rlp?"":D.rlp;if(!(RL.p=="Check"||RL.p=="Save"||RL.p=="Attack"))RL.a="";rlPaint();return}
-  if(D.rla){RL.a=RL.a==D.rla?"":D.rla;rlPaint();return}
+  if(D.rlty){R.t=D.rlty;R.w="";R.ab="";R.wn="";R.slots=[];R.tog={};R.k="";R.kset=0;R.cr=0;R.two=0;R.m=0;
+   if(R.t=="in"){R.w="Initiative";rlPrep();R.step=2}else if(R.t=="ot"){R.step=2}rlPaint();return}
+  if(D.rlw){R.w=D.rlw;rlPrep();R.step=2;rlPaint();return}
+  if(D.rlab){R.ab=D.rlab;R.w=R.t=="sv"?`${RLAN[R.ab]} save`:RLAN[R.ab];rlPrep();R.step=2;rlPaint();return}
+  if(D.rlwn){R.wn=D.rlwn;R.w=D.rlwn=="Other"?"":D.rlwn;R.slots=[];if(R.t=="at"){rlPrep()}else{rlPrep();R.i=R.slots[0]?Math.max(0,RLD.indexOf(R.slots[0].s)):2}R.step=2;rlPaint();return}
+  if(D.rlstep){const s=+D.rlstep;if(s==1||s==2){R.step=s;rlPaint()}return}
+  if(D.rlgo){R.step=4;rlPaint();return}
   if(D.rlv){rlPadDone(+D.rlv);return}
-  if(D.rlt!==undefined){RL.t100=+D.rlt;document.getElementById("rlpad").innerHTML=rlPad();return}
-  if(D.rlo!==undefined){if(RL.t100===undefined)return;let v=RL.t100+ +D.rlo;if(v==0)v=100;rlPadDone(v);return}
-  if(D.rlpx){RL.pad=0;rlPaint();return}
-  if(D.rlx!==undefined){RL.d.splice(+D.rlx,1);if(RL.d.length<2)RL.k="sum";rlPaint();return}
-  if(D.rlk){RL.k=D.rlk;document.getElementById("rltr").innerHTML=rlTray();return}
-  if(D.rlm){RL.m=Math.max(-20,Math.min(30,RL.m+ +D.rlm));document.getElementById("rltr").innerHTML=rlTray();return}
+  if(D.rlt!==undefined){R.t100=+D.rlt;rlPaint();return}
+  if(D.rlo!==undefined){if(R.t100===undefined)return;let v=R.t100+ +D.rlo;if(v==0)v=100;rlPadDone(v);return}
+  if(D.rlrm){R.slots.splice(R.si,1);R.step=R.ret==4?4:2;rlPaint();return}
+  if(D.rlpx){const s=R.slots[R.si];if(s&&s.v==null&&!s.l&&!rlReq(s))R.slots.splice(R.si,1);if(s&&s.l&&s.v==null){for(const x of rlExtras(R.p,R))if(x.l==s.l)delete R.tog[x.id];R.slots=R.slots.filter(y=>!(y.l==s.l&&y.v==null))}R.step=R.ret==4?4:2;rlPaint();return}
+  if(D.rlx!==undefined){const i=+D.rlx,s=R.slots[i];if(!s)return;R.si=i;R.ret=s.l?4:2;R.t100=undefined;R.step="pad";rlPaint();return}
+  if(D.rlk){R.k=D.rlk=="n"?"":D.rlk;R.kset=1;rlPrep();rlPaint();return}
+  if(D.rltwo){R.two=+D.rltwo;rlPrep();rlPaint();return}
+  if(D.rlcr){R.cr=R.cr?0:1;rlPrep();rlPaint();return}
+  if(D.rltog){const id=D.rltog;const x=rlExtras(R.p,R).find(y=>y.id==id);if(!x)return;
+   if(R.tog[id]){delete R.tog[id];R.slots=R.slots.filter(s=>s.l!=x.l);rlPaint();return}
+   R.tog[id]=1;if(x.n){for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null});R.si=R.slots.findIndex(s=>s.l==x.l&&s.v==null);R.ret=4;R.t100=undefined;R.step="pad"}rlPaint();return}
+  if(D.rlbis||D.rlsml){const id=D.rlbis?"bi":"sm";const x0=rlExtras(R.p,R).find(y=>y.id==id);if(D.rlbis)R.bis=+D.rlbis;else R.sml=+D.rlsml;const x=rlExtras(R.p,R).find(y=>y.id==id);
+   R.slots=R.slots.filter(s=>s.l!=x0.l);for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null});R.si=R.slots.findIndex(s=>s.l==x.l&&s.v==null);R.ret=4;R.t100=undefined;R.step="pad";rlPaint();return}
+  if(D.rlm){R.m=Math.max(-20,Math.min(30,R.m+ +D.rlm));rlPaint();return}
   if(D.rlsave){rlSave();return}
-  if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==RL.last.id);if(r&&D.rlhit!="skip"){r.h=D.rlhit;save();try{pSaveNow()}catch(_){}}
-   if(D.rlhit=="hit"){rlOpen("Damage",RL.last.id)}else rlClose();rlRefresh();return}
+  if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==R.last.id);if(r&&D.rlhit!="skip"){r.h=D.rlhit;save();try{pSaveNow()}catch(_){}}
+   if(D.rlhit=="hit"||D.rlhit=="crit"){rlOpen("dm",R.last.id)}else rlClose();rlRefresh();return}
  },true);
- document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RL)rlClose()})}
+ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RL)rlClose();if(RL&&RL.step==2&&e.key=="ArrowLeft")rlSetI(RL.i-1);if(RL&&RL.step==2&&e.key=="ArrowRight")rlSetI(RL.i+1)})}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
