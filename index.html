@@ -1970,6 +1970,19 @@ body.dmro #gateh{display:none}
 .bstep.done .gem{background:none;box-shadow:0 0 0 2px #e8c66a,0 0 10px #e8c66a66}
 .bstep.done .gem img{filter:saturate(.55) brightness(.75)}
 .bstep .bck{position:absolute;right:-7px;bottom:-5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 12px/1 system-ui,sans-serif;font-style:normal;color:#2a1a06;background:conic-gradient(from 200deg,#fff6d8,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 1.5px #2a1a06,0 2px 4px #000a}
+/*SESSION*/
+.sesb{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:999px;border:1.5px solid #e8c66a;background:linear-gradient(#2a1c0ce8,#140c06e8);color:#ffe9b0;font:700 12px var(--title);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 12px #000a;cursor:pointer}
+.sesb i{width:9px;height:9px;border-radius:50%;background:#e0342c;box-shadow:0 0 8px #ff4a3a;animation:sesp 1.6s ease-in-out infinite}
+.sesb span{padding:3px 10px;border-radius:999px;background:linear-gradient(#b3262a,#6e1012);border:1px solid #e8c66a;color:#fff3d6}
+@keyframes sesp{50%{opacity:.35}}
+body.inparty .sesb,body.dmro .sesb{display:none}
+.sesd{text-align:center}
+.sesm{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#fff6d8,#a8761e,#ffe9a8,#6a4410,#fff2c9);box-shadow:0 0 16px #e8c66a55,0 4px 10px #000a}
+.sesm img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.sesx{width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px 14px;border-radius:10px;border:1px solid #b8955a;background:linear-gradient(#f3e3bf,#e6cf9c);color:#3a2410;font:17px/1.45 "IM Fell English",Georgia,serif;resize:vertical;text-align:left}
+.sesa{font-style:italic}
+.sesp{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 2px;font-size:13px;color:#e9dcc0}
+.sesd .pgb{flex-wrap:wrap;gap:8px}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2205,7 +2218,7 @@ function pShowApp(){
  $("#tabs").style.display=real?"":"none";
  $(".brand b").textContent=real?"Dimtor Ironov":((st.gen&&st.gen.n)||pName(PTY.k));$(".brand small").textContent=real?"Tempest Cleric · level 10":((st.gen&&st.gen.c)||"Party member");
  $("#foot").textContent=!PTY.owner?"Not signed in: saving on this device only.":PTY.ro?"DM view: read only.":"Saved to your account. Only you and the DM can see this character.";
- pNoCC();pDmTab();V.dm=()=>dosHTML(dimDos());render();pFit();setTimeout(pFit,400);whBadge();scrollTo(0,0);
+ pNoCC();pDmTab();V.dm=()=>dosHTML(dimDos());render();pFit();setTimeout(pFit,400);whBadge();scrollTo(0,0);setTimeout(()=>{try{sesBar();sesAsk()}catch(e){console.error(e)}},900);
 }
 function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hidden=false;return}$("#toParty").hidden=true;
  if(!h){h=document.createElement("div");h.id="dmhd";h.className="dmhd";$("#toParty").after(h)}
@@ -2243,7 +2256,7 @@ let pSwiped=false,pX=null,pY=null,pDrag=false;
  for(const ev of["click","beforeinput","change","keydown"])document.addEventListener(ev,e=>{if(ev=="keydown"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||""))return;blk(e)},true);
  const sync=()=>document.body.classList.toggle("dmro",!!PTY.ro);setInterval(sync,500);}
 $("#dmbar").addEventListener("click",e=>{if(e.target.closest("[data-pback]"))pBack()});
-function cloudSave(){if(!pdb||!PTY.k||PTY.ro||PTY.owner!=puid)return;clearTimeout(pT);pT=setTimeout(()=>{pT=null;pSaveNow()},700)}
+function cloudSave(){try{sesTick()}catch(e){}if(!pdb||!PTY.k||PTY.ro||PTY.owner!=puid)return;clearTimeout(pT);pT=setTimeout(()=>{pT=null;pSaveNow()},700)}
 async function pSaveNow(){
  if(!pdb||!PTY.k||PTY.ro||!puid||PTY.owner!=puid)return;if(pBusy){pAgain=true;return}pBusy=true;
  const k=PTY.k;
@@ -2398,7 +2411,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=2")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=31")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=14")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=2")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=32")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2764,7 +2777,7 @@ async function partyBoot(){
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
@@ -3077,6 +3090,77 @@ function pBgOn(){let w=document.getElementById("pbgx");
 const PFACTS=["The d20 shape is an icosahedron: 20 faces, all triangles.","Dice jail is real. Some players lock up dice that roll badly.","A natural 1 on a d20 happens about one roll in twenty.","Gelatinous cubes are almost see-through. Watch your step.","Mimics have been chests, doors, and even staircases.","Mind flayers eat brains. Wear a hat. It won't help.","Owlbears: half owl, half bear, fully grumpy.","Rust monsters love armour the way dwarves love ale.","Bards have talked their way past dragons. Allegedly.","A beholder's main eye cancels magic it looks at.","Kobolds love traps more than they love gold.","Tarrasques are about 50 feet tall. Bring a bigger sword.","Rolling advantage turns a 50% hit into about 75%.","There are 7 standard dice in a set, and a d100 is two d10s.","Goblins are small, green, and never fewer than you'd hope.","Every tavern has a mysterious stranger in the corner.","A short rest is one hour. A long rest is eight.","Druids can't wear metal armour. They're very particular.","Paladins who break their oath may become oathbreakers.","Never split the party. The DM is counting on it.","Bag of Holding inside another bag? Hello, Astral Plane.","Mimics hate being called 'just a chest'.","The 10-foot pole is an adventurer's oldest friend.","Wizards get a spellbook. Sorcerers just feel it.","Fireball's blast is a 20-foot radius. Mind your friends.","A dragon's hoard usually includes at least one cursed thing.","Rogues check for traps. Barbarians are the trap check.","Halflings are lucky: they reroll natural 1s.","Clerics and Paladins: the party's walking first aid kits.","Every roll of a 20 deserves a little cheer."];
 let pFi=-1,pFt=0;
 function pFactsGo(){if(pFt)return;pFt=setInterval(()=>{const n=$("#pNote");if(!n||!document.body.classList.contains("inparty")||document.hidden)return;let i;do{i=Math.floor(Math.random()*PFACTS.length)}while(i==pFi&&PFACTS.length>1);pFi=i;n.classList.add("pnf");setTimeout(()=>{n.textContent="🎲 "+PFACTS[i];n.classList.remove("pnf")},450)},9000)}
+/*SESSION*/
+// Session recording: ask "new session?" on opening your character, log what happens, then write a summary into the journal.
+let sesAsked=0;
+const sesDim=()=>PTY.k=="dimtor"||!PTY.k;
+const sesMine=()=>!PTY.ro&&(sesDim()||(window.GA&&GA.isGen&&GA.isGen()));
+const sesHP=()=>{try{if(sesDim())return +st.hp||0;return window.GA&&GA.hp?GA.hp():+((st.gen||{}).hp)||0}catch(e){return 0}};
+const sesBT=()=>sesDim()?st.bt:st.gbt;
+const sesSlots=()=>{try{if(sesDim())return Object.values(st.slots||{}).reduce((a,v)=>a+(+v||0),0);return ((st.gen||{}).sl||[]).reduce((a,v)=>a+(+v||0),0)}catch(e){return 0}};
+const sesItems=()=>{const o={};for(const x of st.items||[]){const n=String(x.n||x.name||"").trim();if(n)o[n]=(o[n]||0)+(+x.qty||+x.q||1)}return o};
+const sesNpcs=()=>(st.npc||[]).map(x=>String(x.n||"").trim()).filter(Boolean);
+const sesJr=()=>st.jr=st.jr||{pins:[],here:null,notes:[]};
+const sesNext=()=>(sesJr().notes||[]).reduce((a,x)=>Math.max(a,+x.n||0),0)+1;
+function sesStart(){const n=sesNext();
+ st.ses={on:1,n,t0:Date.now(),hp:sesHP(),sl:sesSlots(),fon:0,fr:0,S:{dmg:0,heal:0,down:0,fights:0,rounds:0,cond:[],conc:[],slots:0,places:[]},
+  snap:{items:sesItems(),coins:Object.assign({},st.coins||{}),npc:sesNpcs(),cond:(st.cond||[]).slice()}};
+ if(pMap&&pMap.n)st.ses.S.places.push(String(pMap.n));
+ save();sesBar();toast(`Session ${n} started. Have fun!`)}
+function sesTick(){const s=st.ses;if(!s||!s.on||PTY.ro)return;const S=s.S;
+ const hp=sesHP();if(hp<s.hp){S.dmg+=s.hp-hp;if(hp<=0&&s.hp>0)S.down++}else if(hp>s.hp)S.heal+=hp-s.hp;s.hp=hp;
+ const sl=sesSlots();if(sl>s.sl)S.slots+=sl-s.sl;s.sl=sl;
+ const b=sesBT()||{};if(b.on&&!s.fon){S.fights++;s.fr=1}if(b.on)s.fr=Math.max(s.fr||1,+b.r||1);if(!b.on&&s.fon){S.rounds+=s.fr||1;s.fr=0}s.fon=b.on?1:0;
+ for(const c of st.cond||[])if(!S.cond.includes(c)&&!(s.snap.cond||[]).includes(c))S.cond.push(c);
+ if(st.conc&&!S.conc.includes(st.conc))S.conc.push(st.conc)}
+function sesMap(){const s=st.ses;if(!s||!s.on||PTY.ro||!pMap||!pMap.n)return;const P=s.S.places;if(P[P.length-1]!=pMap.n){P.push(String(pMap.n));save()}}
+function sesSummary(){const s=st.ses,S=s.S,L=rlArr().filter(r=>(+r.t||0)>=s.t0),out=[];
+ const P=S.places.filter((x,i)=>x&&x!=S.places[i-1]);if(P.length)out.push(`Where we went: ${P.join(" → ")}.`);
+ const rounds=S.rounds+(s.fon?s.fr||1:0);if(S.fights)out.push(`Fights: ${S.fights} (${rounds} round${rounds==1?"":"s"}).`);
+ const dealt=L.filter(r=>r.p=="dm").reduce((a,r)=>a+(+r.v||0),0),healed=L.filter(r=>r.p=="hl").reduce((a,r)=>a+(+r.v||0),0);
+ const hp=[];if(dealt)hp.push(`dealt ${dealt} damage`);if(S.dmg)hp.push(`took ${S.dmg} damage`);if(S.heal)hp.push(`got back ${S.heal} HP`);if(healed)hp.push(`healed others for ${healed}`);if(S.down)hp.push(`was knocked out ${S.down==1?"once":S.down+" times"}`);
+ if(hp.length)out.push(hp.join(", ").replace(/^./,c=>c.toUpperCase())+".");
+ if(L.length){const sv=L.filter(r=>r.p=="sv"),at=L.filter(r=>r.p=="at"),d20=L.filter(r=>rlD20(r.p));let n20=0,n1=0;for(const r of d20){try{const v=rlNat(r);if(v==20)n20++;if(v==1)n1++}catch(e){}}
+  const t=[`${L.length} roll${L.length==1?"":"s"}`];
+  if(sv.length){const ps=sv.filter(r=>r.h=="pass").length,fl=sv.filter(r=>r.h=="fail").length;t.push(`${sv.length} saving throw${sv.length==1?"":"s"}`+(ps||fl?` (${ps} passed, ${fl} failed)`:""))}
+  if(at.length){const h=at.filter(r=>r.h=="hit"||r.h=="crit").length,c=at.filter(r=>r.h=="crit").length;t.push(`${at.length} attack${at.length==1?"":"s"} (${h} hit${c?`, ${c} critical`:""})`)}
+  if(n20)t.push(`${n20} natural 20${n20==1?"":"s"}`);if(n1)t.push(`${n1} natural 1${n1==1?"":"s"}`);
+  out.push(`Rolls: ${t.join(", ")}.`);
+  const ck=L.filter(r=>["sk","ab","tl","cn","gr","in"].includes(r.p)&&r.w).map(r=>`${r.w} ${r.v}`);if(ck.length)out.push(`Checks: ${ck.slice(0,12).join(", ")}${ck.length>12?"…":""}.`)}
+ const spn=[...new Set(L.filter(r=>["at","dm","hl"].includes(r.p)&&r.w).map(r=>r.w).filter(w=>(typeof SP!="undefined"&&SP.some(x=>x[0]==w))||(window.SPM&&SPM[w])||/Wrath|Second Wind|Spell/i.test(w)).concat(S.conc))];
+ if(spn.length||S.slots)out.push(`Spells and powers: ${spn.join(", ")||"various"}${S.slots?` (${S.slots} spell slot${S.slots==1?"":"s"} used)`:""}.`);
+ if(S.cond.length)out.push(`Conditions: ${S.cond.join(", ")}.`);
+ const nw=sesNpcs().filter(n=>!(s.snap.npc||[]).includes(n));if(nw.length)out.push(`Met: ${nw.join(", ")}.`);
+ const I0=s.snap.items||{},I1=sesItems(),got=[],lost=[];for(const n in I1){const d=I1[n]-(I0[n]||0);if(d>0)got.push(n+(d>1?` ×${d}`:""))}for(const n in I0){const d=I0[n]-(I1[n]||0);if(d>0)lost.push(n+(d>1?` ×${d}`:""))}
+ if(got.length)out.push(`Gained: ${got.join(", ")}.`);if(lost.length)out.push(`Used up or gave away: ${lost.join(", ")}.`);
+ const C0=s.snap.coins||{},C1=st.coins||{},cc=[];for(const k of ["pp","gp","ep","sp","cp"]){const d=(+C1[k]||0)-(+C0[k]||0);if(d)cc.push(`${d>0?"+":"−"}${Math.abs(d)} ${k}`)}if(cc.length)out.push(`Coins: ${cc.join(", ")}.`);
+ if(!out.length)out.push("A quiet session. Nothing was recorded.");
+ return out.join("\n")}
+function sesDur(){const m=Math.round((Date.now()-st.ses.t0)/60000);return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`}
+function sesEnd(){if(!st.ses||!st.ses.on)return;sesTick();const s=st.ses;
+ pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>End session ${s.n}?</h3><p class="sub">${sesDur()} · here's what the app recorded. Change anything you like.</p>
+  <textarea id="sesX" class="sesx" rows="9">${pEsc(sesSummary())}</textarea>
+  <textarea id="sesA" class="sesx sesa" rows="3" placeholder="Anything else to add? e.g. what the party decided, a funny moment…"></textarea>
+  <label class="sesp"><input type="checkbox" id="sesP"> Keep private (only you and the DM)</label>
+  <div class="rest pgb"><button class="btn" data-ses="x">Not yet</button><button class="btn sesq" data-ses="discard">End without saving</button><button class="btn pri" data-ses="save">Save to journal</button></div></div>`);
+ $("#pdlg").onclick=e=>{const b=e.target.closest("[data-ses]");if(!b)return;const a=b.dataset.ses,d=$("#pdlg");
+  if(a=="x"){d.close();return}
+  if(a=="discard"){st.ses=null;save();sesBar();d.close();toast("Session ended");return}
+  const x=[$("#sesX").value.trim(),$("#sesA").value.trim()].filter(Boolean).join("\n\n");
+  sesJr().notes.push({id:"n"+Date.now(),n:s.n,date:new Date().toISOString().slice(0,10),title:`Session ${s.n}`,text:x,priv:$("#sesP").checked||undefined});
+  st.ses=null;save();try{pSaveNow()}catch(e){}sesBar();d.close();toast(`Session ${s.n} saved to your journal`);try{render()}catch(e){}}}
+function sesAsk(){if(sesAsked||!sesMine())return;sesAsked=1;const s=st.ses;
+ if(s&&s.on){const h=(Date.now()-s.t0)/36e5;if(h<10){sesBar();return}
+  pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>Still in session ${s.n}?</h3><p class="sub">It started ${new Date(s.t0).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}.</p>
+   <div class="rest pgb"><button class="btn" data-sa="end">End it now</button><button class="btn pri" data-sa="go">Carry on</button></div></div>`)}
+ else pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>New session?</h3><p class="sub">Start session ${sesNext()} and the app keeps track of your rolls, fights, damage, loot, the people you meet and where you go. When you end it, a summary goes into your journal.</p>
+   <div class="rest pgb"><button class="btn" data-sa="no">Not now</button><button class="btn pri" data-sa="new">Start session ${sesNext()}</button></div></div>`);
+ $("#pdlg").onclick=e=>{const b=e.target.closest("[data-sa]");if(!b)return;const a=b.dataset.sa;$("#pdlg").close();
+  if(a=="new")sesStart();else if(a=="end")setTimeout(sesEnd,50);else if(a=="go")sesBar()}}
+function sesBar(){let b=$("#sesb");const on=st.ses&&st.ses.on&&sesMine();
+ if(!on){if(b)b.remove();return}
+ if(!b){b=document.createElement("button");b.id="sesb";b.className="sesb";b.onclick=()=>sesEnd();document.body.appendChild(b)}
+ b.innerHTML=`<i></i>Session ${st.ses.n}<span>End</span>`;b.setAttribute("aria-label",`Session ${st.ses.n} is being recorded. Tap to end it.`)}
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
@@ -4244,7 +4328,7 @@ document.addEventListener("input",e=>{if(e.target.id=="apS")$("#apR").innerHTML=
 app.addEventListener("click",e=>{if(!jpin)return;const mi=e.target.closest(".mapi");if(!mi||e.target.closest("button"))return;const r=mi.getBoundingClientRect();jnew={x:+((e.clientX-r.left)/r.width*100).toFixed(1),y:+((e.clientY-r.top)/r.height*100).toFixed(1)};jpin=false;const y=scrollY;render();scrollTo(0,y);setTimeout(()=>{const n=$("#jpN");if(n)n.focus()},50)});
 app.addEventListener("submit",e=>{if(e.target.id=="jpF"){e.preventDefault();const J=jr();const id="p"+Date.now();J.pins.push({id,n:$("#jpN").value.trim(),d:$("#jpD").value.trim(),x:jnew.x,y:jnew.y});jnew=null;jsel=id;save();const y=scrollY;render();scrollTo(0,y)}
  if(e.target.id=="jnF"){e.preventDefault();const J=jr();const id=e.target.dataset.id;const o={date:$("#jnD").value||new Date().toISOString().slice(0,10),title:$("#jnT").value.trim(),text:$("#jnX").value.trim()};if(!o.text&&!o.title){toast("Write something first");return}
-  if(id=="new")J.notes.push({id:"n"+Date.now(),n:J.notes.reduce((a,x)=>Math.max(a,x.n),0)+1,...o});else Object.assign(J.notes.find(x=>x.id==id),o);jedit=null;save();render();toast("Saved")}});
+  if(id=="new")J.notes.push({id:"n"+Date.now(),n:st.ses&&st.ses.on?st.ses.n:J.notes.reduce((a,x)=>Math.max(a,x.n),0)+1,...o});else Object.assign(J.notes.find(x=>x.id==id),o);jedit=null;save();render();toast("Saved")}});
 app.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.bio;if(k){(st.bio=st.bio||{})[k]=e.target.value;save()}});
 app.addEventListener("change",e=>{if(e.target.id=="condSel"&&e.target.value){(st.cond=st.cond||[]).push(e.target.value);save();const y=scrollY;render();scrollTo(0,y)}});
 app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.pc){(st.packOpen=st.packOpen||{})[d.dataset.pc]=d.open;save();return}if(d.dataset&&d.dataset.sk){(st.stepOpen=st.stepOpen||{})[d.dataset.sk]=d.open;save()}},true);
