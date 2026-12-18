@@ -1917,6 +1917,15 @@ body.inparty .whb{display:none!important}
 .party .pdock{--md:min(66px,calc((min(100vw,440px) - 24px) / var(--n,4) - 20px))}
 body.inparty .party:has(.pdock) .pnote{white-space:nowrap;font-size:min(12.5px,3.2vw);overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .party .pplate p:empty{display:none}
+/*FACTS*/
+body.inparty .party:has(.pdock) .pnote{padding-top:18px;margin-bottom:36px;transition:opacity .45s}
+body.inparty .party:has(.pdock) .pnote.pnf{opacity:0}
+/* DM review header medallions */
+.dmhd .pjic.dmhm{position:relative;top:auto;left:auto;right:auto;width:auto;margin-left:6px}
+.dmhd .pjic.dmhm .pjr{width:44px;height:44px;animation:none;box-shadow:0 0 0 2px #2a1a06,0 4px 10px #000c}
+.dmhd .pjic.dmhm .pjr b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #2a1a06;background:radial-gradient(circle at 40% 35%,#3c5aa8,#14204a 70%);color:#f6dc8c;font:900 22px/1 var(--title);text-shadow:0 2px 2px #000,0 0 8px #ffcf6a88}
+body.inparty .party:has(.pdock) .pnote{white-space:normal;text-wrap:balance}
+body.dmro #gateh{display:none}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2061,7 +2070,7 @@ function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
  P.innerHTML=`<div class="pt"><h1 class="ptitle ptimg"><img src="img/title-party.webp" alt="The Party"></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
- pDockFit();pBgOn();try{whBadge()}catch(e){}
+ pDockFit();pBgOn();pFactsGo();try{whBadge()}catch(e){}
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"":"Swipe to find your character";
  const fan=$("#fan");
  const si=Math.max(0,PCH.findIndex(c=>c.k==pSel));
@@ -2094,7 +2103,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
   if(c.real&&pState!="wait"){p.textContent="Opens with the data saved on this device.";btn("Open Dimtor","local",1)}
   else p.textContent=pState=="wait"?"Connecting…":"Sign in to pick a character.";
  }else if(o&&o[0]==puid){p.textContent="";if(k=="dimtor"&&window.claude&&window.claude.ready)btn("Bring in old data","imp")}
- else if(o){if(pDM){p.textContent="Another player's character. You can review it as DM.";ico([["👁","View","review"],[LETTER,"Whisper","wh"],["💀","Delete","free"]])}else p.textContent="Another player's character. Only they and the DM can open it."}
+ else if(o){if(pDM){p.textContent="Tap their card to look at their sheet."}else p.textContent="Another player's character. Only they and the DM can open it."}
  else if(c.dmo&&!pDM){p.textContent="The Dungeon Master's own character, just for fun. Only the DM can make it."}
  else if(mk){p.textContent=`You're playing ${pName(mk)}. Ask the DM to remove your card if you need to switch.`}
  else if(c.res&&!pOwn){p.textContent="Reserved for its player."}
@@ -2156,7 +2165,7 @@ function pShowApp(){
 }
 function pDmHead(){let h=$("#dmhd");if(!PTY.ro){if(h)h.remove();$("#toParty").hidden=false;return}$("#toParty").hidden=true;
  if(!h){h=document.createElement("div");h.id="dmhd";h.className="dmhd";$("#toParty").after(h)}
- h.innerHTML=`<button class="pico" data-dmh="wh" aria-label="Whisper to this player"><span class="pir">${LETTER}</span><small>Whisper</small></button><button class="pico" data-dmh="back" aria-label="Back to the party"><span class="pir">↩</span><small>Back</small></button>`;
+ h.innerHTML=`<button class="pjic dmhm" data-dmh="wh" aria-label="Send this player a message"><span class="pjr"><img src="img/i-letter.jpg" alt=""></span></button><button class="pjic dmhm dmhb" data-dmh="back" aria-label="Back to the party"><span class="pjr"><b>↩</b></span></button>`;
  h.onclick=e=>{const b=e.target.closest("[data-dmh]");if(!b)return;if(b.dataset.dmh=="back")pBack();else{const o=pOf(PTY.k);if(o)whCompose(o[0],pName(PTY.k))}}}
 function pRefresh(){toast("Refreshing…");try{if(pT){clearTimeout(pT);pT=null;pSaveNow()}}catch(e){}setTimeout(()=>{const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString())},500)}
 function pRfBtn(){if(!$("#gateh")&&$("#toParty")){const h=document.createElement("button");h.id="gateh";h.className="gateb";h.setAttribute("aria-label","Menu: party, refresh, settings");h.innerHTML=GATE;h.onclick=e=>{e.stopPropagation();gateOpen()};$("#toParty").before(h)}if(!$("#prfh")){const h=document.createElement("button");h.id="prfh";h.className="btn prfh";h.setAttribute("aria-label","Refresh");h.textContent="↻";h.onclick=pRefresh;$("#toParty").before(h)}let b=$("#prf");if(!b){b=document.createElement("button");b.id="prf";b.className="prfb";b.setAttribute("aria-label","Refresh");b.innerHTML="↻";b.onclick=pRefresh;document.body.appendChild(b)}}
@@ -3024,6 +3033,10 @@ function pBgOn(){let w=document.getElementById("pbgx");
  };
  if(still){pBgRaf=1;return}
  pBgRaf=requestAnimationFrame(tick)}
+/*FACTS*/
+const PFACTS=["The d20 shape is an icosahedron: 20 faces, all triangles.","Dice jail is real. Some players lock up dice that roll badly.","A natural 1 on a d20 happens about one roll in twenty.","Gelatinous cubes are almost see-through. Watch your step.","Mimics have been chests, doors, and even staircases.","Mind flayers eat brains. Wear a hat. It won't help.","Owlbears: half owl, half bear, fully grumpy.","Rust monsters love armour the way dwarves love ale.","Bards have talked their way past dragons. Allegedly.","A beholder's main eye cancels magic it looks at.","Kobolds love traps more than they love gold.","Tarrasques are about 50 feet tall. Bring a bigger sword.","Rolling advantage turns a 50% hit into about 75%.","There are 7 standard dice in a set, and a d100 is two d10s.","Goblins are small, green, and never fewer than you'd hope.","Every tavern has a mysterious stranger in the corner.","A short rest is one hour. A long rest is eight.","Druids can't wear metal armour. They're very particular.","Paladins who break their oath may become oathbreakers.","Never split the party. The DM is counting on it.","Bag of Holding inside another bag? Hello, Astral Plane.","Mimics hate being called 'just a chest'.","The 10-foot pole is an adventurer's oldest friend.","Wizards get a spellbook. Sorcerers just feel it.","Fireball's blast is a 20-foot radius. Mind your friends.","A dragon's hoard usually includes at least one cursed thing.","Rogues check for traps. Barbarians are the trap check.","Halflings are lucky: they reroll natural 1s.","Clerics and Paladins: the party's walking first aid kits.","Every roll of a 20 deserves a little cheer."];
+let pFi=-1,pFt=0;
+function pFactsGo(){if(pFt)return;pFt=setInterval(()=>{const n=$("#pNote");if(!n||!document.body.classList.contains("inparty")||document.hidden)return;let i;do{i=Math.floor(Math.random()*PFACTS.length)}while(i==pFi&&PFACTS.length>1);pFi=i;n.classList.add("pnf");setTimeout(()=>{n.textContent="🎲 "+PFACTS[i];n.classList.remove("pnf")},450)},9000)}
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
