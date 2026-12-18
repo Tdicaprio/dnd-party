@@ -2121,7 +2121,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:Array.isArray(st.rolls)&&st.rolls.length?st.rolls.slice(-60):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-60)):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -2549,7 +2549,7 @@ const BAGNO=[[/bag of holding|portable hole|handy haversack|bag of devouring/i,"
 const bagNo=n=>{for(const [re,t] of BAGNO)if(re.test(n))return t;return ""};
 function bagSt(){if(!st.bh||typeof st.bh!="object")st.bh={L:[],O:[]};st.bh.L=st.bh.L||[];st.bh.O=st.bh.O||[];return st.bh}
 function bagAll(){const O=new Set(),L=[],me=!PTY.ro&&PTY.k&&!document.body.classList.contains("inparty")&&puid;
- const add=(u,b,n)=>{if(!b)return;(b.O||[]).forEach(i=>O.add(i));(b.L||[]).forEach(x=>L.push({...x,u,by:n}))};
+ const add=(u,b,n)=>{if(!b)return;(b.O||[]).forEach(i=>O.add(i));(b.L||[]).forEach(x=>{let it=x.it;if(typeof it=="string")try{it=JSON.parse(it)}catch(e){it=null}L.push({...x,it,u,by:n})})};
  for(const [u,v] of Object.entries(pJ||{})){if(!v||u==me)continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;add(u,v.bh,pName(v.k))}
  if(me&&PTY.k)add(me,bagSt(),pName(PTY.k));
  return L.filter(x=>!O.has(x.id))}
@@ -2733,7 +2733,7 @@ ck:"A fortress library on a cliff above the sea, holding the greatest collection
 function pvAll(){const M={};for(const v of Object.values(pJ||{}))if(v&&v.pv&&typeof v.pv=="object")for(const [id,e] of Object.entries(v.pv)){if(!Array.isArray(e))continue;if(!M[id]||+e[0]>+M[id][0])M[id]=e}return M}
 const pvOn=id=>{const e=pvAll()[id];return e&&e[1]?e:null};
 async function pvSet(id,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(PTY.k):(me.n||"")}catch(e){}if(!nm)nm=me.n||(pDM?"The DM":"");
- const pv=Object.assign({},me.pv||{});pv[id]=[Date.now(),on?1:0,String(nm).slice(0,40)];const d=Object.assign({},me,{pv});if(!("e" in d))d.e=[];
+ const pv=Object.assign({},me.pv||{});pv[id]=[Date.now(),on?1:0,String(nm).slice(0,40)];const d=Object.assign({},me,{pv});delete d.rl;if(!("e" in d))d.e=[];
  pJ[puid]=d;pvDecor();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that");return}toast(on?"Marked as visited":"Marked as not visited")}
 function pvCard(id,n,d,here){const v=pvOn(id),lore=PLX[id]||d||"";
  return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited yet</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}${twBtn(id)}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Mark as not visited":"✓ Mark as visited"}</button>`}</div>`}
@@ -2888,7 +2888,7 @@ function twInit(){document.addEventListener("click",e=>{const t=e.target.closest
 function dfGet(){let b=null;for(const v of Object.values(pJ||{}))if(v&&Array.isArray(v.df)&&(!b||+v.df[0]>+b[0]))b=v.df;return b}
 async function dfSet(name,fl,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(PTY.k):(me.n||"")}catch(e){}if(!nm)nm=me.n||(pDM?"The DM":"");
  const df=[Date.now(),String(name||"").trim().slice(0,40)||"The dungeon",Math.max(-99,Math.min(999,Math.round(+fl||1))),String(nm).slice(0,40),on?1:0];
- const d=Object.assign({},me,{df});if(!("e" in d))d.e=[];pJ[puid]=d;dfPaint();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that")}}
+ const d=Object.assign({},me,{df});delete d.rl;if(!("e" in d))d.e=[];pJ[puid]=d;dfPaint();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that")}}
 function dfHTML(){const d=dfGet();if(!d||!d[4])return `<button class="dfoff" data-df="start"><span>⛏</span> In a dungeon? Track your floor</button>`;
  const f=+d[2],lab=f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`;
  return `<div class="dfp"><button class="dfb" data-df="dn" aria-label="Down a floor">−</button><button class="dft" data-df="edit"><small>⛏ ${pEsc(d[1])}</small><b>${lab}</b></button><button class="dfb" data-df="up" aria-label="Up a floor">+</button></div>${d[3]?`<small class="dfw2">Last changed by ${pEsc(d[3])} · <a href="#" data-df="leave">we left</a></small>`:""}`}
@@ -3024,7 +3024,7 @@ function rlList(L,withWho,max,mine){L=L.slice().sort((a,b)=>b.t-a.t);const more=
  const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
  return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul></div>`).join("")+(more&&mine?`<button class="rlmore" data-rlmore="1">Show older rolls</button>`:"")}
 function rlParty(){const all=[];const me=puid,live=PTY.k&&!PTY.ro;
- for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me)||!Array.isArray(v.rl))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of v.rl)all.push(Object.assign({who:pName(v.k)},r))}
+ for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me))continue;let L=Array.isArray(v.rl)?v.rl:null;if(!L&&v.rlj)try{L=JSON.parse(v.rlj)}catch(e){}if(!Array.isArray(L))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of L)all.push(Object.assign({who:pName(v.k)},r))}
  if(live){const nm=pName(PTY.k);for(const r of rlArr())all.push(Object.assign({who:nm},r))}
  return all}
 function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
