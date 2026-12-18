@@ -1818,6 +1818,8 @@ input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;pad
 .rldd .rlc{flex:none}.rlc img{flex:none}
 .rlc.rlbx i{white-space:nowrap;font-style:normal}
 .rlc.drop b{text-decoration-thickness:1px;opacity:.8}
+.rltiles{grid-template-columns:repeat(3,1fr)}
+.rlquick{display:flex!important;flex-wrap:wrap;justify-content:center}.rlquick .rlgo{width:33%!important}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -3000,7 +3002,7 @@ function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><
 function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
  return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
- <div class="rlquick">${RLT.slice(0,6).map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
+ <div class="rlquick">${RLT.filter(t=>t[0]!="in"&&t[0]!="ot").map(t=>rlBtn(t[0],t[3],rlImg(t[2]))).join("")}</div>`}
  </div></div>
  <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
 function rlBar(){return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
@@ -3043,7 +3045,7 @@ function rlStep1(){const R=RL,p=R.p,E=pEsc;let list="";
  else if(R.t=="ab"||R.t=="sv"){list=`<div class="rlopts g2">${RLA.map(a=>rlOpt(RLAN[a],R.t=="sv"?p.saves[a]:p.M[a],`data-rlab="${a}"`,R.t=="sv"&&p.sv.includes(a)?"★":"",a)).join("")}</div>`}
  else if(R.t=="at"||R.t=="dm"){const W=(p.wp||[]);list=`<div class="rlopts">${W.map(w=>rlOpt(E(w.n),R.t=="at"?w.hit:null,`data-rlwn="${E(w.n)}"`,"",R.t=="at"?`${w.dmg} ${w.dt||""}`:`${w.dmg}${w.ver?` · two hands ${w.ver}`:""} ${w.dt||""}`)).join("")}
   ${p.cast?rlOpt("Spell attack",R.t=="at"?p.cast.atk:null,`data-rlwn="Spell attack"`,"",R.t=="at"?`${p.cast.ab} + proficiency`:"Pick the spell's dice yourself"):""}${rlOpt("Something else",null,`data-rlwn="Other"`,"","Pick the dice yourself")}</div>`}
- return `<div class="rlq">What are you rolling for?</div><div class="rltiles">${RLT.map(t=>`<button class="rltile${R.t==t[0]?" on":""}" data-rlty="${t[0]}"><img src="${rlImg(t[2])}" alt=""><small>${t[3]}</small></button>`).join("")}</div>
+ return `<div class="rlq">What are you rolling for?</div><div class="rltiles">${RLT.filter(t=>t[0]!="in").map(t=>`<button class="rltile${R.t==t[0]?" on":""}" data-rlty="${t[0]}"><img src="${rlImg(t[2])}" alt=""><small>${t[3]}</small></button>`).join("")}</div>
  <input class="rlnote" id="rlN" maxlength="80" placeholder="What happened? e.g. climbing down the rope" value="${E(R.n)}">
  ${list?`<div class="rlq sm">${{sk:"Which skill?",ab:"Which ability?",sv:"Which saving throw?",at:"What are you attacking with?",dm:"Damage from what?"}[R.t]}</div>${list}`:R.t?"":`<p class="rltrayh">Pick a type of roll above.</p>`}`}
 function rlTrayHTML(){const R=RL;if(!R.slots.length)return `<p class="rltrayh">Swipe the dice and tap the one you rolled.</p>`;
