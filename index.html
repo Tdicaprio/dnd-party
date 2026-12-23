@@ -1992,6 +1992,11 @@ body.inparty .sesb,body.dmro .sesb{display:none}
 .psesb{position:relative}.sesdot{position:absolute;top:2px;right:6px;width:12px;height:12px;border-radius:50%;background:#e0342c;box-shadow:0 0 8px #ff4a3a;animation:sesp 1.6s ease-in-out infinite}
 .sesb.done{border-color:#e8c66a;background:linear-gradient(#3a2a0ce8,#1a1206e8)}
 .pmeds .pjic.psesb i.sesdot{width:13px;height:13px;min-width:0;padding:0;top:2px;right:2px;font-size:0;border:1.5px solid #2a1a06}
+/*TALE*/
+.hlt{margin:10px 0 0;text-align:center}.hlt p{margin:0 0 6px;font:700 12px var(--title);letter-spacing:.12em;text-transform:uppercase;color:#e8c66a}
+.hlt div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pjn.tale{background:linear-gradient(#f6e7c4,#e8d09c);border:2px solid #b8862a;box-shadow:0 0 0 3px #e8c66a55,0 6px 14px #000a}
+.pjn.tale::before{content:"";display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:url(img/i-quill.jpg) center/cover;box-shadow:0 0 0 2px #b8862a}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2274,7 +2279,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-60)):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-60)):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -2359,7 +2364,7 @@ function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&ty
  ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
  ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div></div><div class="pmpop dfpop" hidden></div><div class="pmcard" id="pmcard"></div></section>`}
 let pmHere=null;
-async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});pmMove=false;pmRe();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
+async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});if(pSes&&pSes.on&&n){const pl=(pSes.pl||[]).concat(String(n).slice(0,60)).slice(-40);try{await pdb.doc("pmap/ses").set(Object.assign({},pSes,{pl}))}catch(e){}}pmMove=false;pmRe();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
 function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
  if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pmRe();if(pmMove)toast("Tap a place or a spot on the map to move the party");return true}
  if(b&&b.dataset.pm=="here"){const m=pMap;if(!m)return true;const w=$("#pmw");if(w)w.scrollTo({left:w.scrollWidth*m.x/100-w.clientWidth/2,top:w.scrollHeight*m.y/100-w.clientHeight/2,behavior:"smooth"});if(pmHere){pmSel=pmHere;pvDecor()}else toast("The party is at "+(m.n||"this spot"));return true}
@@ -2374,6 +2379,7 @@ function pjNew(){let seen;try{seen=localStorage.getItem("pjSeen-"+puid)}catch(e)
 function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll().map(([u,e])=>u+"|"+e.id)))}catch(e){}}
 function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
+ for(const t of pTales||[])if(t&&t.x)all.push({who:"The party",cls:"tale",u:"tale",id:"tale-"+t.n,d:t.d,ti:`The tale of session ${t.n}`,x:t.x});
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
  P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
@@ -2786,7 +2792,7 @@ async function partyBoot(){
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;pTales=s.docs.filter(x=>/^tale-/.test(x.id)).map(x=>x.data());{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
@@ -3103,7 +3109,7 @@ function pFactsGo(){if(pFt)return;pFt=setInterval(()=>{const n=$("#pNote");if(!n
 // Session recording: ask "new session?" on opening your character, log what happens, then write a summary into the journal.
 let sesAsked=0;
 const sesDim=()=>PTY.k=="dimtor"||!PTY.k;
-const sesMine=()=>!PTY.ro&&(sesDim()||(window.GA&&GA.isGen&&GA.isGen()));
+const sesMine=()=>!PTY.ro&&!!PTY.k&&PTY.k!="dm"&&(PTY.k=="dimtor"||(window.GA&&GA.isGen&&GA.isGen()));
 const sesHP=()=>{try{if(sesDim())return +st.hp||0;return window.GA&&GA.hp?GA.hp():+((st.gen||{}).hp)||0}catch(e){return 0}};
 const sesBT=()=>sesDim()?st.bt:st.gbt;
 const sesSlots=()=>{try{if(sesDim())return Object.values(st.slots||{}).reduce((a,v)=>a+(+v||0),0);return ((st.gen||{}).sl||[]).reduce((a,v)=>a+(+v||0),0)}catch(e){return 0}};
@@ -3119,11 +3125,11 @@ function sesStart(P){const n=+P.n||sesNext();
 function sesJoin(n){const d=pDlg(`<div class="sesd sesj"><span class="sesm sesmb"><img src="img/i-quill.jpg" alt=""></span><p class="sesk">The DM has started</p><h3 class="sesh">Session ${n}</h3><p class="sub">You've joined. Your rolls, fights, damage, loot, the people you meet and where the party goes are being recorded. When the DM ends the session, you'll get a summary to check and save to the journal.</p>
   <div class="rest pgb"><button class="btn pri" data-sj="1">Let's adventure!</button></div></div>`);d.onclick=e=>{if(e.target.closest("[data-sj]"))d.close()}}
 function sesTick(){const s=st.ses;if(!s||!s.on||s.t1||PTY.ro)return;const S=s.S;
- const hp=sesHP();if(hp<s.hp){S.dmg+=s.hp-hp;if(hp<=0&&s.hp>0)S.down++}else if(hp>s.hp)S.heal+=hp-s.hp;s.hp=hp;
+ const hp=sesHP();if(hp!=s.hp)sesEv("hp",{v:hp-s.hp});if(hp<s.hp){S.dmg+=s.hp-hp;if(hp<=0&&s.hp>0){S.down++;sesEv("down")}}else if(hp>s.hp)S.heal+=hp-s.hp;s.hp=hp;
  const sl=sesSlots();if(sl>s.sl)S.slots+=sl-s.sl;s.sl=sl;
- const b=sesBT()||{};if(b.on&&!s.fon){S.fights++;s.fr=1}if(b.on)s.fr=Math.max(s.fr||1,+b.r||1);if(!b.on&&s.fon){S.rounds+=s.fr||1;s.fr=0}s.fon=b.on?1:0;
- for(const c of st.cond||[])if(!S.cond.includes(c)&&!(s.snap.cond||[]).includes(c))S.cond.push(c);
- if(st.conc&&!S.conc.includes(st.conc))S.conc.push(st.conc)}
+ const b=sesBT()||{};if(b.on&&!s.fon){S.fights++;s.fr=1;sesEv("f1")}if(b.on)s.fr=Math.max(s.fr||1,+b.r||1);if(!b.on&&s.fon){S.rounds+=s.fr||1;sesEv("f0",{v:s.fr||1});s.fr=0}s.fon=b.on?1:0;
+ for(const c of st.cond||[])if(!S.cond.includes(c)&&!(s.snap.cond||[]).includes(c)){S.cond.push(c);sesEv("c",{w:String(c)})}
+ if(st.conc&&!S.conc.includes(st.conc)){S.conc.push(st.conc);sesEv("cc",{w:String(st.conc)})}}
 function sesMap(){const s=st.ses;if(!s||!s.on||s.t1||PTY.ro||!pMap||!pMap.n)return;const P=s.S.places;if(P[P.length-1]!=pMap.n){P.push(String(pMap.n));save()}}
 function sesSummary(){const s=st.ses,S=s.S,L=rlArr().filter(r=>(+r.t||0)>=s.t0&&(!s.t1||(+r.t||0)<=s.t1+60000)),out=[];
  const P=S.places.filter((x,i)=>x&&x!=S.places[i-1]);if(P.length)out.push(`Where we went: ${P.join(" → ")}.`);
@@ -3156,10 +3162,10 @@ function sesEnd(){if(!st.ses||!st.ses.on)return;const s=st.ses;
   <div class="rest pgb"><button class="btn" data-ses="x">Later</button><button class="btn sesq" data-ses="discard">Skip it</button><button class="btn pri" data-ses="save">Save to journal</button></div></div>`);
  $("#pdlg").onclick=e=>{const b=e.target.closest("[data-ses]");if(!b)return;const a=b.dataset.ses,d=$("#pdlg");
   if(a=="x"){d.close();sesBar();return}
-  if(a=="discard"){st.ses=null;save();sesBar();d.close();toast("Skipped");return}
+  if(a=="discard"){st.sesL=sesLog();st.ses=null;save();sesBar();d.close();toast("Skipped");return}
   const x=[$("#sesX").value.trim(),$("#sesA").value.trim()].filter(Boolean).join("\n\n");
   sesJr().notes.push({id:"n"+Date.now(),n:s.n,date:new Date().toISOString().slice(0,10),title:`Session ${s.n}`,text:x,priv:$("#sesP").checked||undefined});
-  st.ses=null;save();try{pSaveNow()}catch(e){}sesBar();d.close();toast(`Session ${s.n} saved to your journal`);try{render()}catch(e){}}}
+  st.sesL=sesLog();st.ses=null;save();try{pSaveNow()}catch(e){}sesBar();d.close();toast(`Session ${s.n} saved to your journal`);try{render()}catch(e){}}}
 let pSes=null,sesShown=0;
 // players: follow the DM's session (pmap/ses {on,n,t0,t1})
 function sesSync(){if(!sesMine())return;const P=pSes,s=st.ses;
@@ -3179,11 +3185,79 @@ function sesDm(){const P=pSes,on=P&&P.on;
   <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button><button class="btn pri" data-sd="end">End session ${P.n}</button></div></div>`);
  else pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>Start a session?</h3><p class="sub">Everyone's app starts recording rolls, fights, damage, loot, NPCs and where the party goes. You end it for everyone.</p>
   <label class="sesn">Session number <input id="sesN" type="number" inputmode="numeric" min="1" value="${(+(P&&P.n)||0)+1}"></label>
-  <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button><button class="btn pri" data-sd="go">Start the session</button></div></div>`);
- $("#pdlg").onclick=async e=>{const b=e.target.closest("[data-sd]");if(!b)return;const a=b.dataset.sd,d=$("#pdlg");if(a=="x"){d.close();return}
-  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0});toast(`Session ${n} started for everyone`)}
-   else{await pdb.doc("pmap/ses").set({on:false,n:+P.n,t0:+P.t0,t1:Date.now()});toast(`Session ${P.n} ended`)}}catch(err){toast("Couldn't reach the party: try again")}
-  d.close();try{renderParty()}catch(_){}}}
+  <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button>${P&&P.t1?`<button class="btn" data-sd="tale">Retell session ${P.n}</button>`:""}<button class="btn pri" data-sd="go">Start the session</button></div></div>`);
+ $("#pdlg").onclick=async e=>{const b=e.target.closest("[data-sd]");if(!b)return;const a=b.dataset.sd,d=$("#pdlg");if(a=="x"){d.close();return}if(a=="tale")return sesTaleOpen(P);
+  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0,pl:pMap&&pMap.n?[String(pMap.n)]:[]});toast(`Session ${n} started for everyone`)}
+   else{const E={on:false,n:+P.n,t0:+P.t0,t1:Date.now(),pl:P.pl||[]};await pdb.doc("pmap/ses").set(E);toast(`Session ${P.n} ended`);try{renderParty()}catch(_){}return sesTaleOpen(E)}}catch(err){toast("Couldn't reach the party: try again")}
+  if(a=="tale")return sesTaleOpen(P);d.close();try{renderParty()}catch(_){}}}
+// ---------- shared session log + the party's tale ----------
+const sesEv=(k,o)=>{const s=st.ses;if(!s||!s.on||s.t1)return;(s.ev=s.ev||[]).push(Object.assign({t:Date.now(),k},o||{}));if(s.ev.length>300)s.ev.splice(0,s.ev.length-300)};
+function sesLog(){const s=st.ses;if(!s||!s.on)return null;const t1=s.t1||Date.now();
+ const R=rlArr().filter(r=>(+r.t||0)>=s.t0&&(+r.t||0)<=t1+60000).slice(-200).map(r=>{const o={t:+r.t,k:"r",p:String(r.p||""),w:String(r.w||"").slice(0,40),v:+r.v||0};if(r.h)o.h=String(r.h);if(r.tg)o.tg=String(r.tg).slice(0,40);try{const n=rlNat(r);if(n==20||n==1)o.nat=n}catch(e){}return o});
+ const E=(s.ev||[]).map(x=>Object.assign({},x));
+ const I0=s.snap.items||{},I1=sesItems();for(const n in I1){const d=I1[n]-(I0[n]||0);if(d>0)E.push({t:t1,k:"got",w:n.slice(0,40),v:d})}
+ for(const n of sesNpcs())if(!(s.snap.npc||[]).includes(n))E.push({t:t1,k:"npc",w:n.slice(0,40)});
+ return {sid:s.sid||s.t0,n:s.n,ev:R.concat(E).sort((a,b)=>a.t-b.t).slice(-320)}}
+// heal target, so the tale knows who healed whom
+const sesNames=()=>{const o=[];for(const [u,c] of Object.entries(pClaims||{})){if(!c||c.k=="dm")continue;const n=pName(c.k);if(n&&!o.includes(n))o.push(n)}return o};
+function sesHealPick(rid){const me=PTY.k?pName(PTY.k):"";const N=sesNames().filter(n=>n!=me);
+ return `<div class="hlt"><p>Who did you heal?</p><div>${[["Myself",me]].concat(N.map(n=>[n,n])).map(([l,v])=>`<button class="rlch sm" data-hlt="${pEsc(v||l)}" data-hlr="${pEsc(rid)}">${pEsc(l)}</button>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hlt]");if(!b)return;const r=rlArr().find(x=>x.id==b.dataset.hlr);if(r){r.tg=b.dataset.hlt;save()}b.parentNode.querySelectorAll("[data-hlt]").forEach(x=>x.classList.toggle("on",x==b))},true);
+// words
+const sesX=n=>n==1?"once":n==2?"twice":n+" times";
+const sesList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+let pTales=[];
+async function sesSpm(){if(window.SPM)return;await new Promise(r=>{const s=document.createElement("script");s.src="cc/spm.js?v=2";s.onload=s.onerror=r;document.head.appendChild(s)})}
+const sesIsSpell=w=>!!((window.SPM&&SPM[w])||(typeof SP!="undefined"&&SP.some&&SP.some(x=>x[0]==w))||/^(Wrath of the Storm|Second Wind|Healing|Cure|Spiritual Weapon)/.test(w));
+function sesTale(P,logs0){const logs=logs0.map(L=>({nm:String(L.nm).split(" ")[0],full:L.nm,ev:L.ev.map(e=>e.tg?Object.assign({},e,{tg:(logs0.find(M=>M.nm==e.tg)?String(e.tg).split(" ")[0]:e.tg)}):e)}));const out=[],when=new Date(+P.t0).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ const pl=(P.pl||[]).filter((x,i,a)=>x&&x!=a[i-1]);
+ out.push(`Session ${P.n}, ${when}.`+(pl.length>1?` The party travelled from ${pl[0]} to ${sesList(pl.slice(1))}.`:pl.length?` The party was in ${pl[0]}.`:""));
+ // battles = overlapping fight windows
+ const W=[];for(const L of logs){let a=null;for(const e of L.ev){if(e.k=="f1")a=e.t;if(e.k=="f0"&&a!=null){W.push([a,e.t,e.v||1,L.nm]);a=null}}if(a!=null)W.push([a,+P.t1||Date.now(),1,L.nm])}
+ W.sort((x,y)=>x[0]-y[0]);const B=[];for(const w of W){const l=B[B.length-1];if(l&&w[0]<=l.b+120000){l.b=Math.max(l.b,w[1]);l.r=Math.max(l.r,w[2]);if(!l.who.includes(w[3]))l.who.push(w[3])}else B.push({a:w[0],b:w[1],r:w[2],who:[w[3]]})}
+ const inB=t=>B.some(x=>t>=x.a-20000&&t<=x.b+3000);const F=n=>String(n).split(" ")[0];
+ B.forEach((bt,bi)=>{const s=[];const ins=e=>e.t>=bt.a-20000&&e.t<=bt.b+3000;
+  for(const L of logs){const ev=L.ev.filter(ins);if(ev.length&&!bt.who.includes(L.nm)&&ev.some(e=>e.k=="r"))bt.who.push(L.nm)}
+  s.push(`${B.length>1?`Battle ${bi+1}: `:"A battle broke out. "}${bt.who.length>1?`${sesList(bt.who)} fought side by side`:`${bt.who[0]} fought`} for ${bt.r} round${bt.r==1?"":"s"}.`);
+  for(const nm of bt.who){const L=logs.find(x=>x.nm==nm);if(!L)continue;const ev=L.ev.filter(ins),R=ev.filter(e=>e.k=="r"),bits=[];
+   const wa={};for(const r of R.filter(r=>r.p=="at"&&!sesIsSpell(r.w))){const k=r.w||"a weapon";const o=wa[k]=wa[k]||{n:0,h:0,c:0};o.n++;if(r.h=="hit"||r.h=="crit")o.h++;if(r.h=="crit")o.c++}
+   for(const [w,o] of Object.entries(wa))bits.push(`struck with ${w} ${sesX(o.n)} (${o.h} hit${o.h==1?"":"s"}${o.c?`, ${o.c} critical`:""})`);
+   const sp={};for(const r of R.filter(r=>(r.p=="at"||r.p=="dm"||(r.p=="hl"&&(!r.tg||r.tg==nm)))&&sesIsSpell(r.w))){const o=sp[r.w]=sp[r.w]||{at:0,o:0};if(r.p=="at")o.at++;else o.o++}
+   for(const e of ev.filter(e=>e.k=="cc"))if(!sp[e.w])sp[e.w]={at:0,o:1};
+   const sl=Object.entries(sp).map(([w,o])=>`${w} ${sesX(Math.max(o.at,o.o,1))}`);if(sl.length)bits.push(`cast ${sesList(sl)}`);
+   const dealt=R.filter(r=>r.p=="dm").reduce((a,r)=>a+r.v,0);
+   let line=bits.length?`${nm} ${sesList(bits)}`:"";if(dealt)line+=(line?", dealing":`${nm} dealt`)+` ${dealt} damage`;
+   const tk=ev.filter(e=>e.k=="hp"&&e.v<0).reduce((a,e)=>a-e.v,0),dn=ev.filter(e=>e.k=="down").length;
+   const hb=[];for(const M of logs)if(M.nm!=nm)for(const r of M.ev.filter(e=>e.k=="r"&&e.p=="hl"&&ins(e)&&e.tg==nm))hb.push(F(M.nm));
+   const self=R.filter(r=>r.p=="hl"&&(!r.tg||r.tg==nm)).map(r=>r.w).filter(Boolean);
+   if(tk)line+=(line?", but took":`${nm} took`)+` ${tk} damage`;if(dn)line+=dn==1?" and was knocked out":` and was knocked out ${sesX(dn)}`;
+   if(hb.length)line+=(line?`, then was healed by `:`${nm} was healed by `)+sesList([...new Set(hb)]);else if(self.length&&tk)line+=` and patched up with ${sesList([...new Set(self)])}`;
+   const healed=[];for(const r of R.filter(r=>r.p=="hl"&&r.tg&&r.tg!=nm))healed.push(`${F(r.tg)}${r.w?` with ${r.w}`:""}`);if(healed.length)line+=(line?", and healed ":`${nm} healed `)+sesList([...new Set(healed)]);
+   const sv=R.filter(r=>r.p=="sv");if(sv.length){const f=sv.filter(r=>r.h=="fail"),ok=sv.filter(r=>r.h=="pass");const t=[];if(ok.length)t.push(`passed ${ok.length==1?"a "+(ok[0].w||"")+" save":ok.length+" saves"}`);if(f.length)t.push(`failed ${f.length==1?"a "+(f[0].w||"")+" save":f.length+" saves"}`);if(!t.length)t.push(`made ${sv.length} saving throw${sv.length==1?"":"s"}`);line+=(line?". ":"")+`${nm} ${sesList(t).replace(/  +/g," ")}`}
+   const n20=R.filter(r=>r.nat==20).length;if(n20)line+=(line?". ":"")+`${nm} rolled ${n20==1?"a natural 20":n20+" natural 20s"}!`;
+   if(line)s.push(line.replace(/([^.!])$/,"$1."))}
+  out.push(s.join(" "))});
+ // outside battle
+ const o2=[];for(const L of logs){const R=L.ev.filter(e=>e.k=="r"&&!inB(e.t));const ck=R.filter(r=>["sk","ab","tl","cn","gr"].includes(r.p)&&r.w);
+  if(ck.length){const top=ck.slice().sort((a,b)=>b.v-a.v).slice(0,4).map(r=>`${r.w} (${r.v}${r.nat==20?", a natural 20!":r.nat==1?", a natural 1":""})`);o2.push(`${L.nm} made ${ck.length} check${ck.length==1?"":"s"}, the best being ${sesList(top)}.`)}
+  const sv=R.filter(r=>r.p=="sv");if(sv.length){const f=sv.filter(r=>r.h=="fail").length;o2.push(`${L.nm} made ${sv.length} saving throw${sv.length==1?"":"s"}${f?` and failed ${f}`:""}.`)}
+  const c=[...new Set(L.ev.filter(e=>e.k=="c").map(e=>e.w))];if(c.length)o2.push(`${L.nm} was ${sesList(c.map(x=>x.toLowerCase()))} at one point.`)}
+ if(o2.length)out.push(o2.join(" "));
+ const npc={};for(const L of logs)for(const e of L.ev.filter(e=>e.k=="npc"))(npc[e.w]=npc[e.w]||[]).push(L.nm);
+ if(Object.keys(npc).length)out.push(`The party met ${sesList(Object.keys(npc))}.`);
+ const loot=[];for(const L of logs){const g=L.ev.filter(e=>e.k=="got").map(e=>e.w+(e.v>1?` ×${e.v}`:""));if(g.length)loot.push(`${L.nm} picked up ${sesList(g)}`)}
+ if(loot.length)out.push(loot.join(". ")+".");
+ if(!logs.length)out.push("No one's app recorded anything this time.");
+ return out.join("\n\n")}
+async function sesTaleOpen(P){const d=pDlg(`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>The tale of session ${P.n}</h3><p class="sub" id="sesW">Gathering everyone's notes…</p></div>`);
+ await sesSpm();await new Promise(r=>setTimeout(r,4500));
+ const logs=[];for(const [u,v] of Object.entries(pJ||{})){if(!v||!v.sl||+v.sl.sid!=+P.t0)continue;const o=pOf(v.k);if(!o||o[0]!=u||v.k=="dm")continue;logs.push({nm:pName(v.k),ev:Array.isArray(v.sl.ev)?v.sl.ev:[]})}
+ if(!$("#pdlg")||!$("#pdlg").open)return;
+ d.innerHTML=`<div class="sesd"><span class="sesm"><img src="img/i-quill.jpg" alt=""></span><h3>The tale of session ${P.n}</h3><p class="sub">Written from ${logs.length} player${logs.length==1?"'s":"s'"} notes. Change anything you like, then save it to the party journal.</p>
+  <textarea id="sesT" class="sesx" rows="12">${pEsc(sesTale(P,logs))}</textarea>
+  <div class="rest pgb"><button class="btn" data-st="x">Later</button><button class="btn pri" data-st="save">Save to party journal</button></div></div>`;
+ d.onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st=="x"){d.close();return}
+  try{await pdb.doc("pmap/tale-"+P.n).set({n:+P.n,d:new Date(+P.t0).toISOString().slice(0,10),x:$("#sesT").value.trim().slice(0,6000),t:Date.now()});toast("Saved to the party journal");d.close()}catch(err){toast("Couldn't save it: try again")}}}
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
 const RLD=[4,6,8,10,12,20,100];
@@ -3533,7 +3607,7 @@ function rlSpell(o){const F=o.F,E=pEsc;
  if(o.kind=="atk")return rlGo({t:"at",wn:"Spell attack",w:o.n,cb:{dice:o.dice,w:o.n,done:(d,a)=>fin(a&&a.h=="crit"?"Critical hit!":"It hits!",`You dealt <b>${d.v}${o.dt?" "+E(o.dt):""} damage</b>${a&&a.tg?` to <b>${E(a.tg)}</b>`:""}.`),miss:()=>F.show({k:F.k,die:1,dv:"✕",c:"dkR",t:"Missed",p:"No damage this time.",b:[[F.nl,"pri",F.next]]})}});
  if(o.kind=="save")return F.show({k:F.k,die:"spin",dv:String(o.dc||"?"),c:"dkW",t:`${o.sv} save`,p:`They roll a <b>${o.sv} save</b> against your <b>DC ${o.dc||"?"}</b>.${o.svi||""}${o.fx&&!o.dice?`<div class="eg">${o.fx}</div>`:""}Did they fail?`,grid:1,
   b:[["FAILED","hit",()=>o.dice?dmg(0,0):fin("It worked!",o.fx||"The spell takes hold.")],["SAVED","miss",()=>o.dice&&o.half?dmg(0,1):F.show({k:F.k,ic:"shield",c:"dkR",t:"They resisted",p:"No effect this time.",b:[[F.nl,"pri",F.next]]})]]});
- if(o.kind=="heal")return rlGo({t:"hl",w:o.n,dice:o.dice,fl:o.fl||"Spell modifier",cb:{done:d=>fin("Healed!",`They get back <b>${d.v} HP</b>. Picks up anyone at 0 HP.`,1)}});
+ if(o.kind=="heal")return rlGo({t:"hl",w:o.n,dice:o.dice,fl:o.fl||"Spell modifier",cb:{done:d=>fin("Healed!",`They get back <b>${d.v} HP</b>. Picks up anyone at 0 HP.`+(typeof sesHealPick=="function"?sesHealPick(d.id):""),1)}});
  if(o.kind=="dmg")return dmg(0,0);
  F.show({k:F.k,ic:"bolt",c:"dkW",t:"Cast "+E(o.n),p:o.fx||"",b:[[F.nl,"pri",F.next]]})}
 // concentration check after taking damage: CON save through the dice recorder
