@@ -2755,7 +2755,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=2")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=32")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=33")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2825,7 +2825,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{rlDeath,rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3512,7 +3512,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-hlt]");if(
 const sesX=n=>n==1?"once":n==2?"twice":n+" times";
 const sesList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 let pTales=[];
-async function sesSpm(){if(window.SPM)return;await new Promise(r=>{const s=document.createElement("script");s.src="cc/spm.js?v=2";s.onload=s.onerror=r;document.head.appendChild(s)})}
+async function sesSpm(){if(window.SPM)return;await new Promise(r=>{const s=document.createElement("script");s.src="cc/spm.js?v=3";s.onload=s.onerror=r;document.head.appendChild(s)})}
 const sesIsSpell=w=>!!((window.SPM&&SPM[w])||(typeof SP!="undefined"&&SP.some&&SP.some(x=>x[0]==w))||/^(Wrath of the Storm|Second Wind|Healing|Cure|Spiritual Weapon)/.test(w));
 function sesTale(P,logs0){const logs=logs0.map(L=>({nm:String(L.nm).split(" ")[0],full:L.nm,ev:L.ev.map(e=>e.tg?Object.assign({},e,{tg:(logs0.find(M=>M.nm==e.tg)?String(e.tg).split(" ")[0]:e.tg)}):e)}));const out=[],when=new Date(+P.t0).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
  const pl=(P.pl||[]).filter((x,i,a)=>x&&x!=a[i-1]);
@@ -3612,13 +3612,28 @@ function rlProf(){let p;
    init:M.DEX,cast:{ab:"WIS",atk:SATK},wp:rlDimW(M),notes:[["Divine Strike","+"+(CLV>=14?"2d8":"1d8")+" thunder"]],feats:[],rg:false,dim:1}}
  for(const w of p.wp||[]){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(String(w.dmg).replace(/\s/g,""));if(m){w.dn=+m[1];w.ds=+m[2];w.df=+m[3]||0}else{w.dn=0;w.ds=0;w.df=parseInt(w.dmg)||0}
   if(w.ver&&typeof w.ver=="string"){const v=/(\d+)d(\d+)/.exec(w.ver);if(v)w.vs=+v[2]}
-  w.mb=+((/\+([123])\b/.exec(w.n)||[])[1]||0);if(!w.x){const mg=(typeof DMG_M!="undefined"?DMG_M:[]).find(x=>x[0].toLowerCase()==String(w.n).toLowerCase());if(mg&&mg[7]&&mg[7].x)w.x=mg[7].x}}
+  w.mb=w.mb||+((/\+([123])\b/.exec(w.n)||[])[1]||0);if(!w.x){const mg=(typeof DMG_M!="undefined"?DMG_M:[]).find(x=>x[0].toLowerCase()==String(w.n).toLowerCase());if(mg&&mg[7]&&mg[7].x)w.x=mg[7].x}}
  const ft=(p.feats||[]).join(" | ");p.jack=p.cls=="bard"&&p.L>=2;p.ra=p.scl=="champion"&&p.L>=7;p.aura=p.cls=="paladin"&&p.L>=6?Math.max(1,p.M.CHA):0;
  p.ss=/sharpshooter/i.test(ft);p.gwm=/great weapon master/i.test(ft);p.alert=/\balert\b/i.test(ft);
  p.it=Object.values(st.eq||{}).map(id=>itm(id)).filter(Boolean).map(i=>i.name.toLowerCase());
  p.cond=(st.cond||[]).slice();return p}
 const rlNote=(p,re)=>(p.notes||[]).find(n=>re.test(n[0]));
 const rlHas=(p,re)=>p.it.some(n=>re.test(n));
+// ---------- natural 20s and critical hits (2014 rules) ----------
+// lowest d20 number that is a critical for this attack: Champions crit on 19 (level 3) and 18 (level 15) with weapons. Only a 20 hits no matter what.
+const rlCritAt=(p,r)=>r.wn&&r.wn!="Spell attack"&&r.wn!="Other"&&p.scl=="champion"?(p.L>=15?18:p.L>=3?19:20):20;
+const rlMelee=w=>!!w&&!w.rng;
+// weapon dice that only a critical adds, never doubled: [[label,count]]
+function rlCritDice(p,R){const w=(p.wp||[]).find(x=>x.n==R.wn);if(!R.cr||R.t!="dm"||!rlMelee(w)||!w.dn||w.n=="Unarmed strike")return [];
+ const o=[];if(p.cls=="barbarian"&&p.L>=9)o.push(["Brutal Critical",p.L>=17?3:p.L>=13?2:1]);if(/half.?orc/i.test(p.race||""))o.push(["Savage Attacks",1]);return o}
+// magic weapons that do something on a natural 20 (n20) or on any critical (cr): f = flat damage, x = what to tell the DM
+const RLN20=[{re:/vicious/i,n20:1,l:"Vicious weapon",f:7},
+ {re:/life stealing/i,n20:1,l:"Life stealing",f:10,sw:1,x:"Life stealing adds 10 necrotic and gives you 10 temporary HP, unless the target is undead or a construct."},
+ {re:/vorpal/i,n20:1,x:"Vorpal: you cut off the target's head. If it can't lose one, or the DM says it's too big, roll 6d8 extra slashing instead."},
+ {re:/hammer of thunderbolts/i,n20:1,x:"Against a giant: it makes a DC 17 CON save or dies."},
+ {re:/nine lives/i,cr:1,x:"Under 100 HP? The target makes a DC 15 CON save or dies, if the sword has charges left."}];
+const rlN20=R=>R.t=="dm"&&R.wn?RLN20.filter(x=>x.re.test(R.wn)&&(x.n20?R.n20:R.cr)):[];
+function rlCritNotes(p,R){const o=rlN20(R).filter(x=>x.x).map(x=>x.x);if(R.cr&&p.gwm&&rlMelee((p.wp||[]).find(x=>x.n==R.wn)))o.push("Great Weapon Master: this critical lets you make one melee weapon attack as a bonus action.");return o}
 // flat bonuses worked out automatically: [[label,value]]
 function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=rlBase(R);const add=(l,v)=>{if(v)L.push([l,v])};const sum=()=>L.reduce((a,x)=>a+x[1],0);
  const half=(ab)=>{if(p.jack)add("Jack of All Trades",Math.floor(P/2));else if(p.ra&&/STR|DEX|CON/.test(ab))add("Remarkable Athlete",Math.ceil(P/2))};
@@ -3627,11 +3642,11 @@ function rlAuto(p,R){const L=[],M=p.M,P=p.P,t=rlBase(R);const add=(l,v)=>{if(v)L
  else if(t=="tl"){const pr=rlTools(p).has(R.w)||R.tog.tp;add((R.ab||"DEX")+" modifier",M[R.ab||"DEX"]);if(rlTools(p).has(R.w))add("Proficiency",P);else if(!R.tog.tp)half(R.ab||"DEX")}
  else if(t=="in"){add("DEX modifier",M.DEX);half("DEX");const r=(p.init||0)-sum();if(r>0)add(p.alert?"Alert feat":"Other features",r)}
  else if(t=="sv"){add(R.ab+" modifier",M[R.ab]);if(p.sv.includes(R.ab))add("Proficiency",P);const r=(p.saves[R.ab]||0)-sum();if(r)add("Other features",r);
-  if(p.aura)add("Aura of Protection",p.aura);if(rlHas(p,/cloak of protection/))add("Cloak of Protection",1);if(rlHas(p,/ring of protection/))add("Ring of Protection",1)}
+  if(R.death){if(p.cls=="monk"&&p.L>=14)add("Diamond Soul (proficiency)",P)}else if(p.aura)add("Aura of Protection",p.aura);if(rlHas(p,/cloak of protection/))add("Cloak of Protection",1);if(rlHas(p,/ring of protection/))add("Ring of Protection",1)}
  else if(t=="at"){if(R.wn=="Spell attack"&&p.cast){add(p.cast.ab+" modifier",M[p.cast.ab]);add("Proficiency",P);const r=p.cast.atk-sum();if(r)add("Other features",r)}
   else{const w=(p.wp||[]).find(x=>x.n==R.wn);if(w){const ab=w.rng?"DEX":(w.props||[]).some(x=>/finesse/i.test(x))||w.psy?(M.DEX>M.STR?"DEX":"STR"):"STR";add(ab+" modifier",M[ab]);if(w.prof!==false)add("Proficiency",P);if(w.mb)add("Magic weapon",w.mb);const r=w.hit-sum();if(r)add(w.rng&&r==2?"Archery style":"Other features",r)}}}
  else if(t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);if(w){if(w.dn){const ab=w.rng?"DEX":(w.props||[]).some(x=>/finesse/i.test(x))||w.psy?(M.DEX>M.STR?"DEX":"STR"):"STR";add(ab+" modifier",M[ab]);if(w.mb)add("Magic weapon",w.mb);const r=w.df-sum();if(r)add(r==2&&!w.rng?"Dueling style":"Other features",r)}else add("Flat damage",w.df);
-  if(w.rng&&/bow/i.test(w.n)&&rlHas(p,/bracers of archery/))add("Bracers of Archery",2)}}
+  if(w.rng&&/bow/i.test(w.n)&&rlHas(p,/bracers of archery/))add("Bracers of Archery",2);for(const x of rlN20(R))if(x.f&&!x.sw)add(x.l,x.f)}}
  if((t=="sk"||t=="ab"||t=="tl"||t=="in"||t=="sv")&&rlHas(p,/stone of good luck|luckstone/))add("Stone of Good Luck",1);
  if(R.fx&&R.fb)add(R.fxl||"Spell bonus",R.fb);
  return L}
@@ -3650,7 +3665,7 @@ function rlExtras(p,R){const t=rlBase(R),o=[];const w=(p.wp||[]).find(x=>x.n==R.
   if(w&&w.x){const m=/\+(\d+)d(\d+)\s*([a-z ]*)/i.exec(w.x);if(m)o.push({id:"mx",l:(m[3]||"Magic").trim().replace(/^vs /,"vs ")||"Magic",n:+m[1],s:+m[2]})}
   const kn=n=>{try{if(p.dim)return typeof SP!="undefined"&&SP.some(x=>x[0]==n);return !!(p.cast&&(p.cast.list||[]).some(x=>x.n==n))||(p.cast&&p.cast.book||[]).some(x=>x&&x.n==n)}catch(e){return false}};
   if(kn("Hunter's Mark"))o.push({id:"hm",l:"Hunter's Mark",n:1,s:6});if(kn("Hex"))o.push({id:"hx",l:"Hex",n:1,s:6});
-  if(w&&p.ss&&w.rng)o.push({id:"ss",l:"Sharpshooter",f:10});if(w&&p.gwm&&!w.rng)o.push({id:"gwm",l:"Great Weapon Master",f:10})}
+  if(w&&p.ss&&w.rng)o.push({id:"ss",l:"Sharpshooter",f:10});if(w&&p.gwm&&!w.rng)o.push({id:"gwm",l:"Great Weapon Master",f:10});for(const x of rlN20(R))if(x.f&&x.sw)o.push({id:"n20",l:x.l,f:x.f})}
  for(const x of o)if(x.n&&R.cr)x.n*=2;return o}
 function rlHints(p,R){const t=rlBase(R),c=p.cond,adv=[],dis=[];const ab=t=="sk"?(SKA[R.w]||""):R.ab||"";
  if(t=="at"){for(const k of["Poisoned","Frightened","Blinded","Prone","Restrained"])if(c.includes(k))dis.push(k);if(c.includes("Invisible"))adv.push("Invisible")}
@@ -3768,19 +3783,19 @@ function rlFunGrp(){const h=rlFun(0);return h?`<div class="frame dkW rlfunf"><di
 
 // ---------- the step-by-step overlay ----------
 function rlOpen(t,ref){const p=rlProf();RL={p,t:t||"",w:"",ab:"",wn:"",n:"",k:"",slots:[],tog:{},m:0,cr:0,two:0,i:5,step:1,ref:ref||null,bis:6,sml:1};
- if(ref){const r=rlArr().find(x=>x.id==ref);if(r){RL.t="dm";RL.wn=r.wn||"";RL.w=r.w||"";RL.n=r.n||"";RL.cr=r.h=="crit"?1:0;if(RL.wn)rlPrep(),RL.step=2}}
+ if(ref){const r=rlArr().find(x=>x.id==ref);if(r){RL.t="dm";RL.wn=r.wn||"";RL.w=r.w||"";RL.n=r.n||"";RL.cr=r.h=="crit"?1:0;RL.n20=rlNat(r)==20?1:0;if(RL.wn)rlPrep(),RL.step=2}}
  else if(t=="in"){RL.w="Initiative";rlPrep();RL.step=2}
  else if(t=="ot"){RL.step=2;RL.w=""}
  let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);rlPaint();requestAnimationFrame(()=>o.classList.add("on"))}
 // open straight at the dice step from a battle flow. o:{t,w,ab,wn,ref,cr,tog,n,cb:{done(rec),miss(rec),dtog}}
 function rlGo(o){try{if(typeof bclose=="function"&&bw&&bw.classList.contains("on")){bw.classList.remove("on");document.body.style.overflow=""}}catch(e){}
  rlOpen(o.ref?"dm":"",o.ref||null);const R=RL;R.cb=o.cb||null;R.bat=1;
- if(!o.ref){R.t=o.t;R.wn=o.wn||"";R.ab=o.ab||"";R.w=o.w||(o.t=="sv"&&o.ab?RLAN[o.ab]:o.wn||"");R.cr=o.cr?1:0}
+ if(!o.ref){R.t=o.t;R.wn=o.wn||"";R.ab=o.ab||"";R.w=o.w||(o.t=="sv"&&o.ab?RLAN[o.ab]:o.wn||"");R.cr=o.cr?1:0;R.death=o.death?1:0}
  if(o.dice){const P=rlParse(o.dice);R.fx=P.dice;R.fb=P.flat;R.fxl=o.fl||"Spell bonus";R.hv=o.half?1:0;if(o.w)R.w=o.w;R.fxt=o.dice}
  if(o.tog)Object.assign(R.tog,o.tog);if(o.n)R.n=o.n;R.slots=R.slots.filter(x=>!x.l);rlPrep();if(o.t=="dm"||o.ref)R.i=R.slots[0]?Math.max(0,RLD.indexOf(R.slots[0].s)):2;R.step=2;if(R.t=="in"){R.si=0;R.step="pad"}rlPaint()}
 function rlClose(){const o=document.getElementById("rlov");if(!o)return;o.classList.remove("on");setTimeout(()=>o.remove(),260);RL=null}
 // work out which dice are needed once we know what the roll is for
-function rlPrep(){const R=RL,p=R.p;const keep=R.slots.filter(s=>s.l);
+function rlPrep(){const R=RL,p=R.p;const keep=R.slots.filter(s=>s.l&&!s.au),oldAu=R.slots.filter(s=>s.au);
  if(R.fx){const old=R.slots.filter(s=>!s.l),S=[];for(const [n,d] of R.fx)for(let i=0;i<n*(R.cr?2:1);i++)S.push({s:d,l:"",v:null});S.forEach((x,i)=>{if(old[i]&&old[i].s==x.s)x.v=old[i].v});R.slots=S.concat(keep);R.i=Math.max(0,RLD.indexOf(S[0]?S[0].s:8));return}
  if(R.t=="in"){R.k="";R.kset=1}
  if(rlD20(R.t)){const h=rlHints(p,R);if(!R.kset){const a=h.adv.filter(x=>!/only|against|effects/.test(x)).length,d=h.dis.length;R.k=a&&!d?"adv":d&&!a?"dis":""}
@@ -3788,11 +3803,15 @@ function rlPrep(){const R=RL,p=R.p;const keep=R.slots.filter(s=>s.l);
  else if(R.t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);const old=R.slots.filter(s=>!s.l);
   if(w&&w.dn){const s=R.two&&w.vs?w.vs:w.ds,n=w.dn*(R.cr?2:1);R.slots=Array.from({length:n},(_,i)=>({s,l:"",v:old[i]&&old[i].s==s?old[i].v:null}));R.i=Math.max(0,RLD.indexOf(s))}
   else R.slots=old.length?old:[];
+  for(const [l,n] of rlCritDice(p,R)){const pv=oldAu.filter(s=>s.l==l),s=R.slots[0].s;for(let i=0;i<n;i++)R.slots.push({s,l,au:1,v:pv[i]&&pv[i].s==s?pv[i].v:null})}
   // dice extras that are switched on
   for(const x of rlExtras(p,R))if(x.n&&R.tog[x.id]){const prev=keep.filter(s=>s.l==x.l);for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:prev[i]&&prev[i].s==x.s?prev[i].v:null})}
   return}
  for(const x of rlExtras(p,R))if(x.n&&R.tog[x.id]&&!R.slots.some(s=>s.l==x.l))for(let i=0;i<x.n;i++)R.slots.push({s:x.s,l:x.l,v:null})}
-const rlMainOk=()=>{const m=RL.slots.filter(s=>!s.l);return m.length>0&&m.every(s=>s.v!=null)};
+const rlMainIn=()=>{const m=RL.slots.filter(s=>!s.l);return (m.length>0||rlFlat())&&m.every(s=>s.v!=null)};
+const rlMainOk=()=>rlMainIn()&&RL.slots.every(s=>!s.au||s.v!=null); // the extra dice of a critical count too
+// a weapon with no damage dice, like an unarmed strike
+const rlFlat=()=>{const w=RL.t=="dm"&&!RL.fx&&(RL.p.wp||[]).find(x=>x.n==RL.wn);return !!w&&!w.dn};
 const rlNext=()=>RL.slots.findIndex(s=>s.v==null);
 function rlRec(){const R=RL,p=R.p;const auto=rlAuto(p,R),ex=rlExtras(p,R).filter(x=>x.f&&R.tog[x.id]).map(x=>[x.l,x.f]);
  const b=auto.concat(ex);if(R.m)b.push(["Other bonus",R.m]);
@@ -3820,9 +3839,10 @@ function rlStep2(){const R=RL,p=R.p;let top="";
   ${h.adv.length||h.dis.length?`<p class="rlhintc">${h.adv.map(x=>`<span class="a">Advantage: ${pEsc(x)}</span>`).join("")}${h.dis.map(x=>`<span class="d">Disadvantage: ${pEsc(x)}</span>`).join("")}${h.adv.length&&h.dis.length?"<span>Both? Then they cancel out: roll normally.</span>":""}</p>`:""}
   <p class="rlsay">${R.k?"Roll <b>two d20</b> and enter both.":"Roll <b>one d20</b>."}</p>`}
  else if(R.t=="dm"){const w=(p.wp||[]).find(x=>x.n==R.wn);top=`<div class="rlmode">${w&&w.vs?`<button class="rlch${R.two?"":" on"}" data-rltwo="0">One hand</button><button class="rlch${R.two?" on":""}" data-rltwo="1">Two hands</button>`:""}<button class="rlch${R.cr?" on crit":""}" data-rlcr="1">Critical hit</button></div>
-  <p class="rlsay">${w&&w.dn?`Roll <b>${w.dn*(R.cr?2:1)}d${R.two&&w.vs?w.vs:w.ds}</b> for your ${pEsc(w.n)}${R.cr?" (critical: double dice)":""}.`:"Tap each die you rolled."}</p>`}
+  <p class="rlsay">${w&&w.dn?`Roll <b>${w.dn*(R.cr?2:1)}d${R.two&&w.vs?w.vs:w.ds}</b> for your ${pEsc(w.n)}${R.cr?" (critical: double dice)":""}${rlCritDice(p,R).map(([l,n])=>`, plus <b>${n}d${R.two&&w.vs?w.vs:w.ds}</b> for ${l}`).join("")}.`:rlFlat()?`Your ${pEsc(w.n)} has no damage dice, so it always does <b>${w.df}</b>.${R.cr?" A critical only doubles dice, so the damage stays the same.":""}`:"Tap each die you rolled."}</p>${rlCritNotes(p,R).map(x=>`<p class="rlhint">${x}</p>`).join("")}`}
  else top=`<p class="rlsay">Tap each die you rolled. Two dice? Tap both.</p>`;
  const ok=rlMainOk();const w0=(p.wp||[]).find(x=>x.n==R.wn);if(R.fx){const n=R.fx.map(([a,b])=>`${a*(R.cr?2:1)}d${b}`).join(" + ");top=`<p class="rlsay">Roll <b>${n}</b>${R.cr?" (critical: double dice)":""}${R.hv?". They saved, so the app halves the total":""}.</p>`}
+ if(rlFlat())return `${top}<div class="rlmeds">${rlMed('data-rlgo="4"',"img/a-bolt.jpg","Next: bonuses")}</div>`;
  const fixed=R.fx||rlD20(R.t)||R.t=="dm"&&w0&&w0.dn;
  if(fixed)return `${top}<p class="rlsay sm">Tap the die below and enter what it landed on.</p><div id="rltr" class="rlfix">${rlTrayHTML()}</div>${ok?`<div class="rlmeds">${rlMed('data-rlgo="4"',"img/a-bolt.jpg","Next: bonuses")}</div>`:""}`;
  return `${top}<div class="rlstage"><div class="rlcar" id="rlcar">${RLD.map((s,j)=>`<button class="rld" data-rld="${j}" style="--d:${j-R.i}"><img src="${rlImg(s)}" alt="d${s}" draggable="false"><b>d${s}</b></button>`).join("")}</div></div>
@@ -3839,7 +3859,7 @@ function rlStep4(){const R=RL,p=R.p,E=pEsc;const ini=R.t=="in";if(ini){R.tog={};
  return `<div class="rlbook rlsum"><div class="rlhd"><b>${E(rlTitle(r))}</b></div>${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${dice}</span></div>
   <ul class="rlbrk">${auto.length?auto.map(([l,v])=>`<li><span>${E(l)}</span><b>${rlSg(v)}</b></li>`).join(""):`<li class="none"><span>No bonus from your character for this roll</span></li>`}
   ${ex.filter(x=>x.f&&R.tog[x.id]).map(x=>`<li class="x"><span>${E(x.l)}</span><b>${rlSg(x.f)}</b></li>`).join("")}${R.m?`<li class="x"><span>Other bonus</span><b>${rlSg(R.m)}</b></li>`:""}</ul>
-  <p class="rlbd">${rlBd(r)}</p>${nat==20?`<p class="rltags"><span class=c>Natural 20!</span></p>`:nat==1?`<p class="rltags"><span class=f>Natural 1</span></p>`:""}</div>
+  <p class="rlbd">${rlBd(r)}</p>${nat==20?`<p class="rltags"><span class=c>Natural 20!</span></p>${R.death?"":R.t=="at"?`<p class="rlhint">It hits whatever their AC is, and it's a critical: every damage die is doubled.</p>`:ini?"":`<p class="rlhint">The best you can roll, but only attacks succeed automatically on a 20. Here your total still has to beat the DC.</p>`}`:nat==1?`<p class="rltags"><span class=f>Natural 1</span></p>`:""}</div>
  ${ex.length?`<div class="rlq sm">Anything else helping?</div><div class="rltogs">${ex.map(x=>`<button class="rltog${R.tog[x.id]?" on":""}" data-rltog="${x.id}"><b>${E(x.l)}</b><small>${x.f?rlSg(x.f):`+${x.n}d${x.s}`}</small></button>`).join("")}</div>
   ${R.tog.bi?`<div class="rlmode sm">${[6,8,10,12].map(s=>`<button class="rlch sm${R.bis==s?" on":""}" data-rlbis="${s}">d${s}</button>`).join("")}</div>`:""}
   ${R.tog.sm?`<div class="rlmode sm">${[1,2,3,4].map(l=>`<button class="rlch sm${R.sml==l?" on":""}" data-rlsml="${l}">${["","1st","2nd","3rd","4th"][l]} slot</button>`).join("")}</div>`:""}`:""}
@@ -3849,9 +3869,9 @@ function rlPaint(){const o=document.getElementById("rlov");if(!o||!RL)return;con
  if(R.step=="res"){const r=R.last,cn=r.p=="cn";o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${cn?"Who won?":"Did the group pass?"}</h2><button class="twx" data-rlclose="1">✕</button></div>
   <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">${cn?"Compare totals with the DM. Highest wins; a tie keeps things as they were.":"Ask the DM. If at least half the party passed, the group passes."}</p>${cn?`<input class="rlnote" id="rlTg" maxlength="40" placeholder="Against who? e.g. the bandit's Athletics 14" value="">`:""}
   <div class="rlmeds rlhit2">${cn?rlMed('data-rlres="won"',"img/a-star.jpg","Won")+rlMed('data-rlres="lost"',"img/i-shield.jpg","Lost","miss")+rlMed('data-rlres="tie"',"img/a-hourglass.jpg","A tie"):rlMed('data-rlres="gpass"',"img/a-star.jpg","Passed")+rlMed('data-rlres="gfail"',"img/i-shield.jpg","Failed","miss")}${rlMed('data-rlres="skip"',"img/a-compass.jpg","Not sure")}</div></div>`;return}
- if(R.step=="hit"){const r=R.last,nat=rlNat(r);o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
-  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">Ask the DM. If it hit, your damage roll is next.</p><input class="rlnote" id="rlTg" maxlength="40" placeholder="Who or what did you attack? e.g. the goblin chief" value="${pEsc(R.tg||"")}">
-  <div class="rlmeds rlhit2">${rlMed('data-rlhit="hit"',"img/i-axe.jpg","Hit!")}${rlMed('data-rlhit="crit"',"img/a-star.jpg","Critical","crit")}${rlMed('data-rlhit="miss"',"img/i-shield.jpg","Missed","miss")}${R.cb?"":rlMed('data-rlhit="skip"',"img/a-hourglass.jpg","Not sure")}</div></div>`;return}
+ if(R.step=="hit"){const r=R.last,nat=rlNat(r),cc=nat>=rlCritAt(R.p,r),hx=nat==19&&!cc&&R.p.scl=="hexblade";o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Did it hit?</h2><button class="twx" data-rlclose="1">✕</button></div>
+  <div class="rlbook rlone"><ul class="rlul">${rlLi(r)}</ul></div><p class="rlhint">${cc?`Ask the DM. You rolled a ${nat}: as a Champion, that's a <b>critical</b> if it hits.`:`Ask the DM. If it hit, your damage roll is next.${hx?" Is this the target of your <b>Hexblade's Curse</b>? Then a 19 is a critical.":" Tap Critical only if the DM says so, like when you're next to a paralyzed enemy."}`}</p><input class="rlnote" id="rlTg" maxlength="40" placeholder="Who or what did you attack? e.g. the goblin chief" value="${pEsc(R.tg||"")}">
+  <div class="rlmeds rlhit2">${cc?rlMed('data-rlhit="crit"',"img/a-star.jpg","Critical hit!","crit"):rlMed('data-rlhit="hit"',"img/i-axe.jpg","Hit!")+rlMed('data-rlhit="crit"',"img/a-star.jpg","Critical","crit")}${rlMed('data-rlhit="miss"',"img/i-shield.jpg","Missed","miss")}${R.cb?"":rlMed('data-rlhit="skip"',"img/a-hourglass.jpg","Not sure")}</div></div>`;return}
  const T=R.t=="in"?(R.step=="pad"?"Roll a d20 for initiative":"Your initiative"):R.step==1?"What are you rolling?":R.step==2?"Which dice?":R.step=="pad"?"What did you roll?":"Your bonuses";
  const body=R.step==1?rlStep1():R.step==2?rlStep2():R.step=="pad"?`<div class="rlpad on">${rlPadHTML()}</div>`:rlStep4();
  o.setAttribute("style",rlVars());o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>${T}</h2><button class="twx" data-rlclose="1">✕</button></div>${rlSteps()}${R.step!=1&&R.w&&R.t!="in"?`<div class="rlwhat">${R.w==rlTN(R.t)||R.t=="in"?"":pEsc(rlTN(R.t))+": "}<b>${pEsc(R.w)}</b>${R.n?` · <i>${pEsc(R.n)}</i>`:""}</div>`:""}${body}</div>`;
@@ -3875,15 +3895,15 @@ function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
  if(nx>=0){R.si=nx;R.t100=undefined;rlPaint();return}
  if(R.ret==4){const n2=R.slots.findIndex(x=>x.v==null&&x.l);if(n2>=0){R.si=n2;rlPaint();return}R.step=4;rlPaint();return}
  // main dice: auto move on when every needed die has a number
- if(rlMainOk()&&(rlD20(R.t)||R.fx&&R.fx.length||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
+ if(rlMainIn()&&(rlD20(R.t)||R.fx&&R.fx.length||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
 function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
  const L=rlArr();rlStamp(r);L.push(r);rlTrim(L);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
  if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
  if(r.p=="cn"||r.p=="gr"){RL.step="res";RL.last=r;rlPaint();rlRefresh();return}
  if(r.p=="at"){const nat=rlNat(r),cb=RL.cb;
-  if(nat==20){r.h="crit";save();try{pSaveNow()}catch(_){}toast("Natural 20! Critical hit: roll double damage dice");
-   if(cb)rlGo({ref:r.id,dice:cb.dice,w:cb.w,cb:{done:d=>cb.done&&cb.done(d,r)}});else{rlOpen("dm",r.id)}if(!cb)rlRefresh();return}
+  if(nat==20){r.h="crit";save();try{pSaveNow()}catch(_){}toast(cb&&cb.nod?"Natural 20! It hits":"Natural 20! Critical hit: roll double damage dice");
+   if(cb&&cb.nod){rlClose();cb.done(null,r)}else if(cb)rlGo({ref:r.id,dice:cb.dice,w:cb.w,tog:cb.dtog||null,cb:{done:d=>cb.done&&cb.done(d,r)}});else{rlOpen("dm",r.id)}if(!cb)rlRefresh();return}
   if(nat==1){r.h="miss";save();try{pSaveNow()}catch(_){}toast("Natural 1: a miss");rlClose();if(cb&&cb.miss)cb.miss(r);else rlRefresh();return}
   RL.step="hit";RL.last=r;rlPaint();if(!RL.bat)rlRefresh();return}
  const cb=RL.cb;rlClose();if(cb&&cb.done){try{cb.done(r)}catch(e){console.error(e)}}else rlRefresh()}
@@ -3916,7 +3936,7 @@ function rlInit(){
   if(D.rlt!==undefined){R.t100=+D.rlt;rlPaint();return}
   if(D.rlo!==undefined){if(R.t100===undefined)return;let v=R.t100+ +D.rlo;if(v==0)v=100;rlPadDone(v);return}
   if(D.rlrm){R.slots.splice(R.si,1);R.step=R.ret==4?4:2;rlPaint();return}
-  if(D.rlpx){if(R.t=="in"){if(R.step=="pad"&&R.slots[0]&&R.slots[0].v!=null){R.step=4;rlPaint();return}rlClose();return}const s=R.slots[R.si];if(s&&s.v==null&&!s.l&&!rlReq(s))R.slots.splice(R.si,1);if(s&&s.l&&s.v==null){for(const x of rlExtras(R.p,R))if(x.l==s.l)delete R.tog[x.id];R.slots=R.slots.filter(y=>!(y.l==s.l&&y.v==null))}R.step=R.ret==4?4:2;rlPaint();return}
+  if(D.rlpx){if(R.t=="in"){if(R.step=="pad"&&R.slots[0]&&R.slots[0].v!=null){R.step=4;rlPaint();return}rlClose();return}const s=R.slots[R.si];if(s&&s.v==null&&!s.l&&!rlReq(s))R.slots.splice(R.si,1);if(s&&s.l&&!s.au&&s.v==null){for(const x of rlExtras(R.p,R))if(x.l==s.l)delete R.tog[x.id];R.slots=R.slots.filter(y=>!(y.l==s.l&&y.v==null))}R.step=R.ret==4?4:2;rlPaint();return}
   if(D.rlx!==undefined){const i=+D.rlx,s=R.slots[i];if(!s)return;R.si=i;R.ret=s.l?4:2;R.t100=undefined;R.step="pad";rlPaint();return}
   if(D.rlk){R.k=D.rlk=="n"?"":D.rlk;R.kset=1;rlPrep();rlPaint();return}
   if(D.rltwo){R.two=+D.rltwo;rlPrep();rlPaint();return}
@@ -3931,7 +3951,7 @@ function rlInit(){
   if(D.rlres){const L=rlArr(),r=L.find(x=>x.id==R.last.id);const tg=(document.getElementById("rlTg")||{}).value||"";if(r){if(D.rlres!="skip")r.h=D.rlres;if(tg.trim())r.tg=tg.trim();save();try{pSaveNow()}catch(_){}}const cb=R.cb;rlClose();if(cb&&(cb.won||cb.lost)){if(D.rlres=="won"||D.rlres=="gpass")cb.won&&cb.won(r);else cb.lost&&cb.lost(r)}else rlRefresh();return}
   if(D.rlhit){const L=rlArr(),r=L.find(x=>x.id==R.last.id);const tg=(document.getElementById("rlTg")||{}).value||"";if(r){if(D.rlhit!="skip")r.h=D.rlhit;if(tg.trim())r.tg=tg.trim();save();try{pSaveNow()}catch(_){}}
    const cb=R.cb,last=R.last;
-   if(D.rlhit=="hit"||D.rlhit=="crit"){if(cb){rlGo({ref:last.id,dice:cb.dice,w:cb.w,tog:cb.dtog||null,n:tg.trim()?("Hit "+tg.trim()):"",cb:{done:d=>cb.done&&cb.done(d,last)}})}else{rlOpen("dm",last.id);if(tg.trim())RL.n="Hit "+tg.trim();rlPaint()}}
+   if(D.rlhit=="hit"||D.rlhit=="crit"){if(cb&&cb.nod){rlClose();cb.done(null,r||last)}else if(cb){rlGo({ref:last.id,dice:cb.dice,w:cb.w,tog:cb.dtog||null,n:tg.trim()?("Hit "+tg.trim()):"",cb:{done:d=>cb.done&&cb.done(d,last)}})}else{rlOpen("dm",last.id);if(tg.trim())RL.n="Hit "+tg.trim();rlPaint()}}
    else{rlClose();if(cb&&cb.miss)cb.miss(last)}if(!cb)rlRefresh();return}
  },true);
  document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RL)rlClose();if(RL&&RL.step==2&&e.key=="ArrowLeft")rlSetI(RL.i-1);if(RL&&RL.step==2&&e.key=="ArrowRight")rlSetI(RL.i+1)})}
@@ -3944,12 +3964,38 @@ function rlSvRes(r,F){const k=r.ab||"",nm=RLAN[k]||"Saving";const p=rlProf();con
      b:[["No damage","pri",F.close],ev?null:["Half damage <small>type how much</small>","",F.hit]].filter(Boolean),foot:[["Another save","ghost",F.again]]})}],
    ["FAILED","miss",()=>{rlSvMark(r,"fail");F.show({ic:"skull",c:"dkR",t:"Failed",p:ev?"<b>Evasion:</b> you take only half the damage.":"Did it hurt you, or was it just an effect?",
      b:[["I took damage <small>type how much</small>","pri",F.hit],["No damage, just an effect <small>e.g. charmed, knocked prone</small>","",F.close]],foot:[["Another save","ghost",F.again]]})}]]})}
+// ---------- death saves ----------
+const rlGen=()=>!!(window.GA&&GA.isGen&&GA.isGen());
+const rlHp=()=>rlGen()?GA.hp():st.hp;
+function rlHpSet(v){if(rlGen())GA.heal(v-GA.hp());else st.hp=v}
+const rlDsv=()=>st.dsv||(st.dsv={s:0,f:0});
+const rlDsTxt=d=>`<div class="eg">So far: <b>${d.s}</b> success${d.s==1?"":"es"}, <b>${d.f}</b> fail${d.f==1?"":"s"}.</div>`;
+function rlDsShow(t,p,ic,c){save();bshow({ic,c,t,p,b:[["Done","pri",bclose]]})}
+function rlDsFail(n,t,why){const d=rlDsv();if(d.s>=3)d.s=0;d.f=Math.min(3,d.f+n);
+ rlDsShow(d.f>=3?"Three fails":t,why+(d.f>=3?"<div class='eg'>That's three failed death saves: you die. Talk to your DM.</div>":rlDsTxt(d)),"skull","dkR")}
+// natural 20: back up with 1 HP. natural 1: two fails. Otherwise a total of 10 or more is a success
+function rlDeath(){const hp=rlHp(),d=rlDsv();
+ if(hp>0)return bshow({ic:"heart",c:"dkS",t:"You're still up",p:`You have <b>${hp} HP</b>. Death saves are only for when you're at 0.`,b:[["I'm at 0 HP, roll it","pri",()=>{rlHpSet(0);st.dsv={s:0,f:0};save();rlDeath()}],["Cancel","",bclose]]});
+ if(d.f>=3)return rlDsFail(0,"","You already have three fails.");
+ if(d.s>=3)return rlDsShow("You're stable","Three successes: no more death saves unless you take damage.","ward","dkS");
+ rlGo({t:"sv",w:"Death save",death:1,cb:{done:r=>{const n=rlNat(r),d=rlDsv();
+  if(n==20){rlSvMark(r,"pass");rlHpSet(1);st.dsv={s:0,f:0};st.cond=(st.cond||[]).filter(c=>c!="Unconscious");return rlDsShow("Natural 20!","You're back up with <b>1 HP</b> and awake. Your death saves are cleared.<div class='eg'>You can take your turn as normal. You're still prone, so standing up costs half your move.</div>","heart","dkS")}
+  if(n==1){rlSvMark(r,"fail");return rlDsFail(2,"Natural 1","A natural 1 counts as <b>two fails</b>.")}
+  if(r.v>=10){rlSvMark(r,"pass");d.s=Math.min(3,d.s+1);return rlDsShow(d.s>=3?"You're stable":"Success",d.s>=3?"Three successes. You stay at 0 HP, but you stop rolling.":`You rolled <b>${r.v}</b>, needed 10.${rlDsTxt(d)}`,"ward","dkS")}
+  rlSvMark(r,"fail");rlDsFail(1,"Fail",`You rolled <b>${r.v}</b>, needed 10.`)}}})}
+// taking damage while already at 0 HP
+function rlDownHit(){bshow({ic:"skull",c:"dkR",t:"Hit at 0 HP",p:"Damage while you're down is a failed death save. A critical hit counts as two, and any hit from within 5 ft is a critical while you're unconscious.",
+ b:[["Critical, or from within 5 ft <small>2 fails</small>","hit",()=>rlDsFail(2,"Two fails","A critical hit at 0 HP is <b>two fails</b>.")],["Any other hit <small>1 fail</small>","",()=>rlDsFail(1,"One fail","Damage at 0 HP is <b>one fail</b>.")]],foot:[["Cancel","ghost",bclose]]})}
 // ---------- Dimtor's step-by-step battle uses the dice too ----------
 function rlBattleHooks(){
  try{axeRoll=function(){const p=rlProf(),w=(p.wp||[])[0];if(!w){toast("No weapon in hand");return}const b=BT();
   rlGo({t:"at",wn:w.n,cb:{miss:()=>{missed(stepBonus,1)},done:(d,a)=>{const bb=BT();if(d.d.some(x=>x[2]=="Divine Strike"))bb.ds=1;mark(1);save();
    const o=[["Next: bonus action","pri",stepBonus]];bshow({k:sk(1),ic:"axe",c:"dkG",t:a&&a.h=="crit"?"Critical hit!":"Hit!",p:`You dealt <b>${d.v} damage</b>${a&&a.tg?` to <b>${pEsc(a.tg)}</b>`:""}.<div class="eg">Tell the DM. It's in your roll history.</div>`,b:o})}}})}}catch(e){}
  try{saveShow=function(k){rlGo({t:"sv",ab:k,cb:{done:r=>rlSvRes(r,{show:bshow,close:bclose,hit:hitFlow,again:saveFlow})}})}}catch(e){}
+ try{const s0=saveFlow,h0=hitFlow;hitFlow=function(){return st.hp>0?h0():rlDownHit()};
+  saveFlow=function(){s0();const i=[...bwc.querySelectorAll(".bb")].findIndex(b=>/^\s*Death save/.test(b.textContent));if(i>=0)bfn[i]=rlDeath}}catch(e){}
+ // back above 0 HP by any route: the death saves are wiped
+ document.addEventListener("click",()=>setTimeout(()=>{try{if(st&&st.dsv&&(st.dsv.s||st.dsv.f)&&rlHp()>0){st.dsv={s:0,f:0};save()}}catch(e){}},0));
  // initiative before combat starts
  document.addEventListener("click",e=>{const t=e.target.closest('[data-bt="start"],[data-gb="start"]');if(!t||PTY.ro)return;if(t.dataset.rlok){delete t.dataset.rlok;return}
   e.preventDefault();e.stopImmediatePropagation();rlGo({t:"in",w:"Initiative",cb:{done:r=>{toast(`Initiative ${r.v}: tell the DM`);const b2=document.querySelector('[data-bt="start"],[data-gb="start"]');if(b2){b2.dataset.rlok=1;b2.click()}}}})},true)}
@@ -3959,10 +4005,13 @@ function rlBattleHooks(){
 function rlParse(str){const D=[];let f=0;String(str||"").replace(/\([^)]*\)/g,"").replace(/MOD/g,"").replace(/(\d*)d(\d+)/g,(m,n,s)=>{D.push([+(n||1),+s]);return " "}).replace(/([+-])\s*(\d+)/g,(m,sg,v)=>{f+=(sg=="-"?-1:1)*+v;return ""});return {dice:D,flat:f}}
 // one spell, start to finish, with the dice recorder: o={n,kind:atk|save|heal|dmg,dice,dt,sv,dc,half,fx,note,svi,alt:[label,fn],F:{show,k,nl,next}}
 function rlSpell(o){const F=o.F,E=pEsc;
- const fin=(t,p,heal)=>F.show({k:F.k,ic:heal?"heart":"bolt",c:heal?"dkS":"dkW",t,p:p+(o.fx&&o.kind!="save"?`<div class="eg">${o.fx}</div>`:"")+(o.note?`<div class="eg">${o.note}</div>`:"")+`<div class="eg">Tell the DM. It's in your roll history.</div>`,b:[[F.nl,"pri",F.next]]});
+ const fin=(t,p,heal,G)=>F.show({k:F.k,ic:heal?"heart":"bolt",c:heal?"dkS":"dkW",t,p:p+(o.fx&&o.kind!="save"?`<div class="eg">${o.fx}</div>`:"")+(o.note?`<div class="eg">${o.note}</div>`:"")+`<div class="eg">Tell the DM. It's in your roll history.</div>`,b:[[(G||F).nl,"pri",(G||F).next]]});
  const roll=(cr,half)=>rlGo({t:"dm",w:o.n,dice:o.dice,cr,half,fl:o.fl||"Spell bonus",cb:{done:d=>fin(half?"Half damage":cr?"Critical hit!":o.n,`You dealt <b>${d.v}${o.dt?" "+E(o.dt):""} damage</b>${half?" (halved)":""}.`)}});
  const dmg=(cr,half)=>o.alt?F.show({k:F.k,ic:"bolt",c:"dkW",t:half?"Half damage":"Damage",p:`Roll <b>${E(o.dice)}</b>${half?" and the app halves it":""}.`,b:[["<span>⚡</span> Roll the damage","pri",()=>roll(cr,half)],[o.alt[0],"gold",o.alt[1]]]}):roll(cr,half);
- if(o.kind=="atk")return rlGo({t:"at",wn:"Spell attack",w:o.n,cb:{dice:o.dice,w:o.n,done:(d,a)=>fin(a&&a.h=="crit"?"Critical hit!":"It hits!",`You dealt <b>${d.v}${o.dt?" "+E(o.dt):""} damage</b>${a&&a.tg?` to <b>${E(a.tg)}</b>`:""}.`),miss:()=>F.show({k:F.k,die:1,dv:"✕",c:"dkR",t:"Missed",p:"No damage this time.",b:[[F.nl,"pri",F.next]]})}});
+ // each ray is its own attack roll, so each one can be its own critical
+ if(o.kind=="atk"){const N=o.rays||1,go=i=>{const G=i<N?{nl:`Next: ray ${i+1} of ${N}`,next:()=>go(i+1)}:F,ry=N>1?`Ray ${i} of ${N}`:"";
+  rlGo({t:"at",wn:"Spell attack",w:o.n,n:ry,cb:{dice:o.dice,w:o.n,nod:!o.dice,done:(d,a)=>{const cr=a&&a.h=="crit",to=a&&a.tg?` to <b>${E(a.tg)}</b>`:"";fin(cr&&d?"Critical hit!":"It hits!",d?`${ry?ry+": you":"You"} dealt <b>${d.v}${o.dt?" "+E(o.dt):""} damage</b>${to}.`:`The spell takes hold.${cr?" It has no damage dice, so a natural 20 adds nothing extra.":""}`,0,G)},
+   miss:()=>F.show({k:F.k,die:1,dv:"✕",c:"dkR",t:"Missed",p:`${ry?ry+": no":"No"} damage this time.`,b:[[G.nl,"pri",G.next]]})}})};return go(1)}
  if(o.kind=="save")return F.show({k:F.k,die:"spin",dv:String(o.dc||"?"),c:"dkW",t:`${o.sv} save`,p:`They roll a <b>${o.sv} save</b> against your <b>DC ${o.dc||"?"}</b>.${o.svi||""}${o.fx&&!o.dice?`<div class="eg">${o.fx}</div>`:""}Did they fail?`,grid:1,
   b:[["FAILED","hit",()=>o.dice?dmg(0,0):fin("It worked!",o.fx||"The spell takes hold.")],["SAVED","miss",()=>o.dice&&o.half?dmg(0,1):F.show({k:F.k,ic:"shield",c:"dkR",t:"They resisted",p:"No effect this time.",b:[[F.nl,"pri",F.next]]})]]});
  if(o.kind=="heal")return rlGo({t:"hl",w:o.n,dice:o.dice,fl:o.fl||"Spell modifier",cb:{done:d=>fin("Healed!",`They get back <b>${d.v} HP</b>. Picks up anyone at 0 HP.`+(typeof sesHealPick=="function"?sesHealPick(d.id):""),1)}});
