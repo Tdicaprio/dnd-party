@@ -2155,7 +2155,7 @@ dialog.pdlg{border:2px solid transparent;border-radius:8px;background:var(--grai
 
 /* new rendered title */
 /* the crest: a still picture, a light-only picture over it that breathes and sweeps round, and a few sparks */
-.crest{position:relative;pointer-events:none;display:inline-block;height:clamp(104px,calc(38svh - 164px),160px);aspect-ratio:760/704;animation:crFloat 7s ease-in-out var(--t,0s) infinite}
+.crest{position:relative;pointer-events:none;display:inline-block;height:clamp(76px,calc(20svh - 56px),112px);aspect-ratio:760/704;animation:crFloat 7s ease-in-out var(--t,0s) infinite}
 .crest::before{content:"";position:absolute;inset:-22% -20%;background:radial-gradient(closest-side,#ffb95a73,#a1341e3d 55%,transparent);animation:crAura 5s ease-in-out var(--t,0s) infinite}
 .ptitle.ptimg .crest img{position:absolute;inset:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 6px 9px #000b)}
 .ptitle.ptimg .crest .cg{inset:-18.33% -16.98%;width:133.96%;height:136.66%;filter:none;pointer-events:none;animation:crGlow 5s ease-in-out var(--t,0s) infinite}
@@ -2171,7 +2171,11 @@ dialog.pdlg{border:2px solid transparent;border-radius:8px;background:var(--grai
 @keyframes crSweep{to{--cra:360deg}}
 @keyframes crSpark{0%{opacity:0;transform:translate(0,6px) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(7px,-46px) scale(.15)}}
 @media(prefers-reduced-motion:reduce){.crest,.crest *,.crest::before{animation:none!important}.ptitle.ptimg .crest .cg{opacity:.75}.ptitle.ptimg .crest .cs{display:none}}
-@media(min-width:760px){.crest{height:clamp(104px,calc(100svh - 660px),180px)}}
+@media(min-width:760px){.crest{height:clamp(80px,calc(100svh - 690px),130px)}}
+/* bigger player cards; the fact line always keeps room for two lines so nothing shifts when it changes */
+.fan .fc{width:min(50vw,250px)}
+body.inparty .fan{height:min(92vw,440px)}
+body.inparty .party:has(.pdock) .pnote{min-height:3em;box-sizing:content-box}
 
 /*PAGE SCENES: one out-of-focus painting per page, fixed behind everything */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#0d0c0a26,#0d0c0a4d 50%,#0d0c0a80),var(--scene,none) var(--sx,50%) 50%/cover no-repeat}
@@ -2483,7 +2487,6 @@ function pPlate(){const mk=myK(),on=pState=="on";
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
  if(document.querySelector(".pxb.r"))pCfgL.push(["Manage players & DMs","pxb-r"]);if(document.querySelector(".pxb.l"))pCfgL.push(["Sign out","pxb-l"]);
  const g=$("#pcfg");if(g){g.hidden=!pCfgL.length&&!rlHbCan();pDockFit()}
- $("#pNote").textContent=on?(pDM?"DM: open any character. Players only see their own.":"Only you and the DM can open your character."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(e.target.closest("#pmsec")){pmClick(e);return}if(!b)return;
  if(b.dataset.pjback){pmMove=false;renderParty();return}
@@ -3415,8 +3418,9 @@ function pBgOn(){let w=document.getElementById("pbgx");
  pBgRaf=requestAnimationFrame(tick)}
 /*FACTS*/
 const PFACTS=["The d20 shape is an icosahedron: 20 faces, all triangles.","Dice jail is real. Some players lock up dice that roll badly.","A natural 1 on a d20 happens about one roll in twenty.","Gelatinous cubes are almost see-through. Watch your step.","Mimics have been chests, doors, and even staircases.","Mind flayers eat brains. Wear a hat. It won't help.","Owlbears: half owl, half bear, fully grumpy.","Rust monsters love armour the way dwarves love ale.","Bards have talked their way past dragons. Allegedly.","A beholder's main eye cancels magic it looks at.","Kobolds love traps more than they love gold.","Tarrasques are about 50 feet tall. Bring a bigger sword.","Rolling advantage turns a 50% hit into about 75%.","There are 7 standard dice in a set, and a d100 is two d10s.","Goblins are small, green, and never fewer than you'd hope.","Every tavern has a mysterious stranger in the corner.","A short rest is one hour. A long rest is eight.","Druids can't wear metal armour. They're very particular.","Paladins who break their oath may become oathbreakers.","Never split the party. The DM is counting on it.","Bag of Holding inside another bag? Hello, Astral Plane.","Mimics hate being called 'just a chest'.","The 10-foot pole is an adventurer's oldest friend.","Wizards get a spellbook. Sorcerers just feel it.","Fireball's blast is a 20-foot radius. Mind your friends.","A dragon's hoard usually includes at least one cursed thing.","Rogues check for traps. Barbarians are the trap check.","Halflings are lucky: they reroll natural 1s.","Clerics and Paladins: the party's walking first aid kits.","Every roll of a 20 deserves a little cheer."];
-let pFi=-1,pFt=0;
-function pFactsGo(){if(pFt)return;pFt=setInterval(()=>{const n=$("#pNote");if(!n||!document.body.classList.contains("inparty")||document.hidden)return;let i;do{i=Math.floor(Math.random()*PFACTS.length)}while(i==pFi&&PFACTS.length>1);pFi=i;n.classList.add("pnf");setTimeout(()=>{n.textContent="🎲 "+PFACTS[i];n.classList.remove("pnf")},450)},9000)}
+let pFi=Math.floor(Math.random()*PFACTS.length),pFt=0;
+function pFactPut(){const n=$("#pNote");if(n){n.textContent="🎲 "+PFACTS[pFi];n.classList.remove("pnf")}}
+function pFactsGo(){pFactPut();if(pFt)return;pFt=setInterval(()=>{let i;do{i=Math.floor(Math.random()*PFACTS.length)}while(i==pFi&&PFACTS.length>1);pFi=i;const n=$("#pNote");if(n)n.classList.add("pnf");setTimeout(pFactPut,450)},5000)}
 /*SESSION*/
 // Session recording: ask "new session?" on opening your character, log what happens, then write a summary into the journal.
 let sesAsked=0;
