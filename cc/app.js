@@ -210,7 +210,9 @@ const resUse=(k,n=1)=>{st.gres[k]=(st.gres[k]||0)+n;save()};
 function nAtk(){const b=st.gen.b,L=b.level,c=b.cls,s=b.scl;if(c=="fighter")return L>=20?4:L>=11?3:L>=5?2:1;
  if(["barbarian","paladin","ranger","monk"].includes(c)&&L>=5)return 2;if(c=="bard"&&["valor","swords"].includes(s)&&L>=6)return 2;if(c=="wizard"&&s=="bladesinging"&&L>=6)return 2;if(c=="artificer"&&["battle-smith","armorer"].includes(s)&&L>=5)return 2;if(c=="warlock"&&(st.gen.b.ch||{}).pact=="blade"&&L>=5)return 2;return 1}
 function gWeapons(){const p=pf(),b=st.gen.b,o=[],seen=new Set();
- const add=it=>{const w=CC.weapon(b,it.name);if(w&&!seen.has(w.n)){seen.add(w.n);o.push(w)}};
+ // "Vorpal sword" or "Sword of life stealing" doesn't name its weapon, so look up what it is made from
+ const mk=n=>{const w=CC.weapon(b,n);if(w)return w;const m=X.wBase&&X.wBase(n);if(!m)return null;const v=CC.weapon(b,m.base+(m.b?" +"+m.b:""));return v?Object.assign(v,{n,mb:m.b||0}):null};
+ const add=it=>{const w=mk(it.name);if(w&&!seen.has(w.n)){seen.add(w.n);o.push(w)}};
  for(const k of["main","off"]){const it=itm(st.eq[k]);if(it)add(it)}for(const it of st.items)if(it.slot=="main"||it.slot=="off")add(it);
  if(b.scl=="soulknife"&&b.level>=3){const m=Math.max(p.M.STR,p.M.DEX);o.unshift({n:"Psychic Blade",hit:p.P+m,dmg:"1d6"+sg(m),dt:"psychic",props:["Finesse","Thrown"],rng:0,psy:1})}
  o.push({n:"Unarmed strike",hit:p.ua.hit,dmg:p.ua.dmg,dt:p.ua.dt,props:[]});return o}
@@ -259,7 +261,7 @@ function gSpellMech(s,l){const m=(window.SPM||{})[s.n];if(!m)return null;const p
  const pick=(o,k)=>{let v=null;for(const x of Object.keys(o).map(Number).sort((a,b)=>a-b))if(x<=k)v=o[x];return v};
  let dice=m.cl?pick(m.cl,L):m.sl?pick(m.sl,Math.max(l||s.l,s.l)):null,heal=m.hl?pick(m.hl,Math.max(l||s.l,s.l)):null;
  if(heal)return {kind:"heal",dice:heal.replace(/MOD/,String(mod)),fl:"Spell modifier"};
- if(m.a)return {kind:"atk",dice,dt:m.dt||""};
+ if(m.a)return {kind:"atk",dice:dice&&dice.replace(/MOD/,String(mod)),dt:m.dt||"",fx:dice?"":esc(s.x||""),rays:m.ry?pick(m.ry,m.cl?L:Math.max(l||s.l,s.l)):1};
  if(m.sv)return {kind:"save",dice,dt:m.dt||"",sv:m.sv,dc:c.dc,half:!!m.h,fx:esc(s.x||"")};
  if(dice)return {kind:"dmg",dice,dt:m.dt||""};return null}
 function gPeek(s,kind){const c=pf().cast,bon=kind=="B";const fs=s.rac||!s.l?[]:slotsFree(s.l);
@@ -299,7 +301,7 @@ function gTakeHit(a){let r=a;const gg=g(),t=Math.min(gg.thp||0,r);gg.thp=(gg.thp
 function gConc(a){if(!st.conc)return X.bclose();const dc=Math.max(10,Math.floor(a/2)),p=pf();
  if(X.rlConc)return X.rlConc(dc,X.bshow,X.bclose,()=>{toast(`${st.conc} ends`);st.conc="";save()});
  X.bshow({die:"spin",dv:dc,c:"dkR",t:"Keep concentrating?",p:`Roll <b>d20 ${sg(p.saves.CON)}</b> CON save. You need <b>${dc}</b> or more to keep <b>${esc(st.conc)}</b>.`,grid:1,b:[["PASSED","hit",()=>{toast(`Still concentrating on ${st.conc}`);X.bclose()}],["FAILED","miss",()=>{toast(`${st.conc} ends`);st.conc="";save();X.bclose()}]]})}
-function gHitFlow(){const bb=st.gen.b,b=GT();X.bshow({ic:"skull",c:"dkR",t:"You got hit!",p:"How much damage?",extra:`<input id="bAmt" class="bin" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Damage">`,
+function gHitFlow(){if(curHP()<=0&&X.rlDownHit)return X.rlDownHit();const bb=st.gen.b,b=GT();X.bshow({ic:"skull",c:"dkR",t:"You got hit!",p:"How much damage?",extra:`<input id="bAmt" class="bin" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Damage">`,
  b:[["Take it","hit",()=>{const a=Math.abs(parseInt($("#bAmt").value,10)||0);if(!a)return toast("Type an amount first");
   const o=[];if(bb.cls=="rogue"&&bb.level>=5&&b.ud!=b.r)o.push([`Uncanny Dodge <small>reaction: take ${Math.floor(a/2)} instead</small>`,"gold",()=>{b.ud=b.r;save();gTakeHit(Math.floor(a/2))}]);
   if(st.rg&&!(window.DTL&&DTL.t&&Date.now()-DTL.at<3000))o.push([`Rage resists it <small>bludgeoning, piercing or slashing: take ${Math.floor(a/2)}</small>`,"gold",()=>gTakeHit(Math.floor(a/2))]);
@@ -312,7 +314,7 @@ function gSaveFlow(){const p=pf(),bb=st.gen.b;X.bshow({ic:"ward",c:"dkS",t:"Savi
   if(st.conc&&k=="CON")n.push("<b>Concentrating?</b> You need 10, or half the damage if that's higher.");
   if(bb.cls=="paladin"&&bb.level>=6)n.push(`<b>Aura of Protection</b> is already in your number.`);
   if(X.rlGo)return X.rlGo({t:"sv",ab:k,cb:{done:r=>X.rlSvRes(r,{show:X.bshow,close:X.bclose,hit:gHitFlow,again:gSaveFlow})}});
-  X.bshow({die:"spin",dv:sg(p.saves[k]),c:"dkS",t:`${ABF[k]} save`,p:`Roll <b>d20 ${sg(p.saves[k])}</b> and tell the DM the total.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["← Pick another","ghost",gSaveFlow]]})}]).concat([["Death save <small>at 0 HP</small>","",()=>X.bshow({die:"spin",dv:"10",c:"dkR",t:"Death save",p:"Roll a plain <b>d20</b>, no bonus.<div class='eg'>10 or more: success. 9 or less: fail. Natural 20: back up with 1 HP. Natural 1: two fails.</div>",b:[["Done","pri",X.bclose]]})]])})}
+  X.bshow({die:"spin",dv:sg(p.saves[k]),c:"dkS",t:`${ABF[k]} save`,p:`Roll <b>d20 ${sg(p.saves[k])}</b> and tell the DM the total.${n.map(x=>`<div class='eg'>${x}</div>`).join("")}`,b:[["Done","pri",X.bclose]],foot:[["← Pick another","ghost",gSaveFlow]]})}]).concat([["Death save <small>at 0 HP</small>","",()=>X.rlDeath?X.rlDeath():X.bshow({die:"spin",dv:"10",c:"dkR",t:"Death save",p:"Roll a plain <b>d20</b>, no bonus.<div class='eg'>10 or more: success. 9 or less: fail. Natural 20: back up with 1 HP. Natural 1: two fails.</div>",b:[["Done","pri",X.bclose]]})]])})}
 function gFightBox(){const p=pf(),b=GT(),c=p.cast,d=b.done||{},chips=[];
  if(!b.on)return `<div class="frame dkG"><div class="fi bst"><div class="port bport gport">${port()}</div><h1>Ready for battle?</h1><p>Roll initiative in real life: <b>d20 ${sg(p.init)}</b>.<br>Tell the DM your number, then tap start.</p>
   <button class="bgb lv1 bstart" data-gb="start"><img src="img/d-battle.jpg" alt=""><span>Start combat<small>Roll initiative first: d20 ${sg(p.init)}</small></span></button><button class="btn ghost" data-groll="1d20${sg(p.init)}" data-gwhat="Initiative" data-ginit="1">Roll it for me</button></div></div>`;
@@ -337,7 +339,7 @@ function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
-window.GA={isGen,hp:()=>curHP(),render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons()}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg,bg:b.bg||"",ch:Object.values(b.ch||{}).flat().map(String)}}};
+window.GA={isGen,hp:()=>curHP(),render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons();const k=wp.find(w=>w.n=="Psychic Blade");if(k)wp.push(Object.assign({},k,{n:"Second blade",dmg:k.dmg.replace("1d6","1d4"),props:["Finesse"]}))}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk,list:p.cast.list}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg,bg:b.bg||"",ch:Object.values(b.ch||{}).flat().map(String)}}};
 
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
