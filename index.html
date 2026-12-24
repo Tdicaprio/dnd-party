@@ -1997,6 +1997,29 @@ body.inparty .sesb,body.dmro .sesb{display:none}
 .hlt div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .pjn.tale{background:linear-gradient(#f6e7c4,#e8d09c);border:2px solid #b8862a;box-shadow:0 0 0 3px #e8c66a55,0 6px 14px #000a}
 .pjn.tale::before{content:"";display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:url(img/i-quill.jpg) center/cover;box-shadow:0 0 0 2px #b8862a}
+
+/*ROLLSES*/
+.rlses{border-bottom:1px solid #8a5a1a66}.rlses:last-child{border-bottom:0}
+.rlses>summary,.rlfn>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:58px;padding:6px 2px;cursor:pointer}
+.rlses>summary::-webkit-details-marker,.rlfn>summary::-webkit-details-marker{display:none}
+.rlseal{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font:21px "MedievalSharp",serif;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border:2px solid #c99a3a;box-shadow:0 2px 5px #0007;box-sizing:border-box}
+.rlseal.day{background:none;border:0;box-shadow:none}.rlseal img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.rlst{flex:1;min-width:0}.rlst b,.rlst small{display:block}
+.rlses .rlst b{font:21px/1.15 "MedievalSharp",var(--title),serif;color:#8a1a12}
+.rlses .rlst small{font:15px/1.25 "IM Fell English",Georgia,serif;color:#5a3c20}
+.rlses[open]>summary .sddc,.rlfn[open]>summary .sddc{transform:rotate(180deg)}
+.rlsesb{border-top:1px dashed #8a5a1a66}
+.rlfn{border-bottom:1px solid #6b553055}.rlfn:last-child{border-bottom:0}
+.rlfi{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:2px solid #d9b46c;box-shadow:0 0 0 1.5px #1a1206,0 0 12px #f0b95a44}
+.rlfi img{display:block;width:100%;height:100%;object-fit:cover}.rlfi.die img{object-fit:contain;padding:3px;box-sizing:border-box}
+.rlfn .rlst b{font:700 16px/1.25 var(--title);color:#f3dca0}.rlfn .rlst small{font:14px/1.3 var(--body);color:var(--mute)}
+.rlfn em{flex:none;min-width:44px;text-align:right;font:600 25px/1 var(--num);letter-spacing:-.04em;color:var(--ink)}
+.rlfn.top em{color:#f6d88e;text-shadow:0 0 12px #f0b95a88}.rlfn.top .rlst small{color:#e8c67e}
+.rlfn .sddc,.rlses .sddc{width:24px;height:24px}.rlfn .sddc:after,.rlses .sddc:after{width:6px;height:6px;border-width:0 2.5px 2.5px 0}
+.rlfn ol{list-style:none;margin:0 0 10px;padding:2px 0 0 57px}
+.rlfn li{display:flex;align-items:center;gap:10px;padding:6px 34px 6px 0;color:var(--ink);font:15px/1.25 var(--body)}
+.rlfn li>i{flex:none;width:18px;font:600 14px var(--num);color:var(--mute)}.rlfn li>span{flex:1;min-width:0}.rlfn li small{display:block;color:var(--mute);font-size:13px}
+.rlfn li b{font:600 17px var(--num)}.rlfn li.me>span,.rlfn li.me b{color:#f6d88e}.rlfn li.no{color:var(--mute)}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2217,6 +2240,68 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
  body:has(#tabs a[data-v=journal][aria-current]) main .ftab span{letter-spacing:.02em!important;font-size:14.5px!important;padding-inline:12px!important}
 }
 @media(max-width:380px){body:not(:has(#tabs a[data-v=sheet][aria-current])) .hd{right:5px}}
+/* ---- Map page: one frame, places right under it ---- */
+#pmpage{position:relative;min-height:44px;display:flex;align-items:center;justify-content:center}
+#pmpage h1{margin:0;font-size:24px}
+#pmpage .pjback{position:absolute;left:14px;top:2px;margin:0;min-height:40px;padding:0 14px 0 10px;font-size:15px}
+#pmsec{max-width:640px;margin:8px auto 0;padding:0 12px}
+.pmtabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px;border:1px solid #8f6b2d;border-radius:4px;overflow:hidden;background:#171511;box-shadow:0 0 0 2px #0c0b09,0 4px 12px #000a}
+.pmtabs button{min-height:42px;border:0;border-left:1px solid #8f6b2d;border-radius:0;background:none;color:#e6d6ae;font:700 15px var(--title);letter-spacing:.05em}
+.pmtabs button:first-child{border-left:0}
+.pmtabs button[aria-pressed=true]{background:linear-gradient(180deg,#f3d999,#c9973f);color:#1c1508;box-shadow:inset 0 1px 0 #fff6d8}
+.pmstage{position:relative}
+#pmsec .pmw{width:100%;aspect-ratio:var(--ar);max-height:50vh;max-height:50svh;touch-action:pan-x pan-y;margin:0;border:2px solid #d2a650;border-radius:6px;box-shadow:0 0 0 2px #0c0b09,0 10px 26px #000c;background:#1a1610;scrollbar-width:none}
+#pmsec .pmw::-webkit-scrollbar,.pmchips::-webkit-scrollbar{display:none}
+#pmsec .pmw.zm{overscroll-behavior:contain;cursor:grab}
+#pmsec .pmw.moving{border-color:#ff9d5c;box-shadow:0 0 0 2px #0c0b09,0 0 20px #ff8a3c88;cursor:crosshair}
+#pmsec .pmi{width:100%;max-width:none;margin:0 auto;overflow:hidden}
+#pmsec .pmp{width:30px;height:30px;padding:0;justify-content:center}
+#pmsec .moving .pmp{pointer-events:none}
+#pmsec .pmp i{flex:none;box-shadow:0 1px 3px #000c}
+#pmsec .pmp span{position:absolute;top:23px;margin:0;font-size:12px;padding:1px 5px;pointer-events:none;display:none}
+#pmsec .pmp.pl span{top:7px;right:25px}
+#pmsec .pmp.pr span{top:7px;left:25px}
+#pmsec .lb .pmp span,#pmsec .pmp.sel span,#pmsec .pmp.here span{display:block}
+#pmsec .pmw:not(.lb):has(.pmp.sel) .pmp.here:not(.sel) span{display:none}
+#pmsec .pmp.sel{z-index:4}
+#pmsec .pmp.sel i{transform:scale(1.35);background:#e8c66a;box-shadow:0 0 0 3px #7a1c14,0 0 14px #ffcf66}
+#pmsec .pmp.sel span{background:#fff3d0;box-shadow:0 1px 5px #000a}
+.pmtl,.pmzz{position:absolute;z-index:6;display:flex;gap:6px}
+.pmtl{left:8px;bottom:8px;flex-direction:column;align-items:flex-start}.pmtl.tn{top:8px;bottom:auto}.pmzz{right:8px;bottom:8px;flex-direction:column}
+.pmtl button,.pmzz button{min-height:36px;padding:0 11px;border:1px solid #d2a650;border-radius:4px;background:#171511e8;color:#f6e7c1;font:700 13px var(--body);box-shadow:0 2px 8px #000a}
+.pmzz button{width:40px;height:40px;padding:0;font-size:22px;line-height:1}
+.pmzz button:disabled{opacity:.45}
+.pmtl button[aria-pressed=true]{background:#7a1c14;color:#fff3d6}
+.pmhow{position:absolute;left:8px;top:8px;pointer-events:none;z-index:6;margin:0;padding:7px 11px;border-radius:4px;background:#7a1c14f2;border:1px solid #e8c66a;color:#fff3d6!important;font:700 14px var(--body)}
+.pmchips{position:relative;display:flex;gap:7px;overflow-x:auto;margin:0 -12px;padding:10px 12px 8px;scrollbar-width:none}
+.pmchip{flex:none;min-height:40px;padding:0 13px;border:1px solid #8f6b2d;border-radius:4px;background:#1d1a13f2;color:#f1e4c3;font:600 14.5px var(--body);white-space:nowrap}
+.pmchip.vis::after{content:" ✓";color:#8fd07f}
+.pmchip.here::before{content:"⚑ ";color:#ff8d6b}
+.pmchip.sel{background:linear-gradient(180deg,#f3d999,#c9973f);border-color:#fff0c4;color:#1c1508}
+.pmchip.sel::before,.pmchip.sel::after{color:inherit!important}
+#pmsec .pmcard{margin:0}
+#pmsec .pvc{padding:12px 14px}
+#pmsec .pvh b{font-size:21px!important}
+#pmsec .pvc p{margin:4px 0 6px;font-size:16.5px!important;line-height:23px!important}
+.pvacts{display:flex;gap:8px;margin-top:8px}
+.pvacts:empty{display:none}
+#pmsec .pvacts .jbar{flex:1;width:auto;margin:0;min-height:42px;padding:0 4px;font-size:clamp(14px,4vw,16px);letter-spacing:0;white-space:nowrap}
+.pmtip{margin:0;padding:12px 14px;border:1px solid #6b5530;border-radius:4px;background:#171511e6;color:#f1e4c3!important;font:16px/1.4 var(--body)!important;text-align:center}
+#pmsec .pmtowns{grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+#pmsec .pmtown{aspect-ratio:1;border-width:1px;border-radius:5px}
+#pmsec .pmtown span{padding:14px 2px 5px;font-size:clamp(14px,4vw,17px);line-height:1.1}
+.pmdun{display:grid;place-items:center;aspect-ratio:4/3;width:100%;max-height:56svh;border:2px solid #d2a650;border-radius:6px;box-shadow:0 0 0 2px #0c0b09,0 10px 26px #000c;background:linear-gradient(#0a080699,#0a080666),url(img/bg-dungeon.jpg) 50% 35%/cover}
+.pmdun .dfoff{padding:12px 20px;font-size:18px;border-style:solid;background:#171511e8;color:#f6e7c1}
+.pmdun .dfp{gap:12px}.pmdun .dfb{width:54px;height:54px;font-size:28px}.pmdun .dft{min-width:160px;padding:12px 14px}.pmdun .dft b{font-size:28px}.pmdun .dft small{font-size:16px}
+.pmdun .dfw2{margin-top:10px;font-size:15px;padding:4px 10px;border-radius:4px;background:#0a0806b0;color:#eadcb8}
+@media(min-width:900px){
+ #pmsec{max-width:1120px}
+ .pmtabs{max-width:460px;margin-left:auto;margin-right:auto}
+ .pmview{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+ #pmsec .pmw{max-height:calc(100svh - 170px)}
+ .pmchips{flex-wrap:wrap;margin:0;padding:0 0 12px;overflow:visible}
+ #pmsec .pmtowns{grid-template-columns:repeat(5,1fr)}
+ .pmdun{max-width:720px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -2378,9 +2463,8 @@ function pPlate(){const mk=myK(),on=pState=="on";
  const g=$("#pcfg");if(g){g.hidden=!pCfgL.length;pDockFit()}
  $("#pNote").textContent=on?(pDM?"DM: open any character. Players only see their own.":"Only you and the DM can open your character."):"";
 }
-$("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(pmMove&&e.target.closest("#pmi"))pmClick(e);return}
+$("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(e.target.closest("#pmsec")){pmClick(e);return}if(!b)return;
  if(b.dataset.pjback){pmMove=false;renderParty();return}
- if(b.closest("#pmw")||b.dataset.pm){pmClick(e);return}
  if(b.dataset.pk){if(pSwiped)return;const k2=b.dataset.pk,o2=pOf(k2),was=pSel==k2;pSel=k2;if(pState=="on"&&o2&&o2[0]==puid){pAct("play");return}if(was&&pDM&&o2){pAct("review");return}pPose(0);pPlate();return}
  if(b.dataset.pact)pAct(b.dataset.pact)});
 function pAct(a){const k=pSel,o=pOf(k);
@@ -2472,7 +2556,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-60)):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-120)):null,rs:rlMyStat(),bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -2549,24 +2633,61 @@ function pDlg(html){let d=$("#pdlg");if(!d){d=document.createElement("dialog");d
 const pEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pDate=d=>{if(!d)return"";const x=new Date(d+(d.length==10?"T12:00":""));return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
 // ---- party journal: everyone's shared entries as a scrapbook ----
-let pMap=null,pmMove=false;
-function pmHTML(){const PL=typeof PLACES!="undefined"?PLACES:[];const m=pMap&&typeof pMap.x=="number"?pMap:null;
- return `<section class="pmap"><div class="pmh"><h2>Where we are</h2></div>
- <div class="pmbox"><div class="pmside">${m?`<button class="pmic" data-pm="here" aria-label="Where the party is"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Here</small></button>`:""}${dfIcon()}${pDM?`<button class="pmic${pmMove?" on":""}" data-pm="move" aria-label="Move the party"><span class="pjr"><img src="img/a-wind.jpg" alt=""></span><small>${pmMove?"Tap map":"Move"}</small></button>`:""}</div>
- <div class="pmw${pmMove?" moving":""}" id="pmw"><div class="pmi" id="pmi"><img src="img/map.jpg" alt="Map of the Sword Coast" draggable="false">
- ${(()=>{pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]:null;return ""})()}${PL.map(([id,n,x,y])=>`<button class="pmp${id==pmHere?" here":""}" data-pmp="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}
- ${m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div></div><div class="pmpop dfpop" hidden></div><div class="pmcard" id="pmcard"></div></section>`}
-let pmHere=null;
-async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});if(pSes&&pSes.on&&n){const pl=(pSes.pl||[]).concat(String(n).slice(0,60)).slice(-40);try{await pdb.doc("pmap/ses").set(Object.assign({},pSes,{pl}))}catch(e){}}pmMove=false;pmRe();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
-function pmClick(e){const b=e.target.closest("[data-pm],[data-pmp]");const PL=typeof PLACES!="undefined"?PLACES:[];
- if(b&&b.dataset.pm=="move"){pmMove=!pmMove;pmRe();if(pmMove)toast("Tap a place or a spot on the map to move the party");return true}
- if(b&&b.dataset.pm=="here"){const m=pMap;if(!m)return true;const w=$("#pmw");if(w)w.scrollTo({left:w.scrollWidth*m.x/100-w.clientWidth/2,top:w.scrollHeight*m.y/100-w.clientHeight/2,behavior:"smooth"});if(pmHere){pmSel=pmHere;pvDecor()}else toast("The party is at "+(m.n||"this spot"));return true}
- if(b&&b.dataset.pmp&&!(pDM&&pmMove)){pmSel=pmSel==b.dataset.pmp?null:b.dataset.pmp;pvDecor();const c=$("#pmcard");if(c&&pmSel)c.scrollIntoView({block:"nearest",behavior:"smooth"});return true}
- if(!pDM||!pmMove)return !!b;
- if(b&&b.dataset.pmp){const p=PL.find(q=>q[0]==b.dataset.pmp);if(p)pmSet(p[2],p[3],p[1]);return true}
- const mi=e.target.closest("#pmi");if(!mi)return false;const r=mi.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
- let best=null,bd=4;for(const q of PL){const d=Math.hypot(q[2]-x,(q[3]-y)*.75);if(d<bd){bd=d;best=q}}
- pmSet(x,y,best?"near "+best[1]:"");return true}
+/*MAPNAV: one map frame, World / Towns / Dungeon on top, places and their details right under it*/
+let pMap=null,pmMove=false,pmHere=null,pmSel=null,pmTab="w",pmTown=null,twSel=null,pmZ=1,pmDrag=false;
+const pmPL=()=>typeof PLACES!="undefined"?PLACES:[];
+const pmXY=()=>pMap&&typeof pMap.x=="number"?pMap:null;
+const pmAt=(k,id,n,x,y,c="")=>`<button class="pmp${c}${id=="under"||x>84?" pl":id=="skull"||id=="wd"||x<12?" pr":""}" data-${k}="${id}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`;
+function pmHTML(){const m=pmXY(),PL=pmPL();
+ pmHere=m?(PL.find(q=>q[1]==m.n&&Math.abs(q[2]-m.x)<1.5&&Math.abs(q[3]-m.y)<1.5)||[])[0]||null:null;
+ const T=pmTab=="t"?TOWNS[pmTown]:null,fl=dfLab();
+ const tabs=`<div class="pmtabs">${[["w","World"],["t","Towns"],["d",fl?"Floor "+fl:"Dungeon"]].map(([k,n])=>`<button data-pmtab="${k}" aria-pressed="${pmTab==k}">${n}</button>`).join("")}</div>`;
+ if(pmTab=="d")return tabs+`<div class="pmdun"><div class="dfw dfmap"></div></div>`;
+ if(pmTab=="t"&&!T)return tabs+`<div class="pmtowns">${Object.entries(TOWNS).map(([k,t])=>`<button class="pmtown" data-town="${k}"><img src="img/${t.im}.jpg" alt=""><span>${pEsc(t.n)}</span></button>`).join("")}</div>`;
+ const k=T?"tsp":"pmp",L=T?T.sp:PL,here=L.find(p=>!T&&p[0]==pmHere),row=here?[here,...L.filter(p=>p!=here)]:L;
+ return tabs+`<div class="pmview"><div class="pmstage"><div class="pmw${pmMove?" moving":""}" id="pmw" data-ar="${T?1:4/3}" style="--ar:${T?1:4/3}"><div class="pmi" id="pmi"><img src="img/${T?T.im:"map"}.jpg" alt="Map of ${T?pEsc(T.n):"the Sword Coast"}" draggable="false">
+ ${L.map(([id,n,x,y])=>pmAt(k,id,n,x,y,!T&&id==pmHere?" here":"")).join("")}
+ ${!T&&m&&!pmHere?`<div class="pmx pmx2" role="img" aria-label="The party is here" style="left:${Math.max(0,Math.min(100,m.x))}%;top:${Math.max(0,Math.min(100,m.y))}%"><i></i></div>`:""}</div></div>
+ <div class="pmtl${T?" tn":""}">${T?`<button data-pmtab="t">‹ All towns</button>`:(m?`<button data-pm="here">⚑ Find us</button>`:"")+(pDM?`<button data-pm="move" aria-label="Move the party" aria-pressed="${pmMove}">${pmMove?"Cancel":"Move"}</button>`:"")}</div>
+ <div class="pmzz"><button data-pmz="1.7" aria-label="Zoom in">+</button><button data-pmz=".5882" aria-label="Zoom out">−</button></div>
+ ${pmMove?`<p class="pmhow">Tap where the party is now</p>`:""}</div>
+ <div class="pmtray"><div class="pmchips">${row.map(([id,n])=>`<button class="pmchip${!T&&id==pmHere?" here":""}" data-${k}="${id}">${pEsc(n)}</button>`).join("")}</div><div class="pmcard" id="pmcard"></div></div></div>`}
+function pmCardH(){const m=pmXY(),T=pmTab=="t"&&TOWNS[pmTown],p=(T?T.sp:pmPL()).find(q=>q[0]==(T?twSel:pmSel));
+ if(p)return T?`<div class="pvc"><div class="pvh"><b>${pEsc(p[1])}</b></div><p>${pEsc(p[4])}</p></div>`:pvCard(p[0],p[1],p[4],p[0]==pmHere);
+ return `<p class="pmtip">${T?`${pEsc(T.n)}. Tap a spot to learn about it.`:(m?`The party is ${/^near /.test(m.n||"")?pEsc(m.n):m.n?"at "+pEsc(m.n):"at the red marker"}. `:"")+"Tap a place to learn about it."}</p>`}
+function pmFit(){const w=$("#pmw"),i=$("#pmi");if(!w)return;const W=Math.min(w.clientWidth,w.clientHeight*w.dataset.ar)*pmZ;i.style.width=W+"px";w.classList.toggle("lb",W>=600);w.classList.toggle("zm",pmZ>1);
+ document.querySelectorAll("[data-pmz]").forEach(b=>b.disabled=+b.dataset.pmz>1?pmZ>=5:pmZ<=1)}
+// zoom, keeping the map point (fx,fy) under the screen point (cx,cy)
+function pmZoom(z,cx,cy,fx,fy){const w=$("#pmw"),i=$("#pmi");if(!w)return;const o=w.getBoundingClientRect(),r=i.getBoundingClientRect();
+ if(cx==null){cx=o.left+o.width/2;cy=o.top+o.height/2}if(fx==null){fx=(cx-r.left)/r.width;fy=(cy-r.top)/r.height}
+ pmZ=Math.max(1,Math.min(5,z));pmFit();const n=i.getBoundingClientRect();w.scrollLeft+=n.left+fx*n.width-cx;w.scrollTop+=n.top+fy*n.height-cy}
+function pmGo(x,y){const w=$("#pmw"),i=$("#pmi");if(w)w.scrollTo({left:i.offsetWidth*x/100-w.clientWidth/2,top:i.offsetHeight*y/100-w.clientHeight/2,behavior:"smooth"})}
+function pmPick(id){const T=pmTab=="t"&&TOWNS[pmTown],p=(T?T.sp:pmPL()).find(q=>q[0]==id);if(!p)return;if(T)twSel=id;else pmSel=id;pvDecor();if(pmZ>1)pmGo(p[2],p[3]);
+ const c=document.querySelector(".pmchip.sel"),r=c&&c.parentNode;if(r)r.scrollTo({left:c.offsetLeft-(r.clientWidth-c.offsetWidth)/2,behavior:"smooth"})}
+function pmWire(w){let P=null,M=null;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)];
+ w.addEventListener("touchstart",e=>{P=null;if(e.touches.length!=2)return;e.preventDefault();const [x,y,d]=mid(e.touches),r=$("#pmi").getBoundingClientRect();P={z:pmZ,d,fx:(x-r.left)/r.width,fy:(y-r.top)/r.height}},{passive:false});
+ w.addEventListener("touchmove",e=>{if(!P||e.touches.length!=2)return;e.preventDefault();const [x,y,d]=mid(e.touches);pmZoom(P.z*d/P.d,x,y,P.fx,P.fy)},{passive:false});
+ w.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();pmZoom(pmZ*Math.exp(-e.deltaY/200),e.clientX,e.clientY)},{passive:false});
+ w.addEventListener("pointerdown",e=>{pmDrag=false;if(e.pointerType=="mouse"&&!e.button)M=[e.clientX,e.clientY,w.scrollLeft,w.scrollTop]});
+ w.addEventListener("pointermove",e=>{if(!M)return;if(!e.buttons){M=null;return}const x=e.clientX-M[0],y=e.clientY-M[1];if(Math.hypot(x,y)>5)pmDrag=true;if(pmDrag){w.scrollLeft=M[2]-x;w.scrollTop=M[3]-y}});
+ w.addEventListener("dblclick",e=>{if(!e.target.closest(".pmp")&&!pmMove)pmZoom(pmZ*1.7,e.clientX,e.clientY)})}
+addEventListener("resize",()=>pmFit());
+async function pmSet(x,y,n){try{await pdb.doc("pmap/main").set({x:Math.round(x*10)/10,y:Math.round(y*10)/10,n:String(n||"").slice(0,60),t:Date.now()});if(pSes&&pSes.on&&n){const pl=(pSes.pl||[]).concat(String(n).slice(0,60)).slice(-40);try{await pdb.doc("pmap/ses").set(Object.assign({},pSes,{pl}))}catch(e){}}pmMove=false;pmSel=(pmPL().find(p=>p[1]==n)||[])[0]||null;pmRe();toast("Party moved"+(n?" to "+n:""))}catch(e){toast("Couldn't move the party")}}
+function pmClick(e){const b=e.target.closest("button"),d=b?b.dataset:{},PL=pmPL(),inMap=e.target.closest("#pmi");
+ if(d.pmtab||d.town){pmTab=d.town?"t":d.pmtab;pmTown=d.town||null;twSel=null;pmMove=false;pmZ=1;pmRe();scrollTo(0,0);return}
+ if(d.pmz){pmZoom(pmZ*d.pmz);return}
+ if(d.pm=="move"){pmMove=!pmMove;pmRe();return}
+ if(d.pm=="here"){const m=pmXY();if(!m)return;if(pmZ<2.2)pmZoom(2.2);pmGo(m.x,m.y);if(pmHere)pmPick(pmHere);else{pmSel=null;pvDecor()}return}
+ if(d.pmmv){const p=PL.find(q=>q[0]==d.pmmv);if(p&&pDM)pmSet(p[2],p[3],p[1]);return}
+ if(inMap&&pmDrag&&e.detail)return;
+ let id=d.pmp||d.tsp;
+ // pins sit close together, so a tap picks the nearest one
+ if(inMap&&e.detail){let q=pmMove?15:30;id=null;for(const p of inMap.querySelectorAll(".pmp")){const r=p.querySelector("i").getBoundingClientRect(),h=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(h<q){q=h;id=p.dataset.pmp||p.dataset.tsp}}}
+ if(id&&pDM&&pmMove){const p=PL.find(q=>q[0]==id);if(p)pmSet(p[2],p[3],p[1]);return}
+ if(id){pmPick(id);return}
+ if(!pDM||!pmMove||!inMap)return;const r=inMap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+ let best=null,bd=4;for(const q of PL){const h=Math.hypot(q[2]-x,(q[3]-y)*.75);if(h<bd){bd=h;best=q}}
+ pmSet(x,y,best?"near "+best[1]:"")}
 function pjAll(){const o=[];for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const c=pOf(v.k);if(!c||c[0]!=u)continue;for(const e of v.e)o.push([u,e])}return o}
 function pjNew(){let seen;try{seen=localStorage.getItem("pjSeen-"+puid)}catch(e){}const all=pjAll();if(seen==null)return 0;const S=new Set(JSON.parse(seen||"[]"));return all.filter(([u,e])=>u!=puid&&!S.has(u+"|"+e.id)).length}
 function pjMark(){try{localStorage.setItem("pjSeen-"+puid,JSON.stringify(pjAll().map(([u,e])=>u+"|"+e.id)))}catch(e){}}
@@ -2574,7 +2695,7 @@ function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  for(const t of pTales||[])if(t&&t.x)all.push({who:"The party",cls:"tale",u:"tale",id:"tale-"+t.n,d:t.d,ti:`The tale of session ${t.n}`,x:t.x});
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}${(f=>f?`<h2 class="pjh2">Dice champions</h2>${f}`:"")(rlFunGrp())}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  pvDecor();const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
@@ -2971,7 +3092,7 @@ function genView(){
 async function partyBoot(){
  try{BEM["✨"]="a-arcane"}catch(e){}
  try{pPlqObs()}catch(e){}
- try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{twInit()}catch(e){}try{dfInit()}catch(e){}try{rlInit()}catch(e){}
+ try{sfxInit()}catch(e){}try{cbInit()}catch(e){}try{dtInit()}catch(e){}try{lookInit()}catch(e){}try{pvInit()}catch(e){}try{dfInit()}catch(e){}try{rlInit()}catch(e){}
  try{avCzInit()}catch(e){}
  renderParty();
  {const t=document.createElement("script");t.src="cc/avatars.js?v="+Math.floor(Date.now()/6e5);t.onload=()=>{if(document.body.classList.contains("inparty"))renderParty()};t.onerror=()=>{};document.head.appendChild(t)}
@@ -2983,9 +3104,9 @@ async function partyBoot(){
  if(!pdb||!puid){pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty();return}
  pdb.collection("party").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pClaims=o;
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
-  if(document.body.classList.contains("inparty")){if($("#dmnb"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
+  if(document.body.classList.contains("inparty")){if($("#dmnb")||$("#pmpage"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;pTales=s.docs.filter(x=>/^tale-/.test(x.id)).map(x=>x.data());{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if($("#pjs")&&!pmMove)pjOpen()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;pTales=s.docs.filter(x=>/^tale-/.test(x.id)).map(x=>x.data());{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if(!pmMove)pmRe()},()=>{})}catch(e){}
  try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
@@ -3089,10 +3210,9 @@ async function pvSet(id,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(P
  const pv=Object.assign({},me.pv||{});pv[id]=[Date.now(),on?1:0,String(nm).slice(0,40)];const d=Object.assign({},me,{pv});delete d.rl;if(!("e" in d))d.e=[];
  pJ[puid]=d;pvDecor();try{await pdb.doc("pj/"+puid).set(d)}catch(e){toast("Couldn't save that");return}toast(on?"Marked as visited":"Marked as not visited")}
 function pvCard(id,n,d,here){const v=pvOn(id),lore=PLX[id]||d||"";
- return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited yet</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}${twBtn(id)}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Mark as not visited":"✓ Mark as visited"}</button>`}</div>`}
-let pmSel=null;
-function pvDecor(){try{dfPaint()}catch(e){}try{const M=pvAll();document.querySelectorAll(".pmp[data-pmp],#app .mpin[data-pin]").forEach(b=>{const id=b.dataset.pmp||b.dataset.pin,e=M[id];b.classList.toggle("vis",!!(e&&e[1]))});
- const pc=document.getElementById("pmcard");if(pc){const PL=typeof PLACES!="undefined"?PLACES:[];const p=PL.find(q=>q[0]==pmSel);const h=p?pvCard(p[0],p[1],p[4],pMap&&pMap.n==p[1]):"";if(pc.dataset.h!=h){pc.dataset.h=h;pc.innerHTML=h}document.querySelectorAll(".pmp[data-pmp]").forEach(b=>b.classList.toggle("sel",b.dataset.pmp==pmSel))}
+ return `<div class="pvc${v?" vis":""}"><div class="pvh"><b>${pEsc(n)}</b>${v?`<span class="pvs">Visited</span>`:`<span class="pvs no">Not visited</span>`}</div>${here?`<small class="herel">⚑ The party is here</small>`:""}${lore?`<p>${pEsc(lore)}</p>`:""}${v&&v[2]?`<small class="pvw">Marked by ${pEsc(v[2])}</small>`:""}<div class="pvacts">${twBtn(id)}${pDM&&!here?`<button class="jbar" data-pmmv="${pEsc(id)}">Party here</button>`:""}${PTY.ro&&document.body.classList.contains("inparty")==false?"":`<button class="jbar pvt" data-pvt="${pEsc(id)}" data-pvon="${v?0:1}">${v?"Unmark visit":"Mark visited"}</button>`}</div></div>`}
+function pvDecor(){try{dfPaint()}catch(e){}try{const M=pvAll();document.querySelectorAll("[data-pmp],#app .mpin[data-pin]").forEach(b=>{const id=b.dataset.pmp||b.dataset.pin,e=M[id];b.classList.toggle("vis",!!(e&&e[1]))});
+ const pc=document.getElementById("pmcard");if(pc){const h=pmCardH();if(pc.dataset.h!=h){pc.dataset.h=h;pc.innerHTML=h;pc.scrollTop=0}document.querySelectorAll("[data-pmp],[data-tsp]").forEach(b=>b.classList.toggle("sel",b.dataset.tsp?b.dataset.tsp==twSel:b.dataset.pmp==pmSel))}
  const mc=document.querySelector("#app .mcard");if(mc&&typeof jsel!="undefined"&&jsel){const J=st&&st.jr||{};const all=[...(typeof PLACES!="undefined"?PLACES:[]).map(([id,n,x,y,d])=>({id,n,d})),...(J.pins||[])];const s=all.find(p=>p.id==jsel);
   if(s){let x=mc.querySelector(".pvx");if(!x){x=document.createElement("div");x.className="pvx";const r=mc.querySelector(".rest");mc.insertBefore(x,r);const p0=mc.querySelector(":scope>p");if(p0&&PLX[s.id])p0.remove()}
    const v=pvOn(s.id),h=`${PLX[s.id]?`<p class="plore">${pEsc(PLX[s.id])}</p>`:""}${twBtn(s.id)}<div class="pvrow">${v?`<span class="pvs">Visited</span>${v[2]?`<small class="pvw">by ${pEsc(v[2])}</small>`:""}`:`<span class="pvs no">Not visited yet</span>`}${PTY.ro?"":`<button class="btn pvt" data-pvt="${pEsc(s.id)}" data-pvon="${v?0:1}">${v?"Not visited":"✓ Visited"}</button>`}</div>`;if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}mc.classList.toggle("vis",!!v)}}}catch(e){}}
@@ -3218,25 +3338,7 @@ ck:{n:"Candlekeep",im:"town-ck",sp:[
 ["scribe","The Scriptorium",75,34,"Long halls where monks copy rare books by candlelight. Copies can be ordered, at a steep price."],
 ["quarters","Monks' Quarters",69,55,"Simple dormitories for the robed scholars who live and work here. Guests stay in plain guest rooms nearby."],
 ["tower","Sea Tower",89,59,"A lonely lighthouse tower on the cliff edge, warning ships away from the rocks below."]]}};
-let twCur=null,twSel=null;
-function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">🔍 Open the town map</button>`:""}
-function twOpen(id,from){const T=TOWNS[id];if(!T)return;twCur=id;twSel=null;let o=document.getElementById("twov");if(o)o.remove();
- o=document.createElement("div");o.id="twov";o.className="twov";
- o.innerHTML=`<div class="twbox"><div class="twhd"><button class="twx" data-twx="1" aria-label="Back to the map">‹ Map</button><h2>${pEsc(T.n)}</h2><span></span></div>
- <div class="tww"><div class="twi"><img src="img/${T.im}.jpg" alt="Map of ${pEsc(T.n)}" draggable="false">${T.sp.map(([k,n,x,y])=>`<button class="twp" data-tsp="${k}" style="left:${x}%;top:${y}%"><i></i><span>${pEsc(n)}</span></button>`).join("")}</div></div>
- <div class="twcard" id="twcard"><p class="twtip">Tap a spot on the town map to learn about it.</p></div></div>`;
- document.body.appendChild(o);
- if(from){const r=from.getBoundingClientRect();o.style.setProperty("--ox",(r.left+r.width/2)+"px");o.style.setProperty("--oy",(r.top+r.height/2)+"px")}
- requestAnimationFrame(()=>{o.classList.add("on");const w=o.querySelector(".tww"),im=o.querySelector(".twi img");const c=()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2};if(im.complete)c();else im.onload=c})}
-function twClose(){const o=document.getElementById("twov");if(!o)return;o.classList.remove("on");o.classList.add("off");setTimeout(()=>o.remove(),380);twCur=null}
-function twPick(k){const T=TOWNS[twCur];if(!T)return;const s=T.sp.find(x=>x[0]==k);if(!s)return;twSel=twSel==k?null:k;
- document.querySelectorAll("#twov .twp").forEach(b=>b.classList.toggle("sel",b.dataset.tsp==twSel));
- const c=document.getElementById("twcard");if(c)c.innerHTML=twSel?`<div class="pvc"><div class="pvh"><b>${pEsc(s[1])}</b></div><p>${pEsc(s[4])}</p></div>`:`<p class="twtip">Tap a spot on the town map to learn about it.</p>`}
-function twInit(){document.addEventListener("click",e=>{const t=e.target.closest("[data-town],[data-tsp],[data-twx]");if(!t)return;
- if(t.dataset.town){e.stopPropagation();e.preventDefault();const pin=document.querySelector(`.pmp[data-pmp="${t.dataset.town}"]`)||t;twOpen(t.dataset.town,pin);return}
- if(!t.closest("#twov"))return;e.stopPropagation();e.preventDefault();
- if(t.dataset.twx)twClose();else twPick(t.dataset.tsp)},true);
- document.addEventListener("keydown",e=>{if(e.key=="Escape"&&twCur)twClose()})}
+function twBtn(id){return TOWNS[id]?`<button class="jbar twb" data-town="${id}">Town map</button>`:""}
 /*DUNGEON floor tracker (Theo 17 Dec): shared via each player's pj doc as df=[t,name,floor,by,on]; latest t wins*/
 function dfGet(){let b=null;for(const v of Object.values(pJ||{}))if(v&&Array.isArray(v.df)&&(!b||+v.df[0]>+b[0]))b=v.df;return b}
 async function dfSet(name,fl,on){const me=pJ[puid]||{};let nm="";try{nm=PTY.k?pName(PTY.k):(me.n||"")}catch(e){}if(!nm)nm=me.n||(pDM?"The DM":"");
@@ -3246,27 +3348,22 @@ function dfHTML(){const d=dfGet();if(!d||!d[4])return `<button class="dfoff" dat
  const f=+d[2],lab=f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`;
  return `<div class="dfp"><button class="dfb" data-df="dn" aria-label="Down a floor">−</button><button class="dft" data-df="edit"><small>⛏ ${pEsc(d[1])}</small><b>${lab}</b></button><button class="dfb" data-df="up" aria-label="Up a floor">+</button></div>${d[3]?`<small class="dfw2">Last changed by ${pEsc(d[3])} · <a href="#" data-df="leave">we left</a></small>`:""}`}
 function dfLab(){const d=dfGet();if(!d||!d[4])return "";const f=+d[2];return f<0?"B"+(-f):f==0?"G":String(f)}
-function dfIcon(){const l=dfLab();return `<button class="pmic dfi${l?" act":""}" data-dfi="1" aria-label="Dungeon floor"><span class="pjr"><img src="img/bg-dungeon.jpg" alt=""></span>${l?`<b class="pmbadge">${l}</b>`:""}<small>${l?"Floor":"Dungeon"}</small></button>`}
 function dfPaint(){const h=dfHTML();document.querySelectorAll(".dfw").forEach(x=>{if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=h}});
- document.querySelectorAll(".dfpop:not([hidden])").forEach(x=>{if(x.dataset.h!=h){x.dataset.h=h;x.innerHTML=`<div class="dfw">${h}</div>`}});
- const ic=dfIcon();document.querySelectorAll("[data-dfi]").forEach(x=>{const t=document.createElement("div");t.innerHTML=ic;const n=t.firstChild;if(x.outerHTML!=n.outerHTML)x.replaceWith(n)});
- const fi=document.querySelector("#app .jmapsec #mapw");if(fi&&!document.querySelector("#app .pmside")){const box=document.createElement("div");box.className="pmbox2";fi.parentNode.insertBefore(box,fi);const sd=document.createElement("div");sd.className="pmside";sd.innerHTML=ic;box.appendChild(sd);box.appendChild(fi);const fr=box.closest(".jmapsec");const pp=document.createElement("div");pp.className="pmpop dfpop";pp.hidden=true;(fr||box.parentNode).appendChild(pp)}}
+ const f=dfLab(),t=document.querySelector('[data-pmtab="d"]');if(t)t.textContent=f?"Floor "+f:"Dungeon"}
 function dfEdit(){const d=dfGet()||[0,"Undermountain",1];const g=pDlg(`<h3>Which dungeon?</h3><label class="npcf">Dungeon<input id="dfN" maxlength="40" value="${pEsc(d[4]?d[1]:"")}" placeholder="e.g. Undermountain"></label><label class="npcf">Floor (use −1 for basements)<input id="dfF" type="number" inputmode="numeric" value="${d[4]?+d[2]:1}"></label><div class="rest"><button class="btn" data-dfx="0">Cancel</button><button class="btn pri" data-dfx="1">Save</button></div>`);
  g.onclick=e=>{const b=e.target.closest("[data-dfx]");if(!b)return;if(b.dataset.dfx=="1"){const n=$("#dfN").value.trim();if(!n){toast("Name the dungeon");return}dfSet(n,$("#dfF").value,1);toast("Floor saved")}g.close()}}
-function dfInit(){document.addEventListener("click",e=>{const ic=e.target.closest&&e.target.closest("[data-dfi]");if(ic){e.preventDefault();e.stopPropagation();const root=ic.closest(".pmap")||ic.closest(".jmapsec")||document;const pp=root.querySelector(".dfpop");if(!pp)return;if(!dfGet()||!dfGet()[4]){dfEdit();return}pp.hidden=!pp.hidden;ic.classList.toggle("on",!pp.hidden);if(!pp.hidden){pp.dataset.h="";dfPaint()}return}
- const b=e.target.closest&&e.target.closest("[data-df]");if(!b)return;e.preventDefault();e.stopPropagation();const d=dfGet(),a=b.dataset.df;
+function dfInit(){document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-df]");if(!b)return;e.preventDefault();e.stopPropagation();const d=dfGet(),a=b.dataset.df;
  if(a=="start"||a=="edit")return dfEdit();if(!d)return;
  if(a=="up"||a=="dn"){const f=+d[2]+(a=="up"?1:-1);dfSet(d[1],f,1);toast((f<0?`Basement ${-f}`:f==0?"Ground floor":`Floor ${f}`)+" of "+d[1])}
  if(a=="leave"){dfSet(d[1],d[2],0);toast("Out of the dungeon")}},true)}
 // ---------- the Map page (party screen medallion) ----------
-function pmRe(){if($("#pmpage"))pmOpen(1);else if($("#pjs"))pjOpen()}
-function pmOpen(keep){const P=$("#party");document.body.classList.add("inparty");P.hidden=false;const y=keep?scrollY:0;
- P.innerHTML=`<div class="pt" id="pmpage"><h1>The Map</h1><p>Where the party is, dungeon progress and town maps.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div>
- ${pmHTML().replace("<h2>Where we are</h2>",'<h2 class="pjh2">Where we are</h2>')}
- <h2 class="pjh2">Dungeon progress</h2><div class="dfw dfmap"></div>
- <h2 class="pjh2">Town maps</h2><div class="pmtowns">${Object.entries(typeof TOWNS!="undefined"?TOWNS:{}).map(([k,T])=>`<button class="pmtown" data-town="${k}"><img src="img/${T.im}.jpg" alt="" loading="lazy"><span>${pEsc(T.n)}</span></button>`).join("")}</div>`;
- const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number"&&!keep)requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
- try{pvDecor()}catch(e){}try{dfPaint()}catch(e){}scrollTo(0,y)}
+function pmRe(){if($("#pmpage"))pmDraw();else if($("#pjs"))pjOpen()}
+function pmOpen(){document.body.classList.add("inparty");const P=$("#party");P.hidden=false;pmTab="w";pmTown=null;pmZ=1;pmMove=false;
+ P.innerHTML=`<div class="pt" id="pmpage"><button class="btn pjback" data-pjback="1" aria-label="Back to the party">‹ Back</button><h1>The Map</h1></div><section class="pmap" id="pmsec"></section>`;
+ pmDraw();if(pmHere)pmPick(pmHere);scrollTo(0,0)}
+function pmDraw(){const s=$("#pmsec"),h=pmHTML(),k=pmTab+pmTown,w=$("#pmw"),c=$(".pmchips"),at=s.dataset.k==k&&w?[w.scrollLeft,w.scrollTop,c.scrollLeft]:null;
+ if(s._h!=h){s._h=h;s.dataset.k=k;s.innerHTML=h;const n=$("#pmw");if(n){pmWire(n);pmFit();if(at){n.scrollLeft=at[0];n.scrollTop=at[1];$(".pmchips").scrollLeft=at[2]}}}
+ pvDecor()}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jmapgo]");if(!t)return;e.preventDefault();e.stopPropagation();try{pBack()}catch(_){}setTimeout(pmOpen,60)},true);
 /*FRONT*/
 function pDockFit(){const d=document.querySelector("#party .pdock");if(!d)return;const n=[...d.children].filter(b=>!b.hidden).length;d.style.setProperty("--n",Math.max(n,1));d.classList.toggle("pdempty",!n);d.classList.toggle("pd6",n>=6)}
@@ -3380,8 +3477,8 @@ function sesDm(){const P=pSes,on=P&&P.on;
   <label class="sesn">Session number <input id="sesN" type="number" inputmode="numeric" min="1" value="${(+(P&&P.n)||0)+1}"></label>
   <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button>${P&&P.t1?`<button class="btn" data-sd="tale">Retell session ${P.n}</button>`:""}<button class="btn pri" data-sd="go">Start the session</button></div></div>`);
  $("#pdlg").onclick=async e=>{const b=e.target.closest("[data-sd]");if(!b)return;const a=b.dataset.sd,d=$("#pdlg");if(a=="x"){d.close();return}if(a=="tale")return sesTaleOpen(P);
-  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0,pl:pMap&&pMap.n?[String(pMap.n)]:[]});toast(`Session ${n} started for everyone`)}
-   else{const E={on:false,n:+P.n,t0:+P.t0,t1:Date.now(),pl:P.pl||[]};await pdb.doc("pmap/ses").set(E);toast(`Session ${P.n} ended`);try{renderParty()}catch(_){}return sesTaleOpen(E)}}catch(err){toast("Couldn't reach the party: try again")}
+  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0,pl:pMap&&pMap.n?[String(pMap.n)]:[],hist:((P&&P.hist)||[]).concat(P&&P.t0?[{n:+P.n||0,t0:+P.t0,t1:+P.t1||0}]:[]).slice(-100)});toast(`Session ${n} started for everyone`)}
+   else{const E={on:false,n:+P.n,t0:+P.t0,t1:Date.now(),pl:P.pl||[],hist:P.hist||[]};await pdb.doc("pmap/ses").set(E);toast(`Session ${P.n} ended`);try{renderParty()}catch(_){}return sesTaleOpen(E)}}catch(err){toast("Couldn't reach the party: try again")}
   if(a=="tale")return sesTaleOpen(P);d.close();try{renderParty()}catch(_){}}}
 // ---------- shared session log + the party's tale ----------
 const sesEv=(k,o)=>{const s=st.ses;if(!s||!s.on||s.t1)return;(s.ev=s.ev||[]).push(Object.assign({t:Date.now(),k},o||{}));if(s.ev.length>300)s.ev.splice(0,s.ev.length-300)};
@@ -3469,7 +3566,7 @@ const RLA=["STR","DEX","CON","INT","WIS","CHA"];
 const RLAN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence",WIS:"Wisdom",CHA:"Charisma"};
 const SKA={Acrobatics:"DEX","Animal Handling":"WIS",Arcana:"INT",Athletics:"STR",Deception:"CHA",History:"INT",Insight:"WIS",Intimidation:"CHA",Investigation:"INT",Medicine:"WIS",Nature:"INT",Perception:"WIS",Performance:"CHA",Persuasion:"CHA",Religion:"INT","Sleight of Hand":"DEX",Stealth:"DEX",Survival:"WIS"};
 const RLOLD={Check:"Ability check",Save:"Saving throw",Attack:"Attack",Damage:"Damage",Initiative:"Initiative",Other:"Other roll"};
-let RL=null,RLF="all",RLMORE=0,RLDEL=null;
+let RL=null,RLF="all",RLDEL=null;
 const RLSTY=[["crimson","Crimson & Gold","MedievalSharp","#7a2020","#3a0c0c"],["sapphire","Sapphire","Cinzel Decorative","#1f3f8a","#0c1a3e"],["emerald","Emerald","Uncial Antiqua","#1f6a2a","#0b2e12"],["amethyst","Amethyst","Almendra","#5a2080","#240c38"],["obsidian","Obsidian","Pirata One","#2a2622","#0a0908"],["ivory","Ivory","Grenze Gotisch","#cbbfa8","#7d6f58"],["frost","Frost & Silver","Metamorphous","#5f9ab4","#24485a"],["copper","Copper","New Rocker","#9a4a18","#4a1e06"],["jade","Jade","IM Fell English","#256a5e","#0d2e28"],["rose","Rose Quartz","Almendra Display","#a45a82","#4e2238"],["midnight","Midnight & Silver","UnifrakturMaguntia","#1c2258","#080a22"],["onyx","Onyx & Silver","Eagle Lake","#555","#1c1c1c"]];
 const rlSt=k=>RLSTY.find(x=>x[0]==k)||RLSTY[0];
 const rlMy=()=>rlSt(st&&st.dsty)[0];
@@ -3576,21 +3673,74 @@ function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Ad
  ${tags.length||n20||n1?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
 const RLFL=[["all","All"],["chk","Checks"],["sv","Saves"],["at","Attacks"],["dm","Damage"]];
 const rlFk=r=>{const p=r.p;return p=="sk"||p=="ab"||p=="tl"||p=="cn"||p=="gr"||p=="in"||p=="Check"||p=="Initiative"?"chk":p=="sv"||p=="Save"?"sv":p=="at"||p=="Attack"?"at":p=="dm"||p=="Damage"?"dm":"ot"};
-function rlList(L,withWho,max,mine){L=L.slice().sort((a,b)=>b.t-a.t);const more=L.length>max;L=L.slice(0,max);if(!L.length)return `<p class="rlnone">No rolls yet.</p>`;
- const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
- return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul></div>`).join("")+(more&&mine?`<button class="rlmore" data-rlmore="1">Show older rolls</button>`:"")}
+// ---------- history by session ----------
+const RLCAP=600,RLOP=new Map(); // RLOP remembers which sessions are open
+function rlStamp(r){const s=st.ses;if(s&&s.on&&!s.t1&&s.n){r.sid=+s.sid||+s.t0;r.sno=+s.n}}
+// every session the app knows the times of: [{n,a,b}]
+function rlWins(){const W=new Map();const put=(n,a,b)=>{n=+n;a=+a;if(!n||!a)return;const o=W.get(a);if(!o||b>o.b)W.set(a,{n,a,b})};
+ const lg=L=>{if(L&&Array.isArray(L.ev)&&L.ev.length)put(L.n,L.sid,Math.max(...L.ev.map(e=>+e.t||0)))};
+ lg(st&&st.sesL);for(const v of Object.values(pJ||{}))if(v)lg(v.sl);
+ const P=pSes;if(P){for(const h of P.hist||[])put(h.n,h.t0,+h.t1||0);put(P.n,P.t0,P.on?Infinity:+P.t1||0)}
+ return [...W.values()]}
+function rlGroups(L){const W=rlWins(),T=pTales||[],G=new Map();
+ for(const r of L){const t=+r.t||0,day=rlDay(t);let n=+r.sno||0;
+  if(!n){const w=W.find(w=>t>=w.a&&t<=w.b+60000);if(w)n=w.n}
+  if(!n){const x=T.find(x=>x&&x.d==day);if(x)n=+x.n||0}
+  const k=n?"s"+n:"d"+day;let g=G.get(k);if(!g)G.set(k,g={k,n,L:[],a:t,b:t});g.L.push(r);g.a=Math.min(g.a,t);g.b=Math.max(g.b,t)}
+ const out=[...G.values()].sort((a,b)=>b.b-a.b);for(const g of out)g.L.sort((a,b)=>b.t-a.t);return out}
+const rlRolls=(g,withWho,mine)=>`<ul class="rlul">${g.L.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul>`;
+function rlList(L,withWho,mine){const p=withWho?"p":"m",G=rlGroups(L);if(!G.length)return `<p class="rlnone">No rolls yet.</p>`;
+ return G.map((g,i)=>{const id=p+g.k,op=RLOP.has(id)?RLOP.get(id):!withWho&&!i&&Date.now()-g.b<432e5;
+  const n20=g.L.filter(r=>rlNat(r)==20).length,n1=g.L.filter(r=>rlNat(r)==1).length,d=pDate(rlDay(g.a));
+  const sub=[g.n?d:"",`${g.L.length} roll${g.L.length==1?"":"s"}`,n20?`${n20} natural 20${n20==1?"":"s"}`:"",n1?`${n1} natural 1${n1==1?"":"s"}`:""].filter(Boolean).join(" · ");
+  return `<details class="rlses" data-rlses="${id}"${op?" open":""}><summary><span class="rlseal${g.n?"":" day"}">${g.n||`<img src="${rlImg(20)}" alt="">`}</span><span class="rlst"><b>${g.n?"Session "+g.n:d}</b><small>${sub}</small></span><i class="sddc" aria-hidden="true"></i></summary><div class="rlsesb">${op?rlRolls(g,withWho,mine):""}</div></details>`}).join("")}
+const rlMineL=()=>rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
+// a session's rolls are only drawn when it is opened
+document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.rlses)return;const id=d.dataset.rlses;RLOP.set(id,d.open);const b=d.querySelector(".rlsesb");if(!d.open||!b||b.firstChild)return;
+ const who=id[0]=="p",g=rlGroups(who?rlParty():rlMineL()).find(g=>g.k==id.slice(1));if(g)b.innerHTML=rlRolls(g,who,!who&&!PTY.ro)},true);
+
+// ---------- fun stats ----------
+// running totals {n d20s, s sum, t natural 20s, o natural 1s, h biggest hit, hw with what, c longest run under 10, r current run}
+function rlStat(L,base){const S=Object.assign({n:0,s:0,t:0,o:0,h:0,hw:"",c:0,r:0},base||{});
+ for(const r of L.slice().sort((a,b)=>a.t-b.t)){const v=+rlNat(r)||0;
+  if(v){S.n++;S.s+=v;if(v==20)S.t++;if(v==1)S.o++;S.r=v<10?S.r+1:0;if(S.r>S.c)S.c=S.r}
+  if(r.p=="dm"||r.p=="Damage"){const d=+rlTot(r)||0;if(d>S.h){S.h=d;S.hw=String(r.w||"").slice(0,40)}}}
+ return S}
+// only the newest rolls are kept in full; older ones live on in the totals
+function rlTrim(L){if(L.length>RLCAP)st.rlOld=rlStat(L.splice(0,L.length-RLCAP),st.rlOld)}
+function rlMyStat(){try{return rlArr().length||st.rlOld?rlStat(rlArr(),st.rlOld):null}catch(e){return null}}
+const RLMIN=5; // d20 rolls needed before an average counts
+const RLFUN=[
+ {k:"t",im:()=>rlImg(20),die:1,n:"Natural 20s",lead:"Luckiest",has:s=>s.n>0,v:s=>s.t,f:s=>s.t,x:s=>`in ${s.n} d20 roll${s.n==1?"":"s"}`},
+ {k:"o",im:()=>"img/a-skull.jpg",n:"Natural ones",lead:"Clumsiest",has:s=>s.n>0,v:s=>s.o,f:s=>s.o,x:s=>`in ${s.n} d20 roll${s.n==1?"":"s"}`},
+ {k:"a",im:()=>"img/a-dice.jpg",n:"Average d20",lead:"Best average",has:s=>s.n>=RLMIN,v:s=>Math.round(s.s/s.n*10)/10,f:s=>(s.s/s.n).toFixed(1),x:s=>"before bonuses"},
+ {k:"h",im:()=>"img/a-fist.jpg",n:"Biggest hit",lead:"Hardest hitter",has:s=>s.h>0,v:s=>s.h,f:s=>s.h,x:s=>s.hw?"with "+s.hw:"damage in one go"},
+ {k:"c",im:()=>"img/a-thunder.jpg",n:"Cursed streak",lead:"Most cursed",has:s=>s.n>0,v:s=>s.c,f:s=>s.c,x:s=>"d20s in a row under 10"}];
+// everyone's totals; an app that hasn't sent totals yet is counted from the rolls it shares
+function rlBoard(own){const B=[],k=own?PTY.k||"dimtor":null;if(own)B.push({nm:pName(k),me:1,s:rlMyStat()||rlStat([])});
+ for(const [u,v] of Object.entries(pJ||{})){if(!v||(own&&v.k==k))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;let s=v.rs;
+  if(!s&&v.rlj)try{s=rlStat(JSON.parse(v.rlj))}catch(e){}if(s&&typeof s=="object"&&(s.n||s.h))B.push({nm:pName(v.k),s:rlStat([],s)})}
+ return B}
+function rlFun(own){const E=pEsc,B=rlBoard(own),me=B.find(x=>x.me);if(!own&&!B.length)return "";
+ return `<div class="rlfun">${RLFUN.map(q=>{const R=B.filter(x=>q.has(x.s)).sort((a,b)=>q.v(b.s)-q.v(a.s)),top=R.length?q.v(R[0].s):0,T=top>0?R.filter(x=>q.v(x.s)==top):[],mine=me&&T.includes(me);
+  const lead=T.length?`${q.lead}: ${T.map(x=>x.me&&!PTY.ro?"you":E(x.nm)).join(" and ")}`:q.k=="a"?`Needs ${RLMIN} d20 rolls`:"Nobody yet";
+  const big=me?(q.has(me.s)?q.f(me.s):q.k=="a"?"–":0):T.length?q.f(T[0].s):"–";
+  return `<details class="rlfn${mine?" top":""}" data-rlfn="${own?"m":"p"}${q.k}"${RLOP.get("f"+(own?"m":"p")+q.k)?" open":""}><summary><span class="rlfi${q.die?" die":""}"><img src="${q.im()}" alt=""></span><span class="rlst"><b>${q.n}</b><small>${lead}</small></span><em>${big}</em><i class="sddc" aria-hidden="true"></i></summary>
+  <ol>${R.length?R.map(x=>`<li class="${x.me?"me":""}"><i>${1+R.filter(y=>q.v(y.s)>q.v(x.s)).length}</i><span>${E(x.nm)}<small>${E(q.x(x.s))}</small></span><b>${q.f(x.s)}</b></li>`).join(""):`<li class="no">${q.k=="a"?`An average counts after ${RLMIN} d20 rolls.`:"No one is on the board yet."}</li>`}</ol></details>`}).join("")}</div>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rlfn)RLOP.set("f"+d.dataset.rlfn,d.open)},true);
 function rlParty(){const all=[];const me=puid,live=PTY.k&&!PTY.ro;
  for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me))continue;let L=Array.isArray(v.rl)?v.rl:null;if(!L&&v.rlj)try{L=JSON.parse(v.rlj)}catch(e){}if(!Array.isArray(L))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of L)all.push(Object.assign({who:pName(v.k)},r))}
  if(live){const nm=pName(PTY.k);for(const r of rlArr())all.push(Object.assign({who:nm},r))}
  return all}
 const rlMed=(attr,img,lbl,cls)=>`<button class="jmed amed rlm2${cls?" "+cls:""}" ${attr}><span class="pjr"><img src="${img}" alt=""></span><small>${lbl}</small></button>`;
 function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
-function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
+function rollsView(){const ro=PTY.ro;const L=rlMineL();
  return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
  <button class="rlczb" data-rlcz="1"><img src="${rlImg(20)}" alt=""><span>Customise dice</span></button><p class="rlwhere">For rolls the DM asks for outside a fight. <b>Saving throws</b> are on your Sheet, and <b>attacks and damage</b> are part of your turn in Battle.</p>`}
  </div></div>
- <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
+ <div class="ftab"><span>${ro?"Dice stats":"Your stats"}</span></div><div class="frame dkW rlfunf"><div class="fi">${rlFun(1)}</div></div>
+ <div class="ftab"><span>${ro?"Roll history":"Your roll history"}</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,!ro)}</div></section>`}
 function rlCzOpen(){let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);RL={cz:1};rlCzPaint();requestAnimationFrame(()=>o.classList.add("on"))}
 function rlCzPaint(){const o=document.getElementById("rlov");if(!o)return;const my=rlMy();o.setAttribute("style",rlVars());
  o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Your dice</h2><button class="twx" data-rlclose="1">✕</button></div><p class="rlsay">Pick a set. Your rolls show in these colours.</p>
@@ -3598,7 +3748,8 @@ function rlCzPaint(){const o=document.getElementById("rlov");if(!o)return;const 
  <div class="rlczrow">${[4,6,8,10,12,100].map(d=>`<img src="${rlImg(d)}" alt="d${d}">`).join("")}</div>
  <button class="dndb rlsave" data-rlclose="1">Done</button></div>`}
 function rlBar(){return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
-function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
+function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true)}</div>`}
+function rlFunGrp(){const h=rlFun(0);return h?`<div class="frame dkW rlfunf"><div class="fi">${h}</div></div>`:""}
 
 // ---------- the step-by-step overlay ----------
 function rlOpen(t,ref){const p=rlProf();RL={p,t:t||"",w:"",ab:"",wn:"",n:"",k:"",slots:[],tog:{},m:0,cr:0,two:0,i:5,step:1,ref:ref||null,bis:6,sml:1};
@@ -3711,7 +3862,7 @@ function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
  // main dice: auto move on when every needed die has a number
  if(rlMainOk()&&(rlD20(R.t)||R.fx&&R.fx.length||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
 function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
- const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
+ const L=rlArr();rlStamp(r);L.push(r);rlTrim(L);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
  if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
  if(r.p=="cn"||r.p=="gr"){RL.step="res";RL.last=r;rlPaint();rlRefresh();return}
@@ -3728,13 +3879,12 @@ function rlInit(){
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
  try{V.rolls=rollsView}catch(e){}
  rlBattleHooks();
- document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit],[data-rlres]");if(!t)return;
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit],[data-rlres]");if(!t)return;
   const D=t.dataset;
   if(!t.closest("#rlov")){
    if(D.rlcz){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlCzOpen();return}
    if(D.rl!==undefined){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(D.rl);return}
-   if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;RLMORE=0;rlRefresh();return}
-   if(D.rlmore){e.preventDefault();e.stopPropagation();RLMORE=1;rlRefresh();return}
+   if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;rlRefresh();return}
    if(D.rldel){e.preventDefault();e.stopPropagation();if(PTY.ro)return;if(RLDEL!=D.rldel){RLDEL=D.rldel;rlRefresh();return}const L=rlArr(),i=L.findIndex(r=>r.id==D.rldel);if(i>=0){L.splice(i,1);save();try{pSaveNow()}catch(_){}toast("Roll deleted")}RLDEL=null;rlRefresh();return}
    return}
   if(!RL)return;e.preventDefault();e.stopPropagation();const R=RL;const n=document.getElementById("rlN");if(n)R.n=n.value.trim();
