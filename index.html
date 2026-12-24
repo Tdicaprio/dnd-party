@@ -2148,8 +2148,23 @@ dialog.pdlg{border:2px solid transparent;border-radius:8px;background:var(--grai
 #app .cc-warn{background:#4a2420;border-color:#b0685c;border-radius:6px;color:#ffe3d6}
 
 /* new rendered title */
-.ptitle.ptimg img{width:auto;height:clamp(120px,calc(46svh - 195px),210px);aspect-ratio:1000/810;filter:drop-shadow(0 6px 10px #000a)}
-@media(min-width:760px){.ptitle.ptimg img{height:clamp(120px,calc(100svh - 650px),240px)}}
+/* the crest: a still picture, a light-only picture over it that breathes and sweeps round, and a few sparks */
+.crest{position:relative;pointer-events:none;display:inline-block;height:clamp(104px,calc(38svh - 164px),160px);aspect-ratio:760/666;animation:crFloat 7s ease-in-out var(--t,0s) infinite}
+.crest::before{content:"";position:absolute;inset:-22% -20%;background:radial-gradient(closest-side,#5a3cff80,#3a1d9e47 55%,transparent);animation:crAura 5s ease-in-out var(--t,0s) infinite}
+.ptitle.ptimg .crest img{position:absolute;inset:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 6px 9px #000b)}
+.ptitle.ptimg .crest .cg{inset:-19.34% -16.95%;width:133.9%;height:138.68%;filter:none;pointer-events:none;animation:crGlow 5s ease-in-out var(--t,0s) infinite}
+@property --cra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ptitle.ptimg .crest .cs{-webkit-mask-image:conic-gradient(from var(--cra) at 50% 48%,transparent 0 55%,#000 88%,transparent 100%);mask-image:conic-gradient(from var(--cra) at 50% 48%,transparent 0 55%,#000 88%,transparent 100%);animation:crSweep 6s linear var(--t,0s) infinite}
+.crest i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#e6f4ff;box-shadow:0 0 6px 2px #7fa8ff,0 0 14px 4px #7a4dff99;opacity:0;animation:crSpark var(--d) ease-out calc(var(--t,0s) - var(--o)) infinite}
+.crest i:nth-of-type(1){--x:10%;--y:14%;--d:3.4s;--o:0s}.crest i:nth-of-type(2){--x:16%;--y:8%;--d:4.3s;--o:1.7s}.crest i:nth-of-type(3){--x:24%;--y:60%;--d:5.2s;--o:2.6s}
+.crest i:nth-of-type(4){--x:76%;--y:52%;--d:4.8s;--o:.9s}.crest i:nth-of-type(5){--x:92%;--y:12%;--d:5.6s;--o:3.3s}.crest i:nth-of-type(6){--x:50%;--y:10%;--d:6.1s;--o:4.2s}.crest i:nth-of-type(7){--x:38%;--y:88%;--d:5s;--o:2s}
+@keyframes crFloat{50%{transform:translateY(-5px)}}
+@keyframes crAura{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes crGlow{0%,100%{opacity:.28}50%{opacity:.95}}
+@keyframes crSweep{to{--cra:360deg}}
+@keyframes crSpark{0%{opacity:0;transform:translate(0,6px) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(7px,-46px) scale(.15)}}
+@media(prefers-reduced-motion:reduce){.crest,.crest *,.crest::before{animation:none!important}.ptitle.ptimg .crest .cg{opacity:.75}.ptitle.ptimg .crest .cs{display:none}}
+@media(min-width:760px){.crest{height:clamp(104px,calc(100svh - 660px),180px)}}
 
 /*PAGE SCENES: one out-of-focus painting per page, fixed behind everything */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#0d0c0a26,#0d0c0a4d 50%,#0d0c0a80),var(--scene,none) var(--sx,50%) 50%/cover no-repeat}
@@ -2418,7 +2433,7 @@ const PDOCKX='<button class="pjic pwhm" id="pwhm" data-pact="whs" aria-label="A 
 function renderParty(){
  const P=$("#party");document.body.classList.add("inparty");P.hidden=false;
  const mk=myK(),on=pState=="on";
- P.innerHTML=`<div class="pt"><h1 class="ptitle ptimg"><img src="img/crest.webp?v=3" alt="The Party"></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button><button class="pjic psbk psesb" data-pact="ses" aria-label="Start or end the session"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>Session</small>'+(pSes&&pSes.on?'<i class="sesdot"></i>':'')+'</button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
+ P.innerHTML=`<div class="pt"><h1 class="ptitle ptimg"><span class="crest" style="--t:-${Math.round(performance.now())}ms"><img src="img/crest.webp?v=4" alt="The Party"><img class="cg" src="img/crest-glow.webp?v=1" alt=""><img class="cg cs" src="img/crest-glow.webp?v=1" alt=""><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1><p id="pSub"></p></div><div class="fan" id="fan"></div><div class="pplate" id="pPlate"></div>${on?`<div class="pmeds pdock">${'<button class="pjic" data-pact="pj" aria-label="Party journal"><span class="pjr"><img src="img/i-book.jpg" alt=""></span><small>Journal</small>'+(pjNew()?'<i>'+pjNew()+'</i>':'')+'</button><button class="pjic pmapb" data-pact="map" aria-label="The map"><span class="pjr"><img src="img/i-map.jpg" alt=""></span><small>Map</small></button>'}${pDM?'<button class="pjic psbk" data-pact="sb" aria-label="DM spellbook: every spell in the party"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Spells</small></button><button class="pjic psbk pnpc" data-pact="dmn" aria-label="The DM NPC book"><span class="pjr"><img src="img/i-face1.jpg" alt=""></span><small>NPCs</small></button><button class="pjic psbk psesb" data-pact="ses" aria-label="Start or end the session"><span class="pjr"><img src="img/i-quill.jpg" alt=""></span><small>Session</small>'+(pSes&&pSes.on?'<i class="sesdot"></i>':'')+'</button>':""}${pDM||(pGrave&&pGrave.L&&pGrave.L.length)?'<button class="pjic pgv" data-pact="grave" aria-label="The Graveyard"><span class="pjr"><img src="img/i-grave.jpg" alt=""></span><small>Graveyard</small></button>':""}${PDOCKX}</div>`:`<div class="pmeds pdock">${PDOCKX}</div>`}<p class="pnote" id="pNote"></p>`;
  pDockFit();pBgOn();pFactsGo();try{whBadge()}catch(e){}
  $("#pSub").textContent=pState=="wait"?"Gathering the party…":pState=="slow"?"Still connecting…":pState=="off"?"Not signed in, so only Dimtor works, on this device.":mk?"":"Swipe to find your character";
  const fan=$("#fan");
