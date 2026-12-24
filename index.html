@@ -1997,6 +1997,29 @@ body.inparty .sesb,body.dmro .sesb{display:none}
 .hlt div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .pjn.tale{background:linear-gradient(#f6e7c4,#e8d09c);border:2px solid #b8862a;box-shadow:0 0 0 3px #e8c66a55,0 6px 14px #000a}
 .pjn.tale::before{content:"";display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:url(img/i-quill.jpg) center/cover;box-shadow:0 0 0 2px #b8862a}
+
+/*ROLLSES*/
+.rlses{border-bottom:1px solid #8a5a1a66}.rlses:last-child{border-bottom:0}
+.rlses>summary,.rlfn>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:58px;padding:6px 2px;cursor:pointer}
+.rlses>summary::-webkit-details-marker,.rlfn>summary::-webkit-details-marker{display:none}
+.rlseal{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font:21px "MedievalSharp",serif;color:#ffe9b0;background:radial-gradient(circle at 40% 35%,#b02a22,#5e1414);border:2px solid #c99a3a;box-shadow:0 2px 5px #0007;box-sizing:border-box}
+.rlseal.day{background:none;border:0;box-shadow:none}.rlseal img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.rlst{flex:1;min-width:0}.rlst b,.rlst small{display:block}
+.rlses .rlst b{font:21px/1.15 "MedievalSharp",var(--title),serif;color:#8a1a12}
+.rlses .rlst small{font:15px/1.25 "IM Fell English",Georgia,serif;color:#5a3c20}
+.rlses[open]>summary .sddc,.rlfn[open]>summary .sddc{transform:rotate(180deg)}
+.rlsesb{border-top:1px dashed #8a5a1a66}
+.rlfn{border-bottom:1px solid #6b553055}.rlfn:last-child{border-bottom:0}
+.rlfi{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:2px solid #d9b46c;box-shadow:0 0 0 1.5px #1a1206,0 0 12px #f0b95a44}
+.rlfi img{display:block;width:100%;height:100%;object-fit:cover}.rlfi.die img{object-fit:contain;padding:3px;box-sizing:border-box}
+.rlfn .rlst b{font:700 16px/1.25 var(--title);color:#f3dca0}.rlfn .rlst small{font:14px/1.3 var(--body);color:var(--mute)}
+.rlfn em{flex:none;min-width:44px;text-align:right;font:600 25px/1 var(--num);letter-spacing:-.04em;color:var(--ink)}
+.rlfn.top em{color:#f6d88e;text-shadow:0 0 12px #f0b95a88}.rlfn.top .rlst small{color:#e8c67e}
+.rlfn .sddc,.rlses .sddc{width:24px;height:24px}.rlfn .sddc:after,.rlses .sddc:after{width:6px;height:6px;border-width:0 2.5px 2.5px 0}
+.rlfn ol{list-style:none;margin:0 0 10px;padding:2px 0 0 57px}
+.rlfn li{display:flex;align-items:center;gap:10px;padding:6px 34px 6px 0;color:var(--ink);font:15px/1.25 var(--body)}
+.rlfn li>i{flex:none;width:18px;font:600 14px var(--num);color:var(--mute)}.rlfn li>span{flex:1;min-width:0}.rlfn li small{display:block;color:var(--mute);font-size:13px}
+.rlfn li b{font:600 17px var(--num)}.rlfn li.me>span,.rlfn li.me b{color:#f6d88e}.rlfn li.no{color:var(--mute)}
 /*PJWH-END*/
 .fc{position:absolute;bottom:6%;left:50%;width:min(40vw,210px);aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:14px;transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .3s,opacity .3s;filter:brightness(.72) saturate(.85)}
 .fc.sel{filter:none;z-index:9!important}
@@ -2455,7 +2478,7 @@ async function pSaveNow(){
   const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-60)):null,bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
+  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-120)):null,rs:rlMyStat(),bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -2557,7 +2580,7 @@ function pjOpen(){pjMark();const P=$("#party");const all=[];
  for(const [u,v] of Object.entries(pJ)){if(!v||!Array.isArray(v.e))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;const c=pCh(v.k);for(const e of v.e)all.push(Object.assign({who:pName(v.k),cls:c?c.cls:"",u},e))}
  for(const t of pTales||[])if(t&&t.x)all.push({who:"The party",cls:"tale",u:"tale",id:"tale-"+t.n,d:t.d,ti:`The tale of session ${t.n}`,x:t.x});
  all.sort((a,b)=>(b.d||"").localeCompare(a.d||""));
- P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
+ P.innerHTML=`<div class="pt"><h1>Party Scrapbook</h1><p>Everything the party has written.</p><button class="btn pjback" data-pjback="1">‹ Back to the party</button></div><h2 class="pjh2">Journal</h2><div class="pjs" id="pjs"></div><p class="pnote">Swipe to turn the pages. One page per game day.</p>${pjNpc()}${pjBag()}${(f=>f?`<h2 class="pjh2">Dice champions</h2>${f}`:"")(rlFunGrp())}<h2 class="pjh2">Roll history</h2>${rlPartyGrp()}`;
  const w=$("#pmw");if(w&&pMap&&typeof pMap.x=="number")requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth*pMap.x/100-w.clientWidth/2;w.scrollTop=w.scrollHeight*pMap.y/100-w.clientHeight/2});
  pvDecor();const box=$("#pjs");if(!all.length){box.innerHTML=`<p class="pnote">Nothing yet. When anyone adds to their journal, it shows up here.</p>`;return}
  const G=new Map();for(const e of all){const k=e.d||"Undated";if(!G.has(k))G.set(k,[]);G.get(k).push(e)}
@@ -3363,8 +3386,8 @@ function sesDm(){const P=pSes,on=P&&P.on;
   <label class="sesn">Session number <input id="sesN" type="number" inputmode="numeric" min="1" value="${(+(P&&P.n)||0)+1}"></label>
   <div class="rest pgb"><button class="btn" data-sd="x">Cancel</button>${P&&P.t1?`<button class="btn" data-sd="tale">Retell session ${P.n}</button>`:""}<button class="btn pri" data-sd="go">Start the session</button></div></div>`);
  $("#pdlg").onclick=async e=>{const b=e.target.closest("[data-sd]");if(!b)return;const a=b.dataset.sd,d=$("#pdlg");if(a=="x"){d.close();return}if(a=="tale")return sesTaleOpen(P);
-  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0,pl:pMap&&pMap.n?[String(pMap.n)]:[]});toast(`Session ${n} started for everyone`)}
-   else{const E={on:false,n:+P.n,t0:+P.t0,t1:Date.now(),pl:P.pl||[]};await pdb.doc("pmap/ses").set(E);toast(`Session ${P.n} ended`);try{renderParty()}catch(_){}return sesTaleOpen(E)}}catch(err){toast("Couldn't reach the party: try again")}
+  try{if(a=="go"){const n=Math.max(1,parseInt($("#sesN").value,10)||1);await pdb.doc("pmap/ses").set({on:true,n,t0:Date.now(),t1:0,pl:pMap&&pMap.n?[String(pMap.n)]:[],hist:((P&&P.hist)||[]).concat(P&&P.t0?[{n:+P.n||0,t0:+P.t0,t1:+P.t1||0}]:[]).slice(-100)});toast(`Session ${n} started for everyone`)}
+   else{const E={on:false,n:+P.n,t0:+P.t0,t1:Date.now(),pl:P.pl||[],hist:P.hist||[]};await pdb.doc("pmap/ses").set(E);toast(`Session ${P.n} ended`);try{renderParty()}catch(_){}return sesTaleOpen(E)}}catch(err){toast("Couldn't reach the party: try again")}
   if(a=="tale")return sesTaleOpen(P);d.close();try{renderParty()}catch(_){}}}
 // ---------- shared session log + the party's tale ----------
 const sesEv=(k,o)=>{const s=st.ses;if(!s||!s.on||s.t1)return;(s.ev=s.ev||[]).push(Object.assign({t:Date.now(),k},o||{}));if(s.ev.length>300)s.ev.splice(0,s.ev.length-300)};
@@ -3452,7 +3475,7 @@ const RLA=["STR","DEX","CON","INT","WIS","CHA"];
 const RLAN={STR:"Strength",DEX:"Dexterity",CON:"Constitution",INT:"Intelligence",WIS:"Wisdom",CHA:"Charisma"};
 const SKA={Acrobatics:"DEX","Animal Handling":"WIS",Arcana:"INT",Athletics:"STR",Deception:"CHA",History:"INT",Insight:"WIS",Intimidation:"CHA",Investigation:"INT",Medicine:"WIS",Nature:"INT",Perception:"WIS",Performance:"CHA",Persuasion:"CHA",Religion:"INT","Sleight of Hand":"DEX",Stealth:"DEX",Survival:"WIS"};
 const RLOLD={Check:"Ability check",Save:"Saving throw",Attack:"Attack",Damage:"Damage",Initiative:"Initiative",Other:"Other roll"};
-let RL=null,RLF="all",RLMORE=0,RLDEL=null;
+let RL=null,RLF="all",RLDEL=null;
 const RLSTY=[["crimson","Crimson & Gold","MedievalSharp","#7a2020","#3a0c0c"],["sapphire","Sapphire","Cinzel Decorative","#1f3f8a","#0c1a3e"],["emerald","Emerald","Uncial Antiqua","#1f6a2a","#0b2e12"],["amethyst","Amethyst","Almendra","#5a2080","#240c38"],["obsidian","Obsidian","Pirata One","#2a2622","#0a0908"],["ivory","Ivory","Grenze Gotisch","#cbbfa8","#7d6f58"],["frost","Frost & Silver","Metamorphous","#5f9ab4","#24485a"],["copper","Copper","New Rocker","#9a4a18","#4a1e06"],["jade","Jade","IM Fell English","#256a5e","#0d2e28"],["rose","Rose Quartz","Almendra Display","#a45a82","#4e2238"],["midnight","Midnight & Silver","UnifrakturMaguntia","#1c2258","#080a22"],["onyx","Onyx & Silver","Eagle Lake","#555","#1c1c1c"]];
 const rlSt=k=>RLSTY.find(x=>x[0]==k)||RLSTY[0];
 const rlMy=()=>rlSt(st&&st.dsty)[0];
@@ -3559,21 +3582,74 @@ function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Ad
  ${tags.length||n20||n1?`<p class="rltags">${tags.map(x=>`<span>${x}</span>`).join("")}${n20?"<span class=c>Natural 20!</span>":""}${n1?"<span class=f>Natural 1</span>":""}</p>`:""}</li>`}
 const RLFL=[["all","All"],["chk","Checks"],["sv","Saves"],["at","Attacks"],["dm","Damage"]];
 const rlFk=r=>{const p=r.p;return p=="sk"||p=="ab"||p=="tl"||p=="cn"||p=="gr"||p=="in"||p=="Check"||p=="Initiative"?"chk":p=="sv"||p=="Save"?"sv":p=="at"||p=="Attack"?"at":p=="dm"||p=="Damage"?"dm":"ot"};
-function rlList(L,withWho,max,mine){L=L.slice().sort((a,b)=>b.t-a.t);const more=L.length>max;L=L.slice(0,max);if(!L.length)return `<p class="rlnone">No rolls yet.</p>`;
- const G=new Map();for(const r of L){const k=rlDay(r.t);if(!G.has(k))G.set(k,[]);G.get(k).push(r)}
- return [...G.entries()].map(([k,a])=>`<div class="rlday"><h4>${pDate(k)}</h4><ul class="rlul">${a.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul></div>`).join("")+(more&&mine?`<button class="rlmore" data-rlmore="1">Show older rolls</button>`:"")}
+// ---------- history by session ----------
+const RLCAP=600,RLOP=new Map(); // RLOP remembers which sessions are open
+function rlStamp(r){const s=st.ses;if(s&&s.on&&!s.t1&&s.n){r.sid=+s.sid||+s.t0;r.sno=+s.n}}
+// every session the app knows the times of: [{n,a,b}]
+function rlWins(){const W=new Map();const put=(n,a,b)=>{n=+n;a=+a;if(!n||!a)return;const o=W.get(a);if(!o||b>o.b)W.set(a,{n,a,b})};
+ const lg=L=>{if(L&&Array.isArray(L.ev)&&L.ev.length)put(L.n,L.sid,Math.max(...L.ev.map(e=>+e.t||0)))};
+ lg(st&&st.sesL);for(const v of Object.values(pJ||{}))if(v)lg(v.sl);
+ const P=pSes;if(P){for(const h of P.hist||[])put(h.n,h.t0,+h.t1||0);put(P.n,P.t0,P.on?Infinity:+P.t1||0)}
+ return [...W.values()]}
+function rlGroups(L){const W=rlWins(),T=pTales||[],G=new Map();
+ for(const r of L){const t=+r.t||0,day=rlDay(t);let n=+r.sno||0;
+  if(!n){const w=W.find(w=>t>=w.a&&t<=w.b+60000);if(w)n=w.n}
+  if(!n){const x=T.find(x=>x&&x.d==day);if(x)n=+x.n||0}
+  const k=n?"s"+n:"d"+day;let g=G.get(k);if(!g)G.set(k,g={k,n,L:[],a:t,b:t});g.L.push(r);g.a=Math.min(g.a,t);g.b=Math.max(g.b,t)}
+ const out=[...G.values()].sort((a,b)=>b.b-a.b);for(const g of out)g.L.sort((a,b)=>b.t-a.t);return out}
+const rlRolls=(g,withWho,mine)=>`<ul class="rlul">${g.L.map(r=>rlLi(r,withWho?r.who:"",mine)).join("")}</ul>`;
+function rlList(L,withWho,mine){const p=withWho?"p":"m",G=rlGroups(L);if(!G.length)return `<p class="rlnone">No rolls yet.</p>`;
+ return G.map((g,i)=>{const id=p+g.k,op=RLOP.has(id)?RLOP.get(id):!withWho&&!i&&Date.now()-g.b<432e5;
+  const n20=g.L.filter(r=>rlNat(r)==20).length,n1=g.L.filter(r=>rlNat(r)==1).length,d=pDate(rlDay(g.a));
+  const sub=[g.n?d:"",`${g.L.length} roll${g.L.length==1?"":"s"}`,n20?`${n20} natural 20${n20==1?"":"s"}`:"",n1?`${n1} natural 1${n1==1?"":"s"}`:""].filter(Boolean).join(" · ");
+  return `<details class="rlses" data-rlses="${id}"${op?" open":""}><summary><span class="rlseal${g.n?"":" day"}">${g.n||`<img src="${rlImg(20)}" alt="">`}</span><span class="rlst"><b>${g.n?"Session "+g.n:d}</b><small>${sub}</small></span><i class="sddc" aria-hidden="true"></i></summary><div class="rlsesb">${op?rlRolls(g,withWho,mine):""}</div></details>`}).join("")}
+const rlMineL=()=>rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
+// a session's rolls are only drawn when it is opened
+document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.rlses)return;const id=d.dataset.rlses;RLOP.set(id,d.open);const b=d.querySelector(".rlsesb");if(!d.open||!b||b.firstChild)return;
+ const who=id[0]=="p",g=rlGroups(who?rlParty():rlMineL()).find(g=>g.k==id.slice(1));if(g)b.innerHTML=rlRolls(g,who,!who&&!PTY.ro)},true);
+
+// ---------- fun stats ----------
+// running totals {n d20s, s sum, t natural 20s, o natural 1s, h biggest hit, hw with what, c longest run under 10, r current run}
+function rlStat(L,base){const S=Object.assign({n:0,s:0,t:0,o:0,h:0,hw:"",c:0,r:0},base||{});
+ for(const r of L.slice().sort((a,b)=>a.t-b.t)){const v=+rlNat(r)||0;
+  if(v){S.n++;S.s+=v;if(v==20)S.t++;if(v==1)S.o++;S.r=v<10?S.r+1:0;if(S.r>S.c)S.c=S.r}
+  if(r.p=="dm"||r.p=="Damage"){const d=+rlTot(r)||0;if(d>S.h){S.h=d;S.hw=String(r.w||"").slice(0,40)}}}
+ return S}
+// only the newest rolls are kept in full; older ones live on in the totals
+function rlTrim(L){if(L.length>RLCAP)st.rlOld=rlStat(L.splice(0,L.length-RLCAP),st.rlOld)}
+function rlMyStat(){try{return rlArr().length||st.rlOld?rlStat(rlArr(),st.rlOld):null}catch(e){return null}}
+const RLMIN=5; // d20 rolls needed before an average counts
+const RLFUN=[
+ {k:"t",im:()=>rlImg(20),die:1,n:"Natural 20s",lead:"Luckiest",has:s=>s.n>0,v:s=>s.t,f:s=>s.t,x:s=>`in ${s.n} d20 roll${s.n==1?"":"s"}`},
+ {k:"o",im:()=>"img/a-skull.jpg",n:"Natural ones",lead:"Clumsiest",has:s=>s.n>0,v:s=>s.o,f:s=>s.o,x:s=>`in ${s.n} d20 roll${s.n==1?"":"s"}`},
+ {k:"a",im:()=>"img/a-dice.jpg",n:"Average d20",lead:"Best average",has:s=>s.n>=RLMIN,v:s=>Math.round(s.s/s.n*10)/10,f:s=>(s.s/s.n).toFixed(1),x:s=>"before bonuses"},
+ {k:"h",im:()=>"img/a-fist.jpg",n:"Biggest hit",lead:"Hardest hitter",has:s=>s.h>0,v:s=>s.h,f:s=>s.h,x:s=>s.hw?"with "+s.hw:"damage in one go"},
+ {k:"c",im:()=>"img/a-thunder.jpg",n:"Cursed streak",lead:"Most cursed",has:s=>s.n>0,v:s=>s.c,f:s=>s.c,x:s=>"d20s in a row under 10"}];
+// everyone's totals; an app that hasn't sent totals yet is counted from the rolls it shares
+function rlBoard(own){const B=[],k=own?PTY.k||"dimtor":null;if(own)B.push({nm:pName(k),me:1,s:rlMyStat()||rlStat([])});
+ for(const [u,v] of Object.entries(pJ||{})){if(!v||(own&&v.k==k))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;let s=v.rs;
+  if(!s&&v.rlj)try{s=rlStat(JSON.parse(v.rlj))}catch(e){}if(s&&typeof s=="object"&&(s.n||s.h))B.push({nm:pName(v.k),s:rlStat([],s)})}
+ return B}
+function rlFun(own){const E=pEsc,B=rlBoard(own),me=B.find(x=>x.me);if(!own&&!B.length)return "";
+ return `<div class="rlfun">${RLFUN.map(q=>{const R=B.filter(x=>q.has(x.s)).sort((a,b)=>q.v(b.s)-q.v(a.s)),top=R.length?q.v(R[0].s):0,T=top>0?R.filter(x=>q.v(x.s)==top):[],mine=me&&T.includes(me);
+  const lead=T.length?`${q.lead}: ${T.map(x=>x.me&&!PTY.ro?"you":E(x.nm)).join(" and ")}`:q.k=="a"?`Needs ${RLMIN} d20 rolls`:"Nobody yet";
+  const big=me?(q.has(me.s)?q.f(me.s):q.k=="a"?"–":0):T.length?q.f(T[0].s):"–";
+  return `<details class="rlfn${mine?" top":""}" data-rlfn="${own?"m":"p"}${q.k}"${RLOP.get("f"+(own?"m":"p")+q.k)?" open":""}><summary><span class="rlfi${q.die?" die":""}"><img src="${q.im()}" alt=""></span><span class="rlst"><b>${q.n}</b><small>${lead}</small></span><em>${big}</em><i class="sddc" aria-hidden="true"></i></summary>
+  <ol>${R.length?R.map(x=>`<li class="${x.me?"me":""}"><i>${1+R.filter(y=>q.v(y.s)>q.v(x.s)).length}</i><span>${E(x.nm)}<small>${E(q.x(x.s))}</small></span><b>${q.f(x.s)}</b></li>`).join(""):`<li class="no">${q.k=="a"?`An average counts after ${RLMIN} d20 rolls.`:"No one is on the board yet."}</li>`}</ol></details>`}).join("")}</div>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rlfn)RLOP.set("f"+d.dataset.rlfn,d.open)},true);
 function rlParty(){const all=[];const me=puid,live=PTY.k&&!PTY.ro;
  for(const [u,v] of Object.entries(pJ||{})){if(!v||(live&&u==me))continue;let L=Array.isArray(v.rl)?v.rl:null;if(!L&&v.rlj)try{L=JSON.parse(v.rlj)}catch(e){}if(!Array.isArray(L))continue;const o=pOf(v.k);if(!o||o[0]!=u)continue;for(const r of L)all.push(Object.assign({who:pName(v.k)},r))}
  if(live){const nm=pName(PTY.k);for(const r of rlArr())all.push(Object.assign({who:nm},r))}
  return all}
 const rlMed=(attr,img,lbl,cls)=>`<button class="jmed amed rlm2${cls?" "+cls:""}" ${attr}><span class="pjr"><img src="${img}" alt=""></span><small>${lbl}</small></button>`;
 function rlBtn(t,lbl,img){return `<button class="jmed rlgo" data-rl="${t||""}"><span class="pjr"><img src="${img||rlImg(20)}" alt=""></span><small>${lbl}</small></button>`}
-function rollsView(){const ro=PTY.ro;const L=rlArr().filter(r=>RLF=="all"||rlFk(r)==RLF);
+function rollsView(){const ro=PTY.ro;const L=rlMineL();
  return `<section class="rlsec"><div class="ftab plqtop"><span>Dice rolls</span></div><div class="frame dkW rlframe"><div class="fi">
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
  <button class="rlczb" data-rlcz="1"><img src="${rlImg(20)}" alt=""><span>Customise dice</span></button><p class="rlwhere">For rolls the DM asks for outside a fight. <b>Saving throws</b> are on your Sheet, and <b>attacks and damage</b> are part of your turn in Battle.</p>`}
  </div></div>
- <div class="ftab"><span>Your roll history</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,RLMORE?300:20,!ro)}</div></section>`}
+ <div class="ftab"><span>${ro?"Dice stats":"Your stats"}</span></div><div class="frame dkW rlfunf"><div class="fi">${rlFun(1)}</div></div>
+ <div class="ftab"><span>${ro?"Roll history":"Your roll history"}</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,!ro)}</div></section>`}
 function rlCzOpen(){let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);RL={cz:1};rlCzPaint();requestAnimationFrame(()=>o.classList.add("on"))}
 function rlCzPaint(){const o=document.getElementById("rlov");if(!o)return;const my=rlMy();o.setAttribute("style",rlVars());
  o.innerHTML=`<div class="rlbox"><div class="rlhd2"><h2>Your dice</h2><button class="twx" data-rlclose="1">✕</button></div><p class="rlsay">Pick a set. Your rolls show in these colours.</p>
@@ -3581,7 +3657,8 @@ function rlCzPaint(){const o=document.getElementById("rlov");if(!o)return;const 
  <div class="rlczrow">${[4,6,8,10,12,100].map(d=>`<img src="${rlImg(d)}" alt="d${d}">`).join("")}</div>
  <button class="dndb rlsave" data-rlclose="1">Done</button></div>`}
 function rlBar(){return"";return `<div class="rlbar"><div class="rlbart">Record what you rolled</div><div class="rlbarb">${rlBtn("at","Attack",rlImg(20))}${rlBtn("dm","Damage",rlImg(8))}${rlBtn("sv","Save",rlImg(12))}${rlBtn("sk","Skill",rlImg(6))}</div></div>`}
-function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true,60)}</div>`}
+function rlPartyGrp(){return `<div class="rlbook rlparty">${rlList(rlParty(),true)}</div>`}
+function rlFunGrp(){const h=rlFun(0);return h?`<div class="frame dkW rlfunf"><div class="fi">${h}</div></div>`:""}
 
 // ---------- the step-by-step overlay ----------
 function rlOpen(t,ref){const p=rlProf();RL={p,t:t||"",w:"",ab:"",wn:"",n:"",k:"",slots:[],tog:{},m:0,cr:0,two:0,i:5,step:1,ref:ref||null,bis:6,sml:1};
@@ -3694,7 +3771,7 @@ function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
  // main dice: auto move on when every needed die has a number
  if(rlMainOk()&&(rlD20(R.t)||R.fx&&R.fx.length||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
 function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
- const L=rlArr();L.push(r);if(L.length>300)L.splice(0,L.length-300);save();try{pSaveNow()}catch(e){}
+ const L=rlArr();rlStamp(r);L.push(r);rlTrim(L);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
  if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
  if(r.p=="cn"||r.p=="gr"){RL.step="res";RL.last=r;rlPaint();rlRefresh();return}
@@ -3711,13 +3788,12 @@ function rlInit(){
   const j=T.querySelector('[data-v="journal"]');T.insertBefore(a,j)}
  try{V.rolls=rollsView}catch(e){}
  rlBattleHooks();
- document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rlmore],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit],[data-rlres]");if(!t)return;
+ document.addEventListener("click",e=>{const t=e.target.closest("[data-rl],[data-rlcz],[data-rlczk],[data-rlf],[data-rldel],[data-rlclose],[data-rlty],[data-rlw],[data-rlab],[data-rlwn],[data-rlstep],[data-rlgo],[data-rlv],[data-rlt],[data-rlo],[data-rlpx],[data-rlrm],[data-rlx],[data-rlk],[data-rltwo],[data-rlcr],[data-rltog],[data-rlbis],[data-rlsml],[data-rlm],[data-rlsave],[data-rlhit],[data-rlres]");if(!t)return;
   const D=t.dataset;
   if(!t.closest("#rlov")){
    if(D.rlcz){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlCzOpen();return}
    if(D.rl!==undefined){e.preventDefault();e.stopPropagation();if(PTY.ro)return;rlOpen(D.rl);return}
-   if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;RLMORE=0;rlRefresh();return}
-   if(D.rlmore){e.preventDefault();e.stopPropagation();RLMORE=1;rlRefresh();return}
+   if(D.rlf){e.preventDefault();e.stopPropagation();RLF=D.rlf;rlRefresh();return}
    if(D.rldel){e.preventDefault();e.stopPropagation();if(PTY.ro)return;if(RLDEL!=D.rldel){RLDEL=D.rldel;rlRefresh();return}const L=rlArr(),i=L.findIndex(r=>r.id==D.rldel);if(i>=0){L.splice(i,1);save();try{pSaveNow()}catch(_){}toast("Roll deleted")}RLDEL=null;rlRefresh();return}
    return}
   if(!RL)return;e.preventDefault();e.stopPropagation();const R=RL;const n=document.getElementById("rlN");if(n)R.n=n.value.trim();
