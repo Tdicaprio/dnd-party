@@ -1699,7 +1699,12 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .rlch.sm{padding:5px 9px;font-size:12px}
 .rlch.on{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;box-shadow:0 0 10px #e8c66a55}
 .rlch.big{padding:10px 18px;font-size:15px}
-.rlhb{padding:4px 0 8px}.rlhb .rlch{min-height:44px;flex:1;padding:8px 6px;font-size:15px;white-space:nowrap}.rlhbn{margin:2px 0;text-align:center;font:700 17px var(--title);color:#f3dfa8}
+.hrd{margin:12px 0;border:1.5px solid #8a6a2a;border-radius:6px;background:#151512}.hrd>summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;cursor:pointer;list-style:none;font:700 16px var(--title);color:#ffe9b0}.hrd>summary::-webkit-details-marker{display:none}.hrd>summary span{flex:1}.hrd small{display:block;font:400 13px/1.35 var(--body);color:#cfc3a6}.hrd[open]>summary .sddc{transform:rotate(180deg)}
+.hrn{margin:0;padding:0 12px 8px;font:400 13px/1.35 var(--body);color:#cfc3a6}
+.hrr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;border:0;border-top:1px solid #8a6a2a55;background:none;color:#f3e6c4;text-align:left;cursor:pointer}.hrr span{flex:1}.hrr b{font:700 15px var(--title)}
+.hrr>i{flex:none;position:relative;box-sizing:border-box;width:62px;height:30px;padding:0 9px;border-radius:15px;border:1.5px solid #8a6a2a;background:#26241d;color:#cfc3a6;font:700 13px/27px var(--body);text-align:right}.hrr>i::before{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c9,#b8862a 60%,#7a5418)}
+.hrr[aria-checked=true]>i{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;text-align:left}.hrr[aria-checked=true]>i::before{left:auto;right:3px}.hrr:focus-visible,.hrd>summary:focus-visible{outline:2px solid #ffe9b0;outline-offset:-2px}
+.hrs{padding:4px 0 8px;text-align:center}.hrs ul{list-style:none;margin:0 0 10px;padding:0}.hrs li{padding:6px 4px}.hrs li b{display:block;font:700 15px var(--title);color:#f3dfa8}.hrs li small{font:400 14px/1.35 var(--body);color:#cfc3a6}.hrs .btn{margin-top:8px}
 input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:9px 12px;border-radius:8px;border:1.5px solid #8a6a2a;background:#f3e3bd;color:#3a2412;font:17px "IM Fell English",Georgia,serif}
 .rlstage{position:relative;height:250px;margin:6px 0 0;perspective:900px}
 .rlcar{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .25s,transform .35s}
@@ -2477,8 +2482,7 @@ function pPlate(){const mk=myK(),on=pState=="on";
  else{p.textContent="Nobody has picked this one yet.";btn("This is me","claim",1)}
  if(!(window.claude&&window.claude.ready)&&pHadLocal&&k=="dimtor")btn("Copy for website","exp");
  if(document.querySelector(".pxb.r"))pCfgL.push(["Manage players & DMs","pxb-r"]);if(document.querySelector(".pxb.l"))pCfgL.push(["Sign out","pxb-l"]);
- if(rlHbCan())pCfgL.push(["Critical hit rule","house"]);
- const g=$("#pcfg");if(g){g.hidden=!pCfgL.length;pDockFit()}
+ const g=$("#pcfg");if(g){g.hidden=!pCfgL.length&&!rlHbCan();pDockFit()}
  $("#pNote").textContent=on?(pDM?"DM: open any character. Players only see their own.":"Only you and the DM can open your character."):"";
 }
 $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(e.target.closest("#pmsec")){pmClick(e);return}if(!b)return;
@@ -2505,8 +2509,8 @@ function pAct(a){const k=pSel,o=pOf(k);
   setTimeout(()=>{const w=pOf(k);if(w&&w[0]==puid)pEnter(k,puid,false);else toast("Someone else just picked that one")},400)});
 }
 let pCfgL=[];const LETTER='<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="21" rx="2" fill="#efe2c2" stroke="#c9a96a" stroke-width="1.5"/><path d="M2 3l14 11L30 3" fill="none" stroke="#8a6a3a" stroke-width="1.6"/><circle cx="16" cy="14" r="4.2" fill="#9b2a2a" stroke="#5e1414" stroke-width="1"/><path d="M14.3 14h3.4M16 12.3v3.4" stroke="#e8c66a" stroke-width="1"/></svg>';
-function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div><div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
- d.onclick=e=>{const b=e.target.closest("[data-pa]");if(!b)return;d.close();if(b.dataset.pa=="house")rlHbOpen();else if(b.dataset.pa!="x")pAct(b.dataset.pa)}}
+function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div>${rlHbCan()?hrDrop():""}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
+ d.onclick=e=>{const b=e.target.closest("[data-pa]");if(!b)return;d.close();if(b.dataset.pa!="x")pAct(b.dataset.pa)}}
 async function pEnter(k,owner,ro){
  let data=null;
  try{const s=await pTO(pdb.doc("chars/"+owner).get(),10000);
@@ -2758,7 +2762,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=33")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=34")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2828,7 +2832,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{rlDeath,rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{rlDeath,rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3021,9 +3025,9 @@ function avCzInit(){bw.addEventListener("click",e=>{const b=e.target.closest("[d
 /*HD*/
 function hdI(){if(PTY.k=="dimtor"){const c=parseInt(((AB.find(a=>a[0]=="CON")||[])[2]||"0").replace("+",""))||0;return{d:8,n:CLV,con:c}}return window.GA&&GA.hd&&GA.isGen&&GA.isGen()?GA.hd():null}
 function hdRow(){const h=hdI();if(!h)return "";const u=Math.min(h.n,st.hdU||0);return `<div class="pw2 slw hdw"><div class="pwr"><button class="pmed" data-hdinfo="1" aria-label="About hit dice"><img src="img/a-dice.jpg" alt=""></button><div class="pn"><b>Hit Dice d${h.d}</b></div>${pipsRow(h.n,u,'data-hdu="1"',"")}</div></div>`}
-function hdLong(n){st.hdU=Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(n/2)))}
+function hdLong(n){st.hdU=hrOn("hd")?0:Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(n/2)))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hdu],[data-hdinfo]");if(!b||!b.closest("#app,.bwc"))return;e.stopPropagation();const h=hdI();if(!h)return;
- if(b.dataset.hdinfo){bshow({ic:"dice",c:"dkW",t:"Hit Dice",p:`You have <b>${h.n-Math.min(h.n,st.hdU||0)} of ${h.n}</b> left (d${h.d} each).<br>On a <b>short rest</b>, tap one to spend it: roll d${h.d} ${h.con>=0?"+":"−"} ${Math.abs(h.con)} and heal that much.<br>A <b>long rest</b> gives back half your dice (${Math.max(1,Math.floor(h.n/2))}).`,b:[["OK","pri",bclose]]});return}
+ if(b.dataset.hdinfo){bshow({ic:"dice",c:"dkW",t:"Hit Dice",p:`You have <b>${h.n-Math.min(h.n,st.hdU||0)} of ${h.n}</b> left (d${h.d} each).<br>On a <b>short rest</b>, tap one to spend it: roll d${h.d} ${h.con>=0?"+":"−"} ${Math.abs(h.con)} and heal that much.<br>A <b>long rest</b> gives back ${hrOn("hd")?"all your dice (Home Brew rule)":`half your dice (${Math.max(1,Math.floor(h.n/2))})`}.`,b:[["OK","pri",bclose]]});return}
  if(PTY.ro)return;const y=scrollY;
  if(b.classList.contains("used")){st.hdU=Math.max(0,(st.hdU||0)-1);save();render();scrollTo(0,y);toast("Hit die back");return}
  const r=1+Math.floor(Math.random()*h.d),x=Math.max(1,r+h.con);st.hdU=(st.hdU||0)+1;
@@ -3080,7 +3084,7 @@ const STIC={"AC":"a-ward","Speed":"a-wind","Init":"a-hourglass","Save DC":"a-eye
 function pStatIc(){try{document.querySelectorAll('#app details[data-sdd=rs] .grest:not(.grest2)').forEach(g=>{g.classList.add("grest2");const hd=g.querySelector(".hdw"),sb=g.querySelector('[data-rest=S],[data-grest=S]'),lb=g.querySelector('[data-rest=L],[data-grest=L]');if(!sb||!lb)return;
  const card=(btn,t,x)=>{const c=document.createElement("div");c.className="rcard";const h=document.createElement("div");h.className="rch";h.appendChild(btn);h.insertAdjacentHTML("beforeend",`<div class="rct"><b>${t}</b><small>${x}</small></div>`);c.appendChild(h);return c};
  const c1=card(sb,"Short rest","An hour's breather. Tap a hit die below to roll it and heal (you add your CON). Tap a used one to undo. Then tap Short rest for any powers that come back.");if(hd){hd.insertAdjacentHTML("afterbegin","");c1.appendChild(hd)}
- const c2=card(lb,"Long rest","Sleep through the night: full HP, spell slots and powers back, and half your hit dice return.");
+ const c2=card(lb,"Long rest","Sleep through the night: full HP, spell slots and powers back, and "+(hrOn("hd")?"all":"half")+" your hit dice return.");
  g.innerHTML="";g.append(c1,c2)})}catch(e){}try{const bt=document.querySelector("#app .btop");if(bt&&!document.querySelector("#app .bstate")){const cs=(st.cond||[]);const d=document.createElement("div");d.className="sbx stb stb2 bstate";
  d.innerHTML=`<small class="sth">State</small>${cs.length?`<div class="stc">${cs.map(c=>`<button class="chip2 on" data-cond="${pEsc(c)}" aria-label="Remove ${pEsc(c)}">${pEsc(c)} ✕</button>`).join("")}</div>`:`<div class="stn">Normal</div>`}<select id="condSel" aria-label="Add a condition"><option value="">+ Add</option>${CONDS.filter(([c])=>!cs.includes(c)).map(([c])=>`<option value="${pEsc(c)}">${pEsc(c)}</option>`).join("")}</select>`;bt.after(d)}}catch(e){}document.querySelectorAll("#app .abt em:not(.emf)").forEach(e=>{const m=/^([+\-−]?)(\d+)$/.exec(e.textContent.trim());e.classList.add("emf");if(m)e.innerHTML=`<i class="emsg">${m[1]=="-"||m[1]=="−"?"−":m[1]}</i><span>${m[2]}</span>`});const st0=document.querySelector("#app .stats");if(!st0)return;
  {const hf=st0.closest(".hero2")&&st0.closest(".frame");if(hf){const f=document.createElement("div");f.className="frame dkW stfr";f.innerHTML='<div class="fi"></div>';f.firstChild.appendChild(st0);hf.after(f)}}
@@ -3623,25 +3627,49 @@ function rlProf(){let p;
 const rlNote=(p,re)=>(p.notes||[]).find(n=>re.test(n[0]));
 const rlHas=(p,re)=>p.it.some(n=>re.test(n));
 // ---------- natural 20s and critical hits (2014 rules) ----------
-// how the table plays criticals, one setting for the whole party, set by the DM in pmap/rules {cr}: "hb" = Home Brew, anything else = Official Rule.
-// Official: roll the damage dice twice. Home Brew: every one of those dice counts at full, and you roll them once on top.
+// the table's house rules, one setting for the whole party, set by the DM in pmap/rules {cr:"hb"|"of", nat, pot, sp, hd: 1|0}. Everything is official until switched on.
 let pRules={};try{pRules=JSON.parse(localStorage.getItem("pRules")||"{}")||{}}catch(e){}
-const rlHb=()=>pRules.cr=="hb";
+// [key, name, what it does when on, the official rule]
+const HRL=[["cr","Bigger critical hits","Full damage, plus your roll. A longsword critical is 8 + 1d8 + Strength.","Roll the damage dice twice. A longsword critical is 2d8 + Strength."],
+ ["nat","Natural 20s and 1s always count","On checks and saves, a 20 always succeeds and a 1 always fails.","On checks and saves, your total still has to beat the DC."],
+ ["pot","Potions as a bonus action","Drink your own potion as a bonus action.","Drinking a potion takes your action."],
+ ["sp","Two big spells in a turn","Cast a levelled spell with your action and another with your bonus action.","If you cast a bonus action spell, your action can only cast a cantrip."],
+ ["hd","All hit dice back on a long rest","A long rest gives back every hit die.","A long rest gives back half your hit dice."]];
+const hrOn=k=>k=="cr"?pRules.cr=="hb":!!pRules[k];
+const rlHb=()=>hrOn("cr");
+// Official: roll the damage dice twice. Home Brew: every one of those dice counts at full, and you roll them once on top.
 const rlX=R=>R.cr&&!R.hb?2:1;
 // the full damage a Home Brew critical adds: [[label,value]], one for the main dice and one for each extra. Dice that only a critical adds don't count.
 function rlFull(R){if(!R.cr||!R.hb||R.t!="dm")return [];const G=new Map();for(const s of R.slots)if(s.v!=null&&!s.au){const k=s.l||"";if(!G.has(k))G.set(k,[]);G.get(k).push(s.s)}
  return [...G].map(([l,a])=>[`${l||"Damage"} at full (${rlDn(a.map(s=>[1,s]))})`,a.reduce((x,s)=>x+s,0)])}
 const rlDn=D=>{const G=new Map();for(const [n,s] of D)G.set(s,(G.get(s)||0)+n);return [...G].map(([s,n])=>`${n}d${s}`).join(" + ")};
 const rlHbSay=D=>`Home Brew critical: the app adds a full <b>${D.reduce((a,[n,s])=>a+n*s,0)}</b> on top.`;
-function rlRulesGot(v){const was=rlHb();pRules=v||{};try{localStorage.setItem("pRules",JSON.stringify(pRules))}catch(e){}if(was!=rlHb())rlHbPaint()}
+function rlRulesGot(v){const was=JSON.stringify(pRules);pRules=v||{};const now=JSON.stringify(pRules);if(was==now)return;try{localStorage.setItem("pRules",now)}catch(e){}hrPaint()}
 const rlHbCan=()=>pDM||pState=="off";
-function rlHbHTML(){const h=rlHb(),can=rlHbCan()&&!PTY.ro;
- return `<div class="rlhb">${can?`<div class="rlmode" role="group" aria-label="Critical hit rule">${[["","Official Rule"],["hb","Home Brew"]].map(([k,l])=>`<button class="rlch${h==(k=="hb")?" on":""}" data-rlhb="${k||"of"}" aria-pressed="${h==(k=="hb")}">${l}</button>`).join("")}</div>`:`<p class="rlhbn">${h?"Home Brew":"Official Rule"}</p>`}
- <p class="rlwhere">${h?"Full damage, plus your roll. A longsword critical is <b>8 + 1d8 + Strength</b>.":"Roll the damage dice twice. A longsword critical is <b>2d8 + Strength</b>."} ${can?"This sets it for the whole party.":"The DM sets this for the whole party."}</p></div>`}
-function rlHbPaint(){document.querySelectorAll(".rlhb").forEach(x=>{x.outerHTML=rlHbHTML()})}
-function rlHbOpen(){const d=pDlg(`<h3>Critical hits</h3>${rlHbHTML()}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);d.onclick=e=>{if(e.target.closest("[data-pa]"))d.close()}}
-document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rlhb]");if(!b||!rlHbCan())return;const v={cr:b.dataset.rlhb,t:Date.now()};if((v.cr=="hb")==rlHb())return;
- try{if(pdb)await pdb.doc("pmap/rules").set(v);rlRulesGot(v);toast(v.cr=="hb"?"Home Brew criticals are on":"Official Rule criticals are on")}catch(x){toast("Couldn't change the rule. Try again")}});
+const hrCount=()=>{const n=HRL.filter(x=>hrOn(x[0])).length;return n?`${n} of ${HRL.length} on`:"All off: playing by the official rules"};
+const hrRows=()=>HRL.map(([k,n,x,o])=>`<button class="hrr" role="switch" aria-checked="${hrOn(k)}" data-hr="${k}"><span><b>${n}</b><small>${hrOn(k)?x:"Official: "+o}</small></span><i aria-hidden="true">${hrOn(k)?"On":"Off"}</i></button>`).join("");
+// the drop-down in Settings, for the DM
+const hrDrop=()=>`<details class="hrd"><summary><span>Home Brew Rules<small class="hrc">${hrCount()}</small></span><i class="sddc" aria-hidden="true"></i></summary><p class="hrn">On is your table's rule, off is the official one. This changes it for the whole party.</p><div class="hrl">${hrRows()}</div></details>`;
+// what everyone sees on the Rolls page
+function hrShow(){const L=HRL.filter(x=>hrOn(x[0]));return `<div class="hrs">${L.length?`<ul>${L.map(([k,n,x])=>`<li><b>${n}</b><small>${x}</small></li>`).join("")}</ul>`:`<p class="rlwhere">Playing by the official rules.</p>`}${rlHbCan()&&!PTY.ro?`<button class="btn" data-hropen="1">Change the rules</button>`:`<p class="rlwhere">The DM sets these for the whole party.</p>`}</div>`}
+function hrPaint(){document.querySelectorAll(".hrl").forEach(l=>{const a=document.activeElement,k=a&&l.contains(a)&&a.dataset.hr;l.innerHTML=hrRows();if(k)l.querySelector(`[data-hr=${k}]`).focus()});document.querySelectorAll(".hrc").forEach(x=>{x.textContent=hrCount()});document.querySelectorAll(".hrs").forEach(x=>{x.outerHTML=hrShow()})}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-hr],[data-hropen]");if(!t||!rlHbCan())return;
+ if(t.dataset.hropen){const d=pDlg(`<h3>Settings</h3>${hrDrop()}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);d.querySelector(".hrd").open=true;d.onclick=e=>{if(e.target.closest("[data-pa]"))d.close()};return}
+ const k=t.dataset.hr,on=!hrOn(k),v=Object.assign({},pRules,{[k]:k=="cr"?(on?"hb":"of"):on?1:0,t:Date.now()});
+ try{if(pdb)await pdb.doc("pmap/rules").set(v);rlRulesGot(v)}catch(x){toast("Couldn't change the rule. Try again")}});
+// natural 20s and 1s on checks and saves: "pass", "fail" or "" when the total decides. Death saves have their own rule, and contests compare totals.
+const hrNat=(r,death)=>{if(!hrOn("nat")||death||!["sk","ab","tl","sv"].includes(r.p))return "";const n=rlNat(r);return n==20?"pass":n==1?"fail":""};
+// ---------- drink a potion as a bonus action (house rule) ----------
+const potText=it=>[it.note,it.det&&it.det.desc,(DMG_M.find(x=>x[0].toLowerCase()==String(it.name).toLowerCase())||[])[5]].filter(Boolean).join(" ").replace(/<[^>]*>/g,"");
+const potList=()=>hrOn("pot")?(st.items||[]).filter(x=>x.slot=="potion"&&(x.qty||1)>0):[];
+// F={show,k,next(),back()}; next is called with the bonus action already spent
+function potOpen(F){const L=potList();F.show({k:F.k,ic:"heart",c:"dkS",t:"Drink a potion",p:"Pick one from your pack.",b:L.map(it=>[`<span>🧪</span> ${pEsc(it.name)}${(it.qty||1)>1?" ×"+it.qty:""} <small>${pEsc(it.note||potText(it).slice(0,90))}</small>`,"pri",()=>potDrink(it,F)]),foot:[["← Back","ghost",F.back]]})}
+function potDrink(it,F){const tx=potText(it),m=/\bheals?\s+(\d+d\d+(?:\s*\+\s*\d+)?)/i.exec(tx);
+ const used=()=>{const x=itm(it.id);if(x){if((x.qty||1)>1)x.qty--;else st.items=st.items.filter(y=>y.id!=x.id)}F.spend();save()};
+ const nx=[["Next: extras","pri",F.next]];
+ if(!m){used();return F.show({k:F.k,ic:"heart",c:"dkS",t:"You drink it",p:`<b>${pEsc(it.name)}</b><br>${pEsc(tx||"Ask the DM what it does.")}`,b:nx})}
+ rlGo({t:"hl",w:it.name,dice:m[1],fl:"Potion",cb:{done:d=>{const was=rlHp();if(rlGen())GA.heal(d.v);else st.hp=Math.min(MAXHP,(st.hp||0)+d.v);used();
+  F.show({k:F.k,ic:"heart",c:"dkS",t:"You drink it",p:`<b>${pEsc(it.name)}</b>: you rolled <b>${d.v}</b> and got back <b>${rlHp()-was} HP</b>.`,b:nx})}}})}
 // lowest d20 number that is a critical for this attack: Champions crit on 19 (level 3) and 18 (level 15) with weapons. Only a 20 hits no matter what.
 const rlCritAt=(p,r)=>r.wn&&r.wn!="Spell attack"&&r.wn!="Other"&&p.scl=="champion"?(p.L>=15?18:p.L>=3?19:20):20;
 const rlMelee=w=>!!w&&!w.rng;
@@ -3717,7 +3745,7 @@ function rlChips(r){const E=pEsc,d=r.d||[],out=[],G=new Map();
  d.forEach((x,i)=>{if(!x[2]){out.push(`<span class="rlc${rlKept(r,i)?"":" drop"}" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(x[0],r.ds||"crimson")}" alt=""><i>d${x[0]}</i><b>${x[1]}</b></span>`);return}const k=x[2]+"|"+x[0];if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
  for(const a of G.values())out.push(`<span class="rlc rlbx" style="${rlVars(r.ds||"crimson")}"><img src="${rlImg(a[0][0],r.ds||"crimson")}" alt=""><i>${a.length>1?a.length:""}d${a[0][0]} ${E(a[0][2])}${a.length>1&&a.length<5?" ("+a.map(x=>x[1]).join(", ")+")":""}</i><b>${a.reduce((s,x)=>s+(+x[1]||0),0)}</b></span>`);
  return out.join("")}
-function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push(r.hb?"Critical hit (Home Brew)":"Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");if(r.h=="pass")tags.push("Saved");if(r.hv)tags.push("Half damage");if(r.h=="won")tags.push("Won");if(r.h=="lost")tags.push("Lost");if(r.h=="tie")tags.push("Tie");if(r.h=="gpass")tags.push("Group passed");if(r.h=="gfail")tags.push("Group failed");if(r.h=="fail")tags.push("Failed");
+function rlLi(r,who,mine){const E=pEsc;const tags=[];if(r.k=="adv")tags.push("Advantage");if(r.k=="dis")tags.push("Disadvantage");if(r.cr)tags.push(r.hb?"Critical hit (Home Brew)":"Critical hit");if(r.h=="hit")tags.push("Hit!");if(r.h=="crit")tags.push("Critical hit!");if(r.h=="miss")tags.push("Miss");if(r.h=="pass")tags.push(r.p=="sv"||r.p=="Save"?"Saved":"Passed");if(r.hv)tags.push("Half damage");if(r.h=="won")tags.push("Won");if(r.h=="lost")tags.push("Lost");if(r.h=="tie")tags.push("Tie");if(r.h=="gpass")tags.push("Group passed");if(r.h=="gfail")tags.push("Group failed");if(r.h=="fail")tags.push("Failed");
  const nat=rlNat(r),n20=nat==20,n1=nat==1;
  return `<li class="rli${n20?" crit":""}${n1?" fumble":""}${RLDEL==r.id?" del":""}"><div class="rlhd"><b>${who?`<span class="rlwho">${E(who)}</span> · `:""}${E(rlTitle(r))}</b><time>${rlTime(r.t)}</time>${mine?`<button class="rldel" data-rldel="${r.id}" aria-label="Delete this roll">${RLDEL==r.id?"Delete?":"✕"}</button>`:""}</div>
  ${r.n||r.tg?`<p class="rlnote">${E([r.n,r.tg?"Target: "+r.tg:""].filter(Boolean).join(" · "))}</p>`:""}<div class="rlrow"><span class="rldd">${rlChips(r)}</span><em class="rltot">${rlTot(r)}</em></div>
@@ -3791,7 +3819,7 @@ function rollsView(){const ro=PTY.ro;const L=rlMineL();
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
  <button class="rlczb" data-rlcz="1"><img src="${rlImg(20)}" alt=""><span>Customise dice</span></button><p class="rlwhere">For rolls the DM asks for outside a fight. <b>Saving throws</b> are on your Sheet, and <b>attacks and damage</b> are part of your turn in Battle.</p>`}
  </div></div>
- <div class="ftab"><span>Critical hits</span></div><div class="frame dkW"><div class="fi">${rlHbHTML()}</div></div>
+ <div class="ftab"><span>Home Brew Rules</span></div><div class="frame dkW"><div class="fi">${hrShow()}</div></div>
  <div class="ftab"><span>${ro?"Dice stats":"Your stats"}</span></div><div class="frame dkW rlfunf"><div class="fi">${rlFun(1)}</div></div>
  <div class="ftab"><span>${ro?"Roll history":"Your roll history"}</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,!ro)}</div></section>`}
 function rlCzOpen(){let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);RL={cz:1};rlCzPaint();requestAnimationFrame(()=>o.classList.add("on"))}
@@ -3882,7 +3910,7 @@ function rlStep4(){const R=RL,p=R.p,E=pEsc;const ini=R.t=="in";if(ini){R.tog={};
  return `<div class="rlbook rlsum"><div class="rlhd"><b>${E(rlTitle(r))}</b></div>${r.n?`<p class="rlnote">${E(r.n)}</p>`:""}<div class="rlrow"><span class="rldd">${dice}</span></div>
   <ul class="rlbrk">${auto.length?auto.map(([l,v])=>`<li><span>${E(l)}</span><b>${rlSg(v)}</b></li>`).join(""):`<li class="none"><span>No bonus from your character for this roll</span></li>`}
   ${ex.filter(x=>x.f&&R.tog[x.id]).map(x=>`<li class="x"><span>${E(x.l)}</span><b>${rlSg(x.f)}</b></li>`).join("")}${R.m?`<li class="x"><span>Other bonus</span><b>${rlSg(R.m)}</b></li>`:""}</ul>
-  <p class="rlbd">${rlBd(r)}</p>${nat==20?`<p class="rltags"><span class=c>Natural 20!</span></p>${R.death?"":R.t=="at"?`<p class="rlnote">It hits whatever their AC is, and it's a critical: ${R.hb?"full damage, plus your roll":"every damage die is doubled"}.</p>`:ini?"":`<p class="rlnote">The best you can roll, but only attacks succeed automatically on a 20. Here your total still has to reach the DC.</p>`}`:nat==1?`<p class="rltags"><span class=f>Natural 1</span></p>`:""}</div>
+  <p class="rlbd">${rlBd(r)}</p>${nat==20?`<p class="rltags"><span class=c>Natural 20!</span></p>${R.death?"":hrNat(r)?`<p class="rlnote">Home Brew rule: a natural 20 always succeeds, whatever the DC.</p>`:R.t=="at"?`<p class="rlnote">It hits whatever their AC is, and it's a critical: ${R.hb?"full damage, plus your roll":"every damage die is doubled"}.</p>`:ini?"":`<p class="rlnote">The best you can roll, but only attacks succeed automatically on a 20. Here your total still has to reach the DC.</p>`}`:nat==1?`<p class="rltags"><span class=f>Natural 1</span></p>${hrNat(r,R.death)?`<p class="rlnote">Home Brew rule: a natural 1 always fails, whatever your total.</p>`:""}`:""}</div>
  ${ex.length?`<div class="rlq sm">Anything else helping?</div><div class="rltogs">${ex.map(x=>`<button class="rltog${R.tog[x.id]?" on":""}" data-rltog="${x.id}"><b>${E(x.l)}</b><small>${x.f?rlSg(x.f):`+${R.cr&&R.hb?x.n*x.s+" + ":""}${x.n}d${x.s}`}</small></button>`).join("")}</div>
   ${R.tog.bi?`<div class="rlmode sm">${[6,8,10,12].map(s=>`<button class="rlch sm${R.bis==s?" on":""}" data-rlbis="${s}">d${s}</button>`).join("")}</div>`:""}
   ${R.tog.sm?`<div class="rlmode sm">${[1,2,3,4].map(l=>`<button class="rlch sm${R.sml==l?" on":""}" data-rlsml="${l}">${["","1st","2nd","3rd","4th"][l]} slot</button>`).join("")}</div>`:""}`:""}
@@ -3919,7 +3947,7 @@ function rlPadDone(v){const R=RL;R.slots[R.si].v=v;const s=R.slots[R.si];
  if(R.ret==4){const n2=R.slots.findIndex(x=>x.v==null&&x.l);if(n2>=0){R.si=n2;rlPaint();return}R.step=4;rlPaint();return}
  // main dice: auto move on when every needed die has a number
  if(rlMainIn()&&(rlD20(R.t)||R.fx&&R.fx.length||R.t=="dm"&&R.wn&&R.wn!="Other"&&R.wn!="Spell attack")){const n2=R.slots.findIndex(x=>x.v==null);if(n2>=0){R.si=n2;rlPaint();return}R.step=4}else R.step=2;rlPaint()}
-function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);
+function rlSave(){if(!RL)return;const r=rlRec();if(!r.d.length&&!r.b.length){toast("Tap a die first");return}r.v=rlTot(r);{const h=hrNat(r,RL.death);if(h)r.h=h}
  const L=rlArr();rlStamp(r);L.push(r);rlTrim(L);save();try{pSaveNow()}catch(e){}
  toast(`Saved: ${rlTitle(r)} = ${r.v}`);
  if(RL.tog.sm)r.sml=RL.sml;if(RL.tog.sn)r.sn=1;
@@ -3982,11 +4010,13 @@ function rlInit(){
 // after a saving throw: passed or failed, then damage if any
 function rlSvMark(r,h){const x=rlArr().find(y=>y.id==r.id);if(x){x.h=h;save();try{pSaveNow()}catch(_){}}}
 function rlSvRes(r,F){const k=r.ab||"",nm=RLAN[k]||"Saving";const p=rlProf();const ev=k=="DEX"&&(["rogue","monk"].includes(p.cls)&&p.L>=7);
- F.show({die:1,dv:String(r.v),c:"dkS",t:`${nm} save: ${r.v}`,p:"Tell the DM your total. Did you pass?",grid:1,
-  b:[["SAVED","hit",()=>{rlSvMark(r,"pass");F.show({ic:"shield",c:"dkS",t:"Saved!",p:ev?"<b>Evasion:</b> if it was half damage on a save, you take none.":"Did you still take any damage? Some effects do half damage on a save.",
-     b:[["No damage","pri",F.close],ev?null:["Half damage <small>type how much</small>","",F.hit]].filter(Boolean),foot:[["Another save","ghost",F.again]]})}],
-   ["FAILED","miss",()=>{rlSvMark(r,"fail");F.show({ic:"skull",c:"dkR",t:"Failed",p:ev?"<b>Evasion:</b> you take only half the damage.":"Did it hurt you, or was it just an effect?",
-     b:[["I took damage <small>type how much</small>","pri",F.hit],["No damage, just an effect <small>e.g. charmed, knocked prone</small>","",F.close]],foot:[["Another save","ghost",F.again]]})}]]})}
+ const by=hrNat(r),why=by?`Natural ${by=="pass"?20:1}: under your Home Brew rule it ${by=="pass"?"always succeeds":"always fails"}. `:"";
+ const ok=()=>{rlSvMark(r,"pass");F.show({ic:"shield",c:"dkS",t:"Saved!",p:why+(ev?"<b>Evasion:</b> if it was half damage on a save, you take none.":"Did you still take any damage? Some effects do half damage on a save."),
+     b:[["No damage","pri",F.close],ev?null:["Half damage <small>type how much</small>","",F.hit]].filter(Boolean),foot:[["Another save","ghost",F.again]]})};
+ const no=()=>{rlSvMark(r,"fail");F.show({ic:"skull",c:"dkR",t:"Failed",p:why+(ev?"<b>Evasion:</b> you take only half the damage.":"Did it hurt you, or was it just an effect?"),
+     b:[["I took damage <small>type how much</small>","pri",F.hit],["No damage, just an effect <small>e.g. charmed, knocked prone</small>","",F.close]],foot:[["Another save","ghost",F.again]]})};
+ if(by)return by=="pass"?ok():no();
+ F.show({die:1,dv:String(r.v),c:"dkS",t:`${nm} save: ${r.v}`,p:"Tell the DM your total. Did you pass?",grid:1,b:[["SAVED","hit",ok],["FAILED","miss",no]]})}
 // ---------- death saves ----------
 const rlGen=()=>!!(window.GA&&GA.isGen&&GA.isGen());
 const rlHp=()=>rlGen()?GA.hp():st.hp;
@@ -4042,8 +4072,8 @@ function rlSpell(o){const F=o.F,E=pEsc;
  F.show({k:F.k,ic:"bolt",c:"dkW",t:"Cast "+E(o.n),p:o.fx||"",b:[[F.nl,"pri",F.next]]})}
 // concentration check after taking damage: CON save through the dice recorder
 function rlConc(dc,show,close,lose){const c=st.conc||(st.gen&&st.conc)||"";
- rlGo({t:"sv",ab:"CON",w:"Concentration",cb:{done:r=>{const ok=r.v>=dc;if(!ok)lose();
-  show({die:1,dv:String(r.v),c:ok?"dkS":"dkR",ic:ok?"ward":"skull",t:ok?"Still concentrating":"Concentration lost",p:ok?`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. Your spell holds.`:`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. The spell ends.`,b:[["OK","pri",close]]})}}})}
+ rlGo({t:"sv",ab:"CON",w:"Concentration",cb:{done:r=>{const by=hrNat(r),ok=by?by=="pass":r.v>=dc;if(!ok)lose();
+  show({die:1,dv:String(r.v),c:ok?"dkS":"dkR",ic:ok?"ward":"skull",t:ok?"Still concentrating":"Concentration lost",p:by?`Natural ${ok?20:1}: under your Home Brew rule it ${ok?"always succeeds. Your spell holds":"always fails. The spell ends"}.`:ok?`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. Your spell holds.`:`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. The spell ends.`,b:[["OK","pri",close]]})}}})}
 
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
@@ -4781,10 +4811,10 @@ function axeDmg(cr){const b=BT(),ds=!b.ds;b.ds=1;mark(1);
  if(ds&&pl("cd"))o.unshift([`Destructive Wrath: thunder = ${cr?16:8} <small>max, no roll · ${pl("cd")} left</small>`,"gold",()=>{st.pw.cd++;save();toast(`Thunder maxed: ${cr?16:8}`);stepBonus()}]);
  bshow({k:sk(1),ic:"axe",c:"dkG",t:cr?"Critical hit!":"Hit!",p,b:o})}
 function missed(next,i){mark(i);bshow({k:sk(i),die:1,dv:"✕",c:"dkR",t:"Missed",p:"No damage this time.",b:[[i==1?"Next: bonus action":"Next: extras","pri",next]]})}
-function spellList(kind){const b=BT(),lim=kind=="Action"&&b.bs;
+function spellList(kind){const b=BT(),two=hrOn("sp"),lim=kind=="Action"&&b.bs&&!two;
  const L=SP.filter(s=>s[2].startsWith(kind)).sort((x,y)=>x[1]-y[1]);
- const o=L.map(s=>{const l=s[1],no=l&&(!left(l)||lim||(kind=="Bonus"&&b.ls));return [`<span class="lgem lv${l}">${l||"C"}</span>${s[0]} <small>${l?`${left(l)} slot${left(l)==1?"":"s"} left`:"free"}${s[5].includes("C")?" · Conc":""}</small>`,"sp",()=>spellPeek(s,kind),no]});
- bshow({k:sk(kind=="Action"?1:2),ic:"bolt",c:"dkW",t:kind=="Action"?"Cast a spell":"Bonus spell",p:lim?"You cast a bonus spell, so only cantrips now.":kind=="Bonus"&&b.ls?"You cast a levelled spell, so no bonus spells this turn.":"",b:o,foot:[["← Back","ghost",kind=="Action"?stepAction:stepBonus]]})}
+ const o=L.map(s=>{const l=s[1],no=l&&(!left(l)||lim||(kind=="Bonus"&&b.ls&&!two));return [`<span class="lgem lv${l}">${l||"C"}</span>${s[0]} <small>${l?`${left(l)} slot${left(l)==1?"":"s"} left`:"free"}${s[5].includes("C")?" · Conc":""}</small>`,"sp",()=>spellPeek(s,kind),no]});
+ bshow({k:sk(kind=="Action"?1:2),ic:"bolt",c:"dkW",t:kind=="Action"?"Cast a spell":"Bonus spell",p:lim?"You cast a bonus spell, so only cantrips now.":kind=="Bonus"&&b.ls&&!two?"You cast a levelled spell, so no bonus spells this turn.":"",b:o,foot:[["← Back","ghost",kind=="Action"?stepAction:stepBonus]]})}
 function spellPeek(s,kind){const [n,l,tm,d,eg,f]=s,i=kind=="Action"?1:2;
  bshow({k:sk(i),ic:"bolt",c:"lv"+l,t:n,p:`<div class="pkm">${l?ORD9[l]+"-level spell":"Cantrip"} · ${tm}${f.includes("C")?" · Concentration":""}</div>${d}${eg?`<div class="eg">e.g. ${eg}</div>`:""}${l?`<div class="eg">Casting uses a ${ORD9[l]}-level slot (${left(l)} left).</div>`:""}${f.includes("C")&&st.conc&&st.conc!=n?`<div class="eg">This will end ${esc(st.conc)}.</div>`:""}`,
   b:[[l?`Cast it <small>uses 1 slot</small>`:"Cast it <small>free</small>","pri",()=>castFlow(s,kind)]],foot:[["← Back","ghost",()=>spellList(kind)]]})}
@@ -4802,7 +4832,8 @@ function castFlow(s,kind,free){const b=BT(),n=s[0],l=s[1],x=BTS[n]||{},i=kind=="
 function stepBonus(){if(stepLk(2))return;const b=BT(),o=[];
  if(b.sw)o.push(["<span>🗡</span> Spiritual Weapon attacks <small>move 20 ft + hit, no slot</small>","pri",()=>castFlow(SP.find(s=>s[0]=="Spiritual Weapon"),"Bonus",1)]);
  o.push(["<span>💖</span> Cast a bonus spell <small>Healing Word, Spiritual Weapon</small>","",()=>spellList("Bonus")]);
- bshow({k:sk(2),ic:"bolt",c:"lv2",t:"BONUS ACTION",p:"Optional. Pick one or skip."+(b.ls?"<div class='eg'>You cast a levelled spell, so no bonus spells now. Spiritual Weapon can still attack.</div>":"")+"<div class='eg'>Off-hand attack only with a light weapon in each hand, e.g. two handaxes.</div>",b:o,foot:[["Skip bonus action","ghost",()=>{mark(2);stepExtra()}]]})}
+ if(potList().length)o.push(["<span>🧪</span> Drink a potion <small>Home Brew rule</small>","",()=>potOpen({show:bshow,k:sk(2),spend:()=>mark(2),next:stepExtra,back:stepBonus})]);
+ bshow({k:sk(2),ic:"bolt",c:"lv2",t:"BONUS ACTION",p:"Optional. Pick one or skip."+(b.ls&&!hrOn("sp")?"<div class='eg'>You cast a levelled spell, so no bonus spells now. Spiritual Weapon can still attack.</div>":"")+"<div class='eg'>Off-hand attack only with a light weapon in each hand, e.g. two handaxes.</div>",b:o,foot:[["Skip bonus action","ghost",()=>{mark(2);stepExtra()}]]})}
 function stepExtra(){mark(3);const b=BT(),r=[];
  r.push("<b>Free:</b> draw or stow your axe, open a door, shout a few words.");
  if(st.conc)r.push(`<b>Concentrating:</b> ${esc(st.conc)}. Take damage and you roll a CON save.`);
