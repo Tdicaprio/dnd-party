@@ -1699,7 +1699,7 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .rlch.sm{padding:5px 9px;font-size:12px}
 .rlch.on{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;box-shadow:0 0 10px #e8c66a55}
 .rlch.big{padding:10px 18px;font-size:15px}
-.rlhb{padding:4px 0 8px}.rlhb .rlch{min-height:44px;flex:1;padding:8px 6px;text-align:center;justify-content:center;white-space:nowrap}.rlhbn{margin:2px 0;text-align:center;font:700 17px var(--title);color:#f3dfa8}
+.rlhb{padding:4px 0 8px}.rlhb .rlch{min-height:44px;flex:1;padding:8px 6px;font-size:15px;white-space:nowrap}.rlhbn{margin:2px 0;text-align:center;font:700 17px var(--title);color:#f3dfa8}
 input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:9px 12px;border-radius:8px;border:1.5px solid #8a6a2a;background:#f3e3bd;color:#3a2412;font:17px "IM Fell English",Georgia,serif}
 .rlstage{position:relative;height:250px;margin:6px 0 0;perspective:900px}
 .rlcar{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .25s,transform .35s}
@@ -3635,7 +3635,7 @@ const rlHbSay=D=>`Home Brew critical: the app adds a full <b>${D.reduce((a,[n,s]
 function rlRulesGot(v){const was=rlHb();pRules=v||{};try{localStorage.setItem("pRules",JSON.stringify(pRules))}catch(e){}if(was!=rlHb())rlHbPaint()}
 const rlHbCan=()=>pDM||pState=="off";
 function rlHbHTML(){const h=rlHb(),can=rlHbCan()&&!PTY.ro;
- return `<div class="rlhb">${can?`<div class="rlmode" role="group" aria-label="Critical hit rule">${[["","Official Rule"],["hb","Home Brew"]].map(([k,l])=>`<button class="rlch big${h==(k=="hb")?" on":""}" data-rlhb="${k||"of"}" aria-pressed="${h==(k=="hb")}">${l}</button>`).join("")}</div>`:`<p class="rlhbn">${h?"Home Brew":"Official Rule"}</p>`}
+ return `<div class="rlhb">${can?`<div class="rlmode" role="group" aria-label="Critical hit rule">${[["","Official Rule"],["hb","Home Brew"]].map(([k,l])=>`<button class="rlch${h==(k=="hb")?" on":""}" data-rlhb="${k||"of"}" aria-pressed="${h==(k=="hb")}">${l}</button>`).join("")}</div>`:`<p class="rlhbn">${h?"Home Brew":"Official Rule"}</p>`}
  <p class="rlwhere">${h?"Full damage, plus your roll. A longsword critical is <b>8 + 1d8 + Strength</b>.":"Roll the damage dice twice. A longsword critical is <b>2d8 + Strength</b>."} ${can?"This sets it for the whole party.":"The DM sets this for the whole party."}</p></div>`}
 function rlHbPaint(){document.querySelectorAll(".rlhb").forEach(x=>{x.outerHTML=rlHbHTML()})}
 function rlHbOpen(){const d=pDlg(`<h3>Critical hits</h3>${rlHbHTML()}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);d.onclick=e=>{if(e.target.closest("[data-pa]"))d.close()}}
