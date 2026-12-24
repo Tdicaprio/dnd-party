@@ -253,7 +253,7 @@ function gOther(){const A=[["Dodge","Attacks on you have disadvantage until your
 function gSpells(kind){const p=pf(),c=p.cast,b=GT(),bon=kind=="B";
  const isB=s=>/bonus/i.test(s.t||""),isA=s=>/action/i.test(s.t||"1 action")&&!isB(s)&&!/reaction/i.test(s.t||"");
  const L=[...(c?c.list:[]),...p.rs.map(s=>Object.assign({rac:1},s))].filter(s=>bon?isB(s):isA(s)).sort((a,z)=>a.l-z.l||a.n.localeCompare(z.n));
- const lim=!bon&&b.bs,lim2=bon&&b.ls;
+ const two=X.hrOn&&X.hrOn("sp"),lim=!bon&&b.bs&&!two,lim2=bon&&b.ls&&!two;
  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"dkW",t:bon?"Bonus spell":"Cast a spell",p:lim?"You cast a bonus-action spell, so only cantrips now.":lim2?"You cast a levelled spell, so no bonus spells this turn.":L.length?"":"No spells for this.",
   b:L.map(s=>{const fr=s.rac||!s.l?1:slotsFree(s.l).length;const no=!fr||(s.l&&!s.rac&&(lim||lim2));return [`<span class="lgem lv${Math.min(5,s.l)}">${s.l||"C"}</span>${esc(s.n)} <small>${s.rac?"racial · free":s.l?`${slotsFree(s.l).length?"slot free":"no slots left"}`:"free"}${s.c?" · Conc":""}</small>`,"sp",()=>gPeek(s,kind),no]}),foot:[["← Back","ghost",bon?gBonus:gAction]]})}
 // attack / save / damage / healing dice for a spell (SRD table window.SPM); null if unknown
@@ -283,6 +283,7 @@ function gBonus(){if(gLk(2))return;const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.lev
  if(c=="fighter"&&resL("sw"))o.push([`<span>💖</span> Second Wind <small>heal 1d10+${L}</small>`,"",()=>{resUse("sw");const nx=[["Next: extras","pri",()=>{gmark(2);gExtra()}]];if(X.rlGo)return X.rlGo({t:"hl",w:"Second Wind",dice:`1d10+${L}`,fl:"Fighter level",cb:{done:d=>{const was=curHP();g().hp=Math.min(maxHP(),was+d.v);save();X.bshow({k:gsk(2),ic:"heart",c:"dkS",t:"Second Wind",p:`You rolled <b>${d.v}</b> and got back <b>${curHP()-was} HP</b>.`,b:nx})}}});X.bshow({k:gsk(2),ic:"heart",c:"dkS",t:"Second Wind",p:`Roll <b>1d10+${L}</b> and add it with HEAL.`,b:nx})}]);
  const W=gWeapons().filter(w=>(w.props||[]).includes("Light"));if(W.length&&!(bb.scl=="soulknife"))o.push([`<span>⚔</span> Off-hand attack <small>light weapon in each hand, no ability bonus to damage</small>`,"",()=>gAtkPick(0)]);
  const c2=p.cast;if((c2&&c2.list.some(s=>/bonus/i.test(s.t)))||p.rs.some(s=>/bonus/i.test(s.t||"")))o.push(["<span>⚡</span> Cast a bonus spell","",()=>gSpells("B")]);
+ if(X.potList&&X.potList().length)o.push(["<span>🧪</span> Drink a potion <small>Home Brew rule</small>","",()=>X.potOpen({show:X.bshow,k:gsk(2),spend:()=>gmark(2),next:gExtra,back:gBonus})]);
  X.bshow({k:gsk(2),ic:"bolt",c:"lv2",t:"BONUS ACTION",p:"Optional. Pick one or skip."+(o.length?"":"<div class='eg'>Nothing special for you this turn.</div>"),b:o,foot:[["← Back","ghost",gAction],["Skip bonus action","ghost",()=>{gmark(2);gExtra()}]]})}
 function gExtra(){gmark(3);const p=pf(),bb=st.gen.b,b=GT(),r=[];
  r.push("<b>Free:</b> draw or stow a weapon, open a door, shout a few words.");
@@ -344,7 +345,7 @@ window.GA={isGen,hp:()=>curHP(),render:renderG,status:()=>isGen()?status():null,
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""));if(!m){const v=+expr;return{t:v,r:[]}}const r=[];for(let i=0;i<+m[1];i++)r.push(1+Math.floor(Math.random()*+m[2]));return{t:r.reduce((a,x)=>a+x,0)+(+m[3]||0),r,d:+m[2]}}
-function longRest(){st.tres=[];st.hdU=Math.max(0,(st.hdU||0)-Math.max(1,Math.floor(pf().L/2)));const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
+function longRest(){st.tres=[];X.hdLong(pf().L);const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
 app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
  if(d.gbg!=null&&b.matches("[data-gbg]")&&!PTY.ro){g().pbg=X.pBgOk(d.gbg);save();render();return}
