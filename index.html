@@ -1704,7 +1704,6 @@ h2.pjh2::before,h2.pjh2::after{content:"◆";font-size:9px;color:#d9a441;margin:
 .hrr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;border:0;border-top:1px solid #8a6a2a55;background:none;color:#f3e6c4;text-align:left;cursor:pointer}.hrr span{flex:1}.hrr b{font:700 15px var(--title)}
 .hrr>i{flex:none;position:relative;box-sizing:border-box;width:62px;height:30px;padding:0 9px;border-radius:15px;border:1.5px solid #8a6a2a;background:#26241d;color:#cfc3a6;font:700 13px/27px var(--body);text-align:right}.hrr>i::before{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c9,#b8862a 60%,#7a5418)}
 .hrr[aria-checked=true]>i{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0;text-align:left}.hrr[aria-checked=true]>i::before{left:auto;right:3px}.hrr:focus-visible,.hrd>summary:focus-visible{outline:2px solid #ffe9b0;outline-offset:-2px}
-.hrs{padding:4px 0 8px;text-align:center}.hrs ul{list-style:none;margin:0 0 10px;padding:0}.hrs li{padding:6px 4px}.hrs li b{display:block;font:700 15px var(--title);color:#f3dfa8}.hrs li small{font:400 14px/1.35 var(--body);color:#cfc3a6}.hrs .btn{margin-top:8px}
 input.rlnote{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:9px 12px;border-radius:8px;border:1.5px solid #8a6a2a;background:#f3e3bd;color:#3a2412;font:17px "IM Fell English",Georgia,serif}
 .rlstage{position:relative;height:250px;margin:6px 0 0;perspective:900px}
 .rlcar{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .25s,transform .35s}
@@ -3649,16 +3648,13 @@ function rlFull(R){if(!R.cr||!R.hb||R.t!="dm")return [];const G=new Map();for(co
 const rlDn=D=>{const G=new Map();for(const [n,s] of D)G.set(s,(G.get(s)||0)+n);return [...G].map(([s,n])=>`${n}d${s}`).join(" + ")};
 const rlHbSay=D=>`Home Brew critical: the app adds a full <b>${D.reduce((a,[n,s])=>a+n*s,0)}</b> on top.`;
 function rlRulesGot(v){const was=JSON.stringify(pRules);pRules=v||{};const now=JSON.stringify(pRules);if(was==now)return;try{localStorage.setItem("pRules",now)}catch(e){}hrPaint()}
-const rlHbCan=()=>pDM||pState=="off";
+const rlHbCan=()=>pDM; // only a DM can see or change the rules
 const hrCount=()=>{const n=HRL.filter(x=>hrOn(x[0])).length;return n?`${n} of ${HRL.length} on`:"All off: playing by the official rules"};
 const hrRows=()=>HRL.map(([k,n,x,o])=>`<button class="hrr" role="switch" aria-checked="${hrOn(k)}" data-hr="${k}"><span><b>${n}</b><small>${hrOn(k)?x:"Official: "+o}</small></span><i aria-hidden="true">${hrOn(k)?"On":"Off"}</i></button>`).join("");
 // the drop-down in Settings, for the DM
 const hrDrop=()=>`<details class="hrd"><summary><span>Home Brew Rules<small class="hrc">${hrCount()}</small></span><i class="sddc" aria-hidden="true"></i></summary><p class="hrn">On is your table's rule, off is the official one. This changes it for the whole party.</p><div class="hrl">${hrRows()}</div></details>`;
-// what everyone sees on the Rolls page
-function hrShow(){const L=HRL.filter(x=>hrOn(x[0]));return `<div class="hrs">${L.length?`<ul>${L.map(([k,n,x])=>`<li><b>${n}</b><small>${x}</small></li>`).join("")}</ul>`:`<p class="rlwhere">Playing by the official rules.</p>`}${rlHbCan()&&!PTY.ro?`<button class="btn" data-hropen="1">Change the rules</button>`:`<p class="rlwhere">The DM sets these for the whole party.</p>`}</div>`}
-function hrPaint(){document.querySelectorAll(".hrl").forEach(l=>{const a=document.activeElement,k=a&&l.contains(a)&&a.dataset.hr;l.innerHTML=hrRows();if(k)l.querySelector(`[data-hr=${k}]`).focus()});document.querySelectorAll(".hrc").forEach(x=>{x.textContent=hrCount()});document.querySelectorAll(".hrs").forEach(x=>{x.outerHTML=hrShow()})}
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-hr],[data-hropen]");if(!t||!rlHbCan())return;
- if(t.dataset.hropen){const d=pDlg(`<h3>Settings</h3>${hrDrop()}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);d.querySelector(".hrd").open=true;d.onclick=e=>{if(e.target.closest("[data-pa]"))d.close()};return}
+function hrPaint(){document.querySelectorAll(".hrl").forEach(l=>{const a=document.activeElement,k=a&&l.contains(a)&&a.dataset.hr;l.innerHTML=hrRows();if(k)l.querySelector(`[data-hr=${k}]`).focus()});document.querySelectorAll(".hrc").forEach(x=>{x.textContent=hrCount()});}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-hr]");if(!t||!rlHbCan())return;
  const k=t.dataset.hr,on=!hrOn(k),v=Object.assign({},pRules,{[k]:k=="cr"?(on?"hb":"of"):on?1:0,t:Date.now()});
  try{if(pdb)await pdb.doc("pmap/rules").set(v);rlRulesGot(v)}catch(x){toast("Couldn't change the rule. Try again")}});
 // natural 20s and 1s on checks and saves: "pass", "fail" or "" when the total decides. Death saves have their own rule, and contests compare totals.
@@ -3823,7 +3819,6 @@ function rollsView(){const ro=PTY.ro;const L=rlMineL();
  ${ro?"":`<button class="rlhero" data-rl=""><img src="${rlImg(20)}" alt=""><span>Record a roll</span></button>
  <button class="rlczb" data-rlcz="1"><img src="${rlImg(20)}" alt=""><span>Customise dice</span></button><p class="rlwhere">For rolls the DM asks for outside a fight. <b>Saving throws</b> are on your Sheet, and <b>attacks and damage</b> are part of your turn in Battle.</p>`}
  </div></div>
- <div class="ftab"><span>Home Brew Rules</span></div><div class="frame dkW"><div class="fi">${hrShow()}</div></div>
  <div class="ftab"><span>${ro?"Dice stats":"Your stats"}</span></div><div class="frame dkW rlfunf"><div class="fi">${rlFun(1)}</div></div>
  <div class="ftab"><span>${ro?"Roll history":"Your roll history"}</span></div><div class="rlbook"><div class="rlflt">${RLFL.map(([k,l])=>`<button class="${RLF==k?"on":""}" data-rlf="${k}">${l}</button>`).join("")}</div>${rlList(L,false,!ro)}</div></section>`}
 function rlCzOpen(){let o=document.getElementById("rlov");if(o)o.remove();o=document.createElement("div");o.id="rlov";o.className="rlov";document.body.appendChild(o);RL={cz:1};rlCzPaint();requestAnimationFrame(()=>o.classList.add("on"))}
