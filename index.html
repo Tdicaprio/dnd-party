@@ -2370,6 +2370,20 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
 .bfdie u{position:absolute;left:50%;top:50%;width:60%;height:60%;border-radius:50%;border:5px solid #ffe3a1;opacity:0;transform:translate(-50%,-50%)}
 .bfw.n,.bfw.t{font-size:min(16.2vw,110px)}
 #bfn20 .bfy p{margin-top:16px}
+#bfspell{position:fixed;inset:0;z-index:10000;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--b) 92%,#0000),#0a0807f8 78%);animation:cbin .14s ease-out}
+#bfspell.out{opacity:0;pointer-events:none;transition:opacity .22s}
+#bfspell canvas{position:absolute;inset:0;width:100%;height:100%}
+.cfy{position:absolute;left:0;right:0;top:42%;margin-top:-72px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#bfspell .cfmd{width:144px;height:144px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 3px #1c1206,0 0 46px 8px var(--k1),0 14px 30px #000c}
+#bfspell .cfmd img{max-width:none;margin:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #1c1206}
+.cfnm{margin-top:22px;font-family:var(--title);font-weight:800;line-height:1;color:var(--k0);text-shadow:0 2px 0 var(--k2),0 5px 0 #0009,0 0 26px var(--k1),0 10px 24px #000}
+.cfnm i{font-style:normal;display:inline-block}
+#bfspell p{margin:14px 20px 0;padding:5px 16px;border-radius:14px;background:#0a0807a0;max-width:320px;font:400 20px/1.3 "IM Fell English",Georgia,serif;color:#fff6e2;text-shadow:0 1px 3px #000,0 2px 10px #000}
+#bfspell.boom{background:#0f0c0a;animation:none}
+.cfpg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cfbg{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 42%,#7a2208d0,#2a0c04a0 60%,#0a0807b0)}
+.cfho,.cfho::before,.cfho::after{background:none!important;border-color:#0000!important;box-shadow:none!important;outline-color:#0000!important}
+@media (max-height:519px){.cfy{margin-top:-120px}#bfspell .cfmd{width:112px;height:112px}.cfnm{margin-top:14px}#bfspell p{margin-top:10px;max-width:90%;font-size:17px}}
 /*FIGHT-END*/
 </style>
 </head>
@@ -2808,7 +2822,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=36")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=37")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2878,7 +2892,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),bfCast:(o,f)=>bfCast(o,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3827,6 +3841,144 @@ function bfInit(){
   if(d.bfs){bfV+=+d.bfs;bfDraw()}
   else if(d.bfc){const m=bfB().mm;m[d.bfc]=m[d.bfc]?0:1;save();bfMove(1)}
   else{const x=bfTip(1);save();const s=t.querySelector("span");s.innerHTML=x;if(!bfStill())s.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:200})}})}
+// ---------- casting a spell ----------
+// every spell gets a look: by name first, then its damage type, then its school of magic
+const CFN=[
+ ["heal",/cure wounds|healing|^heal$|mass heal|regenerate|restoration|revivify|raise dead|resurrection|reincarnate|goodberry|spare the dying|heroes' feast|aura of (life|vitality)|life transference|beacon of hope|purify/i],
+ ["time",/time stop|^slow$|^haste$|foresight|expeditious|longstrider|sequester|temporal|gift of alacrity/i],
+ ["port",/misty step|dimension door|teleport|plane shift|^gate$|thunder step|far step|word of recall|blink|demiplane|etherealness|astral|passwall|tree stride|transport via|arcane gate|scatter|^maze$|banishment|magnificent mansion|rope trick|secret chest|instant summons|blue veil/i],
+ ["bolt",/lightning|witch bolt|shocking|call storm|storm sphere/i],
+ ["thun",/thunder|shatter|destructive wave|booming|storm of vengeance|power word|word of|toll the dead|command$|divine word/i],
+ ["rock",/earth|stone|erupting|bones of|meteor|move earth/i],
+ ["fire",/fire|flam|burning|scorch|heat metal|rebuke|incendiary|immolation|green-flame|pyro/i],
+ ["ice",/\bice\b|frost|cold|sleet|freezing|snow|icy|hail/i],
+ ["web",/web|entangle|spike growth|plant|thorn|vine|druidcraft|shillelagh|barkskin|awaken|woodland|animal|beast|nature|locate creature|speak with a|grasping|druid grove|pass without|find steed|giant insect|insect/i],
+ ["water",/water|tidal|maelstrom|tsunami|tentacles?$/i],
+ ["wind",/wind|\bfly\b|feather fall|levitate|gust|fog|gaseous|jump|cloud(?!kill)|control weather|reverse gravity|warding wind/i],
+ ["vile",/poison|cloudkill|stinking|acid|caustic|contagion|grease|vitriolic|insect plague/i],
+ ["shade",/dark|shadow|invisib|mirror image|blur|disguise|illusion|silent image|major image|mislead|seeming|silence|nondetection|hunger of|sleep|dream|simulacrum|project image|phantasm/i],
+ ["ward",/shield|mage armor|\bward|sanctuary|resistance|protection|globe of|wall of force|stoneskin|circle$|absorb|counterspell|dispel|antimagic|aid$|bless$|death ward|warding|armor of|intellect fortress|forcecage|resilient|alarm|private sanctum|freedom of/i],
+ ["call",/summon|conjure|find familiar|spiritual weapon|guardian|faithful hound|unseen servant|mage hand|arcane hand|animate|create undead|planar|floating disk|arcane sword|blade of disaster|phantom steed|blade barrier|sword burst/i],
+ ["mind",/charm|suggestion|dominate|confus|command|hold (person|monster)|fear|laughter|geas|modify memory|telepath|thoughts|friends|hypnotic|enthrall|calm|message|sending|mind|dance|eyebite|weird|mockery|feeblemind|compulsion|heroism|hex$|bane$|tongues|dissonant/i]];
+const CFD={fire:"fire",cold:"ice",lightning:"bolt",thunder:"thun",radiant:"holy",necrotic:"doom",poison:"vile",acid:"vile",psychic:"mind",force:"arc"},CFS={Abjuration:"ward",Conjuration:"call",Divination:"mind",Enchantment:"mind",Evocation:"arc",Illusion:"shade",Necromancy:"doom",Transmutation:"arc"};
+// particle groups: [shape, motion, how many, size, colour index]; fx: big pieces drawn behind them
+const CFLK={
+ fire:{i:"a-fire",c:["#fff3b0","#ff9a2e","#e2401a"],b:"#6e1c0a",fx:["blaze","ring"],p:[["glow","rise",60,46,1],["spark","burst",46,3,0],["glow","burst",26,34,2]],l:["Eyebrows are overrated anyway.","Medium rare, coming right up.","Some problems are flammable. This one is."]},
+ ice:{i:"a-ice",c:["#ffffff","#a6e2ff","#4a9ee0"],b:"#0f3a63",fx:["frost","ring"],p:[["shard","burst",34,24,1],["glow","fall",50,9,0],["shard","burst",16,40,2]],l:["Chill out. That's an order.","Hope they packed a coat.","Revenge is best served exactly like this."]},
+ bolt:{i:"a-bolt",c:["#ffffff","#8fd0ff","#4668ff"],b:"#14205e",fx:["bolts","ring"],p:[["spark","burst",52,3,0],["glow","burst",22,20,1]],l:["Shockingly rude.","Please stand well back from the target.","Free electricity for everyone!"]},
+ thun:{i:"a-thunder",c:["#f6f1ff","#b9a3ff","#6a55d8"],b:"#2a2263",fx:["rings"],shake:2,p:[["rock","burst",26,15,2],["spark","burst",30,3,0]],l:["They'll hear that in Waterdeep.","Say it louder for the goblins at the back.","So much for sneaking."]},
+ holy:{i:"a-sun",c:["#fffbe2","#ffdc7a","#e8a62c"],b:"#6e4c10",fx:["beam","rays"],p:[["glow","fall",44,13,0],["star","rise",26,18,1]],l:["Somebody upstairs likes you.","Let there be light. Specifically, on them.","Smells faintly of incense and victory."]},
+ heal:{i:"a-heart",c:["#f4ffd9","#9be88a","#3fae6a"],b:"#14502f",fx:["halo"],p:[["plus","rise",26,20,1],["glow","rise",60,15,0],["star","rise",16,14,0]],l:["Walk it off. No, really, now you can.","That'll be 50 gold. Joking. Mostly.","All better. Try blocking next time."]},
+ doom:{i:"a-skull",c:["#d9ffc4","#7fd06a","#5b2f86"],b:"#1f1233",fx:["murk"],p:[["smoke","rise",26,150,2],["glow","implode",60,15,1],["skull","rise",9,46,0]],l:["Well, that's going to need a priest.","Somebody's life insurance just got interesting.","It's not evil if it works."]},
+ vile:{i:"i-dt-poison",c:["#f0ffa8","#a4e03a","#4c8f1c"],b:"#25400c",fx:["murk"],p:[["bubble","rise",44,24,1],["smoke","rise",18,140,2],["glow","burst",30,14,0]],l:["Do not lick the battlefield.","Best before: yesterday.","That smell is victory. Probably."]},
+ mind:{i:"a-eye",c:["#ffe3fb","#f08ae0","#8a3fd0"],b:"#43155c",fx:["spiral"],p:[["glow","vortex",60,13,1],["star","vortex",16,15,0]],l:["These are the thoughts you're looking for.","They'll laugh about this later. Or cry.","Knock knock. It's the voice in your head."]},
+ arc:{i:"a-arcane",c:["#eaf6ff","#7fc4ff","#5a6cf0"],b:"#182a66",fx:["sigil","ring"],p:[["spark","burst",44,3,0],["rune","vortex",18,20,1],["glow","burst",26,16,1]],l:["Years of study for this one moment.","The hand waving is mostly for show.","Everybody act impressed."]},
+ web:{i:"a-paw",c:["#f0ffc9","#9fd45a","#4f8a35"],b:"#1f4316",fx:["vines"],p:[["leaf","vortex",40,22,1],["leaf","fall",22,17,2],["glow","rise",24,9,0]],l:["Nature called. It's furious.","Please don't feed the shrubbery.","Touch grass, they said."]},
+ water:{i:"a-water",c:["#eafcff","#6fd3f0","#1f7fc0"],b:"#0b3c5e",fx:["waves"],p:[["bubble","rise",34,17,0],["glow","burst",46,11,1]],l:["Everyone can swim, right?","Surf's up.","Mind the wet floor."]},
+ wind:{i:"a-wind",c:["#ffffff","#c4e8e4","#7ba9b8"],b:"#264650",fx:["gusts"],p:[["leaf","vortex",18,17,2],["smoke","vortex",16,130,1],["glow","vortex",36,8,0]],l:["Hold on to your hats.","Bit breezy, isn't it?","Up, up and hopefully not down."]},
+ shade:{i:"a-blind",c:["#e6dcff","#9c84dc","#3c2c78"],b:"#17112f",fx:["murk"],p:[["smoke","vortex",30,170,2],["star","vortex",22,13,0],["glow","implode",30,10,1]],l:["Now you see it. Now you don't.","Nothing to see here. Literally.","Trust nothing. Especially this."]},
+ ward:{i:"a-ward",c:["#fff6d2","#ffd27a","#5fb0e8"],b:"#1c3f60",fx:["dome","halo"],p:[["glow","implode",46,13,1],["star","rise",18,13,0]],l:["You shall not pass. Terms apply.","Go on then, hit me. Wait, not that hard.","Magic bubble wrap, engaged."]},
+ call:{i:"a-angel",c:["#fff0d0","#ffc06a","#c8622e"],b:"#4c2413",fx:["sigil","beam"],p:[["rune","rise",24,22,1],["glow","implode",50,14,0],["spark","burst",24,3,0]],l:["Now arriving: help. Roughly.","A friend for hire. No tipping.","Something heard you. Good luck."]},
+ port:{i:"a-compass",c:["#f3e6ff","#c08bff","#5a3fd8"],b:"#24125a",fx:["portal"],p:[["spark","implode",50,3,0],["glow","vortex",50,12,1]],l:["Please keep limbs inside the spell.","Gone. Like the party's savings.","Mind the gap between planes."]},
+ time:{i:"a-hourglass",c:["#fff4cf","#f2c766","#9a6a2a"],b:"#4a3410",fx:["clock"],p:[["glow","vortex",60,10,1],["star","implode",20,13,0]],l:["Time flies when you're casting this.","Blink and they'll miss it.","Fashionably early."]},
+ rock:{i:"a-mount",c:["#f4e2c0","#b98d5c","#6b4a2e"],b:"#3a2614",fx:["ring"],shake:2,p:[["rock","fall",30,30,1],["rock","burst",24,20,2],["smoke","rise",18,150,2]],l:["This will rock their world. Sorry.","Between a rock and a harder rock.","Geology is a contact sport."]}};
+// the big ones: the page itself gets blown to bits
+CFLK.boom={i:"a-fire",c:["#fff6c8","#ff9a2e","#e2401a"],b:"#8a2408",boom:1,shake:2.4,hit:.25,fx:["fball","fuse","rings","blasts"],p:[["smoke","burst",22,170,2],["rock","burst",44,15,3],["spark","burst",90,3,0],["glow","burst",50,30,1],["glow","rise",50,30,1]],l:["Eyebrows are overrated anyway.","The barbarian was in there, wasn't he?","Stealth is no longer an option.","That was a load-bearing dungeon.","Did anyone check where the rogue was standing?","8d6 of problem solving."]};
+CFLK.boom.c[3]="#5a2a16";CFLK.meteor={...CFLK.boom,n:4,p:[["rock","fall",26,26,3],...CFLK.boom.p],l:["The dinosaurs send their regards.","Goodbye, postcode.","Overkill is underrated."]};
+const CFI={"Toll the Dead":"a-bell","Spiritual Weapon":"a-hammer","Insect Plague":"a-bug","Giant Insect":"a-bug","Shield":"i-shield","Guardian of Faith":"i-shield","Command":"a-voice","Vicious Mockery":"a-voice","Word of Radiance":"a-sun","Meteor Swarm":"a-fire"};
+const CFX={"Fireball":"boom","Delayed Blast Fireball":"boom","Toll the Dead":"doom","Word of Radiance":"holy","Command":"mind","Eldritch Blast":"arc","Fire Shield":"fire","Flame Strike":"fire","Spirit Guardians":"holy","Guardian of Faith":"holy","Guiding Bolt":"holy","Moonbeam":"holy","Insect Plague":"vile","Death Ward":"ward","Sleet Storm":"ice","Ice Storm":"ice","Control Water":"water","Meteor Swarm":"meteor","Earthquake":"rock","Cloudkill":"vile","Guidance":"holy","Bless":"holy","Aid":"heal","Light":"holy","Daylight":"holy","Hunter's Mark":"web","Speak with Dead":"doom","Animate Dead":"doom","Create Undead":"doom","Summon Undead":"doom","Finger of Death":"doom","Power Word Kill":"doom","Summon Shadowspawn":"shade","Summon Beast":"web","Conjure Animals":"web","Thunder Step":"thun","Magic Circle":"ward","Teleportation Circle":"port","Circle of Death":"doom","Hellish Rebuke":"fire","Thaumaturgy":"thun","Wall of Fire":"fire","Wall of Ice":"ice","Wall of Stone":"rock","Wall of Thorns":"web","Creation":"call","Produce Flame":"fire","Summon Celestial":"holy","Conjure Celestial":"holy","Bestow Curse":"doom","Protection from Poison":"ward","Detect Poison and Disease":"mind","Stinking Cloud":"vile","Create Food and Water":"call","Faerie Fire":"arc","Color Spray":"arc","Dominate Beast":"mind","See Invisibility":"mind","Darkvision":"mind"};
+function cfLook(o){if(CFX[o.n])return CFX[o.n];const dt=o.dt||((window.SPM||{})[o.n]||{}).dt;if(CFD[dt])return CFD[dt];for(const [k,re] of CFN)if(re.test(o.n))return k;return CFS[o.s]||"arc"}
+
+// the drawing: everything is worked out from the time, so it runs the same on a slow phone
+const cfSpr={};
+function cfGlow(c,soft){const k=c+(soft||"");if(cfSpr[k])return cfSpr[k];const s=document.createElement("canvas");s.width=s.height=64;const x=s.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,soft?c+"55":"#ffffff");if(!soft)g.addColorStop(.22,c);g.addColorStop(soft?.5:.5,c+(soft?"2a":"55"));g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,64,64);return cfSpr[k]=s}
+const cfE=p=>1-Math.pow(1-p,3),cfC=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+function cfScene(L,W,H,k,dur){const R=(a,b)=>a+Math.random()*(b-a),cx=W/2,cy=H*.42,D=Math.hypot(W,H)/2,P=[],HIT=dur*(L.hit||.16);
+ for(const [sh,mo,n,sz,ci] of L.p)for(let i=0;i<n*k;i++){const early=mo=="implode";P.push({sh,mo,c:L.c[ci],s:sz*R(.55,1.25),a:R(0,6.283),r:R(.25,1),x:R(-.05,1.05),w:R(-1,1),q:R(-6,6),t0:L.boom&&mo!="burst"?HIT+R(0,.3)*dur:early?R(0,.18)*dur:mo=="burst"?HIT+R(0,.08)*dur:R(-.1,.45)*dur,life:(early?R(.25,.42):mo=="burst"?R(.45,.8):R(.5,.85))*dur,v:[R(.7,1.2),R(.7,1.2),R(.7,1.2),R(.7,1.2),R(.7,1.2),R(.7,1.2)]})}
+ const pos=(p,q)=>{const v=p.mo;if(v=="burst"){const d=cfE(q)*D*p.r*1.15;return[cx+Math.cos(p.a)*d,cy+Math.sin(p.a)*d+q*q*H*.16]}if(v=="rise")return[p.x*W+Math.sin(q*5+p.a)*18*p.w,H*1.08-q*H*(.55+p.r*.75)];if(v=="fall")return[p.x*W+p.w*40*q,-40+q*(H+90)*(.6+p.r*.5)];if(v=="implode"){const d=(1-q*q)*D*(.4+p.r*.8),a=p.a+q*1.6;return[cx+Math.cos(a)*d,cy+Math.sin(a)*d]}const d=(.12+cfE(q)*.95)*D*p.r,a=p.a+q*4.2;return[cx+Math.cos(a)*d,cy+Math.sin(a)*d*.8]};
+ // things that are drawn once and then revealed
+ const jag=(x0,y0,x1,y1,n,j)=>{const o=[[x0,y0]];for(let i=1;i<n;i++){const t=i/n;o.push([x0+(x1-x0)*t+R(-j,j),y0+(y1-y0)*t+R(-j,j)*.4])}o.push([x1,y1]);return o};
+ const bolts=[0,.2,.44].map((t,i)=>{const x=cx+R(-.12,.12)*W,m=jag(cx+R(-.5,.5)*W,-20,x,cy+R(-10,30),13,34),br=[];for(let j=3;j<12;j+=2){const s=R(-1,1)>0?1:-1;br.push(jag(m[j][0],m[j][1],m[j][0]+s*R(50,150),m[j][1]+R(40,150),6,16))}return{t:HIT*.6+t*dur,m,br}});
+ const frost=[];for(let i=0;i<30;i++){const e=i%4,x=e==0?0:e==1?W:R(0,W),y=e==2?0:e==3?H:R(0,H),a=Math.atan2(cy-y,cx-x)+R(-.6,.6);frost.push([x,y,a,R(60,190)*k])}
+ const vines=[0,1,2,3,4,5].map(i=>({x:i%2?W+10:-10,y:H*(.35+i*.13),d:i%2?-1:1,l:R(.28,.5)*W*Math.min(1.2,k+.2),a:R(18,34),f:R(.02,.035)}));
+ const sf=Math.min(W,H);
+ const GL=["0,-1,0,1;0,-.9,.7,-.35;0,-.2,.7,.35","-.5,1,-.5,-1,.6,-.3,-.5,.2,.6,1","-.5,-1,-.5,1;.5,-1,.5,1;-.5,-.3,.5,.3","0,-1,0,1;-.6,-.45,.6,.45","0,-1,.6,0,0,1,-.6,0,0,-1","-.5,1,-.5,-1,.5,1,.5,-1","0,1,0,-1;-.6,-.4,0,-1,.6,-.4","-.6,-1,.4,-.3,-.4,.3,.6,1"].map(g=>g.split(";").map(z=>z.split(",").map(Number)));
+ const rune=(x,i,s)=>{x.beginPath();for(const g of GL[i%8])for(let j=0;j<g.length;j+=2)x[j?"lineTo":"moveTo"](g[j]*s,g[j+1]*s);x.stroke()};
+ const poly=(x,n,r,a)=>{x.beginPath();for(let i=0;i<=n;i++){const t=a+i*6.283/n;x[i?"lineTo":"moveTo"](Math.cos(t)*r,Math.sin(t)*r)}x.stroke()};
+ const line=(x,p,u)=>{x.beginPath();const n=Math.max(1,Math.floor(p.length*u));p.slice(0,n+1).forEach((q,i)=>x[i?"lineTo":"moveTo"](q[0],q[1]));x.stroke()};
+ const ringAt=(x,T,t,c,w,sp)=>{const q=cfC(T,t,t+dur*(sp||.42));if(q<=0||q>=1)return;x.globalAlpha=(1-q)*.85;x.strokeStyle=c;x.lineWidth=w*(1-q)+1;x.beginPath();x.arc(cx,cy,cfE(q)*D*1.05,0,7);x.stroke()};
+ const boil=Array.from({length:30},()=>[R(0,6.283),Math.sqrt(R(0,1)),R(.5,1.1),R(0,6)]),fus=Array.from({length:L.n||1},(_,i)=>[cx+(i?R(-.9,.9):.75)*W,i?R(0,.12)*dur:0,i?cx+R(-.35,.35)*W:cx,i?cy+R(-.2,.3)*H:cy]),bl=Array.from({length:11},(_,i)=>[R(.05,.95)*W,R(.05,.95)*H,HIT+dur*(.03+i*.032),R(.5,1)]);
+ const FX={
+  // a small hot spark falls in, trailing fire
+  fuse:(x,T)=>{for(const [X,d,ex,ey] of fus){const e=HIT-d*.4;if(T>=e||T<d*.3)continue;for(let i=16;i>=0;i--){const q=Math.max(0,(T-d*.3)/(e-d*.3)-i*.02),u=q*q,s=(i?34-i*1.6:52)*k*(.6+q*.8);x.globalAlpha=(1-i/18)*.8;x.drawImage(cfGlow(L.c[i>6?2:1]),X+(ex-X)*u-s,-40+(ey+40)*u-s,s*2,s*2)}}},
+  // the fireball: boiling blobs that swell past the edges of the screen, then burn down
+  fball:(x,T)=>{if(T<HIT)return;const q=cfE(cfC(T,HIT,HIT+dur*.24)),f=1-cfC(T,HIT+dur*.2,dur*.86);for(const [a,d,s,w] of boil){const S=D*(.25+.75*q)*s*1.05,A=a+T/2600*(w>3?1:-1),r=d*q*D*.85;x.globalAlpha=(.16+.3*(1-q))*f;x.drawImage(cfGlow(L.c[d<.45?1:2]),cx+Math.cos(A)*r-S/2,cy+Math.sin(A)*r-S/2-q*20,S,S)}const z=1-cfC(T,HIT,HIT+190);if(z>0){x.globalAlpha=z;x.fillStyle="#fff4d6";x.fillRect(0,0,W,H)}},
+  blasts:(x,T)=>{for(const [X,Y,t,s] of bl){const q=cfC(T,t,t+dur*.2);if(q<=0||q>=1)continue;const S=sf*s*(.2+cfE(q)*.75);x.globalAlpha=1-q;x.drawImage(cfGlow(L.c[1]),X-S/2,Y-S/2,S,S);x.globalAlpha=(1-q)*.8;x.strokeStyle=L.c[0];x.lineWidth=5*(1-q)+1;x.beginPath();x.arc(X,Y,S*.5,0,7);x.stroke()}},
+  ring:(x,T)=>ringAt(x,T,HIT,L.c[1],14*k),
+  rings:(x,T)=>{for(let i=0;i<5;i++)ringAt(x,T,HIT+i*dur*.1,L.c[i%2?1:0],22*k,.5)},
+  blaze:(x,T)=>{const q=cfC(T,HIT*.5,dur*.55),f=1-cfC(T,dur*.5,dur*.95);if(q<=0)return;for(let i=0;i<16;i++){const a=i*2.4+T/900,d=cfE(q)*sf*.32*k*(.3+((i*37)%10)/12),s=sf*(.55+.25*Math.sin(T/160+i))*k*cfE(q);x.globalAlpha=.42*f;x.drawImage(cfGlow(L.c[i%3?i%2+1:0]),cx+Math.cos(a)*d-s/2,cy+Math.sin(a)*d-s/2,s,s)}},
+  beam:(x,T)=>{const q=cfE(cfC(T,HIT*.4,HIT*1.8)),f=1-cfC(T,dur*.7,dur);for(const [w,a] of [[.95,.22],[.5,.35],[.2,.6]]){const h=W*w*q*Math.min(1,k+.1)*(1+.04*Math.sin(T/120)),g=x.createLinearGradient(cx-h/2,0,cx+h/2,0);g.addColorStop(0,L.c[1]+"00");g.addColorStop(.5,L.c[w<.3?0:1]);g.addColorStop(1,L.c[1]+"00");x.globalAlpha=a*f;x.fillStyle=g;x.fillRect(cx-h/2,0,h,H)}},
+  rays:(x,T)=>{const q=cfE(cfC(T,HIT,HIT*3)),f=1-cfC(T,dur*.7,dur);x.save();x.translate(cx,cy);x.rotate(T/4200);x.globalAlpha=.2*q*f;x.fillStyle=L.c[1];for(let i=0;i<16;i++){x.rotate(6.283/16);x.beginPath();x.moveTo(0,0);x.lineTo(D*1.2*q,-D*.09);x.lineTo(D*1.2*q,D*.09);x.fill()}x.restore()},
+  halo:(x,T)=>{for(let i=0;i<4;i++)ringAt(x,T,HIT+i*dur*.16,L.c[i%2],8*k,.55);const s=sf*(1.1+.12*Math.sin(T/260))*k*cfE(cfC(T,0,HIT*2));x.globalAlpha=.5*(1-cfC(T,dur*.7,dur));x.drawImage(cfGlow(L.c[1],1),cx-s,cy-s,s*2,s*2)},
+  murk:(x,T)=>{const f=cfC(T,0,HIT*2)*(1-cfC(T,dur*.75,dur));for(let i=0;i<9;i++){const s=sf*(1+(i%3)*.3),a=i*.7+T/1500*(i%2?1:-1);x.globalAlpha=.75*f;x.drawImage(cfGlow(L.c[i%3?2:1],1),cx+Math.cos(a)*W*.36-s/2,cy+Math.sin(a*1.3)*H*.26-s/2,s,s)}},
+  frost:(x,T)=>{const q=cfE(cfC(T,HIT*.5,dur*.5)),f=1-cfC(T,dur*.82,dur);x.strokeStyle=L.c[1];x.lineCap="round";for(const [a,b,an,l] of frost){x.save();x.translate(a,b);x.rotate(an);x.globalAlpha=.75*f;x.lineWidth=2.4;x.beginPath();x.moveTo(0,0);x.lineTo(l*q,0);for(let j=1;j<7;j++){const d=l*j/7;if(d>l*q)break;const m=(l*q-d)*.42;x.moveTo(d,0);x.lineTo(d+m*.7,m);x.moveTo(d,0);x.lineTo(d+m*.7,-m)}x.stroke();x.restore()}},
+  bolts:(x,T)=>{x.lineJoin="round";for(const b of bolts){const q=cfC(T,b.t,b.t+dur*.3);if(q<=0||q>=1)continue;const u=cfC(q,0,.12);for(const [w,c,a] of [[20*k,L.c[2],.3],[8*k,L.c[1],.65],[3*k,L.c[0],1]]){x.globalAlpha=a*(1-q);x.strokeStyle=c;x.lineWidth=w;line(x,b.m,u);x.lineWidth=w*.45;if(u==1)for(const z of b.br)line(x,z,1)}const s=sf*.8*k;x.globalAlpha=.6*(1-q);x.drawImage(cfGlow(L.c[1]),b.m[13][0]-s/2,b.m[13][1]-s/2,s,s)}},
+  sigil:(x,T)=>{const q=cfE(cfC(T,0,HIT*2.4)),f=1-cfC(T,dur*.72,dur),r=sf*.4*Math.min(1.1,k+.15);x.save();x.translate(cx,cy);x.rotate(T/1700);x.scale(q,q);x.globalAlpha=.85*f;x.strokeStyle=L.c[1];for(const [m,w,a] of [[1,11,.2],[1,2.5,.9],[.8,2.5,.9]]){x.globalAlpha=a*f;x.lineWidth=w;x.beginPath();x.arc(0,0,r*m,0,7);x.stroke()}x.globalAlpha=.85*f;x.lineWidth=2.5;poly(x,3,r*.8,T/900);poly(x,3,r*.8,T/900+3.1416);x.lineWidth=2;for(let i=0;i<16;i++){x.save();x.rotate(i*6.283/16);x.translate(0,-r*.9);rune(x,i*3+(i>>3),r*.055);x.restore()}x.restore()},
+  spiral:(x,T)=>{const q=cfE(cfC(T,0,HIT*3)),f=1-cfC(T,dur*.72,dur);x.save();x.translate(cx,cy);x.lineCap="round";for(let j=0;j<3;j++){x.rotate(2.094);x.globalAlpha=.55*f;x.strokeStyle=L.c[j%2+1];x.lineWidth=10*k+3;x.beginPath();for(let i=0;i<=70;i++){const a=i*.13-T/330,d=i/70*D*1.05*q*(1+.05*Math.sin(i*.6+T/140));x[i?"lineTo":"moveTo"](Math.cos(a)*d,Math.sin(a)*d)}x.stroke()}x.restore()},
+  vines:(x,T)=>{const q=cfE(cfC(T,HIT*.3,dur*.6)),f=1-cfC(T,dur*.85,dur);x.lineCap="round";for(const v of vines){const n=Math.floor(40*q);x.globalAlpha=f;x.strokeStyle=L.c[2];let X=0,Y=0;for(let i=1;i<=n;i++){const d=v.l*i/40,nx=v.x+v.d*d,ny=v.y+Math.sin(d*v.f)*v.a-d*.25;if(i>1){x.lineWidth=11*(1-i/44)+2;x.beginPath();x.moveTo(X,Y);x.lineTo(nx,ny);x.stroke();if(i%5==0)leaf(x,nx,ny,(i%10?1:-1)*.9,15,L.c[1])}X=nx;Y=ny}}},
+  waves:(x,T)=>{const q=Math.sin(cfC(T,0,dur)*3.1416);for(let j=0;j<4;j++){x.globalAlpha=.42;x.fillStyle=L.c[j%2+1];x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+10;i+=10)x.lineTo(i,H-q*H*(.62-j*.12)+Math.sin(i/60+T/210*(j%2?1:-1)+j*2)*24);x.lineTo(W+10,H);x.fill()}},
+  gusts:(x,T)=>{x.lineCap="round";for(let i=0;i<16;i++){const q=((T/dur*1.7+i*.137)%1),y=H*(.06+i*.058),X=-W*.6+q*W*2.2;x.globalAlpha=.5*Math.sin(q*3.1416);x.strokeStyle=L.c[i%3];x.lineWidth=1.5+(i%3)*2;x.beginPath();for(let j=0;j<=24;j++)x[j?"lineTo":"moveTo"](X+j*W*.022,y+Math.sin(j*.32+i)*11*(j/12));x.stroke()}},
+  dome:(x,T)=>{const f=1-cfC(T,dur*.76,dur),s=sf*.105,Rr=sf*.46;x.lineWidth=2.2;for(let r=-5;r<=5;r++)for(let c=-5;c<=5;c++){const X=(c+(r&1?.5:0))*s*1.732,Y=r*s*1.5,d=Math.hypot(X,Y);if(d>Rr)continue;const q=cfC(T,HIT*.5+d/Rr*dur*.2,HIT*.5+d/Rr*dur*.2+dur*.12);if(q<=0)continue;x.save();x.translate(cx+X,cy+Y);x.scale(q,q);x.globalAlpha=f*(.35+.5*d/Rr);x.strokeStyle=L.c[d/Rr>.6?2:1];poly(x,6,s*.94,.5236);x.globalAlpha=f*.13;x.fillStyle=L.c[2];x.fill();x.restore()}ringAt(x,T,HIT+dur*.2,L.c[1],10,.4)},
+  portal:(x,T)=>{const q=cfE(cfC(T,0,HIT*2.4))*(1-Math.pow(cfC(T,dur*.72,dur*.97),2)),r=sf*.42*Math.min(1.1,k+.15)*q;x.save();x.translate(cx,cy);for(let j=0;j<4;j++){x.save();x.rotate(T/(260+j*90)*(j%2?-1:1));x.scale(1,.86+j*.04);x.globalAlpha=.75;x.strokeStyle=L.c[j%3];x.lineWidth=12-j*2.5;x.beginPath();x.arc(0,0,r*(1-j*.09),j,j+4.4);x.stroke();x.restore()}x.globalAlpha=.8;x.drawImage(cfGlow(L.c[2],1),-r*1.5,-r*1.5,r*3,r*3);x.restore()},
+  clock:(x,T)=>{const q=cfE(cfC(T,0,HIT*2.4)),f=1-cfC(T,dur*.72,dur),r=sf*.42*Math.min(1.1,k+.15);x.save();x.translate(cx,cy);x.scale(q,q);x.globalAlpha=.85*f;x.strokeStyle=L.c[1];x.lineCap="round";x.lineWidth=4;x.beginPath();x.arc(0,0,r,0,7);x.stroke();for(let i=0;i<60;i++){x.save();x.rotate(i*6.283/60);x.lineWidth=i%5?1.5:4;x.beginPath();x.moveTo(0,-r*.95);x.lineTo(0,-r*(i%5?.9:.82));x.stroke();x.restore()}for(const [s,l,w] of [[260,.78,4],[1500,.55,8]]){x.save();x.rotate(T/s);x.lineWidth=w;x.strokeStyle=L.c[0];x.beginPath();x.moveTo(0,0);x.lineTo(0,-r*l);x.stroke();x.restore()}x.restore()}};
+ function leaf(x,X,Y,a,s,c){x.save();x.translate(X,Y);x.rotate(a);x.fillStyle=c;x.beginPath();x.moveTo(-s,0);x.quadraticCurveTo(0,-s*.75,s,0);x.quadraticCurveTo(0,s*.75,-s,0);x.fill();x.strokeStyle="#0004";x.lineWidth=1;x.beginPath();x.moveTo(-s,0);x.lineTo(s,0);x.stroke();x.restore()}
+ const solid={shard:1,leaf:1,rock:1,smoke:1,bubble:1,skull:1};
+ const SH={
+  glow:(x,p,X,Y,q,s)=>x.drawImage(cfGlow(p.c),X-s,Y-s,s*2,s*2),
+  smoke:(x,p,X,Y,q,s)=>{s*=.6+q;x.drawImage(cfGlow(p.c,1),X-s,Y-s,s*2,s*2)},
+  spark:(x,p,X,Y,q,s)=>{const [a,b]=pos(p,Math.max(0,q-.07));x.strokeStyle=p.c;x.lineWidth=s*(1-q*.6);x.lineCap="round";x.beginPath();x.moveTo(a,b);x.lineTo(X,Y);x.stroke()},
+  star:(x,p,X,Y,q,s)=>{s*=.6+.4*Math.sin(q*14+p.a);x.fillStyle=p.c;x.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.2:s,a=i*.7854;x[i?"lineTo":"moveTo"](X+Math.cos(a)*r,Y+Math.sin(a)*r)}x.fill()},
+  plus:(x,p,X,Y,q,s)=>{x.fillStyle=p.c;const w=s*.34;x.fillRect(X-w/2,Y-s/2,w,s);x.fillRect(X-s/2,Y-w/2,s,w)},
+  shard:(x,p,X,Y,q,s)=>{x.save();x.translate(X,Y);x.rotate(p.mo=="burst"?p.a:p.a+q*p.q);x.fillStyle=p.c;x.beginPath();x.moveTo(s*1.6,0);x.lineTo(0,-s*.42);x.lineTo(-s*.7,0);x.lineTo(0,s*.42);x.fill();x.fillStyle="#ffffffb0";x.beginPath();x.moveTo(s*1.6,0);x.lineTo(0,-s*.42);x.lineTo(-s*.7,0);x.fill();x.restore()},
+  leaf:(x,p,X,Y,q,s)=>leaf(x,X,Y,p.a+q*p.q,s,p.c),
+  rock:(x,p,X,Y,q,s)=>{x.save();x.translate(X,Y);x.rotate(p.a+q*p.q);for(const [c,o] of [["#0007",3],[p.c,0]]){x.fillStyle=c;x.beginPath();p.v.forEach((v,i)=>x[i?"lineTo":"moveTo"](Math.cos(i*1.047)*s*v+o,Math.sin(i*1.047)*s*v+o));x.fill()}x.fillStyle="#ffffff30";x.beginPath();x.moveTo(0,0);x.lineTo(s*p.v[0],0);x.lineTo(Math.cos(1.047)*s*p.v[1],Math.sin(1.047)*s*p.v[1]);x.fill();x.restore()},
+  bubble:(x,p,X,Y,q,s)=>{const o=q>.86?1+(q-.86)*4:1;s*=o*.7;x.strokeStyle=p.c;x.lineWidth=2;x.fillStyle=p.c+"30";x.beginPath();x.arc(X,Y,s,0,7);x.fill();x.stroke();x.fillStyle="#ffffffc0";x.beginPath();x.arc(X-s*.35,Y-s*.35,s*.18,0,7);x.fill()},
+  rune:(x,p,X,Y,q,s)=>{x.save();x.translate(X,Y);x.rotate(p.w*.5);x.strokeStyle=p.c;x.lineWidth=2.5;x.lineCap="round";rune(x,Math.floor(p.r*97),s*.6);x.restore()},
+  skull:(x,p,X,Y,q,s)=>{x.fillStyle=p.c;x.beginPath();x.ellipse(X,Y,s*.5,s*.46,0,0,7);x.fill();x.fillRect(X-s*.26,Y+s*.28,s*.52,s*.32);x.fillStyle="#1f1233";for(const d of [-1,1]){x.beginPath();x.ellipse(X+d*s*.2,Y+s*.04,s*.13,s*.16,0,0,7);x.fill()}x.beginPath();x.moveTo(X,Y+s*.18);x.lineTo(X-s*.06,Y+s*.32);x.lineTo(X+s*.06,Y+s*.32);x.fill();for(const d of [-.13,0,.13])x.fillRect(X+d*s-s*.015,Y+s*.42,s*.03,s*.18)}};
+ return (x,T)=>{x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";for(const f of L.fx){x.save();if(f=="waves"||f=="vines")x.globalCompositeOperation="source-over";FX[f](x,T);x.restore()}
+  for(const pass of [1,0]){x.globalCompositeOperation=pass?"source-over":"lighter";for(const p of P){if(!!solid[p.sh]!=!!pass)continue;const q=(T-p.t0)/p.life;if(q<=0||q>=1)continue;const [X,Y]=pos(p,q);x.globalAlpha=Math.min(1,q*7,(1-q)*2.6)*(p.sh=="smoke"?.55:p.sh=="skull"?.5:1);SH[p.sh](x,p,X,Y,q,p.s*(.7+k*.3))}}x.globalAlpha=1}}
+// a copy of what is on screen, so the real page is never touched
+function cfCopy(box){const y=scrollY,w=document.createElement("div");w.style.cssText=`position:absolute;left:0;top:${-y}px;width:${document.documentElement.clientWidth}px`;for(const c of [...document.body.children]){if(/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName)||!c.getClientRects().length)continue;const k=c.cloneNode(true);k.querySelectorAll("script,iframe,video,audio").forEach(z=>z.remove());const s=c.querySelectorAll("canvas"),t=k.querySelectorAll("canvas");s.forEach((z,i)=>{try{t[i].getContext("2d").drawImage(z,0,0)}catch(_){}});w.appendChild(k)}box.appendChild(w);return w}
+// find the pieces (buttons, panels, words, pictures) and throw each one away from the blast
+function cfBlow(e,hit,W,H){const R=(a,b)=>a+Math.random()*(b-a),cx=W/2,cy=H*.42,D=Math.hypot(W,H)/2,out=[],hol=[];
+ const walk=n=>{for(const c of n.children){if(out.length>=90)return;const r=c.getBoundingClientRect();if(!c.children.length&&(!r.width||!r.height))continue;if(r.width&&r.height&&(r.bottom<0||r.top>H||r.right<0||r.left>W))continue;if(c.children.length&&!(c instanceof SVGElement)&&(r.width*r.height>W*H*.05||r.height>120||!r.height)){hol.push(c);walk(c)}else if(r.width&&r.height)out.push([c,r])}};
+ const pg=e.querySelector(".cfpg");walk(pg);
+ for(const [c,r] of out){const x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,d=Math.hypot(x,y)||1,a=Math.atan2(y,x)+R(-.35,.35),go=D*R(.75,1.35),sp=R(-1,1);c.style.display=getComputedStyle(c).display=="inline"?"inline-block":"";
+  c.animate([0,1,2,3,4,5,6].map(i=>({transform:`translate(${R(-1,1)*i*.7}px,${R(-1,1)*i*.7}px)`})),{duration:hit*.7,delay:hit*.3});
+  c.animate([{transform:"none",opacity:1,filter:"brightness(1)"},{filter:"brightness(2.4) sepia(1) saturate(3)",opacity:1,offset:.12},{opacity:1,offset:.7},{transform:`translate(${Math.cos(a)*go}px,${Math.sin(a)*go+80}px) perspective(500px) rotate3d(${R(-1,1).toFixed(2)},${R(-1,1).toFixed(2)},.6,${Math.round(sp*620)}deg) scale(${R(.5,2.3).toFixed(2)})`,filter:"brightness(.7) sepia(1) saturate(3)",opacity:0}],{duration:R(1500,2300),delay:hit+d/D*130,easing:"cubic-bezier(.16,.5,.5,1)",fill:"forwards"})}
+ e.__h=setTimeout(()=>hol.forEach(c=>c.classList.add("cfho")),hit)}
+// o={n name, l level cast at, s school, dt damage type}. Bigger spells hit harder and last longer. Tap to skip.
+function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");if(e)return;
+ try{bw.classList.remove("on");document.body.style.overflow="";if(document.activeElement)document.activeElement.blur()}catch(x){}
+ {const t=document.getElementById("toast");if(t&&t.classList.contains("on")){t.classList.remove("on");toast.h=t.textContent}}
+ let L,key;try{key=cfLook(o);L=CFLK[key]}catch(x){return cb()}
+ const lv=Math.max(0,+o.l||0),k=lv?Math.min(1.35,.72+lv*.08):.55,dur=L.boom?3600:lv?Math.min(3000,2100+lv*110):1500,still=bfStill(),R=(a,b)=>a+Math.random()*(b-a);
+ e=document.createElement("div");e.id="bfspell";e.dataset.look=key;e.setAttribute("role","alert");e.setAttribute("aria-label","You cast "+o.n);e.style.setProperty("--b",L.b);e.style.setProperty("--k0",L.c[0]);e.style.setProperty("--k1",L.c[1]);e.style.setProperty("--k2",L.c[2]);
+ // long names go on more than one line, as big as the screen allows
+ const W=innerWidth,H=innerHeight,ws=String(o.n).split(/\s+/),ln=[];for(const w of ws){const z=ln[ln.length-1];if(z&&(z.length+w.length<9||/^(of|the|and|to|with|from|or)$/i.test(z)))ln[ln.length-1]+=" "+w;else ln.push(w)}if(H<520)ln.splice(0,9,ln.join(" "));
+ const mx=Math.max(...ln.map(x=>x.length)),fs=Math.min(78,(Math.min(W,560)-34)/(mx*.8),H*(H<520?.13:.3)/ln.length);
+ e.innerHTML=`${L.boom?`<div class="cfpg" inert></div><div class="cfbg"></div>`:""}<canvas aria-hidden="true"></canvas><div class="cfy"><span class="cfmd"><img src="img/${CFI[o.n]||L.i}.jpg" alt=""></span><div class="cfnm" style="font-size:${fs.toFixed(1)}px" aria-hidden="true">${ln.map(w=>`<div>${[...w].map(c=>c==" "?"&nbsp;":`<i>${pEsc(c)}</i>`).join("")}</div>`).join("")}</div><p>${bfFresh(L.l)}</p></div>`;
+ if(L.boom)e.classList.add("boom");const copy=L.boom&&!still?cfCopy(e.querySelector(".cfpg")):null;document.body.appendChild(e);let fin=0,raf=0;const end=()=>{if(fin)return;fin=1;cancelAnimationFrame(raf);clearTimeout(e.__h);e.classList.add("out");setTimeout(()=>e.remove(),240);if(toast.h){const t=toast.h;toast.h="";toast(t)}cb()};e.addEventListener("click",end);
+ const cv=e.querySelector(":scope>canvas"),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;const x=cv.getContext("2d");x.scale(dp,dp);let draw;try{draw=cfScene(L,W,H,k,dur)}catch(z){draw=()=>{}}
+ if(still){draw(x,dur*.4);setTimeout(end,1500);return}
+ const hit=dur*(L.hit||.16),m=e.querySelector(".cfmd"),y=e.querySelector(".cfy");
+ if(copy)cfBlow(e,hit,W,H);
+ if(L.boom)e.querySelector(".cfbg").animate([{opacity:0},{opacity:0,offset:.98},{opacity:1}],{duration:hit,fill:"both"});
+ const lt=L.boom?hit+dur*.05:0;m.animate([{opacity:0,transform:"scale(3.2) rotate(-50deg)"},{opacity:1,transform:"scale(.86) rotate(6deg)",offset:.65},{opacity:1,transform:"none"}],{duration:L.boom?420:hit*1.5,delay:lt,fill:"both",easing:"cubic-bezier(.4,0,.3,1)"});
+ const ls=[...e.querySelectorAll(".cfnm i")];ls.forEach((l,j)=>l.animate([{opacity:0,transform:`translate(${R(-50,50)}px,${R(-70,40)}px) rotate(${R(-60,60)}deg) scale(3.4)`},{opacity:1,transform:`rotate(${R(-10,10)}deg) scale(.92)`,offset:.65},{opacity:1,transform:`translateY(${R(-3,3)}px) rotate(${R(-5,5)}deg)`}],{duration:280,delay:(L.boom?lt+260:hit*.8)+j*Math.min(26,300/ls.length),fill:"both",easing:"cubic-bezier(.3,0,.3,1.2)"}));
+ const sk=(L.shake||1)*(lv?.8:.35)*k;[hit*.95,hit*.8+430].forEach(at=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*sk}px,${(i%2?v:-v)*sk}px)`})),{duration:320,delay:at,composite:"add"}));
+ e.querySelector(".cfy p").animate([{opacity:0},{opacity:1}],{duration:240,delay:L.boom?hit+dur*.28:Math.min(dur*.42,900),fill:"both"});
+ let slow=0,last=0;const t0=performance.now(),go=()=>{if(fin)return;const nw=performance.now();if(last&&nw-last>34&&++slow==5&&cv.width>W){cv.width=W;cv.height=H}last=nw;const T=e.__t!=null?e.__t:performance.now()-t0;if(e.__t==null&&T>=dur)return end();try{draw(x,T)}catch(z){e.dataset.err=z.message}if(e.__t==null)raf=requestAnimationFrame(go)};e.__go=go;go();setTimeout(()=>{if(e.__t==null)end()},dur+700)}
 
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
@@ -4329,7 +4481,7 @@ function rlConc(dc,show,close,lose){const c=st.conc||(st.gen&&st.conc)||"";
  rlGo({t:"sv",ab:"CON",w:"Concentration",cb:{done:r=>{const by=hrNat(r),ok=by?by=="pass":r.v>=dc;if(!ok)lose();
   show({die:1,dv:String(r.v),c:ok?"dkS":"dkR",ic:ok?"ward":"skull",t:ok?"Still concentrating":"Concentration lost",p:by?`Natural ${ok?20:1}: under your Home Brew rule it ${ok?"always succeeds. Your spell holds":"always fails. The spell ends"}.`:ok?`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. Your spell holds.`:`You rolled <b>${r.v}</b>, needed <b>${dc}</b>. The spell ends.`,b:[["OK","pri",close]]})}}})}
 
-const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
+const toast=t=>{if(document.querySelector("#bfspell:not(.out)")){toast.h=t;return}const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
 const ABI={STR:["Strength","Lifting, carrying, hitting with your axe, shoving.",["Athletics"],"Battleaxe attack: d20 +4 (STR) +4 (trained) = +8."],
  DEX:["Dexterity","Dodging, balance, sneaking. Also your initiative.",["Acrobatics","Sleight of Hand","Stealth"],"Initiative: d20 +2."],
  CON:["Constitution","Toughness and hit points. Holding concentration when you get hit.",[],"Hit while concentrating: CON save d20 +5. DC is 10, or half the damage if that's higher."],
@@ -4967,7 +5119,7 @@ car.addEventListener("click",e=>{const sl=e.target.closest(".slide");if(sl&&!sl.
  else{if(st.pw[a.key]>=PMAX[a.key])return;st.pw[a.key]++;toast(`Used ${cur.cards[+b.dataset.i].t}`)}
  const tc=b.previousElementSibling;if(tc&&!matchMedia("(prefers-reduced-motion:reduce)").matches)tc.animate([{transform:"scale(1)",filter:"brightness(1)"},{transform:"scale(1.04)",filter:"brightness(1.8)"},{transform:"scale(1)",filter:"brightness(1)"}],{duration:450});
  save();refreshV();$("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:"";
- if(a.k=="cast"){b.disabled=true;setTimeout(()=>{if(!cur)return;closeDeck();const to=st.bt&&st.bt.on?"battle":"sheet";if(location.hash!="#"+to)location.hash=to;scrollTo(0,0)},650)}});
+ if(a.k=="cast"){b.disabled=true;bfCast({n:a.n,l:(SP.find(x=>x[0]==a.n)||[0,1])[1]});setTimeout(()=>{if(!cur)return;closeDeck();const to=st.bt&&st.bt.on?"battle":"sheet";if(location.hash!="#"+to)location.hash=to;scrollTo(0,0)},650)}});
 const rm=matchMedia("(prefers-reduced-motion:reduce)");
 car.addEventListener("pointermove",e=>{if(e.pointerType=="touch"||rm.matches)return;const tc=e.target.closest(".tc");if(!tc)return;const r=tc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  tc.classList.add("tilt");tc.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;tc.style.setProperty("--mx",x*100+"%");tc.style.setProperty("--my",y*100+"%");tc.style.setProperty("--gx",x*100+"%");tc.style.setProperty("--gy",y*100+"%")});
@@ -5077,12 +5229,12 @@ function castFlow(s,kind,free){const b=BT(),n=s[0],l=s[1],x=BTS[n]||{},i=kind=="
  if(i==2&&l)b.bs=1;
  if(!free&&s[5].includes("C")){if(st.conc&&st.conc!=n)toast(`${st.conc} ends`);st.conc=n}
  if(n=="Spiritual Weapon")b.sw=1;
- mark(i);save();
+ mark(i);save();return bfCast({n,l},()=>{
  if(x.t=="atk"||x.t=="save"||x.t=="heal"){const F={show:bshow,k:sk(i),nl,next};
   return rlSpell({n,kind:x.t,dice:x.d,dt:(String(x.d||"").match(/d\d+(?:\s*[+-]\s*\d+)?\s+([a-z]+)/)||[])[1]||"",sv:x.sv,dc:16,half:x.h,fx:x.fx,note:x.ts?"Thunderbolt Strike: push a Large or smaller foe 10 ft.":"",fl:x.t=="heal"?"Healing bonus":"Spell bonus",
    svi:SVI[n]?`<div class="svb svbig"><div class="svr f"><i>✗ FAIL</i>${SVI[n][1]}</div><div class="svr s"><i>✓ SAVE</i>${SVI[n][2]}</div></div>`:"",
    alt:x.dw&&pl("cd")?[`Destructive Wrath: ${x.dw} <small>max, no roll · ${pl("cd")} left</small>`,()=>{st.pw.cd++;save();toast("Damage maxed");next()}]:null,F})}
- bshow({k:sk(i),ic:"bolt",c:"dkW",t:`Cast ${n}`,p:s[3],b:[[nl,"pri",next]]})}
+ bshow({k:sk(i),ic:"bolt",c:"dkW",t:`Cast ${n}`,p:s[3],b:[[nl,"pri",next]]})})}
 function stepBonus(){if(stepLk(2))return;const b=BT(),o=[];
  if(b.sw)o.push(["<span>🗡</span> Spiritual Weapon attacks <small>move 20 ft + hit, no slot</small>","pri",()=>castFlow(SP.find(s=>s[0]=="Spiritual Weapon"),"Bonus",1)]);
  o.push(["<span>💖</span> Cast a bonus spell <small>Healing Word, Spiritual Weapon</small>","",()=>spellList("Bonus")]);

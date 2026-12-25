@@ -267,9 +267,9 @@ function gPeek(s,kind){const c=pf().cast,bon=kind=="B";const fs=s.rac||!s.l?[]:s
  const info=`<div class="pkm">${s.l?ORDN[s.l]+" spell":"Cantrip"} · ${esc([s.t,s.r,s.d].filter(Boolean).join(" · "))}</div>${esc(s.x||"")}${c?`<div class="eg">Save DC <b>${c.dc}</b> · spell attack <b>${sg(c.atk)}</b></div>`:""}${s.c&&st.conc&&st.conc!=s.n?`<div class="eg">This ends ${esc(st.conc)}.</div>`:""}`;
  const cast=l=>{const b=GT();if(l){const sl=g().sl||(g().sl=[]);sl[l-1]=(sl[l-1]||0)+1;if(bon)b.bs=1;else b.ls=1}if(s.c){if(st.conc&&st.conc!=s.n)toast(st.conc+" ends");st.conc=s.n}gmark(bon?2:1);save();
   if(st.gen.b.scl=="wild-magic"&&s.l&&!s.rac)toast("Wild Magic: the DM may ask you to roll a d20");
-  const F={show:X.bshow,k:gsk(bon?2:1),nl:bon?"Next: extras":"Next: bonus action",next:bon?gExtra:gBonus};const sm=gSpellMech(s,l);
+  X.bfCast({n:s.n,l:s.l?l||s.l:0,s:s.s},()=>{const F={show:X.bshow,k:gsk(bon?2:1),nl:bon?"Next: extras":"Next: bonus action",next:bon?gExtra:gBonus};const sm=gSpellMech(s,l);
   if(sm&&X.rlSpell)return X.rlSpell(Object.assign(sm,{n:s.n,F,note:l&&l>s.l?`Cast with a level ${l} slot.`:""}));
-  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"dkW",t:"Cast "+esc(s.n),p:`If it needs a save, they roll against <b>DC ${c?c.dc:"?"}</b>. If it's a spell attack, roll <b>d20 ${c?sg(c.atk):""}</b>.${l?`<div class="eg">Used a level ${l} slot.</div>`:""}`,b:[[bon?"Next: extras":"Next: bonus action","pri",bon?gExtra:gBonus]]})};
+  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"dkW",t:"Cast "+esc(s.n),p:`If it needs a save, they roll against <b>DC ${c?c.dc:"?"}</b>. If it's a spell attack, roll <b>d20 ${c?sg(c.atk):""}</b>.${l?`<div class="eg">Used a level ${l} slot.</div>`:""}`,b:[[bon?"Next: extras":"Next: bonus action","pri",bon?gExtra:gBonus]]})})};
  X.bshow({k:gsk(bon?2:1),ic:"bolt",c:"lv"+Math.min(5,s.l),t:esc(s.n),p:info,b:fs.length?fs.map(l=>[`Cast it <small>level ${l} slot${l>s.l?" (upcast)":""}</small>`,"pri",()=>cast(l)]):[["Cast it <small>free</small>","pri",()=>cast(0)]],foot:[["← Back","ghost",()=>gSpells(kind)]]})}
 function gBonus(){if(gLk(2))return;const p=pf(),bb=st.gen.b,b=GT(),o=[],L=bb.level,c=bb.cls;
  if(bb.scl=="soulknife"&&L>=3)o.push(["<span>🗡</span> Second psychic blade <small>1d4"+sg(Math.max(p.M.STR,p.M.DEX))+" psychic</small>","pri",()=>gHit({n:"Second blade",hit:p.P+Math.max(p.M.STR,p.M.DEX),dmg:"1d4"+sg(Math.max(p.M.STR,p.M.DEX)),dt:"psychic",props:["Finesse"],psy:1},0)]);
@@ -378,7 +378,7 @@ app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("bu
  if(d.gki){const r=pf().res.find(x=>x.k=="ki");if(!r)return;const u=st.gres.ki||0;if(u+(+d.gki)>r.max)return toast("Not enough ki");st.gres.ki=u+(+d.gki);save();redraw();toast(d.n+": "+(r.max-st.gres.ki)+" ki left");return}
  if(d.gelx){st.elx=1+Math.floor(Math.random()*6);save();redraw();toast("Elixir rolled");return}
  if(d.gport!=null){if(d.gport=="new"){st.port=[1+Math.floor(Math.random()*20),1+Math.floor(Math.random()*20)];toast("Portent: "+st.port.join(" and "))}else{const v=(st.port||[]).splice(+d.gport,1)[0];toast("Portent used: "+v)}save();redraw();return}
- if(d.gcast){const l=+d.lv,n=d.gcast;if(l){const sl=g().sl||(g().sl=[]);sl[l-1]=(sl[l-1]||0)+1}
+ if(d.gcast){const l=+d.lv,n=d.gcast;X.bfCast({n,l,s:((pf().cast||{list:[]}).list.find(x=>x.n==n)||{}).s});if(l){const sl=g().sl||(g().sl=[]);sl[l-1]=(sl[l-1]||0)+1}
   if(l&&st.gen.b.scl=="wild-magic")setTimeout(()=>toast("🌀 Wild Magic: ask the DM if you roll a d20 for a surge"),2400);
   if(d.c=="1"){const was=st.conc;st.conc=n;toast(was&&was!=n?`Casting ${n}. ${was} ends`:`Casting ${n}. Concentrating`)}else toast(`Cast ${n}${l?" with a "+ORDN[l].replace(" level","")+" slot":""}`);save();redraw();return}
 });
