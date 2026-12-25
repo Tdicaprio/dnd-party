@@ -2361,6 +2361,7 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
 .bfch{min-height:42px;padding:6px 8px;border-radius:8px;border:1px solid #6b5530;background:#12120fcc;color:#d9cfb6;font:600 15px/1.15 var(--body)}
 .bfch.on{border-color:#e8c67e;background:#4a3716;color:#ffe9b8}
 .bwc .bb.gold small{color:#4a2f0c}
+.bfe{margin:-4px 0 10px;font:600 17px/1.3 var(--body);color:#d9cfb6}.bfe b{color:#ffe3a1}
 /*FIGHT-END*/
 </style>
 </head>
@@ -2869,7 +2870,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfRest:()=>bfRest(),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3670,17 +3671,21 @@ function bfMove(open){const b=bfB(),A=bfApp(),v=bfMv(),done=b.done&&b.done[0];
  if(prone&&L>=up)bs.push([`Stand up <small>costs ${up} ft</small>`,"gold",()=>{v.u+=up;bfDrop(["Prone"]);bfMove()}]);
  bs.push(["Done moving <small id='bfD'></small>","pri",()=>go(bfV)]);bs.push([v.f?"Stay here":"Stay put","",()=>go(0)]);
  bshow({k:A.k(),ic:"wind",c:"dkS",t:"MOVE",p:v.f||v.d?`How much further? You have <b>${L} ft</b> left${v.d?" with your Dash":""}.`:`How many feet did you move? You have <b>${L} ft</b>.`,
-  extra:`<div class="bfm"><div class="bfn"><b id="bfN">0</b><span>ft</span></div><div class="bfs"><button data-bfs="-5" aria-label="5 feet less">−</button><input type="range" id="bfR" min="0" max="${mx}" step="5" value="${bfV}" aria-label="Feet moved"${mx?"":" disabled"}><button data-bfs="5" aria-label="5 feet more">+</button></div>
+  extra:`<div class="bfm"><div class="bfn"><b id="bfN">0</b><span>ft</span></div><div class="bfs"><button data-bfs="-5" aria-label="5 feet less">−</button><input type="range" id="bfR" min="0" max="${mx}" step="5" value="${bfV}" aria-label="Feet moved"${mx?"":" disabled"}><button data-bfs="5" aria-label="5 feet more">+</button></div><p class="bfe" id="bfE" aria-live="polite"></p>
    ${eg.map(x=>`<div class="eg">${x}</div>`).join("")}<div class="bfcs">${ch("dt","Difficult terrain")}${ch("x","Double speed")}${ch("p","+10 ft")}${ch("h","Half speed")}</div></div>`,
   b:bs,foot:[["Something's stopping me","ghost",bfWhat]]});bfDraw();setTimeout(()=>{const r=$("#bfR");if(r)r.blur()},60)}
 function bfWhat(){const L=[["Restrained","tangled, webbed, netted or tied up"],["Grappled","someone has hold of you"],["Prone","flat on your back"],["Frightened","can't go closer to it"],["Stunned","no actions, no moving"],["Paralyzed","can't move at all"]].filter(([c])=>!(st.cond||[]).includes(c));
  bshow({k:bfApp().k(),ic:"wind",c:"dkR",t:"What is it?",p:"It's added to your conditions, and your speed follows.",b:L.map(([c,x])=>[`${c} <small>${x}</small>`,"",()=>{(st.cond=st.cond||[]).push(c);save();bfMove()}]),foot:[["← Back","ghost",bfMove]]})}
 function bfDraw(){const n=$("#bfN"),r=$("#bfR"),d=$("#bfD");if(!n||!r)return;const mx=+r.max;bfV=Math.max(0,Math.min(mx,bfV));r.value=bfV;n.textContent=bfV;r.style.setProperty("--p",(mx?bfV/mx*100:0)+"%");
- if(d)d.textContent=bfV?`${bfV*bfPer()} ft used, ${bfLeft()-bfV*bfPer()} left`:"";
+ const L=bfLeft(),c=bfV*bfPer();if(d)d.textContent=bfV?`${L-c} ft left after this`:"";
+ {const e=$("#bfE");if(e)e.innerHTML=`<span>${L} ft</span> − <span>${c} ft</span> = <b>${L-c} ft left</b>`}
  document.querySelectorAll("[data-bfs]").forEach(b=>b.disabled=+b.dataset.bfs<0?bfV<=0:bfV>=mx)}
 // Dash: your speed again, then straight back to the feet
 function bfDash(){const v=bfMv();v.d++;save();if(bfHeld()||bfMax()<5){toast("Dash");return bfNext()[1]()}bfMove()}
-const bfRest=()=>!bfHeld()&&bfMax()>=5?[[`Use the rest of my move <small>${bfLeft()} ft left</small>`,"",()=>bfMove()]]:[];
+// ending the turn with feet to spare: say how many, and offer them
+function bfEnd(end){const L=bfLeft(),v=bfMv();if(bfHeld()||bfMax()<5)return end();
+ bshow({k:bfApp().k().replace(/^Step 1/,"Step 4"),ic:"wind",c:"dkS",t:`${L} FT LEFT`,p:`You have <b>${L} ft</b> of movement left${v.u?`, after using ${v.u} ft`:""}. Want to use it before you end your turn?`,
+  b:[["Keep moving","pri",()=>bfMove()],["End my turn <small>the rest is lost</small>","",end]]})}
 
 // ---------- tips that read the character ----------
 const BFRES={rage:["You could be raging right now. Bottling it up isn't healthy.","Rage is free therapy, and you still have some."],ki:["Ki left: {l}. Punch someone twice, it's what you trained for.","{l} ki sitting there. Flurry of Blows won't flurry itself."],bi:["You still have Bardic Inspiration. Say something nice to someone.","Inspire somebody. Lie if you have to."],
@@ -5052,7 +5057,7 @@ function stepExtra(){mark(3);const b=BT(),r=[];
  if(st.conc)r.push(`<b>Concentrating:</b> ${esc(st.conc)}. Take damage and you roll a CON save.`);
  if(b.sw)r.push("<b>Spiritual Weapon</b> is out. Use it again next turn.");
  r.push(pl("wrath")?`<b>Reaction ready:</b> Wrath of the Storm (${pl("wrath")} left) when someone next to you hits you.`:"<b>No Wrath of the Storm left</b> until a long rest.");
- bshow({k:sk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[...bfRest(),["End my turn","pri",turnEnd]]})}
+ bshow({k:sk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[["End my turn","pri",()=>bfEnd(turnEnd)]]})}
 function turnEnd(){const b=BT();b.r++;b.done={};save();bclose();toast(`Turn over. Round ${b.r} next`)}
 function hitFlow(){bshow({ic:"skull",c:"dkR",t:"You got hit!",p:"How much damage?",extra:`<input id="bAmt" class="bin" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Damage">`,
  b:[["Take it","hit",()=>{const a=Math.abs(parseInt($("#bAmt").value,10)||0);if(!a)return toast("Type an amount first");

@@ -293,7 +293,7 @@ function gExtra(){gmark(3);const p=pf(),bb=st.gen.b,b=GT(),r=[];
  const c=p.cast;if(c)for(const s of c.list)if(/reaction/i.test(s.t||""))re.push(esc(s.n)+" (spell)");
  r.push(`<b>Reaction ready:</b> ${re.join(", ")}.`);
  if(bb.cls=="rogue")r.push(b.sa?"Sneak Attack used this turn.":"No Sneak Attack this turn. It can still trigger on an opportunity attack.");
- X.bshow({k:gsk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[...X.bfRest(),["End my turn","pri",gEnd]]})}
+ X.bshow({k:gsk(3),ic:"star",c:"dkR",t:"EXTRAS",p:`<ul class="bl">${r.map(x=>`<li>${x}</li>`).join("")}</ul>`,b:[["End my turn","pri",()=>X.bfEnd(gEnd)]]})}
 function gEnd(){const b=GT();b.r++;b.done={};b.akS=0;b.sa=0;b.bs=0;b.ls=0;b.ak=0;b.psy2=null;save();X.bclose();toast(`Turn over. Round ${b.r} next`)}
 function gTurn(){const b=GT();X.bfReset();b.done={};b.akS=0;b.sa=0;b.bs=0;b.ls=0;b.ak=0;save();gMove()}
 function gTakeHit(a){let r=a;const gg=g(),t=Math.min(gg.thp||0,r);gg.thp=(gg.thp||0)-t;r-=t;gg.hp=Math.max(0,curHP()-r);save();toast(`Took ${a} damage`);
