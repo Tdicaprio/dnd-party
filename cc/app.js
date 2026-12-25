@@ -74,6 +74,11 @@ function sleepBanner(){return st.rest?`<div class="frame dkP gslp"><div class="f
 const feat=(n,src,x,ch)=>`<details class="cc-d gfd"><summary><b>${esc(n)}</b><small>${esc(src||"")}</small></summary><p>${esc(x||"")}</p>${ch&&ch.length?`<p><b>Chosen:</b> ${esc(ch.join(", "))}</p>`:""}</details>`;
 
 // ---------- Sheet ----------
+// Rows for "Trained in": the class list mixes armour, weapons and tools, so sort each into its own row
+function trained(p){const G={Armour:[],Weapons:[],Tools:[]};
+ for(const x of p.pr){const n=x.replace(/^(\w+), (\w+)$/,"$2 $1").replace(/armor/i,"armour").toLowerCase().replace(/^./,c=>c.toUpperCase());
+  G[/armour|shield/i.test(n)?"Armour":/tools|kit|supplies|instrument/i.test(n)?"Tools":"Weapons"].push(n)}
+ return [["Armour",G.Armour],["Weapons",G.Weapons],...(G.Tools.length?[["Tools",G.Tools]]:[]),["Saves",p.sv.map(a=>a+" "+sg(p.saves[a]))],["Skills",p.skills.filter(s=>s.p).map(s=>s.n+(s.e?" ★":""))],["Languages",p.langs.length?p.langs:["Common"]],["Proficiency",[sg(p.P)]]]}
 function sheet(){const p=pf(),c=p.cast;
  const stats=[[null,"AC"],[p.speed+" ft","Speed"],[sg(p.init),"Init"],c?["DC "+c.dc,"Save DC"]:[sg(p.P),"Prof"],c?[sg(c.atk),"Spell atk"]:[p.passive,"Passive"]];
  return `${sleepBanner()}<div class="frame dkW"><div class="fi hero2">
@@ -86,7 +91,7 @@ function sheet(){const p=pf(),c=p.cast;
  <h2 class="turnh abh">Ability scores</h2>
  ${fr("dkP",`<div class="abil2">${ABL.map((k,i)=>`<button class="abt${p.sv.includes(k)?" sv":""}" data-gab="${k}" aria-label="${ABF[k]} ${p.S[k]}"><small>${k}</small><b>${p.S[k]}</b><em>${sg(p.M[k])}</em><span>save ${sg(p.saves[k])}${p.sv.includes(k)?" ●":""}</span></button>`).join("")}</div><p class="note">Big number = score. The badge is what you add to a d20. Tap one for details. ● = trained save.</p>`)}
  <button class="bgb dkS svbtn" data-gt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>The DM asks you to save? Tap here.</small></span></button>
- ${X.sdd("tr","d-profs","Trained in","Armour, weapons, saves, skills and languages","dkP",`<div class="gtr">${[["Armour & weapons",p.pr.join(", ")||"None"],["Saves",p.sv.join(", ")],["Skills",p.skills.filter(s=>s.p).map(s=>s.n+(s.e?" ★":"")).join(", ")||"None"],["Languages",p.langs.join(", ")||"Common"],["Proficiency",sg(p.P)]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`)}
+ ${X.sdd("tr","d-profs","Trained in","Armour, weapons, saves, skills and languages","dkP",`<dl class="trn">${trained(p).map(([k,v])=>`<dt>${k}</dt><dd>${v.map(x=>`<span>${esc(x)}</span>`).join(", ")||"None"}</dd>`).join("")}</dl>`)}
  ${c&&c.slots.length?X.sdd("sl","a-arcane","Spell slots",`${c.slots.reduce((a,n,i)=>a+Math.max(0,n-((g().sl||[])[i]||0)),0)} slots left${c.pact?" · back on a short rest":" today"}`,"dkR",slotsBox()):""}
  ${X.sdd("pw","a-bolt","Powers",p.res.length?p.res.map(r=>r.n).join(", "):"Nothing to track yet","dkG",powers())}
  ${PTY.ro?"":X.sdd("rs","i-bed","Rest","Short rest or long rest","dkP",`<div class="grest">${restBox()}</div>`)}
@@ -108,7 +113,7 @@ function battle(){const p=pf(),c=p.cast,b=st.gbt||(st.gbt={on:0,r:1,init:null});
  return `${sleepBanner()}${gFightBox()}
  ${specials()}
  <h2 class="turnh">Attacks</h2>${fr("dkR",`<p class="note">Tap a number to roll it, or roll your own dice.</p>${wRows()}`)}
- ${c?`<h2 class="turnh">Magic</h2>${fr("dkP",`<div class="gtr"><div><small>Spell save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Uses</small><b>${c.abn}</b></div></div>${can.length?`<div class="gcan">${can.map(s=>`<a href="#spells" class="chip2">${esc(s.n)}</a>`).join("")}</div>`:""}${slotsBox()}<div class="amedrow"><a class="jmed amed" href="#spells"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Cast a spell</small></a></div>`)}`:""}
+ ${c?`<h2 class="turnh">Magic</h2>${fr("dkP",`<div class="gmg"><div><small>Spell save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Uses</small><b>${c.abn}</b></div></div>${can.length?`<div class="gcan">${can.map(s=>`<a href="#spells" class="chip2">${esc(s.n)}</a>`).join("")}</div>`:""}${slotsBox()}<div class="amedrow"><a class="jmed amed" href="#spells"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Cast a spell</small></a></div>`)}`:""}
  ${p.notes.length?`<h2 class="turnh">Remember</h2>${fr("dkW",`<ul class="perk">${p.notes.map(([n,x])=>`<li><b>${esc(n)}</b><span>${esc(x)}</span></li>`).join("")}</ul>`)}`:""}
  <h2 class="turnh">Powers</h2>${fr("dkG",powers())}
  ${(m=>m?`<h2 class="turnh mgh2">✦ Your magic gear</h2><div class="frame dkG mgf"><div class="fi">${m}</div></div>`:"")(magicList(1))}
@@ -123,7 +128,7 @@ function spells(){const p=pf(),c=p.cast,used=g().sl||[];
   <div class="gspb">${conc}${rit}${s.s?`<span class="gtag">${esc(s.s)}</span>`:""}<p>${esc(s.x||"")}</p>${rac?`<p class="note">From your race: once per long rest, no slot needed.</p>`:""}
   ${PTY.ro||rac?"":s.l==0?`<div class="amedrow"><button class="jmed amed" data-gcast="${esc(s.n)}" data-lv="0" data-c="${s.c?1:0}"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Cast (free)</small></button></div>`:lv.length?`<div class="gcl"><small>Cast with a slot:</small>${lv.map(l=>`<button class="jmed amed sm${l==s.l?" on":""}" data-gcast="${esc(s.n)}" data-lv="${l}" data-c="${s.c?1:0}"><span class="pjr"><img src="img/a-arcane.jpg" alt=""><i>${l}</i></span><small>Lvl ${l}</small></button>`).join("")}</div>`:`<p class="note">No ${ORDN[s.l]} slots left. Rest to get them back.</p>`}</div></details>`};
  let h=`<section style="margin-top:6px"><h2>Spells</h2>`;
- if(c){h+=fr("dkR",`<div class="gtr"><div><small>Save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Ability</small><b>${c.abn}</b></div></div>${slotsBox()}${st.conc?`<div class="bchips"><span>Concentrating: ${esc(st.conc)}</span></div>`:""}`);
+ if(c){h+=fr("dkR",`<div class="gmg"><div><small>Save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Ability</small><b>${c.abn}</b></div></div>${slotsBox()}${st.conc?`<div class="bchips"><span>Concentrating: ${esc(st.conc)}</span></div>`:""}`);
   const grp={};for(const s of c.list)(grp[s.l]=grp[s.l]||[]).push(s);
   for(const l of Object.keys(grp).sort((a,z)=>a-z))h+=`<h2 class="turnh">${ORDN[l]}</h2><div class="gspl">${grp[l].map(s=>card(s)).join("")}</div>`;
   if(c.book)h+=`<p class="note">In your spellbook: ${esc(c.book.map(s=>s.n).join(", "))}. Change what's prepared with <b>Change your build</b> on the Sheet.</p>`;
