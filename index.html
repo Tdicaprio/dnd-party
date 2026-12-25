@@ -2394,12 +2394,14 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
 #bfspell .cfmd img{max-width:none;margin:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #1c1206}
 .cfnm{margin-top:22px;font-family:var(--title);font-weight:800;line-height:1;color:var(--k0);text-shadow:0 2px 0 var(--k2),0 5px 0 #0009,0 0 26px var(--k1),0 10px 24px #000}
 .cfnm i{font-style:normal;display:inline-block}
+.cfno{margin-top:10px;font:800 64px/1 var(--title);color:#fff6e2;text-shadow:0 3px 0 #0009,0 0 24px var(--k1)}
 #bfspell p{margin:14px 20px 0;padding:5px 16px;border-radius:14px;background:#0a0807a0;max-width:320px;font:400 20px/1.3 "IM Fell English",Georgia,serif;color:#fff6e2;text-shadow:0 1px 3px #000,0 2px 10px #000}
 #bfspell.boom{background:#0f0c0a;animation:none}
 .cfpg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cfbg{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 42%,#7a2208d0,#2a0c04a0 60%,#0a0807b0)}
 .cfho,.cfho::before,.cfho::after{background:none!important;border-color:#0000!important;box-shadow:none!important;outline-color:#0000!important}
-@media (max-height:519px){.cfy{margin-top:-120px}#bfspell .cfmd{width:112px;height:112px}.cfnm{margin-top:14px}#bfspell p{margin-top:10px;max-width:90%;font-size:17px}}
+@media (max-height:640px){.cfy{margin-top:-110px}#bfspell .cfmd{width:116px;height:116px}.cfno{font-size:46px;margin-top:6px}}
+@media (max-height:519px){.cfno{font-size:38px;margin-top:4px}.cfy{margin-top:-120px}#bfspell .cfmd{width:112px;height:112px}.cfnm{margin-top:14px}#bfspell p{margin-top:10px;max-width:90%;font-size:17px}}
 /*FIGHT-END*/
 </style>
 </head>
@@ -2838,7 +2840,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=38")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=39")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2908,7 +2910,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),bfNat1:(k,f)=>bfNat1(k,f),bfCast:(o,f)=>bfCast(o,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),bfNat1:(k,f)=>bfNat1(k,f),bfCheck:o=>bfCheck(o),bfCast:(o,f)=>bfCast(o,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3846,8 +3848,10 @@ function bfNat20(kind,cb){if(document.getElementById("bfn20"))return;const still
  slam(y.querySelector(".n"),100);shake(330,.7);shake(HIT,1.7);slam(y.querySelector(".t"),1020);shake(1250,1);
  y.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:1600,fill:"both"});
  setTimeout(end,3300)}
-// after a number is tapped in: once, when the d20 that counts is a 20 (glory) or a 1 (shame)
-function bfSeen20(){const R=RL;if(!R||R.step!=4)return;const v=rlNat(rlRec()),k=R.death?"death":R.t;if(v==20&&R.n20s!=20)bfNat20(k);if(v==1&&R.n20s!=1)bfNat1(k);R.n20s=v}
+// after a number is tapped in: once, when the d20 that counts is a 20 (glory) or a 1 (shame). Other saves and checks get a short one of their own
+function bfSeen20(){const R=RL;if(!R||R.step!=4)return;const v=rlNat(rlRec()),k=R.death?"death":R.t;if(v==20&&R.n20s!=20)bfNat20(k);if(v==1&&R.n20s!=1)bfNat1(k);
+ if(v>1&&v<20&&!R.n20s&&/^(sv|sk|ab|tl|cn|gr)$/.test(R.t))try{bfCheck({t:R.t,w:R.w,ab:R.ab,death:R.death,v:rlTot(rlRec())})}catch(e){console.log("check",e)}
+ R.n20s=v}
 // called when combat starts, before the fight is switched on
 function bfStart(r){const b=bfB();b.ini=r?r.v:null;b.in20=r?rlNat(r):0;b.t0=Date.now();b.tp=null;b.tu=[];b.done={};b.mm={};b.mv=null}
 function bfInit(){
@@ -4016,18 +4020,18 @@ function cfBlow(e,hit,W,H){const R=(a,b)=>a+Math.random()*(b-a),cx=W/2,cy=H*.42,
 const CFHOLD=2000; // extra time to read the funny line: the second half of the show runs in slow motion to fill it
 // o={n name, l level cast at, s school, dt damage type}. Bigger spells hit harder and last longer. Tap to skip.
 function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");if(e)return;
- try{bw.classList.remove("on");document.body.style.overflow="";if(document.activeElement)document.activeElement.blur()}catch(x){}
+ try{if(!o.chk){bw.classList.remove("on");document.body.style.overflow=""}if(document.activeElement)document.activeElement.blur()}catch(x){}
  {const t=document.getElementById("toast");if(t&&t.classList.contains("on")){t.classList.remove("on");toast.h=t.textContent}}
- let L,key;try{key=cfLook(o);L=CFLK[key]}catch(x){return cb()}
- const lv=Math.max(0,+o.l||0),k=lv?Math.min(1.35,.72+lv*.08):.55,dur=L.boom?3600:lv?Math.min(3000,2100+lv*110):1500,still=bfStill(),R=(a,b)=>a+Math.random()*(b-a);
- e=document.createElement("div");e.id="bfspell";e.dataset.look=key;e.setAttribute("role","alert");e.setAttribute("aria-label","You cast "+o.n);e.style.setProperty("--b",L.b);e.style.setProperty("--k0",L.c[0]);e.style.setProperty("--k1",L.c[1]);e.style.setProperty("--k2",L.c[2]);
+ let L,key;try{key=o.look||cfLook(o);L=CFLK[key];if(o.chk)L={...L,i:o.i||L.i,l:o.q,fx:o.sv&&!L.fx.includes("dome")?[...L.fx,"dome"]:L.fx,shake:(L.shake||1)*.8}}catch(x){return cb()}
+ const lv=Math.max(0,+o.l||0),HOLD=o.chk?1500:CFHOLD,k=o.chk?.62:lv?Math.min(1.35,.72+lv*.08):.55,dur=L.boom?3600:o.chk?1700:lv?Math.min(3000,2100+lv*110):1500,still=bfStill(),R=(a,b)=>a+Math.random()*(b-a);
+ e=document.createElement("div");e.id="bfspell";e.dataset.look=key;e.setAttribute("role","alert");e.setAttribute("aria-label",o.chk?o.n:"You cast "+o.n);e.style.setProperty("--b",L.b);e.style.setProperty("--k0",L.c[0]);e.style.setProperty("--k1",L.c[1]);e.style.setProperty("--k2",L.c[2]);
  // long names go on more than one line, as big as the screen allows
  const W=innerWidth,H=innerHeight,ws=String(o.n).split(/\s+/),ln=[];for(const w of ws){const z=ln[ln.length-1];if(z&&(z.length+w.length<9||/^(of|the|and|to|with|from|or)$/i.test(z)))ln[ln.length-1]+=" "+w;else ln.push(w)}if(H<520)ln.splice(0,9,ln.join(" "));
  const mx=Math.max(...ln.map(x=>x.length)),fs=Math.min(78,(Math.min(W,560)-34)/(mx*.8),H*(H<520?.13:.3)/ln.length);
- e.innerHTML=`${L.boom?`<div class="cfpg" inert></div><div class="cfbg"></div>`:""}<canvas aria-hidden="true"></canvas><div class="cfy"><span class="cfmd"><img src="img/${CFI[o.n]||L.i}.jpg" alt=""></span><div class="cfnm" style="font-size:${fs.toFixed(1)}px" aria-hidden="true">${ln.map(w=>`<div>${[...w].map(c=>c==" "?"&nbsp;":`<i>${pEsc(c)}</i>`).join("")}</div>`).join("")}</div><p>${bfFresh(L.l)}</p></div>`;
+ e.innerHTML=`${L.boom?`<div class="cfpg" inert></div><div class="cfbg"></div>`:""}<canvas aria-hidden="true"></canvas><div class="cfy"><span class="cfmd"><img src="img/${o.chk?L.i:CFI[o.n]||L.i}.jpg" alt=""></span><div class="cfnm" style="font-size:${fs.toFixed(1)}px" aria-hidden="true">${ln.map(w=>`<div>${[...w].map(c=>c==" "?"&nbsp;":`<i>${pEsc(c)}</i>`).join("")}</div>`).join("")}</div>${o.num!=null?`<strong class="cfno">${o.num}</strong>`:""}<p>${bfFresh(L.l)}</p></div>`;
  if(L.boom)e.classList.add("boom");const copy=L.boom&&!still?cfCopy(e.querySelector(".cfpg")):null;document.body.appendChild(e);let fin=0,raf=0;const end=()=>{if(fin)return;fin=1;cancelAnimationFrame(raf);clearTimeout(e.__h);e.classList.add("out");setTimeout(()=>e.remove(),240);if(toast.h){const t=toast.h;toast.h="";toast(t)}cb()};e.addEventListener("click",end);
  const cv=e.querySelector(":scope>canvas"),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;const x=cv.getContext("2d");x.scale(dp,dp);let draw;try{draw=cfScene(L,W,H,k,dur)}catch(z){draw=()=>{}}
- if(still){draw(x,dur*.4);setTimeout(end,1500+CFHOLD);return}
+ if(still){draw(x,dur*.4);setTimeout(end,1500+(o.chk?1000:CFHOLD));return}
  const hit=dur*(L.hit||.16),m=e.querySelector(".cfmd"),y=e.querySelector(".cfy");
  if(copy)cfBlow(e,hit,W,H);
  if(L.boom)e.querySelector(".cfbg").animate([{opacity:0},{opacity:0,offset:.98},{opacity:1}],{duration:hit,fill:"both"});
@@ -4035,7 +4039,55 @@ function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");i
  const ls=[...e.querySelectorAll(".cfnm i")];ls.forEach((l,j)=>l.animate([{opacity:0,transform:`translate(${R(-50,50)}px,${R(-70,40)}px) rotate(${R(-60,60)}deg) scale(3.4)`},{opacity:1,transform:`rotate(${R(-10,10)}deg) scale(.92)`,offset:.65},{opacity:1,transform:`translateY(${R(-3,3)}px) rotate(${R(-5,5)}deg)`}],{duration:280,delay:(L.boom?lt+260:hit*.8)+j*Math.min(26,300/ls.length),fill:"both",easing:"cubic-bezier(.3,0,.3,1.2)"}));
  const sk=(L.shake||1)*(lv?.8:.35)*k;[hit*.95,hit*.8+430].forEach(at=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*sk}px,${(i%2?v:-v)*sk}px)`})),{duration:320,delay:at,composite:"add"}));
  e.querySelector(".cfy p").animate([{opacity:0},{opacity:1}],{duration:240,delay:L.boom?hit+dur*.28:Math.min(dur*.42,900),fill:"both"});
- let slow=0,last=0;const t0=performance.now(),go=()=>{if(fin)return;const nw=performance.now();if(last&&nw-last>34&&++slow==5&&cv.width>W){cv.width=W;cv.height=H}last=nw;const rt=performance.now()-t0,T=e.__t!=null?e.__t:rt<dur/2?rt:dur/2+(rt-dur/2)*(dur/2)/(dur/2+CFHOLD);if(e.__t==null&&T>=dur)return end();try{draw(x,T)}catch(z){e.dataset.err=z.message}if(e.__t==null)raf=requestAnimationFrame(go)};e.__go=go;go();setTimeout(()=>{if(e.__t==null)end()},dur+CFHOLD+700)}
+ let slow=0,last=0;const t0=performance.now(),go=()=>{if(fin)return;const nw=performance.now();if(last&&nw-last>34&&++slow==5&&cv.width>W){cv.width=W;cv.height=H}last=nw;const rt=performance.now()-t0,T=e.__t!=null?e.__t:rt<dur/2?rt:dur/2+(rt-dur/2)*(dur/2)/(dur/2+HOLD);if(e.__t==null&&T>=dur)return end();try{draw(x,T)}catch(z){e.dataset.err=z.message}if(e.__t==null)raf=requestAnimationFrame(go)};e.__go=go;go();setTimeout(()=>{if(e.__t==null)end()},dur+HOLD+700)}
+
+// ---------- saving throws and checks ----------
+// looks of their own; every skill and ability points at one of these or at a spell look
+Object.assign(CFLK,{
+ str:{i:"a-fist",c:["#ffe9d2","#e8935a","#a63a22"],b:"#4a1c12",fx:["rings"],shake:2.2,p:[["rock","burst",34,18,2],["spark","burst",30,3,0],["smoke","rise",12,130,2]]},
+ dex:{i:"i-boot",c:["#f2ffe9","#9fe0b0","#3f9a86"],b:"#123c36",fx:["gusts","ring"],p:[["spark","burst",44,3,0],["leaf","vortex",16,15,1]]},
+ con:{i:"a-heart",c:["#ffe5de","#ff7a66","#b3202a"],b:"#4d0f16",fx:["halo","rings"],shake:1.4,p:[["glow","rise",40,15,1],["glow","implode",30,12,0]]},
+ int:{i:"i-book",c:["#eef4ff","#86b6ff","#4a62d8"],b:"#172759",fx:["sigil"],p:[["rune","rise",30,22,1],["star","vortex",14,14,0]]},
+ wis:{i:"a-eye",c:["#f4fff0","#a5e6c8","#3c9c8c"],b:"#11403f",fx:["rays","halo"],p:[["glow","rise",40,12,0],["star","rise",18,14,1]]},
+ cha:{i:"a-star",c:["#fff3d6","#ffc65c","#d8538a"],b:"#571c3e",fx:["beam","rays"],p:[["star","fall",40,20,1],["star","burst",22,16,0]]},
+ seek:{i:"i-g-spyglass",c:["#fff6db","#e6c27a","#8a6a34"],b:"#38290f",fx:["clock"],p:[["glow","implode",44,12,1],["star","rise",16,14,0]]},
+ show:{i:"i-t-lute",c:["#fff0dc","#ffb45e","#c8447a"],b:"#4d1838",fx:["beam","halo"],p:[["star","fall",36,20,1],["leaf","fall",26,15,2]]},
+ menace:{i:"a-skull",c:["#ffe0d4","#ff5a3c","#8a1512"],b:"#3d0a0c",fx:["murk","rings"],shake:2,p:[["smoke","rise",20,150,2],["spark","burst",30,3,1]]}});
+// [look, picture, lines for a low total, lines for a high one]
+const CKS={
+ "Acrobatics":["dex","i-boot",["Graceful, like a wardrobe on the stairs.","Your legs had two different plans."],["Cats are taking notes.","Showing off now, are we?"]],
+ "Animal Handling":["web","a-paw",["The animal has concerns.","It can smell your confidence. There isn't any."],["It likes you more than your friends do.","Who's a good adventurer? You are."]],
+ "Arcana":["arc","a-arcane",["It's magic. That's all you've got.","You definitely skipped that lecture."],["Yes, yes, you've read a book. Well done.","The runes are impressed. So are we."]],
+ "Athletics":["str","a-fist",["You pulled something. It wasn't the rope.","Have you met your own arms?"],["Somebody's been lifting halflings.","The wall apologised."]],
+ "Deception":["shade","i-t-disguise",["Your eyebrow is telling the truth.","Even the horse didn't buy it."],["Disturbing how easy that was for you.","We're not sure we believe your name now."]],
+ "History":["time","i-book",["Long ago, something happened. Probably.","You remember a battle. Or a sandwich."],["You were there, weren't you?","Finally, that degree pays off."]],
+ "Insight":["wis","a-eye",["They seem nice. They all seem nice to you.","You're reading them like a closed book."],["You saw straight through that.","That eye twitch said everything."]],
+ "Intimidation":["menace","a-skull",["They asked if you're feeling all right.","Terrifying. Like a damp kitten."],["Even we took a step back.","Somebody needs new trousers."]],
+ "Investigation":["seek","i-g-spyglass",["You found the floor. Good start.","A clue could bite you and you'd ask who's there."],["Nothing gets past you. Well, not today.","Elementary. Smugly so."]],
+ "Medicine":["heal","i-kit",["Have you tried turning them off and on?","That's the wrong end of the patient."],["Steady hands. Who knew?","The doctor will see you now."]],
+ "Nature":["web","a-mount",["It's a tree. You're fairly sure.","Green thing. Leafy. Moving on."],["You and the moss go way back.","The squirrels speak highly of you."]],
+ "Perception":["wis","a-eye",["You notice your own nose. Lovely.","All clear! Probably. Maybe duck."],["You heard a spider change its mind.","Eyes like a hawk. A nosy hawk."]],
+ "Performance":["show","i-t-lute",["One person clapped. To make it stop.","The lute has filed a complaint."],["Encore! Then please do some fighting.","There wasn't a dry eye in the dungeon."]],
+ "Persuasion":["cha","i-letter",["You make a strong case for the other side.","Try again with fewer words. Or none."],["You could sell sand to a djinni.","Smooth. Suspiciously smooth."]],
+ "Religion":["holy","a-sun",["You prayed to the wrong one. Awkward.","Somewhere a priest just sighed."],["The gods nod. Slowly.","You did listen in temple after all."]],
+ "Sleight of Hand":["dex","i-pouch",["Butterfingers. Actual butter would be better.","Everyone saw that. Everyone."],["Now where did that purse go?","Check your pockets, everybody."]],
+ "Stealth":["shade","a-blind",["Was that you, or a falling piano?","Bold of you to wear bells."],["Who said that? Where did you go?","We forgot you were in the party."]],
+ "Survival":["web","a-compass",["North is up. Up is a tree.","You are the reason for search parties."],["You could live out here. Please don't.","That track is fresh. So are you."]],
+ STR:["str","a-fist",["Strong effort. Weak result.","Put your back into it. Not like that."],["Look at you, all muscle.","Something creaked. It wasn't you."]],
+ DEX:["dex","i-boot",["You moved. Eventually.","Reflexes of a sleepy tortoise."],["Blink and we'd have missed it.","Quick as a goblin near a purse."]],
+ CON:["con","a-heart",["Your stomach would like a word.","Built like a biscuit."],["Tough as old boots, and smells similar.","Is that all they've got?"]],
+ INT:["int","i-book",["The thinking part isn't working today.","A thought arrived. It left again."],["Big brain. Mind the doorway.","You carried the one and everything."]],
+ WIS:["wis","a-eye",["Common sense has left the party.","Your inner voice went for lunch."],["Wise beyond your haircut.","Calm, clear, slightly smug."]],
+ CHA:["cha","a-star",["Charm, but as a warning.","Your personality tripped on the way in."],["They're practically swooning.","Pure charisma. Mostly teeth."]],
+ Concentration:["con","a-hourglass",["Ooh, shiny. Wait, what were you doing?","That spell is hanging by a thread."],["Laser focus. Rude to interrupt.","You didn't even blink."]]};
+const CKMID=["Perfectly average. Frame it.","That's certainly a number.","The DM is pretending to check something.","Not good. Not bad. Very you.","Could go either way. Look confident.","Solid. Like porridge."],
+ CKSV=[["Brace yourself. No, more than that.","The DM is smiling. That's never good."],["Not today, whatever that was.","They're going to need a bigger spell."]],CKTL=[["Hold it by the other end.","That's not what that tool is for."],["A true craftsperson. Allegedly.","Lovely work. It might even hold."]];
+// t type, w what for, ab ability, v total, num show the total too
+function bfCheck(o){const sv=o.t=="sv",dth=o.death,nm=sv?(o.w=="Concentration"?o.w:o.ab):o.t=="ab"||!CKS[o.w]&&o.ab?o.ab:o.w;
+ if(dth)return bfCast({chk:1,n:"Death save",look:"doom",i:"a-hourglass",num:o.num,q:o.v>=10?["Death can wait outside.","Still breathing. Stubborn, aren't you?"]:["The light is lovely. Walk away from it.","Hang in there. Somebody, do something!"]});
+ const tl=o.t=="tl",K=CKS[nm]||["seek","a-anvil",...CKTL],hi=o.v>=17,lo=o.v<10,q=!hi&&!lo?CKMID:K[lo?2:3].concat(sv&&nm!="Concentration"?CKSV[lo?0:1]:[]);
+ const n=nm=="Concentration"||CKS[o.w]&&!sv&&o.t!="ab"||tl?String(tl?o.w:nm):`${RLAN[nm]||o.w} ${sv?"save":"check"}`;
+ bfCast({chk:1,n,look:tl?"seek":K[0],i:tl?"a-anvil":K[1],q,sv,num:o.num})}
 
 /*ROLLS*/
 // Roll tracker v2: step by step. 1 what for, 2 which dice, 3 what they landed on, 4 bonuses worked out from the character.
