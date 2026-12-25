@@ -2403,6 +2403,19 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
 @media (max-height:640px){.cfy{margin-top:-110px}#bfspell .cfmd{width:116px;height:116px}.cfno{font-size:46px;margin-top:6px}}
 @media (max-height:519px){.cfno{font-size:38px;margin-top:4px}.cfy{margin-top:-120px}#bfspell .cfmd{width:112px;height:112px}.cfnm{margin-top:14px}#bfspell p{margin-top:10px;max-width:90%;font-size:17px}}
 /*FIGHT-END*/
+
+/*TRAINED: the Sheet's "Trained in" ledger, and the three spell numbers (.gmg) that also used to share .gtr with the Gear tray */
+.trn{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
+.trn dt,.trn dd{margin:0;padding:7px 0;border-top:1px solid #7a5a2a66}
+.trn dt:first-of-type,.trn dd:first-of-type{border-top:0;padding-top:12px}
+.trn dt{padding-right:16px;font:700 14px/22px var(--title);color:#f3dca0}
+.trn dd{font-size:15px;line-height:22px;color:#f1e8d3}
+.trn dd span{white-space:nowrap}
+.gmg{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.gmg div{background:#10100eaa;border-radius:10px;padding:8px;min-width:0}
+.gmg small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.gmg b{color:#fff;font-size:15px}
+/*TRAINED END*/
 </style>
 </head>
 <body>
@@ -2840,7 +2853,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=39")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=40")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -4666,7 +4679,7 @@ function pipsRow(n,used,attr,kind){
   h+=`<button class="pip ${kind}${u?" used":""}${p?" pop":""}" style="--d:${i*.25}s" ${attr} aria-label="${u?"Used. Tap to get it back":"Available. Tap to use"}"></button>`}
  return `<div class="pips">${h}</div>`;
 }
-const PRF=()=>[["Armour","All + shields"],["Weapons","All"],["Saves",`WIS ${AB[4][3]}<br>CHA ${AB[5][3]}`],["Skills","Insight<br>Religion<br>History<br>Persuasion"],["Proficiency",sg(PB)]];
+const PRF=()=>[["Armour",["All armour","Shields"]],["Weapons",["All weapons"]],["Saves",[`WIS ${AB[4][3]}`,`CHA ${AB[5][3]}`]],["Skills",["History","Insight","Persuasion","Religion"]],["Proficiency",[sg(PB)]]];
 function sheet(){
  const pct=Math.max(0,Math.min(100,st.hp/MAXHP*100));
  const act=SP.filter(s=>s[1]>0&&s[2].startsWith("Action")).sort((a,b)=>b[1]-a[1]);
@@ -4694,7 +4707,7 @@ function sheet(){
  <h2 class="turnh abh">Ability scores</h2>
  <div class="frame dkP"><div class="fi"><div class="abil2">${AB.map(([k,sc,m,sv,p],i)=>`<button class="abt${p?" sv":""}" data-ab="${i}" aria-label="${ABI[k][0]} ${sc}, modifier ${m}"><small>${k}</small><b>${sc}</b><em>${m}</em><span>save ${sv}${p?" ●":""}</span></button>`).join("")}</div><p class="note">Big number = score. The badge is what you add to a d20. Tap one for details. ● = trained save.</p></div></div>
  <button class="bgb dkS svbtn" data-bt="save"><img src="img/a-ward.jpg" alt=""><span>Saving throw<small>The DM asks you to save? Tap here.</small></span></button>
- ${sdd("tr","d-profs","Trained in","Armour, weapons, saves and skills","dkP",`<div class="gtr">${PRF().map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("")}</div><button class="btn sddm" data-open="xprofs" data-start="0">More details</button>`)}
+ ${sdd("tr","d-profs","Trained in","Armour, weapons, saves and skills","dkP",`<dl class="trn">${PRF().map(([k,v])=>`<dt>${k}</dt><dd>${v.map(x=>`<span>${x}</span>`).join(", ")}</dd>`).join("")}</dl><button class="btn sddm" data-open="xprofs" data-start="0">More details</button>`)}
  ${sdd("sl","a-arcane","Spell slots",`${SLOTS.reduce((a,n,l)=>a+(l?Math.max(0,n-(st.slots[l]||0)):0),0)} slots left today`,"dkR",`<div class="pw2 slw">${SLOTS.map((n,l)=>l?`<div class="pwr">${slm(l)}<div class="pn"><b>${["","1st","2nd","3rd","4th","5th","6th","7th","8th","9th"][l]} level</b></div>${pipsRow(n,st.slots[l],`data-slot="${l}"`,"")}</div>`:"").join("")}</div><p class="slh">Tap to use or return</p>`)}
  ${sdd("pw","a-bolt","Powers",POW.map(x=>x[1]).join(", "),"dkG",`<div class="pw2">${POW.map(([id,n,r,max])=>`<div class="pwr"><button class="pmed" data-pwi="${id}" data-im="${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}" aria-label="About ${n}"><img src="img/${id=="wrath"?"a-thunder":id=="cd"?"a-sun":"a-star"}.jpg" alt=""></button><div class="pn"><b>${n}</b></div>${pipsRow(max,st.pw[id],`data-pw="${id}"`,"cd")}</div>`).join("")}</div>`)}
  ${sdd("rs","i-bed","Rest","Short rest or long rest","dkP",`<div class="grest">${hdRow()}<div class="amedrow"><button class="jmed amed" data-rest="S"><span class="pjr"><img src="img/a-hourglass.jpg" alt=""></span><small>Short rest</small></button><button class="jmed amed" data-rest="L"><span class="pjr"><img src="img/i-bed.jpg" alt=""></span><small>Long rest</small></button></div></div>`)}
