@@ -2370,6 +2370,22 @@ body:not(:has(#tabs:not([style*=none]) a[data-v=sheet][aria-current])){
 .bfdie u{position:absolute;left:50%;top:50%;width:60%;height:60%;border-radius:50%;border:5px solid #ffe3a1;opacity:0;transform:translate(-50%,-50%)}
 .bfw.n,.bfw.t{font-size:min(16.2vw,110px)}
 #bfn20 .bfy p{margin-top:16px}
+#bfn1{position:fixed;inset:0;z-index:9998;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#54485cf8,#241d2afa 55%,#0d0a10fd);animation:cbin .18s ease-out}
+#bfn1.out{opacity:0;pointer-events:none;transition:opacity .24s}
+.b1y{position:relative;text-align:center;padding:0 10px}
+.b1b{display:block;width:min(24vw,11.5vh,120px);height:min(24vw,11.5vh,120px);margin:0 auto 10px;border-radius:50%;object-fit:cover;border:3px solid #d9b46c;box-shadow:0 8px 18px #000a;transform-origin:50% -40%}
+.b1d{position:relative;width:min(48vw,23vh,240px);aspect-ratio:1;margin:10px auto 12px}
+.b1d canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(0 0,54% 0,47% 16%,58% 30%,45% 46%,57% 61%,46% 78%,52% 100%,0 100%)}
+.b1d canvas+canvas{clip-path:polygon(100% 0,54% 0,47% 16%,58% 30%,45% 46%,57% 61%,46% 78%,52% 100%,100% 100%)}
+.bfw.n1{font-size:min(10.6vw,6.4vh,76px);color:#d9cfe0;text-shadow:0 2px 0 #6b5c78,0 5px 0 #2c2333,0 10px 20px #000c}
+.bfw.s1,.bfw.s2,.bfw.s3{color:#ff9a84;text-shadow:0 2px 0 #a3271b,0 5px 0 #4d0f0a,0 10px 22px #000d}
+.bfw.s1{font-size:min(11vw,5.4vh,64px)}.bfw.s2{font-size:min(15vw,7.4vh,90px)}.bfw.s3{font-size:min(20vw,10vh,124px)}
+#bfn1 p{position:relative;margin:14px auto 0;padding:6px 16px;max-width:320px;border-radius:14px;background:#0d0a10b8;font:400 20px/1.3 "IM Fell English",Georgia,serif;color:#fff0e6;text-shadow:0 1px 3px #000}
+.b1t{position:absolute;inset:0;pointer-events:none}.b1t div{position:absolute}.b1t svg{position:absolute;left:0;top:0;width:100%;height:150%;overflow:visible;transform-origin:50% 33%;filter:drop-shadow(0 4px 5px #0007)}
+.b1t .dr{transform-origin:50% 48px}
+.b1t b{position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:50%;opacity:0;background:radial-gradient(circle at 50% 12%,#4f8a35 0 14%,#0000 15%),radial-gradient(circle at 34% 30%,#ff8a6a,#d3301f 45%,#7d140c)}
+.b1t b.eg{width:46%;background:radial-gradient(circle at 36% 28%,#fff,#f3e3c4 55%,#b99b6b)}
+@media (max-height:519px){#bfn1 p{margin-top:8px;font-size:16px;max-width:90vw}}
 #bfspell{position:fixed;inset:0;z-index:10000;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--b) 92%,#0000),#0a0807f8 78%);animation:cbin .14s ease-out}
 #bfspell.out{opacity:0;pointer-events:none;transition:opacity .22s}
 #bfspell canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -2822,7 +2838,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=37")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=38")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -2892,7 +2908,7 @@ async function pArtBg(el,look,bg){
    if(df<70)d[p+3]=0;else if(df<110)d[p+3]=Math.round(d[p+3]*(df-70)/40)}
   tx.putImageData(id,x0,y0);x.drawImage(T,0,0)}
 }
-function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),bfCast:(o,f)=>bfCast(o,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
+function gxMake(){return{bfMove:()=>bfMove(),bfReset:()=>bfReset(),bfDash:()=>bfDash(),bfEnd:f=>bfEnd(f),bfTile:()=>bfTile(),bfStrip:()=>bfStrip(),rlDeath,bfNat20:(k,f)=>bfNat20(k,f),bfNat1:(k,f)=>bfNat1(k,f),bfCast:(o,f)=>bfCast(o,f),rlDownHit,wBase:n=>{const m=DMG_M.find(x=>x[0].toLowerCase()==String(n).toLowerCase());return m&&m[7]&&m[7].base?m[7]:null},hpHeart,avL,avLayers,avCzOpen,avCzOk,hdRow:()=>hdRow(),hdLong:n=>hdLong(n),hrOn:k=>hrOn(k),potList:()=>potList(),potOpen:F=>potOpen(F),PBG,PFX,pBgOk,pFxOk,pAvO,pFxHTML,get st(){return st},sdd,slm,hpFix:()=>{const F=window.HPFIX||{},x=F[PTY.k],o=pOf(PTY.k);return x&&o&&+x.t==+o[1].t&&x.mx>0?x:null},pop:v=>{popAt=v},save,render:()=>render(),toast:t=>toast(t),ask:(a,b,c)=>ask(a,b,c),icon:(a,b)=>icon(a,b),esc:t=>esc(t),pipsRow,get CONDS(){return CONDS},get BIO(){return BIO},get ESL(){return ESL},mgRow:n=>mgRow(n),dos:o=>dosHTML(o),SIL,pAv,phbList,itm:i=>itm(i),magicList,dollWrap,journal,pDlg,PTY,$,app,equip0:equip0,bshow:o=>bshow(o),bclose:()=>bclose(),rolls:()=>rollsView(),rlBar:()=>rlBar(),rlGo:o=>rlGo(o),rlSpell:o=>rlSpell(o),rlConc:(a,b,c,d)=>rlConc(a,b,c,d),rlSvRes:(r,F)=>rlSvRes(r,F)}}
 const doll0=doll,acNow0=acNow,equip0=equip;
 // Gear doll on the chosen Portrait style background (Dimtor): composite like the party card, cached as an image
 const DBGC={};
@@ -3830,8 +3846,8 @@ function bfNat20(kind,cb){if(document.getElementById("bfn20"))return;const still
  slam(y.querySelector(".n"),100);shake(330,.7);shake(HIT,1.7);slam(y.querySelector(".t"),1020);shake(1250,1);
  y.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:1600,fill:"both"});
  setTimeout(end,3300)}
-// after a number is tapped in: celebrate once when the d20 that counts is a 20
-function bfSeen20(){const R=RL;if(!R||R.step!=4)return;const n=rlNat(rlRec())==20;if(n&&!R.n20s)bfNat20(R.death?"death":R.t);R.n20s=n?1:0}
+// after a number is tapped in: once, when the d20 that counts is a 20 (glory) or a 1 (shame)
+function bfSeen20(){const R=RL;if(!R||R.step!=4)return;const v=rlNat(rlRec()),k=R.death?"death":R.t;if(v==20&&R.n20s!=20)bfNat20(k);if(v==1&&R.n20s!=1)bfNat1(k);R.n20s=v}
 // called when combat starts, before the fight is switched on
 function bfStart(r){const b=bfB();b.ini=r?r.v:null;b.in20=r?rlNat(r):0;b.t0=Date.now();b.tp=null;b.tu=[];b.done={};b.mm={};b.mv=null}
 function bfInit(){
@@ -3841,6 +3857,46 @@ function bfInit(){
   if(d.bfs){bfV+=+d.bfs;bfDraw()}
   else if(d.bfc){const m=bfB().mm;m[d.bfc]=m[d.bfc]?0:1;save();bfMove(1)}
   else{const x=bfTip(1);save();const s=t.querySelector("span");s.innerHTML=x;if(!bfStill())s.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:200})}})}
+
+// ---------- natural 1. Shame. ----------
+const BFN1={at:["You missed the enemy, the floor and the point.","The enemy would like to thank you personally.","That swing will be studied. As a warning.","Even the scarecrow would have dodged that."],
+ death:["That counts as two fails. Dramatic, even for you.","Two fails at once. Would somebody please help this person?"],
+ in:["The fight started without you. Ages ago.","You'll get your turn when everyone else is bored."],
+ sv:["You didn't resist it. You gave it a hug.","A bold choice, saving yourself with your face."],
+ any:["Go and stand in the corner with that die.","Bards will sing of this. Cruelly.","Your ancestors have asked to be left out of it.","That die belongs in the bin. So do you.","We're not angry. Just very, very disappointed."]};
+// your own die with the 20 painted out and a sad little 1 in its place
+function bfDie1(cv){const x=cv.getContext("2d"),im=new Image();im.onload=()=>{x.clearRect(0,0,300,300);x.drawImage(im,0,0,300,300);let c=[70,10,14];try{const d=x.getImageData(140,86,22,8).data;c=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){c[0]+=d[i];c[1]+=d[i+1];c[2]+=d[i+2];n++}c=c.map(v=>Math.round(v/n)||0)}catch(e){}
+  x.save();x.filter="blur(3px)";x.fillStyle=`rgb(${c})`;x.beginPath();x.ellipse(150,129,40,34,0,0,7);x.fill();x.restore();x.font="800 74px Cinzel,Georgia,serif";x.textAlign="center";x.textBaseline="middle";x.lineWidth=7;x.lineJoin="round";x.strokeStyle="#1a0c06";x.strokeText("1",150,132);const g=x.createLinearGradient(0,100,0,160);g.addColorStop(0,"#ffe9a8");g.addColorStop(1,"#c98a2c");x.fillStyle=g;x.fillText("1",150,132)};im.src=rlImg(20)}
+// a thrown tomato (or egg), seen from the stocks: it grows, bursts and slides down
+function bfSplat(egg,R){const a=egg?"#fff7e6":"#d6361f",b=egg?"#ffc12e":"#ff7d52",n=8,p=[];for(let i=0;i<n*2;i++){const t=i*Math.PI/n,r=i%2?R(25,30):R(33,45);p.push([50+Math.cos(t)*r,50+Math.sin(t)*r])}const m=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2].map(z=>z.toFixed(1)).join(" ");let d="M"+m(p[p.length-1],p[0]);p.forEach((q,i)=>d+=`Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${m(q,p[(i+1)%p.length])}`);
+ return `<svg viewBox="0 0 100 150"><g class="dr" fill="${a}">${[R(30,42),R(54,68)].map(X=>`<rect x="${X.toFixed(1)}" y="48" width="${R(5,9).toFixed(1)}" height="${R(34,66).toFixed(0)}" rx="4"/>`).join("")}</g><path d="${d}Z" fill="${a}"/>${[0,1,2,3,4].map(()=>{const t=R(0,6.283),q=R(48,60);return `<circle cx="${(50+Math.cos(t)*q).toFixed(1)}" cy="${(50+Math.sin(t)*q).toFixed(1)}" r="${R(1.8,4.6).toFixed(1)}" fill="${a}"/>`}).join("")}<ellipse cx="50" cy="50" rx="${egg?14:22}" ry="${egg?13:19}" fill="${b}" opacity="${egg?1:.75}"/>${egg?"":[0,1,2,3,4].map(i=>`<ellipse cx="${(50+Math.cos(i*1.26)*13).toFixed(1)}" cy="${(50+Math.sin(i*1.26)*11).toFixed(1)}" rx="2.4" ry="1.5" fill="#ffe08a"/>`).join("")}<ellipse cx="40" cy="38" rx="6" ry="3" fill="#fff" opacity=".45" transform="rotate(-30 40 38)"/></svg>`}
+function bfNat1(kind,cb){if(document.getElementById("bfn1"))return;const still=bfStill(),R=(a,b)=>a+Math.random()*(b-a),W=innerWidth,H=innerHeight,o=document.createElement("div");o.id="bfn1";o.setAttribute("role","alert");o.setAttribute("aria-label","Natural 1. Shame!");
+ const word=(w,c)=>`<div class="bfw ${c}" aria-hidden="true">${[...w].map(x=>`<i>${x==" "?"&nbsp;":x}</i>`).join("")}</div>`;
+ o.innerHTML=`<div class="b1y"><img class="b1b" src="img/a-bell.jpg" alt="">${word("NATURAL ONE","n1")}<div class="b1d" aria-hidden="true"><canvas width="300" height="300"></canvas><canvas width="300" height="300"></canvas></div>${word("SHAME!","s1")}${word("SHAME!","s2")}${word("SHAME!","s3")}<p>${bfFresh(BFN1[kind]||BFN1.any)}</p></div><div class="b1t" aria-hidden="true"></div>`;document.body.appendChild(o);
+ const cv=[...o.querySelectorAll("canvas")];cv.forEach(bfDie1);
+ let fin=0;const end=()=>{if(fin)return;fin=1;o.classList.add("out");setTimeout(()=>o.remove(),260);if(cb)cb()};o.addEventListener("click",end);
+ if(still){setTimeout(end,4000);return}
+ const y=o.querySelector(".b1y"),d=o.querySelector(".b1d"),bell=o.querySelector(".b1b"),LAND=900,CRACK=1250,SH=[1750,2400,3050];
+ const shake=(at,k)=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*k}px,${(i%2?v:-v)*k}px) rotate(${v*k/6}deg)`})),{duration:340,delay:at,composite:"add"});
+ // the die limps in, wobbles, settles on its 1 and falls to pieces
+ d.animate([{transform:`translate(${-W*.75}px,-60px) rotate(-560deg)`,easing:"cubic-bezier(.3,.2,.6,1)"},{transform:"translate(12px,0) rotate(22deg)",offset:.62},{transform:"translate(-6px,0) rotate(-13deg)",offset:.78},{transform:"translate(3px,0) rotate(7deg)",offset:.9},{transform:"none"}],{duration:LAND,fill:"both"});
+ d.animate([{filter:"grayscale(0) brightness(1)"},{filter:"grayscale(.65) brightness(.8)"}],{duration:500,delay:LAND,fill:"both"});
+ cv.forEach((c,i)=>c.animate([{transform:"none"},{transform:`translate(${i?5:-5}px,0) rotate(${i?2:-2}deg)`,offset:.12},{transform:`translate(${i?5:-5}px,0) rotate(${i?2:-2}deg)`,offset:.4,easing:"cubic-bezier(.5,0,.8,.6)"},{transform:`translate(${i?26:-26}px,${i?12:6}px) rotate(${i?24:-20}deg)`,offset:.75},{transform:`translate(${i?24:-24}px,${i?12:6}px) rotate(${i?20:-17}deg)`}],{duration:900,delay:CRACK,fill:"both"}));shake(CRACK,.5);
+ // the words sag into place
+ [...y.querySelector(".n1").children].forEach((l,j)=>l.animate([{opacity:0,transform:"translateY(-40px)"},{opacity:1,transform:`translateY(${R(2,9)}px) rotate(${R(-12,12)}deg)`,offset:.7},{opacity:1,transform:`translateY(${R(0,7)}px) rotate(${R(-9,9)}deg)`}],{duration:520,delay:LAND+60+j*30,fill:"both",easing:"ease-out"}));
+ // the bell of shame: ring, SHAME, ring, SHAME, ring, SHAME
+ bell.animate([{transform:"translateY(-60vh)"},{transform:"translateY(8px)",offset:.7},{transform:"none"}],{duration:420,delay:1250,fill:"both",easing:"ease-out"});
+ SH.forEach((at,i)=>{bell.animate([0,34,-30,20,-12,5,0].map(v=>({transform:`rotate(${i%2?-v:v}deg)`})),{duration:640,delay:at-120,composite:"add"});
+  [...y.querySelector(".s"+(i+1)).children].forEach((l,j)=>l.animate([{opacity:0,transform:`translateY(-30px) rotate(${R(-30,30)}deg) scale(3.6)`},{opacity:1,transform:`rotate(${R(-9,9)}deg) scale(.9)`,offset:.6},{opacity:1,transform:`rotate(${R(-5,5)}deg)`}],{duration:260,delay:at+j*12,fill:"both",easing:"cubic-bezier(.3,0,.3,1.2)"}));shake(at+150,.8+i*.45)});
+ // the crowd joins in
+ const t=o.querySelector(".b1t"),spot=[[.14,.2],[.86,.3],[.2,.47],[.82,.1],[.88,.56],[.06,.6],[.62,.36],[.36,.13],[.84,.92],[.2,.93]];
+ spot.forEach(([a,b],i)=>{const egg=i%4==2,s=R(84,132),at=i<2?SH[0]+i*190:SH[1]-350+(i-2)*230,e=document.createElement("div");e.style.cssText=`left:${(a*W+R(-14,14)-s/2).toFixed()}px;top:${(b*H+R(-14,14)-s/2).toFixed()}px;width:${s.toFixed()}px;height:${s.toFixed()}px`;e.innerHTML=`<b class="${egg?"eg":""}"></b>${bfSplat(egg,R)}`;t.appendChild(e);const g=e.lastChild;
+  e.firstChild.animate([{opacity:1,transform:`translate(${R(-.5,.5)*W}px,${H*.7}px) rotate(0) scale(2.6)`},{opacity:1,transform:`translate(0,0) rotate(${R(-500,500)}deg) scale(.7)`,offset:.98},{opacity:0,transform:"scale(.7)"}],{duration:330,delay:at,fill:"forwards",easing:"cubic-bezier(.2,.5,.7,1)"});
+  g.animate([{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1.2)",offset:.5},{opacity:1,transform:"none"}],{duration:170,delay:at+320,fill:"both"});
+  g.querySelector(".dr").animate([{transform:"scaleY(.05)"},{transform:"scaleY(1)"}],{duration:1900,delay:at+420,fill:"both",easing:"ease-out"});
+  e.animate([{transform:"none"},{transform:`translateY(${R(8,26)}px)`}],{duration:2600,delay:at+500,fill:"both"})});
+ y.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:2250,fill:"both"});
+ setTimeout(end,6200)}
 // ---------- casting a spell ----------
 // every spell gets a look: by name first, then its damage type, then its school of magic
 const CFN=[
