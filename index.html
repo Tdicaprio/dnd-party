@@ -1208,7 +1208,6 @@ a.jmed{text-decoration:none}
 .c-sp i{background-image:url(img/coin-sp.webp)!important}.c-cp i{background-image:url(img/coin-cp.webp)!important}
 @media(max-width:420px){.coin i{width:38px!important;height:38px!important}}
 /*CUSTOM*/
-.czb{display:flex;justify-content:center;margin-top:10px}
 .czw{text-align:left}.czd{width:150px;margin:0 auto 10px}.czd .dollw{border-radius:14px;overflow:hidden}.czd .hs,.czd .acs{display:none}
 .czl{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
 .czr{border:1.5px solid #d9a44166;border-radius:12px;padding:8px 10px;background:#10100eaa}
@@ -1226,8 +1225,7 @@ a.jmed{text-decoration:none}
 .lvm2 img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid #2a1a06}
 .lvm2 .lvn{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--title);color:#fff;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000;z-index:2}
 .lvt b{display:block;font:800 14px/1.1 var(--title);color:#f3dfa8}.lvt small{font-size:10.5px;color:var(--mute)}
-.mid{position:relative}.czb{position:absolute;left:8px;bottom:8px;margin:0;z-index:4}
-.czb .jmed{width:58px}.czb .jmed .pjr{width:38px;height:38px}.czb .jmed small{font-size:8px;padding:2px 5px}
+.mid{position:relative}
 .ftab{display:flex;justify-content:center;margin:30px 0 -18px;position:relative;z-index:3}
 .ftab span{font:800 17px/1 var(--title);letter-spacing:.14em;text-transform:uppercase;color:#f3dfa8;padding:10px 22px 9px;border-radius:10px;border:2px solid transparent;background:linear-gradient(180deg,#2c2b26,#181815) padding-box,linear-gradient(135deg,#fff2c9,#b8862a 40%,#ffe9a8 60%,#7a5418) border-box;box-shadow:0 4px 14px #000a,0 0 14px #d9a44133;text-shadow:0 1px 2px #000}
 .ftab span::before,.ftab span::after{content:"◆";font-size:9px;color:#d9a441;margin:0 10px;vertical-align:3px}
@@ -2111,7 +2109,6 @@ h2.plq::before,h2.plq::after,h2.pjh2::before,h2.pjh2::after,.ftab span::before,.
 .dndb,.rlhero span{border-radius:4px!important}
 .rlczb{border-radius:4px!important}
 .es{border-radius:4px!important}.es .ei,.es .ei img{border-radius:3px!important}
-.czb .jmed small{color:#ffe9b0!important}
 .fc .fi2{border-radius:8px}.fc .fi2 .art{border-radius:6px!important}
 section>h2:not(.plq):not(.pjh2){color:var(--parch)}
 .fc .art svg [stroke="#9a91d6"]{stroke:#a88d57}.fc .art svg path{fill:#2f2a1e}.fc .art svg text{fill:#e8c67e}
@@ -2204,6 +2201,10 @@ body.inparty:has(#pjs,#pmpage,#dmnb) #pbgx{display:none}
 .pd .es{height:auto;min-height:62px}
 .pd .es.sel{background:linear-gradient(#3a2c14,#241c0f) padding-box,linear-gradient(#fff3cf,#e8c67e) border-box;box-shadow:0 0 16px #f0b95a77}
 .hs.sel{box-shadow:0 0 0 3px #f3dca0,0 0 14px 4px #f0b95aaa}
+.czb{grid-column:1/-1;display:flex;justify-content:center;margin:-4px 0 -8px}
+.czb button{min-height:40px;padding:0 18px;border:0;background:none;color:#e8c67e;font:600 15px/1 var(--title);letter-spacing:.03em;cursor:pointer}
+.czb button:active{color:#fff3cf}.czb button:focus-visible{outline:2px solid #fff2c9;outline-offset:-4px;border-radius:4px}
+@media(max-width:759px){.czb{pointer-events:none;margin-top:-26px}.czb button{pointer-events:auto}}
 .gtray{grid-column:1/-1;border-top:1px solid #7a5a2a88;padding-top:10px;min-height:132px;min-width:0}
 .gth{display:flex;align-items:center;gap:10px;min-height:36px;margin-bottom:8px}
 .gth b{font:700 17px var(--title);color:#f3dca0}
@@ -2935,7 +2936,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=42")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=43")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -5402,8 +5403,9 @@ function equip(){
  return `<section style="margin-top:6px"><h2>Gear</h2><p class="sub">Tap a slot, then pick what to wear.</p>
  <div class="frame dkW"><div class="fi pd">
   <div class="col">${GSL.map(gSlot).join("")}</div>
-  <div class="mid">${doll()}<div class="czb"><button class="jmed amed" data-czo="1"><span class="pjr"><img src="img/a-arcane.jpg" alt=""></span><small>Customise</small></button></div></div>
+  <div class="mid">${doll()}</div>
   <div class="col">${GSR.map(gSlot).join("")}</div>
+  <div class="czb"><button data-czo="1">Customise</button></div>
   <div class="gtray" id="gtray">${gTray()}</div>
  </div></div>
  <div class="ftab"><span>Pack</span></div>
