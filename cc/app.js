@@ -120,6 +120,16 @@ function battle(){const p=pf(),c=p.cast,b=st.gbt||(st.gbt={on:0,r:1,init:null});
  <h2 class="turnh">Saving throws</h2>${fr("dkS",`<div class="gsv">${ABL.map(k=>`<button class="gdie${p.sv.includes(k)?" on":""}" data-groll="1d20${sg(p.saves[k])}" data-gwhat="${ABF[k]} save"><b>${sg(p.saves[k])}</b><small>${k}${p.sv.includes(k)?" ●":""}</small></button>`).join("")}</div>`)}`}
 
 // ---------- Spells ----------
+// the same card decks Dimtor has, for every created character
+const GTH={fire:"fire",boom:"fire",meteor:"fire",ice:"ice",bolt:"bolt",thun:"thunder",holy:"sun",heal:"heart",doom:"skull",vile:"bug",mind:"eye",arc:"arcane",web:"paw",water:"water",wind:"wind",shade:"blind",ward:"ward",call:"angel",port:"compass",time:"hourglass",rock:"mount"},GDI=["d-cant","d-l1","d-l2","d-l3","d-l4","d-l5"];
+function gSlots(s){const c=pf().cast,used=g().sl||[],o=[];if(c)c.slots.forEach((n,i)=>{if(i+1>=s.l&&(used[i]||0)<n)o.push(i+1)});return o}
+function gDeck(k){const p=pf(),c=p.cast,rac=k=="r",l=+k,L=rac?p.rs:c?c.list.filter(s=>s.l==l):[];if(!L.length)return null;const n=l&&c?c.slots[l-1]||0:0,u=Math.min(n,(g().sl||[])[l-1]||0);
+ const med=(s,v,t)=>`<button class="jmed amed${v?" sm":" act"}" data-gcast="${esc(s.n)}" data-lv="${v}"><span class="pjr"><img src="img/a-arcane.jpg" alt="">${v?`<i>${v}</i>`:""}</span><small>${t}</small></button>`;
+ return {title:rac?"From your race":ORDN[l],cls:"lv"+(rac?0:l),im:GDI[rac?0:Math.min(5,l)],sub:rac?"<span>Once per long rest, no slot needed</span>":l?(n?`<div class="mini">${Array.from({length:n},(_,i)=>`<i class="${i<u?"used":""}"></i>`).join("")}</div><span>${n-u} of ${n} slots left</span>`:""):"<span>Cantrips are free. Cast them as often as you like.</span>",
+  cards:L.map(s=>{const m=(window.SPM||{})[s.n]||{},best=(o,x)=>{const q=Object.keys(o||{}).map(Number).filter(z=>z<=x).sort((a,z)=>z-a)[0];return q!=null?o[q]:""},dm=m.cl?best(m.cl,p.L):best(m.sl,s.l),hl=best(m.hl,s.l),b=[];if(dm)b.push([dm,m.dt||"damage"]);if(hl)b.push([hl,"healing"]);
+   const fr=gSlots(s),foot=PTY.ro||rac?"":!s.l?med(s,0,"Cast (free)"):fr.length?`<div class="gcl"><small>Cast with a slot:</small>${fr.slice(0,5).map(v=>med(s,v,"Lvl "+v)).join("")}</div>`:`<p class="note">No slots left. Rest to get them back.</p>`;
+   return {sp:1,s:s.s,cls:"lv"+(rac?0:s.l),gem:s.l||"C",t:esc(s.n),th:GTH[X.cfLook({n:s.n,s:s.s})]||"arcane",b,type:esc([s.l?ORDN[s.l]:"Cantrip",s.s,s.c?"Concentration":"",s.rt?"Ritual":""].filter(Boolean).join(" · ")),p:esc(s.x||""),f1:esc([s.t,s.r].filter(Boolean).join(" · ")),f2:esc(s.d||""),sv:c&&m.sv?`<div class="svb"><div class="svh">They roll a <b>${m.sv} save</b> · DC ${c.dc}</div></div>`:"",foot}})}}
+const gFlick=(k,n)=>`<button class="jbar flgo" data-open="g${k}">Flick through ${n>1?`the ${n} cards`:"the card"}</button>`;
 function spells(){const p=pf(),c=p.cast,used=g().sl||[];
  if(!c&&!p.rs.length)return `<section style="margin-top:6px"><h2>Spells</h2>${fr("dkP",`<p class="note">${esc(p.cls)}s don't cast spells at level ${p.L}. Your power is in your attacks and your <a href="#battle">Battle</a> powers.</p>`)}</section>`;
  const free=l=>{if(!c)return [];const o=[];c.slots.forEach((n,i)=>{if(i+1>=l&&(used[i]||0)<n)o.push(i+1)});return o};
@@ -130,10 +140,10 @@ function spells(){const p=pf(),c=p.cast,used=g().sl||[];
  let h=`<section style="margin-top:6px"><h2>Spells</h2>`;
  if(c){h+=fr("dkR",`<div class="gmg"><div><small>Save DC</small><b>${c.dc}</b></div><div><small>Spell attack</small><b>${sg(c.atk)}</b></div><div><small>Ability</small><b>${c.abn}</b></div></div>${slotsBox()}${st.conc?`<div class="bchips"><span>Concentrating: ${esc(st.conc)}</span></div>`:""}`);
   const grp={};for(const s of c.list)(grp[s.l]=grp[s.l]||[]).push(s);
-  for(const l of Object.keys(grp).sort((a,z)=>a-z))h+=`<h2 class="turnh">${ORDN[l]}</h2><div class="gspl">${grp[l].map(s=>card(s)).join("")}</div>`;
+  for(const l of Object.keys(grp).sort((a,z)=>a-z))h+=`<h2 class="turnh">${ORDN[l]}</h2>${gFlick(l,grp[l].length)}<div class="gspl">${grp[l].map(s=>card(s)).join("")}</div>`;
   if(c.book)h+=`<p class="note">In your spellbook: ${esc(c.book.map(s=>s.n).join(", "))}. Change what's prepared with <b>Change your build</b> on the Sheet.</p>`;
   else if(c.prep)h+=`<p class="note">You can swap prepared spells after a long rest with <b>Change your build</b> on the Sheet.</p>`}
- if(p.rs.length)h+=`<h2 class="turnh">From your race</h2><div class="gspl">${p.rs.map(s=>card(s,1)).join("")}</div>`;
+ if(p.rs.length)h+=`<h2 class="turnh">From your race</h2>${gFlick("r",p.rs.length)}<div class="gspl">${p.rs.map(s=>card(s,1)).join("")}</div>`;
  return h+`</section>`}
 
 // ---------- Skills ----------
@@ -345,14 +355,14 @@ function renderG(){sync();init();{const f=X.hpFix&&X.hpFix();const gg=g();if(f&&
  app.innerHTML=VIEWS[v]();
  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v==v);
  $("#conc").classList.toggle("on",!!st.conc);$("#concName").textContent=st.conc?"Concentrating: "+st.conc:""}
-window.GA={isGen,max:()=>maxHP(),turn:{act:()=>gAction(),bon:()=>gBonus(),ext:()=>gExtra(),mark:i=>gmark(i),lk:i=>gLk(i),end:()=>gEnd(),k:()=>gsk(0)},hp:()=>curHP(),render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons();const k=wp.find(w=>w.n=="Psychic Blade");if(k)wp.push(Object.assign({},k,{n:"Second blade",dmg:k.dmg.replace("1d6","1d4"),props:["Finesse"]}))}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk,list:p.cast.list}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg,bg:b.bg||"",ch:Object.values(b.ch||{}).flat().map(String)}}};
+window.GA={isGen,deck:k=>gDeck(k),max:()=>maxHP(),turn:{act:()=>gAction(),bon:()=>gBonus(),ext:()=>gExtra(),mark:i=>gmark(i),lk:i=>gLk(i),end:()=>gEnd(),k:()=>gsk(0)},hp:()=>curHP(),render:renderG,status:()=>isGen()?status():null,prof:pf,doll:gDoll,ac:gAC,hd:()=>{const p=pf(),b=st.gen.b||{};return{d:((window.CDATA||{}).classes||{})[b.cls]?.hd||8,n:p.L,con:p.M.CON}},heal:x=>{const gg=g();gg.hp=Math.min(maxHP(),curHP()+x)},rlp:()=>{sync();const p=pf(),b=st.gen.b||{};let wp=[];try{wp=gWeapons();const k=wp.find(w=>w.n=="Psychic Blade");if(k)wp.push(Object.assign({},k,{n:"Second blade",dmg:k.dmg.replace("1d6","1d4"),props:["Finesse"]}))}catch(e){}return{M:p.M,P:p.P,L:p.L,cls:b.cls,scl:b.scl,race:p.race,saves:p.saves,sv:p.sv,skills:p.skills.map(s=>({n:s.n,ab:s.ab,p:s.p,e:s.e,bon:s.bon})),init:p.init,cast:p.cast?{ab:p.cast.ab,atk:p.cast.atk,list:p.cast.list}:null,wp,notes:p.notes,feats:(p.fl||[]).map(f=>f.n).concat((p.feat||[]).map(f=>f.n)),rg:!!st.rg,bg:b.bg||"",ch:Object.values(b.ch||{}).flat().map(String)}}};
 
 // ---------- taps ----------
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 function roll(expr){const m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s/g,""));if(!m){const v=+expr;return{t:v,r:[]}}const r=[];for(let i=0;i<+m[1];i++)r.push(1+Math.floor(Math.random()*+m[2]));return{t:r.reduce((a,x)=>a+x,0)+(+m[3]||0),r,d:+m[2]}}
 function longRest(){st.tres=[];X.hdLong(pf().L);const gg=g();st.rg=0;st.wsf=null;st.can=null;st.port=null;st.elx=0;if(st.def)st.def=null;gg.hp=maxHP();gg.thp=0;gg.sl=[];st.gres={};st.conc="";st.mchg={};st.dsv={s:0,f:0};st.rest=null;st.cond=(st.cond||[]).filter(c=>c!="Unconscious");
  if(st.cond.includes("Exhausted"))st.cond.splice(st.cond.indexOf("Exhausted"),1)}
-app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;
+app.addEventListener("click",e=>{if(!isGen())return;const b=e.target.closest("button,[data-gab]");if(!b)return;const d=b.dataset;if(d.open&&d.open[0]=="g")return X.openDeck(d.open,+(d.start||0));
  if(d.gbg!=null&&b.matches("[data-gbg]")&&!PTY.ro){g().pbg=X.pBgOk(d.gbg);save();render();return}
  if(d.gfx&&!PTY.ro){g().pfx=X.pFxOk(d.gfx);save();render();return}
  if(d.gmx&&!PTY.ro){const base=pf().hp;X.bshow({ic:"heart",c:"dkS",t:"Max HP",p:`Worked out from your build: <b>${base}</b>. If your DM gave you a different total (rolled hit dice, a magic item…), type it here.<div class="hpc"><input id="gMx" type="number" inputmode="numeric" min="1" max="999" value="${maxHP()}" aria-label="Max HP"></div>`,b:[["Save","pri",()=>{const v=parseInt(($("#gMx")||{}).value,10);if(!(v>0&&v<1000))return toast("Type a number");const gg=g();gg.mx=v==base?0:v;if(gg.hp!=null)gg.hp=Math.min(gg.hp,v);X.bclose();save();render();toast("Max HP is now "+v)}],["Use "+base+" (from build)","",()=>{const gg=g();gg.mx=0;if(gg.hp!=null)gg.hp=Math.min(gg.hp,base);X.bclose();save();render();toast("Max HP is now "+base)}]]});return}
