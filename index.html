@@ -377,7 +377,12 @@ section>h2{font-size:24px;margin-bottom:12px}
 .bgb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff14 45%,transparent 58%)}
 .bgb img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--rim2)}
 .bgb span{min-width:0}.bgb small{display:block;margin-top:3px;font:400 11.5px/1.25 var(--body);color:#ffffffb0}
-.bstart{width:100%;justify-content:center;font-size:22px;min-height:76px;margin-top:6px}.bstart img{width:56px;height:56px}
+.bstart{display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;max-width:100%;margin:18px auto 2px;padding:0;border:0;background:none;cursor:pointer;color:var(--goldL);font:700 22px/1.1 var(--title);text-shadow:0 2px 4px #000}
+.bstart .pjr{position:relative;display:block;width:116px;height:116px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#fff2c9,#b8862a,#ffe9a8,#7a5418,#fff2c9);box-shadow:0 0 0 2px #1a1206,0 0 26px #e0583a88,0 8px 18px #000c;transition:transform .15s}
+.bstart .pjr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a1a06}
+.bstart .pjr::after{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffff40,transparent 45%);pointer-events:none}
+.bstart:active .pjr{transform:scale(.95)}
+.bstart:focus-visible{outline:none}.bstart:focus-visible .pjr{outline:3px solid #fff2c9;outline-offset:4px}
 .svbtn{width:100%;margin-top:12px}
 /* tidy: slots + trained in */
 .slpr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:10px}
@@ -2102,7 +2107,7 @@ h2.plq::before,h2.plq::after,h2.pjh2::before,h2.pjh2::after,.ftab span::before,.
 .btn,select,input,textarea,.jbar{border-radius:4px!important}
 .btn.pri{background:linear-gradient(#e8c67e,#b48c48);border-color:#f3dca0;color:#1c1508;box-shadow:0 0 14px #f0b95a44}
 .bgb{border-radius:6px!important}
-.bgb.bstart,.rlhero span{border:2px solid transparent!important;background:linear-gradient(115deg,transparent 30%,#ffffff1c 45%,transparent 58%) padding-box,linear-gradient(180deg,#9a4038,#5c2420) padding-box,var(--metal) border-box!important;box-shadow:0 0 22px #e0583a55,0 6px 14px #0009!important;color:#fff0cf!important}
+.rlhero span{border:2px solid transparent!important;background:linear-gradient(115deg,transparent 30%,#ffffff1c 45%,transparent 58%) padding-box,linear-gradient(180deg,#9a4038,#5c2420) padding-box,var(--metal) border-box!important;box-shadow:0 0 22px #e0583a55,0 6px 14px #0009!important;color:#fff0cf!important}
 .dndb,.rlhero span{border-radius:4px!important}
 .rlczb{border-radius:4px!important}
 .es{border-radius:4px!important}.es .ei,.es .ei img{border-radius:3px!important}
@@ -2922,7 +2927,7 @@ async function whPoll(){if(!pdb||!puid||!myK())return;try{const s=await pdb.doc(
 let ccLoad=null;
 function ccScripts(){if(window.CC)return Promise.resolve();if(ccLoad)return ccLoad;
  const one=src=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
- ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=41")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
+ ccLoad=one("cc/cdata.js?v=1").then(()=>one("cc/cx.js?v=5")).then(()=>one("cc/tce.js?v=1")).then(()=>one("cc/creator.js?v=15")).then(()=>one("cc/spec.js?v=1")).then(()=>one("cc/spm.js?v=3")).then(()=>{window.GX=gxMake();return one("cc/app.js?v=42")}).catch(e=>{ccLoad=null;throw e});return ccLoad}
 addEventListener("cctoast",e=>toast(e.detail));
 function pNoCC(){app.onclick=app.oninput=app.onchange=null;const f=document.querySelector(".cc-foot");if(f)f.remove()}
 function gRoute(){const gen=window.CC&&window.GA&&GA.isGen();$("#tabs").style.display=gen?"":"none";
@@ -5811,7 +5816,7 @@ function battle(){const b=BT(),pct=Math.max(0,Math.min(100,st.hp/MAXHP*100));
  const hp=`<div class="hp2 hph2">${hpHeart(st.hp,MAXHP,1)}${st.tmp?`<i>+${st.tmp} temp</i>`:""}</div><div class="bar${pct<34?" low":""}"><div style="width:${pct}%"></div></div>`;
  if(!b.on)return `<div class="frame dkG"><div class="fi bst"><div class="port bport">${avatar()}</div>
   <h1>Ready for battle?</h1><p>Got your d20 handy? Your initiative is <b>d20 +2</b>.</p>
-  <button class="bgb lv1 bstart" data-bt="start"><img src="img/d-battle.jpg" alt=""><span>Start combat<small>Then roll for initiative</small></span></button></div></div>`;
+  <button class="bstart" data-bt="start"><span class="pjr"><img src="img/d-battle.jpg" alt=""></span>Start combat</button></div></div>`;
  const d=b.done||{},chips=[];
  if(st.conc)chips.push(`Concentrating: ${esc(st.conc)}`);if(b.sw)chips.push("Spiritual Weapon out");
  const pw=[["wrath","Wrath of the Storm","a-bolt"],["cd","Channel Divinity","a-sun"]].map(([k,n,im])=>`<div class="bsl bpw${pl(k)?"":" none"}"><img src="img/${im}.jpg" alt=""><small>${n}</small><i>${Array.from({length:PMAX[k]},(_,j)=>`<u class="${j<pl(k)?"":"x"}"></u>`).join("")}</i></div>`).join("");
