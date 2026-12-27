@@ -2490,6 +2490,13 @@ body:is(.notabs,:not(:has(#tabs a[data-v=sheet][aria-current]))){
 .flst{height:calc(var(--cw)*1.397);margin-top:calc(var(--cw)*-.6985)}.fl .slide .act,.fl .slide .gcl,.fl .slide .note{position:absolute;left:calc(100% + 58px);top:34%;margin:0;width:auto}.fl .slide .gcl{width:190px}}
 .jbar.flgo{margin:4px 0 12px}
 /*FLIP-END*/
+/*RESETCSS*/
+.rzr{display:grid;gap:8px;margin:14px 0 4px;padding-top:12px;border-top:1px solid #8a6a2a55}.rzr small{font:400 13px/1.35 var(--body);color:#cfc3a6;text-align:center}
+.btn.rzb{background:linear-gradient(180deg,#9b2a2a,#5e1414);border-color:#e8c66a;color:#ffe9b0}.btn.rzb:disabled{opacity:.45;cursor:default}
+.rzd h4{margin:12px 0 4px;font:700 15px var(--title);color:#ffe9b0}.rzd ul{margin:0;padding-left:18px;font:400 14px/1.4 var(--body);color:#e9dcc0}.rzd li{margin:2px 0}.rzd .sub{margin:10px 0}
+.rzw{margin:10px 0;padding:8px 12px;border:1px solid #c0564a;border-radius:6px;background:#3a1512;color:#ffd9cf;font:400 14px/1.35 var(--body)}
+.rzl{display:block;margin:12px 0;font:700 14px var(--title);color:#ffe9b0}.rzl input{margin-top:6px;letter-spacing:.12em}
+/*RESETCSS-END*/
 </style>
 </head>
 <body>
@@ -2656,6 +2663,7 @@ $("#party").addEventListener("click",e=>{const b=e.target.closest("button");if(e
  if(b.dataset.pact)pAct(b.dataset.pact)});
 function pAct(a){const k=pSel,o=pOf(k);
  if(a=="cfg"){pCfg();return}
+ if(a=="rz"){rzAsk();return}if(a=="rzu"){rzUndoAsk();return}if(a=="rzf"){rzFinish();return}
  if(a=="whs"){whShow();return}if(a=="ses"){sesDm();return}
  if(a=="pxb-l"||a=="pxb-r"){const x=document.querySelector(".pxb."+a.slice(-1));if(x)x.click();return}
  if(a=="exp"||a=="imp"){pMove(a);return}
@@ -2674,7 +2682,7 @@ function pAct(a){const k=pSel,o=pOf(k);
   setTimeout(()=>{const w=pOf(k);if(w&&w[0]==puid)pEnter(k,puid,false);else toast("Someone else just picked that one")},400)});
 }
 let pCfgL=[];const LETTER='<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="21" rx="2" fill="#efe2c2" stroke="#c9a96a" stroke-width="1.5"/><path d="M2 3l14 11L30 3" fill="none" stroke="#8a6a3a" stroke-width="1.6"/><circle cx="16" cy="14" r="4.2" fill="#9b2a2a" stroke="#5e1414" stroke-width="1"/><path d="M14.3 14h3.4M16 12.3v3.4" stroke="#e8c66a" stroke-width="1"/></svg>';
-function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div>${rlHbCan()?hrDrop():""}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
+function pCfg(){const d=pDlg(`<h3>Settings</h3><p class="sub">${pEsc(pName(pSel))}</p><div class="pcfgl">${pCfgL.map(([t,a])=>`<button class="dndb2" data-pa="${a}">${pEsc(t)}</button>`).join("")}</div>${rlHbCan()?hrDrop():""}${rzRow()}<div class="rest"><button class="btn" data-pa="x">Close</button></div>`);
  d.onclick=e=>{const b=e.target.closest("[data-pa]");if(!b)return;d.close();if(b.dataset.pa!="x")pAct(b.dataset.pa)}}
 async function pEnter(k,owner,ro){
  let data=null;
@@ -2688,7 +2696,7 @@ async function pEnter(k,owner,ro){
  else{st=saved&&typeof saved=="object"?saved:{};if(!st.gen||typeof st.gen!="object")st.gen={};if(!data&&!ro)pSaveNow()}
  pShowApp();if(!ro)setTimeout(cloudSave,1500);
 }
-function pShowApp(){
+function pShowApp(){if(rzSync())save();
  document.body.classList.remove("inparty");$("#party").hidden=true;
  const bar=$("#dmbar");bar.textContent="";bar.hidden=!PTY.ro;
  bar.hidden=true;pDmHead();
@@ -2736,14 +2744,14 @@ let pSwiped=false,pX=null,pY=null,pDrag=false;
 $("#dmbar").addEventListener("click",e=>{if(e.target.closest("[data-pback]"))pBack()});
 function cloudSave(){try{sesTick()}catch(e){}if(!pdb||!PTY.k||PTY.ro||PTY.owner!=puid)return;clearTimeout(pT);pT=setTimeout(()=>{pT=null;pSaveNow()},700)}
 async function pSaveNow(){
- if(!pdb||!PTY.k||PTY.ro||!puid||PTY.owner!=puid)return;if(pBusy){pAgain=true;return}pBusy=true;
+ if(!pdb||!PTY.k||PTY.ro||!puid||PTY.owner!=puid)return;if(pBusy){pAgain=true;return}rzSync();pBusy=true;
  const k=PTY.k;
  try{const d={k,t:Date.now(),j:JSON.stringify(st)};if(pBlank&&k=="dimtor")d.b=1;await pdb.doc("chars/"+puid).set(d);pBlank=false;
   const c=pClaims[puid]||{},g=st.gen||{};
-  const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;
+  const pub={k,t:+c.t||Date.now(),look:k=="dimtor"?pLookNow():null,n:k=="dimtor"?"":String(g.n||"").slice(0,40),c:k=="dimtor"?"":String(g.c||"").slice(0,60)};{const s2=pStat();if(s2)pub.s=s2}if(+st.whR)pub.wr=+st.whR;if(+st.rz)pub.rz=+st.rz;
   if(k!="dimtor"&&window.CC&&CC.pub)try{pub.d=CC.pub(g.b||{})}catch(e){}
   if(k!="dimtor"){if(pBgOk(g.pbg))pub.bg=g.pbg;if(pFxOk(g.pfx))pub.fx=g.pfx;{const z=avCzOk(avL(pAvO(k),g.cz),g.cz);if(g.cz&&g.cz["@hd"])z["@hd"]=String(g.cz["@hd"]).slice(0,8);if(Object.keys(z).length)pub.cz=z}}else{if(dBg())pub.bg=dBg();pub.fx=dFx()}
-  try{const pj={k,n:pName(k),e:pjEntries(),npc:npcPub(),pv:(pJ[puid]&&pJ[puid].pv)||null,df:(pJ[puid]&&pJ[puid].df)||null,rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-120)):null,rs:rlMyStat(),bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs}}catch(e){console.warn("party journal save failed",e)}
+  try{const pj={k,rz:+st.rz||0,n:pName(k),e:pjEntries(),npc:npcPub(),...rzPlace(),rl:null,sl:(()=>{try{return sesLog()||st.sesL||null}catch(e){return null}})(),rlj:Array.isArray(st.rolls)&&st.rolls.length?JSON.stringify(st.rolls.slice(-120)):null,rs:rlMyStat(),bh:st.bh&&((st.bh.L||[]).length||(st.bh.O||[]).length)?{L:(st.bh.L||[]).slice(-120).map(x=>({...x,it:x.it&&typeof x.it!="string"?JSON.stringify(x.it):x.it||null})),O:(st.bh.O||[]).slice(-300)}:null},pjs=JSON.stringify(pj);if(pjs!=pJS){await pdb.doc("pj/"+puid).set(pj);pJS=pjs;rzPl=null}}catch(e){console.warn("party journal save failed",e)}
   const js=JSON.stringify(pub);if(js!=pLook){await pdb.doc("party/"+puid).set(pub);pLook=js;
    if(pub.d&&window.claude&&window.claude.ready)pdb.doc("looks/"+puid).set({k,t:pub.t,d:pub.d,u:Date.now()}).catch(()=>{})}
  }catch(e){toast("Couldn't save to your account. Trying again soon");setTimeout(cloudSave,5000)}
@@ -3388,12 +3396,12 @@ async function partyBoot(){
  if(C&&C.use)try{[pdb,pusr]=await pTO(Promise.all([C.use("db"),C.use("user")]),70000)}catch(e){}
  if(pdb&&pusr)try{puid=await pusr.id();pDM=!!(await pusr.canEdit());pOwn=!!(await pusr.isOwner())}catch(e){}
  if(!pdb||!puid){pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty();return}
- pdb.collection("party").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pClaims=o;
+ pdb.collection("party").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pClRaw=o;pClaims=rzCl();
   if(pState!="on"){pState="on";const m=myK();if(m)pSel=m}
   if(document.body.classList.contains("inparty")){if($("#dmnb")||$("#pmpage"))return;if($("#pjs")){if(!pmMove)pjOpen()}else renderParty()}},
   ()=>{pState="off";pdb=null;if(document.body.classList.contains("inparty"))renderParty()});
- try{pdb.collection("pmap").onSnapshot(s=>{const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;{const hr=s.docs.find(x=>x.id=="rules");rlRulesGot(hr?hr.data():{})}pTales=s.docs.filter(x=>/^tale-/.test(x.id)).map(x=>x.data());{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if(!pmMove)pmRe()},()=>{})}catch(e){}
- try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();pJ=o;try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
+ try{pdb.collection("pmap").onSnapshot(s=>{rzIds=s.docs.map(x=>"pmap/"+x.id).filter(p=>/^pmap\/(main|ses|npcs|grave|tale-.*)$/.test(p));s={docs:rzGot(s.docs)};const d=s.docs.find(x=>x.id=="main");pMap=d?d.data():null;{const hr=s.docs.find(x=>x.id=="rules");rlRulesGot(hr?hr.data():{})}pTales=s.docs.filter(x=>/^tale-/.test(x.id)).map(x=>x.data());{const sd=s.docs.find(x=>x.id=="ses");const was=JSON.stringify(pSes);pSes=sd?sd.data():null;if(was!=JSON.stringify(pSes)){try{sesSync()}catch(e){}if(pDM&&document.body.classList.contains("inparty")&&$("#fan"))try{renderParty()}catch(e){}}}try{sesMap()}catch(e){}const gv=s.docs.find(x=>x.id=="grave");const hadG=!!(pGrave&&pGrave.L&&pGrave.L.length);pGrave=gv?gv.data():null;{const nv=s.docs.find(x=>x.id=="npcs");pNpcR=nv&&Array.isArray(nv.data().L)?nv.data().L:[]}if(hadG!=!!(pGrave&&pGrave.L&&pGrave.L.length)&&document.body.classList.contains("inparty")&&$("#fan"))renderParty();if(!pmMove)pmRe()},()=>{})}catch(e){}
+ try{pdb.collection("pj").onSnapshot(s=>{const o={};for(const d of s.docs)if(d.id)o[d.id]=d.data();{const f=!pJraw;pJraw=o;pJ=rzPj();if(f)setTimeout(rzLive,0)}try{if(localStorage.getItem("pjSeen-"+puid)==null)pjMark()}catch(e){}if($("#pjs")||$("#pmpage"))pmRe();else if(document.body.classList.contains("inparty")&&$("#fan"))renderParty();pvDecor()},()=>{})}catch(e){}
  setTimeout(whPoll,1500);setInterval(whPoll,30000);
 }
 function pMove(a){
@@ -3682,6 +3690,97 @@ const PFACTS=["Nik's deadliest foe isn't a dragon. It's basic addition.", "Theo 
 let pFi=Math.floor(Math.random()*PFACTS.length),pFt=0;
 function pFactPut(){const n=$("#pNote");if(n){n.textContent="🎲 "+PFACTS[pFi];n.classList.remove("pnf")}}
 function pFactsGo(){pFactPut();if(pFt)return;pFt=setInterval(()=>{let i;do{i=Math.floor(Math.random()*PFACTS.length)}while(i==pFi&&PFACTS.length>1);pFi=i;const n=$("#pNote");if(n)n.classList.add("pnf");setTimeout(pFactPut,450)},9000)}
+/*RESET*/
+// ---------- party reset: the DM starts the campaign again with the same characters ----------
+// pmap/reset {t: when, p: the reset before it, un: 1 once undone, ok: 1 once the shared pages are gone}.
+// The DM can't write to a player's save, so each save carries st.rz, the last reset it has been through, and catches up when
+// it is next opened. Until then its shared journal, rolls and finds stay hidden from everyone.
+// Undo: each save keeps what was cleared in st.rzB, and shared pages are copied to wh/rzb-* (only DMs can read those).
+const RZDAYS=7,RZLOG=["jr","npc","rolls","rlOld","ses","sesL"],RZNOW=["cond","conc","tres","dsv","rest","bt","gbt","init","round","tmp","slots","slotLog","pw","mchg","hdU","gres","rg","wsf","can","port","elx","def"],RZGEN=["hp","thp","sl"];
+let pRz,pJraw=null,pClRaw={}; // pRz is undefined until the party's data has loaded, then null or the last reset
+const rzE=()=>pRz?(pRz.un?+pRz.p||0:+pRz.t||0):0;
+const rzPj=()=>{const E=rzE(),o={};for(const [u,v] of Object.entries(pJraw||{}))o[u]=!v||(+v.rz||0)>=E?v:{k:v.k,n:v.n,e:[],npc:[],bh:v.bh||null,rz:E};return o};
+const rzCl=()=>{const E=rzE(),o={};for(const [u,v] of Object.entries(pClRaw)){o[u]=v;if(v&&v.s&&(+v.rz||0)<E){o[u]=Object.assign({},v);delete o[u].s}}return o};
+// shared pages from before the reset don't count, even if they haven't been removed yet
+const rzOld=d=>{const E=rzE(),v=d.data()||{};return E&&(d.id=="main"||/^tale-/.test(d.id)?(+v.t||0)<E:d.id=="ses"?(+v.t0||0)<E:false)};
+function rzGot(docs){const d=docs.find(x=>x.id=="reset"),was=pRz===undefined?-1:rzE(),first=pRz===undefined;pRz=d?d.data():null;
+ if(rzE()!=was&&(rzE()||!first)){if(pJraw)pJ=rzPj();pClaims=rzCl();setTimeout(rzLive,0)}
+ return docs.filter(x=>!rzOld(x))}
+// someone has the app open while the DM resets
+function rzLive(){try{if(document.body.classList.contains("inparty")){if($("#fan"))renderParty()}else if(PTY.k&&rzSync()){try{rlClose()}catch(e){}bclose();try{sesBar()}catch(e){}scrollTo(0,0)}}catch(e){console.error(e)}}
+// bring the open character up to date with the last reset. True if anything changed
+function rzSync(){if(pRz===undefined||!pJraw||!PTY.owner||!st)return false;const E=rzE();let ch=false,had=false;
+ if((+st.rz||0)>E){const B=st.rzB;if(B&&+B.t==+st.rz){rzBack(B);st.rz=+B.rz||0}else st.rz=E;delete st.rzB;ch=true}
+ if((+st.rz||0)<E){had=rzWipe(E);ch=true}
+ if(st.rzB&&Date.now()-st.rzB.t>2*RZDAYS*864e5)delete st.rzB;
+ if(ch&&!PTY.ro){try{if(PTY.k=="dimtor")localStorage.setItem("dimtor",JSON.stringify(st))}catch(e){}sesShown=0;if(had)setTimeout(rzCard,1200)}
+ return ch}
+function rzWipe(E){const g=st.gen,B={t:E,rz:+st.rz||0,s:{},g:{}},raw=pJraw[PTY.owner]||{};if(st.hp!==undefined)B.s.hp=st.hp;
+ for(const k of RZLOG.concat(RZNOW))if(st[k]!==undefined){B.s[k]=st[k];delete st[k]}
+ if(g)for(const k of ["jn"].concat(RZGEN))if(g[k]!==undefined){B.g[k]=g[k];delete g[k]}
+ if((+raw.rz||0)<E){if(raw.pv)B.pv=raw.pv;if(raw.df)B.df=raw.df}
+ if(B.s.jr||PTY.k=="dimtor")st.jr={pins:[],here:null,notes:[]};st.npc=[];st.rolls=[];st.cond=[];st.conc="";st.gres={};st.hdU=0;
+ if(PTY.k=="dimtor")Object.assign(st,def(),{hp:117+(st.lvlog||[]).reduce((a,e)=>a+(+e.hp||0),0)});
+ st.rzB=B;st.rz=E;const j=B.s.jr||{};
+ return !!((j.notes||[]).length||(j.pins||[]).length||(B.g.jn||[]).length||(B.s.npc||[]).length||(B.s.rolls||[]).length||B.s.ses||B.s.sesL)}
+// undo: old pages go back in front of anything new. HP and slots only go back if nothing has happened since
+function rzBack(B){const g=st.gen,s=B.s||{},cat=(a,b)=>(a||[]).concat(b||[]),nw=st.jr||{},same=!(nw.notes||[]).length&&!(st.rolls||[]).length;
+ if(s.jr||st.jr)st.jr=Object.assign({},s.jr||{pins:[],here:null},{notes:cat((s.jr||{}).notes,nw.notes),pins:cat((s.jr||{}).pins,nw.pins)});
+ st.npc=cat(s.npc,st.npc);st.rolls=cat(s.rolls,st.rolls);if(s.rlOld)st.rlOld=s.rlOld;if(!st.sesL&&s.sesL)st.sesL=s.sesL;if(!st.ses&&s.ses)st.ses=s.ses;
+ if(g&&B.g.jn)g.jn=cat(B.g.jn,g.jn);
+ if(same){for(const k of RZNOW.concat("hp")){if(s[k]===undefined)delete st[k];else st[k]=s[k]}if(PTY.k=="dimtor")st=Object.assign(def(),st);if(g)for(const k of RZGEN){if(B.g[k]===undefined)delete g[k];else g[k]=B.g[k]}if(!Array.isArray(st.cond))st.cond=[]}
+ if(B.pv||B.df)rzPl={pv:B.pv,df:B.df}}
+// places visited and the dungeon floor live only on the shared page, so an undo hands them to the next save
+let rzPl=null;
+const rzPlace=()=>{const me=(PTY.owner&&pJ[PTY.owner])||{},P=rzPl||{};return{pv:P.pv?Object.assign({},P.pv,me.pv||{}):me.pv||null,df:me.df||P.df||null}};
+function rzCard(){if(PTY.ro||!PTY.k||document.body.classList.contains("inparty"))return;const d=pDlg(`<div class="sesd sesj"><span class="sesm sesmb"><img src="img/i-quill.jpg" alt=""></span><p class="sesk">The DM has reset the party</p><h3 class="sesh">A new campaign</h3><p class="sub">Your journal, rolls and the people you met are cleared, and you start fully rested. Your character, level, gear and coins are just as you left them.</p>
+ <div class="rest pgb"><button class="btn pri" data-sj="1">Let's adventure!</button></div></div>`);d.onclick=e=>{if(e.target.closest("[data-sj]"))d.close()}}
+// ---- the DM's side ----
+const rzCanUndo=()=>!!(pRz&&!pRz.un&&+pRz.t&&Date.now()-pRz.t<RZDAYS*864e5);
+const rzRow=()=>!pDM||!pdb||pRz===undefined?"":`<div class="rzr">${pRz&&!pRz.un&&!pRz.ok?`<button class="btn" data-pa="rzf">Finish the last reset</button>`:""}${rzCanUndo()?`<button class="btn" data-pa="rzu">Undo the last reset</button>`:""}<button class="btn rzb" data-pa="rz">Party reset</button><small>Start a new campaign with the same characters.</small></div>`;
+const rzD=p=>pdb.doc(p),rzGet=async p=>{const s=await pTO(rzD(p).get(),15000);if(!s.exists&&s.metadata&&s.metadata.fromCache)throw new Error("offline");return s.exists?s.data():null};
+const rzSet=(p,v)=>pTO(rzD(p).set(v),15000),rzDel=p=>pTO(rzD(p).delete(),15000),rzB=p=>"wh/rzb-"+p.replace("/","-");
+let rzIds=[]; // every shared page there is now, e.g. "pmap/tale-3"
+function rzAsk(){if(!pDM)return;const on=pSes&&pSes.on;
+ const d=pDlg(`<div class="rzd"><h3>Reset the party?</h3><p class="sub">This is for everyone, not just you.</p>
+ ${on?`<p class="rzw">Session ${pEsc(pSes.n)} is still running. It will stop without a write-up.</p>`:""}
+ <h4>Cleared</h4><ul><li>Every journal, private notes too, and the tales in the Scrapbook</li><li>Roll history, stats and Dice champions</li><li>Sessions, so the next one is number 1</li><li>NPCs the players met</li><li>Where the party is, places visited, map pins and dungeon floor</li><li>Whispers and the Graveyard</li></ul>
+ <h4>Kept</h4><ul><li>Characters, levels, avatars and Looks</li><li>Gear, coins and the Bag of Holding</li><li>Home Brew Rules</li><li>Your own NPC book, but hidden from the party again</li></ul>
+ <p class="sub">Everyone starts fully rested. You can undo this in Settings for ${RZDAYS} days.</p>
+ <label class="rzl">Type RESET to go ahead<input id="rzT" class="sbs" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label>
+ <div class="rest pgb"><button class="btn" data-rz="x">Cancel</button><button class="btn rzb" data-rz="go" disabled>Reset the party</button></div></div>`);
+ const t=d.querySelector("#rzT"),go=d.querySelector("[data-rz=go]"),ok=()=>t.value.trim().toUpperCase()=="RESET";t.oninput=()=>{go.disabled=!ok()};
+ d.onclick=async e=>{const b=e.target.closest("[data-rz]");if(!b)return;if(b.dataset.rz=="x"){d.close();return}if(!ok()||go.dataset.on)return;go.dataset.on=1;go.disabled=true;go.textContent="Resetting…";
+  try{await rzGo()}catch(x){console.error(x);go.textContent="Reset the party";delete go.dataset.on;go.disabled=false;toast("Couldn't reach the party. Nothing was reset, try again");return}
+  d.close();toast("The party is reset. A new campaign begins");await rzFinish()}}
+// copy everything first, then flip the switch. If a copy fails, nothing has changed
+async function rzGo(){const t=Date.now(),ids=[],old=await rzGet("wh/rzb");
+ const who=new Set([...Object.keys(pClRaw),...Object.keys(pJraw||{})]);
+ for(const p of [...rzIds,...[...who].map(u=>"wh/"+u)]){const v=await rzGet(p);if(v){await rzSet(rzB(p),v);ids.push(p)}}
+ const nb=await rzGet("wh/dmnpcs");if(nb&&Array.isArray(nb.L))await rzSet(rzB("wh/dmnpcs"),nb);
+ await rzSet("wh/rzb",{t,ids});
+ await rzSet("pmap/reset",{t,p:rzE(),un:0,ok:0});
+ for(const p of (old&&old.ids)||[])if(!ids.includes(p))rzDel(rzB(p)).catch(()=>{})}
+// remove the old shared pages, leaving anything written since
+async function rzFinish(){try{const ix=await rzGet("wh/rzb");if(!ix||!pRz||pRz.un||+ix.t!=+pRz.t)throw new Error("no copy");
+  for(const p of ix.ids||[]){const [v,b]=[await rzGet(p),await rzGet(rzB(p))];if(v&&b&&JSON.stringify(v)==JSON.stringify(b))await rzDel(p)}
+  const nb=await rzGet("wh/dmnpcs");if(nb&&Array.isArray(nb.L)&&nb.L.some(n=>n.rv)){await rzSet("wh/dmnpcs",{L:nb.L.map(n=>Object.assign({},n,{rv:0}))})}
+  dmN=null;await rzSet("pmap/reset",Object.assign({},pRz,{ok:1}))}
+ catch(e){console.error(e);toast("Some old pages are still there. Tap Finish the last reset in Settings")}}
+function rzUndoAsk(){if(!pDM||!rzCanUndo())return;ask("Undo the party reset?","Everyone's journals, rolls, sessions, NPCs and places come back, next to anything written since.",async()=>{
+ try{await rzUndo();toast("The old campaign is back")}catch(e){console.error(e);toast("Couldn't undo it all. Try again")}})}
+async function rzUndo(){const ix=await rzGet("wh/rzb");if(!ix||+ix.t!=+pRz.t)throw new Error("no copy");
+ const byId=(a,b)=>{const S=new Set((b||[]).map(x=>String(x.id)));return (a||[]).filter(x=>!S.has(String(x.id))).concat(b||[])};
+ for(const p of ix.ids||[]){const b=await rzGet(rzB(p)),v=await rzGet(p);if(!b||v&&JSON.stringify(v)==JSON.stringify(b))continue;let o=b;
+  if(v){if(p=="pmap/main")continue;
+   if(p=="pmap/ses"){if(+v.t0<=+b.t0||(v.hist||[]).some(h=>+h.t0==+b.t0))continue;o=Object.assign({},v,{hist:(b.hist||[]).concat({n:+b.n||0,t0:+b.t0,t1:+b.t1||+ix.t},v.hist||[]).slice(-100)})}
+   else if(/^pmap\/tale-/.test(p)){if(+v.t>+ix.t)await rzSet(p+"-new"+ix.t,v)}
+   else if(p.startsWith("wh/")){const T=new Set((v.m||[]).map(x=>x.t));o={m:(b.m||[]).filter(x=>!T.has(x.t)).concat(v.m||[]).slice(-60)}}
+   else o={L:byId(b.L,v.L)}}
+  await rzSet(p,o)}
+ const nb=await rzGet(rzB("wh/dmnpcs")),nv=await rzGet("wh/dmnpcs");
+ if(nb&&nv&&Array.isArray(nv.L)){const S=new Set((nb.L||[]).filter(n=>n.rv).map(n=>n.id));await rzSet("wh/dmnpcs",{L:nv.L.map(n=>S.has(n.id)?Object.assign({},n,{rv:1}):n)});dmN=null}
+ await rzSet("pmap/reset",Object.assign({},pRz,{un:1,ok:1}))}
 /*SESSION*/
 // Session recording: ask "new session?" on opening your character, log what happens, then write a summary into the journal.
 let sesAsked=0;
