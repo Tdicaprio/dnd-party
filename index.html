@@ -3839,13 +3839,15 @@ function bfRound(){const b=bfB(),r=+b.r||1;let q="",t="";try{q=bfQuip(r,b)}catch
 const bfWd=t=>`<i><b data-t="${pEsc(t)}"></b><em>${pEsc(t)}</em></i>`;
 // a word lands like a hammer: one heavy drop, a flash of hot metal, then it slowly pushes towards you
 function bfSlam(w,at,hold,from){const i=w.firstElementChild||w;i.animate([{opacity:0,transform:`scale(${from||2.7})`,filter:"blur(9px) brightness(2.6)"},{opacity:1,transform:"scale(.965)",filter:"blur(0) brightness(2.2)",offset:.52,easing:"ease-out"},{opacity:1,transform:"none",filter:"blur(0) brightness(1)"}],{duration:420,delay:at,fill:"both",easing:"cubic-bezier(.7,0,.9,.6)"});w.animate([{transform:"none"},{transform:"scale(1.045)"}],{duration:hold||3000,delay:at+220,fill:"both",easing:"linear"})}
+// how long a line stays up once you can see it: time to look at it, then an easy reading pace. Longer lines stay longer
+const bfRead=t=>Math.max(3700,1800+300*String(t||"").split(/\s+/).length),bfLine=o=>bfRead(o.querySelector("p").textContent);
 // ---------- ROLL FOR INITIATIVE! ----------
 const BFROAR=["Grab a real d20. Not that one, it's cursed.","Quick! Before anyone suggests talking!","Put the snacks down and pick a d20 up.","Dice out! Panic optional!","Someone's about to get hurt. Possibly you."];
 function bfRoar(cb){if(document.getElementById("bfroar"))return;const still=bfStill(),R=(a,b)=>a+Math.random()*(b-a),W=innerWidth,H=innerHeight,o=document.createElement("div");o.id="bfroar";o.setAttribute("role","alert");o.setAttribute("aria-label","Roll for initiative!");
  const word=(w,c)=>`<div class="bfw ${c}" aria-hidden="true">${bfWd(w)}</div>`;
  o.innerHTML=`<div class="bfx" aria-hidden="true"></div><div class="bfy">${word("ROLL","a")}${word("FOR","b")}${word("INITIATIVE","c")}<p>${bfFresh(BFROAR)}</p></div>`;document.body.appendChild(o);
  let fin=0;const end=()=>{if(fin)return;fin=1;o.classList.add("out");setTimeout(()=>o.remove(),260);cb()};o.addEventListener("click",end);
- if(still){setTimeout(end,1600);return}
+ if(still){setTimeout(end,600+bfLine(o));return}
  const x=o.querySelector(".bfx"),img=[rlImg(20),rlImg(20),rlImg(12),rlImg(8),rlImg(6),rlImg(20),"img/i-axe.jpg","img/a-bolt.jpg","img/a-skull.jpg","img/i-shield.jpg","img/a-fire.jpg","img/i-dag.jpg"];
  // everything flies in from a random edge, crashes through the middle and out the other side
  for(let i=0;i<20;i++){const e=new Image(),s=R(44,104),a=R(0,6.283),D=Math.hypot(W,H)/2+90,mx=R(-.3,.3)*W,my=R(-.32,.32)*H,z=a+R(2.2,4.1),sp=R(-900,900);e.src=img[i%img.length];e.alt="";if(/jpg$/.test(e.src))e.className="rd";e.style.width=e.style.height=s+"px";x.appendChild(e);
@@ -3855,7 +3857,7 @@ function bfRoar(cb){if(document.getElementById("bfroar"))return;const still=bfSt
  [...o.querySelectorAll(".bfw")].forEach((w,i)=>{const at=180+i*330;bfSlam(w,at);
   o.querySelector(".bfy").animate([0,-9,8,-6,4,0].map((v,k)=>({transform:`translate(${v}px,${k%2?v:-v}px) rotate(${v/6}deg)`})),{duration:300,delay:at+210,composite:"add"})});
  o.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:1450,fill:"both"});
- setTimeout(end,2900)}
+ setTimeout(end,1650+bfLine(o))}
 // ---------- NATURAL 20! ----------
 const BFN20={at:["Critical hit! Go and ruin someone's day.","Critical hit! They felt that in their ancestors.","Critical hit! Somebody fetch a mop."],
  death:["Back from the dead with 1 HP. Show-off.","Death took one look at you and said no thanks."],
@@ -3865,7 +3867,7 @@ function bfNat20(kind,cb){if(document.getElementById("bfn20"))return;const still
  const word=(w,c)=>`<div class="bfw ${c}" aria-hidden="true">${bfWd(w)}</div>`;
  o.innerHTML=`<div class="bfrays" aria-hidden="true"></div><div class="bfx" aria-hidden="true"></div><div class="bfy">${word("NATURAL","n")}<div class="bfdie" aria-hidden="true"><u></u><u></u><img src="${rlImg(20)}" alt=""></div>${word("TWENTY","t")}<p>${bfFresh(BFN20[kind]||BFN20.any)}</p></div>`;document.body.appendChild(o);
  let fin=0;const end=()=>{if(fin)return;fin=1;o.classList.add("out");setTimeout(()=>o.remove(),260);if(cb)cb()};o.addEventListener("click",end);
- if(still){setTimeout(end,2000);return}
+ if(still){setTimeout(end,600+bfLine(o));return}
  const y=o.querySelector(".bfy"),die=o.querySelector(".bfdie img"),HIT=620;
  // the die tumbles in from high up, bounces and lands on its 20
  die.animate([{transform:`translate(${R(-.6,.6)*W}px,${-H*.75}px) rotate(${R(-1100,-800)}deg) scale(.35)`,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"translate(0,0) rotate(-40deg) scale(1.25,1.05)",offset:.55,easing:"cubic-bezier(.1,.7,.4,1)"},{transform:"translate(0,-70px) rotate(-12deg) scale(1)",offset:.74,easing:"cubic-bezier(.6,0,.9,.5)"},{transform:"translate(0,0) rotate(5deg) scale(1.1,.94)",offset:.92},{transform:"none"}],{duration:HIT/.55,fill:"both"});
@@ -3881,7 +3883,7 @@ function bfNat20(kind,cb){if(document.getElementById("bfn20"))return;const still
  const shake=(at,k)=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*k}px,${(i%2?v:-v)*k}px) rotate(${v*k/6}deg)`})),{duration:340,delay:at,composite:"add"});
  slam(y.querySelector(".n"),100);shake(330,.7);shake(HIT,1.7);slam(y.querySelector(".t"),1020);shake(1250,1);
  y.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:1600,fill:"both"});
- setTimeout(end,3300)}
+ setTimeout(end,1800+bfLine(o))}
 // ---------- an attack lands ----------
 const BFHIT={
  slash:["That one is going to scar.","Clean through. They'll notice in a moment.","Steel does not negotiate.","They were taller a second ago."],
@@ -3932,7 +3934,7 @@ function bfNat1(kind,cb){if(document.getElementById("bfn1"))return;const still=b
  o.innerHTML=`<div class="b1y"><img class="b1b" src="img/a-bell.jpg" alt="">${word("NATURAL ONE","n1")}<div class="b1d" aria-hidden="true"><canvas width="300" height="300"></canvas><canvas width="300" height="300"></canvas></div>${word("SHAME","s1")}${word("SHAME","s2")}${word("SHAME","s3")}<p>${bfFresh(BFN1[kind]||BFN1.any)}</p></div><div class="b1t" aria-hidden="true"></div>`;document.body.appendChild(o);
  const cv=[...o.querySelectorAll("canvas")];cv.forEach(bfDie1);
  let fin=0;const end=()=>{if(fin)return;fin=1;o.classList.add("out");setTimeout(()=>o.remove(),260);if(cb)cb()};o.addEventListener("click",end);
- if(still){setTimeout(end,4000);return}
+ if(still){setTimeout(end,1000+bfLine(o));return}
  const y=o.querySelector(".b1y"),d=o.querySelector(".b1d"),bell=o.querySelector(".b1b"),LAND=900,CRACK=1250,SH=[1750,2400,3050];
  const shake=(at,k)=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*k}px,${(i%2?v:-v)*k}px) rotate(${v*k/6}deg)`})),{duration:340,delay:at,composite:"add"});
  // the die limps in, wobbles, settles on its 1 and falls to pieces
@@ -3953,7 +3955,7 @@ function bfNat1(kind,cb){if(document.getElementById("bfn1"))return;const still=b
   g.querySelector(".dr").animate([{transform:"scaleY(.05)"},{transform:"scaleY(1)"}],{duration:1900,delay:at+420,fill:"both",easing:"ease-out"});
   e.animate([{transform:"none"},{transform:`translateY(${R(8,26)}px)`}],{duration:2600,delay:at+500,fill:"both"})});
  y.querySelector("p").animate([{opacity:0},{opacity:1}],{duration:300,delay:2250,fill:"both"});
- setTimeout(end,6200)}
+ setTimeout(end,Math.max(6200,2550+bfLine(o)))}
 // ---------- casting a spell ----------
 // every spell gets a look: by name first, then its damage type, then its school of magic
 const CFN=[
@@ -4094,7 +4096,7 @@ function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");i
  try{if(!o.chk){bw.classList.remove("on");document.body.style.overflow=""}if(document.activeElement)document.activeElement.blur()}catch(x){}
  {const t=document.getElementById("toast");if(t&&t.classList.contains("on")){t.classList.remove("on");toast.h=t.textContent}}
  let L,key;try{key=o.look||cfLook(o);L=o.L||CFLK[key];if(o.chk)L={...L,i:o.i||L.i,l:o.q,b:L.b,fx:o.sv&&!L.fx.includes("dome")?[...L.fx,"dome"]:L.fx,shake:(L.shake||1)*(o.hit?1:.8)}}catch(x){return cb()}
- const lv=Math.max(0,+o.l||0),HOLD=o.chk?1500:CFHOLD,k=o.hit?o.crit?1.15:.9:o.chk?.62:lv?Math.min(1.35,.72+lv*.08):.55,dur=o.dur||(L.boom?3600:o.chk?1700:lv?Math.min(3000,2100+lv*110):1500),still=bfStill(),R=(a,b)=>a+Math.random()*(b-a);
+ const lv=Math.max(0,+o.l||0),k=o.hit?o.crit?1.15:.9:o.chk?.62:lv?Math.min(1.35,.72+lv*.08):.55,dur=o.dur||(L.boom?3600:o.chk?1700:lv?Math.min(3000,2100+lv*110):1500),still=bfStill(),R=(a,b)=>a+Math.random()*(b-a);
  e=document.createElement("div");e.id="bfspell";e.dataset.look=key;e.setAttribute("role","alert");e.setAttribute("aria-label",o.aria||(o.chk?o.n:"You cast "+o.n));e.style.setProperty("--b",L.b);e.style.setProperty("--k0",L.c[0]);e.style.setProperty("--k1",L.c[1]);e.style.setProperty("--k2",L.c[2]);
  // long names go on more than one line, as big as the screen allows
  const W=innerWidth,H=innerHeight,ws=String(o.n).split(/\s+/),ln=[];for(const w of ws){const z=ln[ln.length-1];if(z&&(z.length+w.length<9||/^(of|the|and|to|with|from|or)$/i.test(z)))ln[ln.length-1]+=" "+w;else ln.push(w)}if(H<520)ln.splice(0,9,ln.join(" "));
@@ -4103,8 +4105,10 @@ function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");i
  e.innerHTML=`${o.hit&&!still?`<div class="cfsh" inert></div><div class="cfbg"></div>`:""}${L.boom?`<div class="cfpg" inert></div><div class="cfbg"></div>`:""}<canvas aria-hidden="true"></canvas><div class="cfy">${o.hit||o.item?(o.sub?`<small class="cfsb">${pEsc(o.sub)}</small>`:""):""}${o.hit||o.item&&!o.med?"":`<span class="cfmd"><img src="${o.src?pEsc(o.src):`img/${o.chk?L.i:CFI[o.n]||L.i}.jpg`}" alt=""></span>`}<div class="cfnm" style="font-size:${fs.toFixed(1)}px" aria-hidden="true">${ln.map(w=>`<div>${bfWd(w)}</div>`).join("")}</div>${o.num!=null?`<strong class="cfno">${o.num}</strong>`:""}<p>${bfFresh(L.l)}</p></div>`;
  if(L.boom)e.classList.add("boom");if(L.wp||o.item&&!o.med)e.classList.add("wp");if(o.item)e.classList.add("item");if(o.hit){e.classList.add("hit");if(o.crit)e.classList.add("crit")}const sh=o.hit&&!still?cfShards(e.querySelector(".cfsh"),o.shards,L.pg||L.cuts,W,H,L.cy):null;const copy=L.boom&&!still?cfCopy(e.querySelector(".cfpg")):null;document.body.appendChild(e);let fin=0,raf=0;const end=()=>{if(fin)return;fin=1;cancelAnimationFrame(raf);clearTimeout(e.__h);e.classList.add("out");setTimeout(()=>e.remove(),240);if(toast.h){const t=toast.h;toast.h="";toast(t)}cb()};e.addEventListener("click",end);
  const cv=e.querySelector(":scope>canvas"),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;const x=cv.getContext("2d");x.scale(dp,dp);let draw;try{draw=cfScene(L,W,H,k,dur)}catch(z){draw=()=>{}}
- if(still){draw(x,dur*(L.wp?.64:.4));setTimeout(end,1500+(o.chk?1000:CFHOLD));return}
- const hit=dur*(L.hit||.16),m=e.querySelector(".cfmd"),y=e.querySelector(".cfy");
+// the show slows down after the blow for as long as the words need, so nobody has to race them
+ const hit=dur*(L.hit||.16),say=L.boom?hit+dur*.28:Math.min(dur*.42,900),read=bfRead([o.sub,o.num,e.querySelector(".cfy p").textContent].filter(Boolean).join(" ")),HOLD=Math.max(o.chk?1500:CFHOLD,Math.round(say+200+read-dur));e.dataset.ms=dur+HOLD;
+ if(still){draw(x,dur*(L.wp?.64:.4));setTimeout(end,600+read);return}
+ const m=e.querySelector(".cfmd"),y=e.querySelector(".cfy");
  if(copy)cfBlow(e,hit,W,H);
  if(L.boom)e.querySelector(".cfbg").animate([{opacity:0},{opacity:0,offset:.98},{opacity:1}],{duration:hit,fill:"both"});
  const lt=L.boom?hit+dur*.05:0;if(m)m.animate([{opacity:0,transform:"scale(3.2) rotate(-50deg)"},{opacity:1,transform:"scale(.86) rotate(6deg)",offset:.65},{opacity:1,transform:"none"}],{duration:L.boom?420:hit*1.5,delay:lt,fill:"both",easing:"cubic-bezier(.4,0,.3,1)"});
@@ -4112,7 +4116,7 @@ function bfCast(o,cb){cb=cb||(()=>{});let e=document.getElementById("bfspell");i
  if(sh){sh(hit);e.querySelector(".cfbg").animate([{opacity:0},{opacity:1}],{duration:300,delay:hit,fill:"both"});const u=e.querySelector(".cfsb");if(u)u.animate([{opacity:0,letterSpacing:".9em"},{opacity:1,letterSpacing:".34em"}],{duration:700,delay:hit+260,fill:"both",easing:"cubic-bezier(.1,.7,.3,1)"})}
  [...e.querySelectorAll(".cfnm>div")].forEach((l,j)=>bfSlam(l,(L.boom?lt+240:o.hit?L.wp?hit+110:hit-60:o.item?hit*1.2:hit*.8)+j*110,dur+HOLD,o.hit?3.4:2.4));
  const sk=(L.shake||1)*(lv?.8:.35)*k;[hit*.95,hit*.8+430].forEach(at=>y.animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v*sk}px,${(i%2?v:-v)*sk}px)`})),{duration:o.hit?420:320,delay:at,composite:"add"}));
- e.querySelector(".cfy p").animate([{opacity:0},{opacity:1}],{duration:240,delay:L.boom?hit+dur*.28:Math.min(dur*.42,900),fill:"both"});
+ e.querySelector(".cfy p").animate([{opacity:0},{opacity:1}],{duration:240,delay:say,fill:"both"});
  let slow=0,last=0;const t0=performance.now(),go=()=>{if(fin)return;const nw=performance.now();if(last&&nw-last>34&&++slow==5&&cv.width>W){cv.width=W;cv.height=H}last=nw;const rt=performance.now()-t0,T=e.__t!=null?e.__t:rt<dur/2?rt:dur/2+(rt-dur/2)*(dur/2)/(dur/2+HOLD);if(e.__t==null&&T>=dur)return end();try{draw(x,T)}catch(z){e.dataset.err=z.message}if(e.__t==null)raf=requestAnimationFrame(go)};e.__go=go;go();setTimeout(()=>{if(e.__t==null)end()},dur+HOLD+700)}
 
 // ---------- saving throws and checks ----------
